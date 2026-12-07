@@ -10,6 +10,10 @@ are this team's proposed plan. Nothing below asserts that the final-project work
 built or tested. The split follows the existing responsibilities in `PLAN_M2.md`: Abraham
 owns orchestration, Myron tools and policy, and Claudea state, recovery and the application.
 
+**Abraham's implementation status (December 7):** the offline evaluation foundation
+and scenarios 1–9 are started. See [the handoff](docs/abraham-final-handoff.md) for
+completed infrastructure, validation and remaining evidence; live runs remain unauthorized.
+
 The handout header shows December 10, 2026. Its submission instructions separately require
 the `final` build and scenario video **the day before presentations**, and the `report` tag
 **after presentations**. Abraham confirms the actual presentation slot and both deadlines

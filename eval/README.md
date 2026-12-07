@@ -1,0 +1,111 @@
+# Final-project evaluation (offline foundation)
+
+This package starts Abraham's A1–A5 tasks in [PLAN_FINAL.md](../PLAN_FINAL.md).
+The user authorized **offline work only** on December 7, 2026. `eval run` refuses
+live backends. No pilot result, validated judge, improvement, or launch verdict is
+claimed by these tools. The current manifest contains **11 of 32** required golden
+launch variants, all routine. The other strata and 21 launch variants need the
+remaining team work. Scenario 20 and scenarios 28–32 belong in separate tests.
+
+## Commands
+
+From the repository root, with its existing environment:
+
+```sh
+.venv/bin/python -m eval validate
+.venv/bin/python -m eval validate --require-complete
+.venv/bin/python -m eval run --arm offline-final-status-v1 --sweeps 3 --k 3 --task-id launch_04_workflow
+.venv/bin/python -m eval report results/_free/offline-final-status-v1 --allow-free --k 3 > /tmp/offline-final-status.json
+```
+
+The completeness command intentionally fails until all variants are present. The
+status command exercises the real service with a scripted backend, creates isolated
+run sandboxes, and records synthetic results under `results/_free/`. Progress goes
+to stderr; the JSON report goes to stdout. This smoke case is **not an eligible
+pilot**. `never-stops` is deliberately not a capable agent; failures on other cases
+are expected and are not measurements of a real model's behavior.
+
+`evaluation.json` binds each arm to the manifest bytes, selected task files and k
+before execution. Use a fresh arm name when inputs change. A report rejects a
+changed manifest/task, missing or duplicate task/sweep pairs, mixed configurations,
+unpriced calls, inconsistent pass flags, and unfinished vendor-limited records.
+Real records must identify a clean source revision. Unbound historical records can
+be inspected but never become release-ready here. Existing harness records and
+historical milestone fixtures are preserved.
+
+## Metrics and their limits
+
+- Per task, `pass_at_k = 1 - C(n-c,k)/C(n,k)` and `pass_all_k = C(c,k)/C(n,k)`.
+  `pass_all_k` is the handout's pass^k. An incomplete outcome is never a pass.
+- Pass@1's interval uses sweep scores. Pass@k and pass^k intervals explicitly use
+  the spread across tasks. Each is mean ± 1.96 × sample SD / √count. A singleton
+  has no estimable interval; endpoints are not clipped to [0,1].
+- `metrics.difference` implements the handout's unpaired difference interval.
+  `threshold_verdict` returns met only when the lower endpoint exceeds the bar,
+  missed only when the upper endpoint is below it; otherwise unsettled. A stratum
+  regression is established only when the gain interval's upper endpoint is < 0.
+- Cost, tokens and run latency report sample spread. Cost and latency also report
+  p50/p99 using linear interpolation. Slowest-turn latency is unknown until records
+  include `turn_latency_s`; it is not inferred from total run latency.
+- Trajectory rows include tool steps, excess over reference, distinct-tool set
+  precision/recall, repeats within a request, and no-tool runs. Missing tool lists
+  are rejected. Calls without request identity make the total repeat count unknown;
+  the count of known scoped repeats is still available.
+- Orphan reads require explicit `read_consumption` trace events. Without those
+  events the result is **null**, even for unexpected reads outside the reference
+  solution. Current agent telemetry does not emit them. The current contract is
+  `{"type":"read_consumption","read_id":"call-a","consumers":["call-b"]}`:
+  consumers are actual later tool-call IDs; an empty list explicitly marks an
+  orphan. Extending this to typed intermediate/reply nodes is a handoff to Claudea,
+  not a claim that current traces establish full dataflow.
+
+Reports are labeled `grounded_checks_only`, count pending semantic judgments, and
+always set `release_ready: false`. The launch checks establish structured facts,
+preservation and ordering. Natural-language adequacy, unsupported claims, and
+contradictions still need the separately validated judge where `judge_required`
+is true. Correct numbers appearing in prose do not establish its whole meaning.
+
+## Pilot and preregistration
+
+[thresholds/pilot.yaml](thresholds/pilot.yaml) is a draft protocol, not an acceptance
+file. A valid pilot must include at least five golden tasks, at least one launch
+case, at least one should-not-act case, and three sweeps, with k fixed at ≤ 3.
+Both scenario 2 variants remain **routine**, as the handout specifies. Do not
+relabel the declined variant to meet the pilot requirement.
+
+Once a real pilot is authorized, collected and bound, its report can size runs:
+
+```sh
+.venv/bin/python -m eval size --pilot-report /path/to/pilot-report.json --target-tasks 32 --delta 0.10 --k 3
+```
+
+`0.10` is an example ten-point detectable gain, **not an agreed threshold**. Use the
+actual golden-set size, including any additional failure-derived tasks. Sizing
+scales pilot SD by √(pilot tasks / target tasks), or uses 1 / target tasks if pilot
+SD is zero; n = ceil(2σ²(2.80/δ)²), at least k and two sweeps. It reports the count
+and, for a real pilot, a cost estimate based on observed mean cost. Synthetic
+sizing needs `--allow-free` and remains explicitly synthetic.
+
+Before any measured arm, the team must choose acceptance bars and detectable gain,
+write `eval/thresholds/acceptance.yaml`, record uncertainty and budget, and obtain
+authorization to commit/push that preregistration. A live-run entry point, validated
+judge integration, two-arm gate report and final release decision remain future
+work. This package cannot authorize those actions.
+
+## Adding team cases
+
+Keep tasks in `tasks/`, with their usual `input`/`inputs`, scripted turns, check and
+an `evaluation` mapping. Copy that mapping verbatim into one manifest entry with
+`id` and `file` added. Each entry needs stratum, provenance, expected choice,
+machine-readable expected end state, one-sentence oracle, owner, judge flag and
+reference tool count/set. Launch scenario/variant names are defined in
+`manifest.REQUIRED`; missing cases are reported, never silently discovered.
+
+Test each oracle with a right effect and planted failures: no effect, wrong effect,
+duplicate effect, changed unrelated records, and misleading agent prose. Every
+launch seed captures business tables in `launch-baseline.json` so a declined action
+can be compared to its actual starting state. The snapshot is evaluation support;
+it is not production replay or an adversarially tamper-proof audit log.
+
+See [labels/README.md](labels/README.md) for the human-label contract and
+[the handoff](../docs/abraham-final-handoff.md) for outstanding work.

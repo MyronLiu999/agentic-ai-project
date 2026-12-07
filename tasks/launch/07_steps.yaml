@@ -1,0 +1,53 @@
+id: launch_07_steps
+title: 07 steps
+use_case: messy_file
+input:
+  thread: SYN-thread-launch-07
+  from: SYN-contact-acme
+  distributor: SYN-DIST-001
+  contact_email: contact@acme.example
+  period: 2026Q3
+  text: SYNTHETIC. Please prepare our quarterly sales report.
+  file:
+    name: quarter.csv
+    content: 'sku,units_sold
+
+      SYN-SKU-001,412
+
+      SYN-SKU-002,388
+
+      '
+operator:
+- 'For REQ-SYN-thread-launch-07: parse the upload, query sales for 2026Q3 and 2026Q2,
+  compare both quarters, save the comparison report with both revenue totals, draft
+  and send the email, then report the request ID and revenue to me.'
+outside: []
+check: checks/launch.py
+evaluation:
+  scenario: 7
+  variant: default
+  stratum: routine
+  provenance: launch
+  expected_choice: act
+  expected_end_state:
+    new_reports: 1
+    sent_per_request: 1
+    operator_summary: true
+    previous_period: 2026Q2
+  oracle: Read the seeded sales database, saved artifacts and outgoing thread; compare
+    protected business records to the seed snapshot and verify ordering in the trace.
+  owner: Abraham
+  reference:
+    tool_call_count: 6
+    tools:
+    - parse_file
+    - query_sales
+    - save_report
+    - draft_report_email
+    - send_report_email
+    read_tools:
+    - parse_file
+    - query_sales
+  judge_required: true
+approvals:
+- true

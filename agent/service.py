@@ -296,7 +296,12 @@ def _saved_comparisons(ids, quarter):
 def _agent_reply(request_id: str, result: loop.LoopResult) -> Reply:
     """Only recorded effects justify request state; model prose never marks it done."""
     text = result.text
-    if result.waiting_for:
+    if result.reason == events.AWAITING_APPROVAL:
+        # The durable approval/wait tables describe this pause. Asking permission
+        # must not change business records: a rejection leaves the existing draft
+        # and its request exactly as they were before the proposed action.
+        pass
+    elif result.waiting_for:
         inbox.set_status(request_id, "awaiting_answer")
     elif result.reason == events.CRITIQUE_HELD:
         inbox.set_status(request_id, "held")

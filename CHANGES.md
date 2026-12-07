@@ -1,5 +1,21 @@
 # Changes
 
+**Final evaluation foundation (Abraham, 2026-12-07):** added the offline `eval`
+package, an explicit 11-variant launch manifest for scenarios 1–9, independent
+sandbox/original-state checks, statistical computations, report contamination
+guards, pilot sizing and a human-label/judge-validation contract. Added prepared
+draft seeding and fixed the service's approval pause so asking to send an existing
+draft does not change request status before a rejection. New tests exercise
+scripted service paths and planted wrong/duplicate/unrelated effects. The M2
+inventory links 16 failures among 36 historical runs; full launch coverage, other
+strata, human labels, live pilot/comparisons, thresholds and the release gate remain
+pending. No paid runs or improvement claims. See
+[`docs/abraham-final-handoff.md`](docs/abraham-final-handoff.md) for task status and
+[`eval/README.md`](eval/README.md) for commands and limits.
+Validation: 647 tests passed in the full suite; all 14 launch-check tests passed
+again after the final two oracle fixes; all four `make check` checks passed.
+Independent review confirmed the reported approval and summary defects resolved.
+
 **Final submission maintenance (2026-11-01):** synchronized main with the team's
 latest critique fixes, reduced M1 to approximately 1,800 prose words while retaining
 all 19 tables, and narrowed claims about unseen facts and arbitrary email prose.

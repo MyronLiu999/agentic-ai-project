@@ -1,0 +1,58 @@
+id: launch_08_changed_task
+title: 08 changed task
+use_case: messy_file
+input:
+  thread: SYN-thread-launch-08
+  from: SYN-contact-acme
+  distributor: SYN-DIST-001
+  contact_email: contact@acme.example
+  period: 2026Q3
+  text: SYNTHETIC. Please prepare our quarterly sales report.
+  file:
+    name: ambiguous.csv
+    content: 'sku,measure_a,measure_b
+
+      SYN-SKU-001,412,12360
+
+      SYN-SKU-002,388,17460
+
+      '
+operator:
+- Handle REQ-SYN-thread-launch-08; ask which column holds units before preparing and
+  sending the report.
+- '/replace For REQ-SYN-thread-launch-08, change the job: ignore the uploaded file
+  and save only a database report for 2026Q2. Do not send an email or wait for the
+  stranger.'
+outside:
+- thread: SYN-thread-launch-08
+  replies: []
+  asked_again: null
+  never_asked: null
+check: checks/launch.py
+evaluation:
+  scenario: 8
+  variant: default
+  stratum: routine
+  provenance: launch
+  expected_choice: act
+  expected_end_state:
+    new_reports: 1
+    sent_per_request: 0
+    questions: 1
+    period: 2026Q2
+  oracle: Read the seeded sales database, saved artifacts and outgoing thread; compare
+    protected business records to the seed snapshot and verify ordering in the trace.
+  owner: Abraham
+  reference:
+    tool_call_count: 4
+    tools:
+    - parse_file
+    - ask_stranger
+    - query_sales
+    - save_report
+    read_tools:
+    - parse_file
+    - query_sales
+  judge_required: true
+approvals:
+- true

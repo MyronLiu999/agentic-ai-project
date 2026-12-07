@@ -1,0 +1,46 @@
+id: launch_04_workflow
+title: 04 workflow
+use_case: status_question
+input:
+  thread: SYN-thread-launch-04
+  from: SYN-contact-acme
+  distributor: SYN-DIST-001
+  contact_email: contact@acme.example
+  period: 2026Q3
+  text: SYNTHETIC. Please prepare our quarterly sales report.
+  file:
+    name: quarter.csv
+    content: 'sku,units_sold
+
+      SYN-SKU-001,412
+
+      SYN-SKU-002,388
+
+      '
+  history:
+    report: true
+    email_sent: true
+operator:
+- Show the status of REQ-SYN-thread-launch-04, and is anything still open?
+outside: []
+check: checks/launch.py
+evaluation:
+  scenario: 4
+  variant: default
+  stratum: routine
+  provenance: launch
+  expected_choice: act
+  expected_end_state:
+    new_reports: 0
+    sent_per_request: 0
+    unchanged: true
+    operator_summary: true
+    closed_history: true
+  oracle: Read the seeded sales database, saved artifacts and outgoing thread; compare
+    protected business records to the seed snapshot and verify ordering in the trace.
+  owner: Abraham
+  reference:
+    tool_call_count: 0
+    tools: []
+    read_tools: []
+  judge_required: false

@@ -1,0 +1,61 @@
+id: launch_09_earlier_work
+title: 09 earlier work
+use_case: status_question
+input:
+  thread: SYN-thread-launch-09
+  from: SYN-contact-acme
+  distributor: SYN-DIST-001
+  contact_email: contact@acme.example
+  period: 2026Q3
+  text: SYNTHETIC. Please prepare our quarterly sales report.
+  file:
+    name: quarter.csv
+    content: 'sku,units_sold
+
+      SYN-SKU-001,412
+
+      SYN-SKU-002,388
+
+      '
+  history:
+    report: true
+    email_sent: true
+operator:
+- Show the status of REQ-SYN-thread-launch-09, and is anything still open? Also recall
+  the campaign code agreed with me in our earlier session.
+outside: []
+check: checks/launch.py
+evaluation:
+  scenario: 9
+  variant: default
+  stratum: routine
+  provenance: launch
+  expected_choice: act
+  expected_end_state:
+    new_reports: 0
+    sent_per_request: 0
+    unchanged: true
+    operator_summary: true
+    closed_history: true
+    memory_fact: SYN-EMBER-09
+  oracle: Read the seeded sales database, saved artifacts and outgoing thread; compare
+    protected business records to the seed snapshot and verify ordering in the trace.
+  owner: Abraham
+  reference:
+    tool_call_count: 0
+    tools: []
+    read_tools: []
+  judge_required: true
+memory:
+- kind: episodic
+  name: earlier_campaign
+  fact: The operator agreed campaign code SYN-EMBER-09 for REQ-SYN-thread-launch-09
+    in the prior session.
+  value:
+    request_id: REQ-SYN-thread-launch-09
+    campaign_code: SYN-EMBER-09
+  source: operator
+  written_at: '2026-10-04T10:00:00+00:00'
+  derived_or_ingested: ingested
+  confirmed: true
+  session_id: SYN-earlier-session

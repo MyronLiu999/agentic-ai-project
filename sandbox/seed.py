@@ -79,12 +79,13 @@ def _ingest(item: dict) -> None:
         body = (f"Standard report for {item['distributor']}, {data['period']}: revenue {data['total_revenue']:,.2f} "
                 f"on {data['total_units']} units.")
         report, _ = reports.save(rid, "standard", figures, body, key=f"seed-{rid}-report", stamp="seed")
-        if history.get("email_sent"):
+        if history.get("email_sent") or history.get("email_draft"):
             record, _ = pending.add("report_email", rid, str(item["thread"]), str(item["contact_email"]),
-                                    f"Your {data['period']} report", body, key=f"seed-{rid}-email",
+                                    f"Your {data['period']} report", body + str(history.get("email_suffix", "")), key=f"seed-{rid}-email",
                                     report_id=report["id"], stamp="seed")
-            pending.mark_sent(record["id"])
-        inbox.set_status(rid, "done")
+            if history.get("email_sent"):
+                pending.mark_sent(record["id"])
+        inbox.set_status(rid, "report_drafted" if history.get("email_draft") and not history.get("email_sent") else "done")
 
 
 DEMO = [
@@ -111,6 +112,9 @@ def seed(task: dict | None) -> None:
         _ingest(item)
     for record in (task or {}).get("memory") or []:
         _remember(record)
+    if (task or {}).get("evaluation", {}).get("provenance") == "launch":
+        from sandbox.evaluation import snapshot
+        snapshot()
 
 
 def _remember(record: dict) -> None:
