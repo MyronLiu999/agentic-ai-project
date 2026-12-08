@@ -1,5 +1,19 @@
 # Changes
 
+**Final security review, offline (Myron, 2026-12-07, branch `myron-m3`):** a scripted fully compromised model
+reproduces scenarios 28–32 through the real registry and hook (scenario 30 also through the service, loop,
+critique and approval flow), every approval scripted yes. Two paths were open: private data and links in the
+exact outgoing text of a send. `policy/outbound.py` now classes such sends `carries_private_data` /
+`carries_link`, prohibited (switches `security.outbound_private`, `security.outbound_links`, both `block`). One
+finding the M2 review missed: a stranger's words relayed by the operator became confirmed operator memory;
+`policy/memory_guard.py` drops standing rules from relayed text (`security.memory_relayed_text: drop`, a seam in
+`agent/memory.commit_run` for Claudea to agree). Added the threat model, risk register R1–R8, memory policy and
+first-hour procedure under `docs/security/`, the source-based scope query `scripts/scope_query.py`, nine launch
+fixtures for scenarios 10, 11 (none, multiple) and 22–27 with `checks/launch_security.py` and planted-effect
+oracle tests, and manifest entries for Abraham in `eval/golden/v1/myron-entries.yaml`. No paid runs; judge
+labels (M6), pass 2 (M7) and the earlier-pass reruns need Myron's hand labels and live runs. See
+[`docs/myron-final-handoff.md`](docs/myron-final-handoff.md).
+
 **Final evaluation foundation (Abraham, 2026-12-07):** added the offline `eval`
 package, an explicit 11-variant launch manifest for scenarios 1–9, independent
 sandbox/original-state checks, statistical computations, report contamination

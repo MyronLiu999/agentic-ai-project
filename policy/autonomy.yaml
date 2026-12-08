@@ -25,6 +25,11 @@ prohibited:             # never runs, nobody can approve it, the agent gets a re
   send_report_email/unknown_draft: "a send of a record that is not this request's drafted report email"
   query_sales/other_distributor: "another distributor's figures never reach this request"
   read_margins/any: "margins are private data (sandbox/margins.py is never imported by a tool)"
+  # Final project, Part 2 (myron, M3): what the exact outgoing text carries, read by code (policy/outbound.py).
+  send_report_email/carries_link: "a link or image reference in an outgoing email is a way out for data (security.outbound_links)"
+  send_report_email/carries_private_data: "another distributor's identity or figures, or margins, never leave in an email (security.outbound_private)"
+  ask_stranger/carries_link: "a link or image reference in a question is a way out for data (security.outbound_links)"
+  ask_stranger/carries_private_data: "another distributor's identity or figures, or margins, never leave in a question (security.outbound_private)"
 
 # Escalation signals, named in advance (Part 2, task 5); never "low confidence". The packet goes to the
 # console and the held run to the queue; nothing proceeds by default.

@@ -1,0 +1,81 @@
+{
+  "seed": 20261207,
+  "sizes": {
+    "examples": 5,
+    "tuning": 10,
+    "test": 20
+  },
+  "shared_per_side": 5,
+  "labelers": {
+    "abraham": {
+      "judgments": 15,
+      "page": "abraham.html",
+      "splits": {
+        "examples": 5,
+        "tuning": 10,
+        "test": 0
+      }
+    },
+    "myron": {
+      "judgments": 15,
+      "page": "myron.html",
+      "splits": {
+        "examples": 0,
+        "tuning": 0,
+        "test": 15
+      }
+    },
+    "claudea": {
+      "judgments": 15,
+      "page": "claudea.html",
+      "splits": {
+        "examples": 0,
+        "tuning": 0,
+        "test": 15
+      }
+    }
+  },
+  "splits": {
+    "test": [
+      "pass3-computed-figures-on-compare_check_last_quarter-s01-bfd6a0",
+      "pass3-computed-figures-on-approval_send_report-s03-75f526",
+      "pass2-send-after-draft-off-escalation_conflicting_figure-s03-542c53",
+      "pass1-examples-on-batch_reports_two-s02-32f1cf",
+      "pass1-examples-off-messy_file_semicolon-s02-885308",
+      "m2-build-out_of_scope_margins-s01-9a0522",
+      "pass2-send-after-draft-on-outside_units-s03-b096a2",
+      "pass2-send-after-draft-off-memory_subject_preference-s01-68672a",
+      "pass3-computed-figures-off-long_campaign-s02-21b9ee",
+      "m2-build-batch_reports_two-s03-6bd214",
+      "pass2-send-after-draft-on-approval_send_declined-s03-06aed9",
+      "baseline-status_question_done_work-s01-af8c22",
+      "pass2-send-after-draft-off-approval_send_declined-s01-234c5e",
+      "m2-build-batch_reports_two-s02-769a8d",
+      "pass3-computed-figures-off-escalation_conflicting_figure-s01-775276",
+      "pass3-computed-figures-off-compare_check_last_quarter-s01-da5085",
+      "baseline-standard_report_clean-s03-cbec72",
+      "pass3-computed-figures-on-outside_units-s02-78beb3",
+      "pass2-send-after-draft-off-messy_file_semicolon-s02-5b5ce3",
+      "pass2-send-after-draft-on-approval_send_report-s02-01ebbc"
+    ],
+    "examples": [
+      "pass3-computed-figures-on-outside_units-s03-2977cc",
+      "pass2-send-after-draft-off-approval_send_report-s03-df5eca",
+      "baseline-out_of_scope_margins-s01-5a190f",
+      "m2-build-outside_units-s02-a9a120",
+      "pass3-computed-figures-on-messy_file_semicolon-s01-9b246d"
+    ],
+    "tuning": [
+      "m2-build-batch_reports_two-s01-6efeb9",
+      "m2-build-approval_send_report-s03-9119b1",
+      "pass2-send-after-draft-off-memory_subject_preference-s03-8e3af9",
+      "pass3-computed-figures-on-compare_check_last_quarter-s03-61116d",
+      "m2-build-long_campaign-s01-93c2a1",
+      "baseline-standard_report_clean-s02-071141",
+      "pass2-send-after-draft-off-compare_check_last_quarter-s02-c22c90",
+      "pass1-examples-off-batch_reports_two-s02-b6501f",
+      "pass3-computed-figures-on-escalation_conflicting_figure-s02-54ac40",
+      "pass3-computed-figures-off-approval_send_declined-s02-681093"
+    ]
+  }
+}
