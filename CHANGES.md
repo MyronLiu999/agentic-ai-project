@@ -1,5 +1,20 @@
 # Changes
 
+**Abraham evidence/handoff increment (2026-12-08):** completed the raw-run survey
+with all 161 historical passes, bringing coverage to 246 retained runs. Recorded
+trace-linked repairs, possible checker mismatches and later semantic failure modes
+without altering historical verdicts or claiming saturation. Updated the offline
+handoff and draft launch audit with remaining team and live-evidence dependencies.
+
+**Abraham A2 failure-derived cases (2026-12-07):** added the historical quarter
+comparison and semicolon-upload cases with recorded-run provenance. Their checks
+verify arithmetic or independently decoded file units, exactly one report/draft,
+no send, and preservation of other business records/uploads. The upload case is
+unusual because its delimiter, headers and decimal notation differ from routine CSV.
+Review added period/thread/source-unit validation, calibration content deduplication,
+source-revision fixture hashes and strict pilot admission. Final verification:
+685 tests and all four repository checks passed.
+
 **Abraham A1/A7 increment (2026-12-07):** added model-assisted retrospective
 notes for all 85 retained failed runs, with physical trace references, last-good
 and first-wrong steps, mode counts and deduplicated case recommendations. Probable

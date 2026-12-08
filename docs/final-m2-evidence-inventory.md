@@ -7,7 +7,8 @@ are historical M2 results, not measurements of the new launch fixtures.
 
 The script's first explicit failure signal is not necessarily the first causal
 mistake. The table keeps that locator separate from the interpretation below.
-The wider A1 survey and evidence of saturation across all prototype runs remain open.
+The [wider A1 inventory](final-evidence-inventory.md) and [run retrospective](final-failure-analysis.md)
+now cover all 246 retained records and traces, including the 161 historical passes. Prototype-wide saturation remains unverified.
 
 ## Coverage in this arm
 

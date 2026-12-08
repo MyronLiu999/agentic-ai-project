@@ -43,7 +43,8 @@ The command below recomputes counts, task metadata, source hashes and failure lo
 
 The [per-run retrospective](final-failure-analysis.md) now annotates all 85 retained
 failed runs, including the last supported good step and earliest observable
-mistake. It is model-assisted analysis; no human calibration labels or saturation
+mistake. Its passing-run audit also reviews all 161 historical passes, bringing
+retained-run coverage to 246 of 246. It is model-assisted analysis; no human calibration labels or saturation
 claim are inferred. The automatic inventory remains deliberately unannotated.
 
 The automatic JSON keeps `first_wrong_step: null` and `last_good_step: null`;
@@ -53,8 +54,9 @@ failure signal. It does not mean the content or choice was correct. The source
 hashes and physical line numbers support later manual annotation without silently
 turning a detector into ground truth. Human labeling hours remain unreported.
 
-Current task inventory contains 24 YAML fixtures, including legacy/development
-cases. The golden manifest selects 11 launch variants. The command lists each
+At the A1 inventory commit, the task inventory contained 24 YAML fixtures, including legacy/development
+cases. That manifest selected 11 launch variants; later increments add the
+failure-derived and abstention tasks documented in the handoff. The command lists each
 fixture's ID, file, use case, evaluation metadata and historical run count.
 Unusual/adversarial/should-not-act strata and full use-case coverage still need
 integration in A2. Metadata follows the existing manifest and run-record contracts;

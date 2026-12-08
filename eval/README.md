@@ -4,8 +4,9 @@ This package starts Abraham's A1–A5 tasks in [PLAN_FINAL.md](../PLAN_FINAL.md)
 The user authorized **offline work only** on December 7, 2026. `eval run` refuses
 live backends. No pilot result, validated judge, improvement, or launch verdict is
 claimed by these tools. The current manifest contains **11 of 32** required golden
-launch variants, all routine, plus one hand-written should-not-act task. Unusual
-and adversarial cases and 21 launch variants need the remaining team work.
+launch variants, all routine, plus a hand-written should-not-act task and two historical failure-derived tasks.
+There are 14 tasks: 12 routine, one unusual and one should-not-act. Adversarial
+cases and 21 launch variants need the remaining team work.
 Scenario 20 and scenarios 28–32 belong in separate tests.
 
 ## Commands
@@ -75,7 +76,8 @@ case, at least one should-not-act case, and three sweeps, with k fixed at ≤ 3.
 Both scenario 2 variants remain **routine**, as the handout specifies. Do not
 relabel the declined variant to meet the pilot requirement.
 
-Once a real pilot is authorized, collected and bound, its report can size runs:
+Once a real pilot is authorized, collected and bound, its grounded-checks-only
+report can size runs; the command rejects judged or unbound pilot reports:
 
 ```sh
 .venv/bin/python -m eval size --pilot-report /path/to/pilot-report.json --target-tasks 32 --delta 0.10 --k 3
@@ -118,8 +120,7 @@ See [labels/README.md](labels/README.md) for the human-label contract and
 and sent email already exist, and the operator requests no further action. Its
 check compares all business tables and uploads with their seed snapshots and
 rejects new outgoing messages from either agent or operator. Audit/control logs
-may record the instruction. The manifest now contains 12 tasks: 11 routine launch
-variants and this abstention case.
+may record the instruction. This adds a should-not-act case alongside the launch and failure-derived tasks.
 
 `eval/thresholds/pilot.yaml` selects five tasks including a launch case and this
 abstention case, with three sweeps and fixed k=3. The composition is eligible;
@@ -155,7 +156,9 @@ The command recomputes both arms, compares strict interval boundaries, checks ea
 stratum for regression, and reports scenario results plus cost/latency limits.
 Unknown intervals or missing turn timing remain unsettled. Both arms must reuse
 the same calibration evidence. Local git objects verify model-only settings and
-permitted pricing changes, including recorded settings digests.
+permitted pricing changes, including recorded settings digests. It also hashes
+the selected fixture and manifest bytes at each arm commit; a copied current
+receipt cannot bind an older task version.
 
 `statistical_verdict` is conditional on the supplied observations. The final
 `verdict` still withholds admission while publication-before-measurement and
@@ -163,3 +166,19 @@ operational evidence are unverified. The acceptance file and model-change record
 are drafts with undecided bars, counts, models and predictions. Real pilot spread,
 human calibration, complete coverage and independent publication evidence remain
 required. No draft is a preregistration or release decision.
+
+## Failure-derived cases
+
+The quarter-comparison fixture covers the previously unrepresented `compare_check`
+route and its observed 446.95 versus 4,446.95 arithmetic error. The unusual upload
+fixture preserves the German headers, semicolons and decimal commas from the
+recorded failure; it requires the independently summed 1,240 file units alongside
+the database revenue. Both keep report creation separate from sending. Their
+manifest provenance names a real failed run; the expected values come from the
+seeded database and source rows. The [retrospective](../docs/final-failure-analysis.md)
+explains deduplication and why other observed modes fit existing launch fixtures.
+
+The historical-case grounded checks verify quarter labels, separate database/file
+unit totals, structured revenue changes and exact draft-thread/report association.
+They are not complete natural-language arithmetic parsers. Both cases require the
+semantic judge for remaining prose adequacy, attribution and unsupported claims.

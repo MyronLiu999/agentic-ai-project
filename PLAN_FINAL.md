@@ -10,8 +10,9 @@ are this team's proposed plan. Nothing below asserts that the final-project work
 built or tested. The split follows the existing responsibilities in `PLAN_M2.md`: Abraham
 owns orchestration, Myron tools and policy, and Claudea state, recovery and the application.
 
-**Abraham's implementation status (December 7):** the offline evaluation foundation
-and scenarios 1–9 are started. See [the handoff](docs/abraham-final-handoff.md) for
+**Abraham's implementation status (December 8):** the offline evaluator includes
+saved-judge scoring, saved-arm comparison and 14 golden tasks; scenarios 1–9 have
+11 variants, and all 246 retained historical runs have retrospective review notes. See [the handoff](docs/abraham-final-handoff.md) for
 completed infrastructure, validation and remaining evidence; live runs remain unauthorized.
 
 The handout header shows December 10, 2026. Its submission instructions separately require
@@ -65,8 +66,11 @@ threads, approvals and traces; app and experiments reach the agent through
 
 **Increment 1 — A1:** [historical evidence inventory](docs/final-evidence-inventory.md)
 and `python -m eval inventory` cover 246 retained runs and 85 failure locators.
-Full causal annotation and teammate agreement remain pending. Continue Abraham's
-work one reviewable increment at a time; live measurements remain unauthorized.
+The [retrospective](docs/final-failure-analysis.md) now annotates all 85 failures
+and audits all 161 historical passes. Teammate agreement remains pending; the
+finite review does not establish saturation. Continue Abraham's work
+in focused commits on `abraham-final`, without permission stops between increments;
+live measurements remain unauthorized.
 
 | ID | Task | Completion evidence / handoff |
 |---|---|---|

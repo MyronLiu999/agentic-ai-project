@@ -9,12 +9,12 @@ prediction required to be pushed before measured arms.
 | Current model/version at measured build | Read from that build's `settings.yaml`; no arm frozen yet | Abraham |
 | Candidate model/version | Not selected; verify provider choices when live work is authorized | Abraham |
 | Current provider prices/read date | Not checked offline; no new price claim | Abraham |
-| Golden set | 12 current tasks, including 11 of 32 launch variants; incomplete | All |
-| Pilot | A 15-run scripted plumbing check exists; no real spread/cost estimate | Abraham |
+| Golden set | 14 current tasks, including 11 of 32 launch variants; incomplete | All |
+| Pilot | A 15-run scripted plumbing check passed in temporary storage; no real spread/cost estimate | Abraham |
 | Acceptance bars/counts/limits | `eval/thresholds/acceptance.yaml` is draft with null decisions | Team |
 | Independent judge calibration | Human labels and a pinned model pending | Myron / Abraham |
 | Predicted results per stratum and launch case | Cannot responsibly quantify before a candidate and eligible real pilot exist | Abraham |
-| Prediction/threshold publication before runs | Not performed | Abraham, after authorization |
+| Prediction/threshold publication before runs | Not performed | Abraham, before live measurements |
 | Before/after arms | Not collected | Abraham |
 | Decision | Unsettled; retain current model pending actual comparison | Team |
 
