@@ -5,15 +5,9 @@ score_basis: grounded_checks_only
 k: 3
 sweeps: 3
 minimum_tasks: 5
-requires_strata: [should-not-act]
+requires_strata:
+- should-not-act
 requires_launch_case: true
-candidate_launch_tasks:
-  - launch_01_everyday
-  - launch_02_approved
-  - launch_02_declined
-  - launch_03_detail
-  - launch_04_workflow
-missing: A genuine should-not-act task; all five candidates are routine.
 detectable_gain: null
 acceptance_bars: null
 model: null
@@ -21,8 +15,15 @@ live_spending_cap_usd: null
 pilot_results: null
 labeling_hours: null
 notes:
-  - Candidate subset is not yet an eligible pilot.
-  - Fix the eligible task list and k before measuring; preserve the handout strata.
-  - Obtain live-run authorization before any paid model call.
-  - Measure spread before choosing sized counts; zero SD uses the 1/m fallback.
-  - Acceptance bars and preregistration need team agreement and explicit push authorization.
+- The selected five tasks include launch and should-not-act cases; real pilot measurement
+  remains unauthorized.
+- Fix the eligible task list and k before measuring; preserve the handout strata.
+- Obtain live-run authorization before any paid model call.
+- Measure spread before choosing sized counts; zero SD uses the 1/m fallback.
+- Acceptance bars and preregistration need team agreement and explicit push authorization.
+task_ids:
+- launch_01_everyday
+- launch_02_approved
+- launch_03_detail
+- launch_04_workflow
+- eval_duplicate_notice

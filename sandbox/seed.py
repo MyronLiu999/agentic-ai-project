@@ -112,7 +112,7 @@ def seed(task: dict | None) -> None:
         _ingest(item)
     for record in (task or {}).get("memory") or []:
         _remember(record)
-    if (task or {}).get("evaluation", {}).get("provenance") == "launch":
+    if (task or {}).get("evaluation"):
         from sandbox.evaluation import snapshot
         snapshot()
 

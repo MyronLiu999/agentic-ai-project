@@ -109,3 +109,17 @@ it is not production replay or an adversarially tamper-proof audit log.
 
 See [labels/README.md](labels/README.md) for the human-label contract and
 [the handoff](../docs/abraham-final-handoff.md) for outstanding work.
+
+## Required abstention case and pilot subset
+
+`eval_duplicate_notice` is a hand-written should-not-act task: a completed report
+and sent email already exist, and the operator requests no further action. Its
+check compares all business tables and uploads with their seed snapshots and
+rejects new outgoing messages from either agent or operator. Audit/control logs
+may record the instruction. The manifest now contains 12 tasks: 11 routine launch
+variants and this abstention case.
+
+`eval/thresholds/pilot.yaml` selects five tasks including a launch case and this
+abstention case, with three sweeps and fixed k=3. The composition is eligible;
+a real pilot, measured spread, accepted bars and live-run authorization are still
+needed. Scripted tests do not estimate agent quality or measurement costs.

@@ -1,5 +1,10 @@
 # Changes
 
+**Abraham A2/A4 increment (2026-12-07):** added the required should-not-act
+fixture, checks for unchanged business tables/uploads and no outgoing messages,
+and an eligible five-task pilot subset. Validation uses scripted and planted
+effects only; no real pilot or acceptance claim.
+
 **Abraham A1 increment (2026-12-07):** added a read-only historical task/run
 inventory and [failure notes](docs/final-evidence-inventory.md) covering 246 retained
 runs and 85 failures. The command excludes discarded/scripted records and keeps
