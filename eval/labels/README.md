@@ -88,3 +88,8 @@ actual human labeling; unit-test fixtures are never published as human evidence.
 Both compared arms must reuse the identical calibration records, split labels and
 held-out verdicts, tracked by `calibration_sha256`. This prevents an arm's measured
 output from entering the other arm's calibration under an unchanged judge version.
+
+Split and measurement deduplication also uses a content fingerprint over task,
+reply content and tool names/inputs/outputs. New call IDs or timings cannot turn a
+repeated answer into independent calibration evidence. Exact saved-output hashes
+remain required separately for stale-verdict detection.

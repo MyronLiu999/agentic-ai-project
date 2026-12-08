@@ -25,15 +25,18 @@ class EvaluationCommandTests(ScratchTest):
 
     def test_sizing_requires_an_eligible_pilot(self):
         from eval.__main__ import main
-        pilot = {"synthetic": False, "k": 3, "overall": {"tasks": 5, "sweep_scores": [.6, .8, .4]},
+        pilot = {"synthetic": False, "k": 3, "manifest_bound": True, "score_basis": "grounded_checks_only",
+                 "overall": {"tasks": 5, "sweep_scores": [.6, .8, .4]},
                  "strata": {"should-not-act": {"tasks": 1}}, "cost_usd": {"mean": .01},
                  "coverage": {"present_launch_tasks": 1}}
         path = self.tmp / "pilot.json"
         command = ["size", "--pilot-report", str(path), "--target-tasks", "32", "--delta", ".1"]
         for bad in [dict(pilot, overall={"tasks": 1, "sweep_scores": [0, 1, 0]}),
-                    dict(pilot, strata={}), dict(pilot, k=1), dict(pilot, coverage={"present_launch_tasks": 0})]:
+                    dict(pilot, strata={}), dict(pilot, k=1), dict(pilot, coverage={"present_launch_tasks": 0}),
+                    dict(pilot, manifest_bound=False), dict(pilot, score_basis="grounded_and_judged"),
+                    dict(pilot, score_basis=None)]:
             path.write_text(json.dumps(bad))
-            with contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
+            with self.subTest(pilot=bad), contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(main(command), 2)
         path.write_text(json.dumps(pilot))
         with contextlib.redirect_stdout(io.StringIO()):

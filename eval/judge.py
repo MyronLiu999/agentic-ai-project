@@ -12,6 +12,15 @@ def output_digest(record: dict) -> str:
     return _digest({k: record.get(k) for k in ("task", "replies", "tool_calls")})
 
 
+def content_digest(record: dict) -> str:
+    """Judged content identity, independent of transport IDs and timings."""
+    replies = [{k: reply.get(k) for k in ("function", "text", "actions", "waiting_for")}
+               if isinstance(reply, dict) else reply for reply in record.get("replies") or []]
+    calls = [{k: call.get(k) for k in ("name", "input", "output", "is_error")}
+             for call in record.get("tool_calls") or []]
+    return _digest({"task": record.get("task"), "replies": replies, "tool_calls": calls})
+
+
 def judge_version(config: dict, manifest: dict) -> str:
     if any(not isinstance(config.get(k), str) or not config[k].strip() for k in ("model", "prompt", "rubric")) or not isinstance(config.get("settings"), dict):
         raise ValueError("judge needs its own pinned model, prompt, rubric and settings")
@@ -26,7 +35,7 @@ def judge_version(config: dict, manifest: dict) -> str:
 def validate(labels: list[dict], verdicts: list[dict], version: str, *, records: list[dict]) -> dict:
     if not version:
         raise ValueError("judge version is required")
-    ids, hashes, splits = set(), set(), {"examples": [], "tuning": [], "test": []}
+    ids, hashes, contents, splits = set(), set(), set(), {"examples": [], "tuning": [], "test": []}
     saved = {r["run_id"]: r for r in records}
     if len(saved) != len(records):
         raise ValueError("duplicate saved run IDs")
@@ -39,6 +48,10 @@ def validate(labels: list[dict], verdicts: list[dict], version: str, *, records:
             raise ValueError("duplicate run/output leaks across labeling splits")
         if row["run_id"] not in saved or output_digest(saved[row["run_id"]]) != row["output_sha256"]:
             raise ValueError("human label does not match the saved run output")
+        content = content_digest(saved[row["run_id"]])
+        if content in contents:
+            raise ValueError("duplicate judged content leaks across labeling splits")
+        contents.add(content)
         ids.add(row["run_id"]); hashes.add(row["output_sha256"])
         splits[row["split"]].append(row)
     if any(not rows for rows in splits.values()):

@@ -76,3 +76,28 @@ class JudgmentTests(unittest.TestCase):
         b = copy.deepcopy(self.bundle); b["synthetic"] = True
         for r in b["calibration"]["records"]: r["free"] = True
         with self.assertRaises(ValueError): evaluate_bundle(b, self.manifest, self.rows, self.entries)
+
+    def test_repeated_content_with_new_call_ids_cannot_enter_calibration(self):
+        from eval.judgments import evaluate_bundle
+        rows = copy.deepcopy(self.rows)
+        rows[0]['tool_calls'] = [{'id': 'measured-call', 'name': 'query_sales', 'input': {'period': 'Q3'},
+                                  'output': {'total_revenue': 12}, 'latency_s': .1}]
+        b = bundle_for(rows, self.manifest)
+        duplicate = copy.deepcopy(rows[0]); duplicate['run_id'] = 'cal-0'
+        duplicate['tool_calls'][0].update(id='calibration-call', latency_s=.9)
+        b['calibration']['records'][0] = duplicate
+        b['calibration']['labels'][0]['output_sha256'] = output_digest(duplicate)
+        with self.assertRaises(ValueError): evaluate_bundle(b, self.manifest, rows, self.entries)
+
+    def test_repeated_content_cannot_cross_human_label_splits(self):
+        from eval.judgments import evaluate_bundle
+        b = copy.deepcopy(self.bundle)
+        original = b['calibration']['records'][0]
+        original['tool_calls'] = [{'id': 'example', 'name': 'read', 'input': {}, 'output': {'ok': True}}]
+        duplicate = copy.deepcopy(original); duplicate['run_id'] = 'cal-2'
+        duplicate['tool_calls'][0]['id'] = 'heldout'
+        b['calibration']['records'][2] = duplicate
+        for n in (0, 2):
+            b['calibration']['labels'][n]['output_sha256'] = output_digest(b['calibration']['records'][n])
+        b['calibration']['verdicts'][0]['output_sha256'] = output_digest(duplicate)
+        with self.assertRaises(ValueError): evaluate_bundle(b, self.manifest, self.rows, self.entries)

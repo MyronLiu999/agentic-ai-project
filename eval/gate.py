@@ -1,5 +1,6 @@
 """Offline two-arm analysis. Publication and operational approval are external evidence."""
 import math
+import hashlib
 import re
 import subprocess
 import tempfile
@@ -70,8 +71,8 @@ def _values(report, scope, metric):
 
 def source_evidence(before, after, root):
     """Read local git objects to check the requested model-only experiment isolation."""
-    def git(*args):
-        p = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, timeout=30)
+    def git(*args, raw=False):
+        p = subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=not raw, timeout=30)
         if p.returncode:
             raise ValueError("source revision unavailable locally")
         return p.stdout
@@ -79,6 +80,20 @@ def source_evidence(before, after, root):
         a, b = before["configuration"], after["configuration"]
         if any(not re.fullmatch(r"[0-9a-f]{40}", str(c.get("commit", ""))) for c in (a, b)):
             raise ValueError("invalid source commit identifier")
+        def matches_source(report, files):
+            if not files:
+                return False
+            for path, digest in files.items():
+                if (not isinstance(path, str) or Path(path).is_absolute() or ".." in Path(path).parts
+                        or not re.fullmatch(r"[0-9a-f]{64}", str(digest))):
+                    return False
+                saved = git("show", f"{report['configuration']['commit']}:{path}", raw=True)
+                if hashlib.sha256(saved).hexdigest() != digest:
+                    return False
+            return True
+        task_bindings = all(matches_source(r, r.get("task_sha256")) for r in (before, after))
+        manifest_bindings = all(matches_source(r, {r.get("manifest_path"): r.get("manifest_sha256")})
+                                for r in (before, after))
         files = git("diff", "--name-only", a["commit"], b["commit"]).splitlines()
         unexpected = sorted(set(files) - {"settings.yaml", "pricing.yaml"})
         raw_settings = [git("show", f"{c['commit']}:settings.yaml") for c in (a, b)]
@@ -102,10 +117,11 @@ def source_evidence(before, after, root):
         models_match = all(s.get("model") == c["model"] for s, c in zip(settings, (a, b)))
         fixed = [{key: value for key, value in s.items() if key != "model"} for s in settings]
         verified = (not unexpected and fixed[0] == fixed[1] and models_match and digests_match
-                    and prices_isolated and a["model"] != b["model"])
+                    and prices_isolated and task_bindings and manifest_bindings and a["model"] != b["model"])
         return {"verified": verified, "changed_files": files, "unexpected_files": unexpected,
                 "non_model_settings_equal": fixed[0] == fixed[1], "record_models_match_source": models_match,
-                "record_settings_digests_match": digests_match, "pricing_changes_isolated": prices_isolated}
+                "record_settings_digests_match": digests_match, "pricing_changes_isolated": prices_isolated,
+                "record_tasks_match_source": task_bindings, "record_manifest_matches_source": manifest_bindings}
     except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError, AttributeError, yaml.YAMLError) as exc:
         return {"verified": False, "reason": str(exc)}
 

@@ -46,7 +46,7 @@ def report_arm(folder, manifest, k, allow_free=False, judgments=None):
             raise ValueError("manifest, task files or k changed since these runs")
     bundle = json.loads(judgments.read_text(encoding="utf-8")) if judgments else None
     result = analyze(rows, entries, k, allow_free=allow_free, judge_bundle=bundle, manifest=manifest)
-    result.update(manifest_bound=bound, manifest_sha256=manifest["sha256"],
+    result.update(manifest_bound=bound, manifest_sha256=manifest["sha256"], manifest_path=manifest.get("source_path"),
                   task_sha256={e["file"]: manifest["task_sha256"][e["file"]] for e in entries})
     return result
 
@@ -93,6 +93,8 @@ def main(argv=None):
             pilot = json.loads(args.pilot_report.read_text(encoding="utf-8"))
             if pilot["synthetic"] and not args.allow_free:
                 raise ValueError("scripted scores cannot size a live measurement")
+            if pilot.get("manifest_bound") is not True or pilot.get("score_basis") != "grounded_checks_only":
+                raise ValueError("pilot sizing requires a bound, grounded-checks-only report")
             if (pilot["overall"]["tasks"] < 5 or pilot.get("strata", {}).get("should-not-act", {}).get("tasks", 0) < 1
                     or pilot.get("coverage", {}).get("present_launch_tasks", 0) < 1
                     or pilot.get("k") != args.k or not 1 <= args.k <= 3):

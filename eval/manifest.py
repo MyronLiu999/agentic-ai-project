@@ -65,4 +65,6 @@ def load_manifest(path: Path, root: Path = ROOT) -> dict:
         if "evaluation" in task and task["evaluation"] != {k: v for k, v in e.items() if k not in ("id", "file")}:
             raise ValueError(f"{e['id']}: task evaluation metadata differs from manifest")
         fingerprints[e["file"]] = hashlib.sha256(file.read_bytes()).hexdigest()
-    return {**data, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "task_sha256": fingerprints}
+    source = path.resolve()
+    return {**data, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "task_sha256": fingerprints,
+            "source_path": str(source.relative_to(root)) if source.is_relative_to(root) else None}

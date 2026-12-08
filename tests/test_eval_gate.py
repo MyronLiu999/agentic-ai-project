@@ -148,12 +148,24 @@ class SourceEvidenceTests(unittest.TestCase):
                         for c, s in zip(('a', 'b'), self.settings)]
         self.prices = [{"unit": "USD per million tokens", "read_date": "2026-01-01",
                         "models": {m: {"input": 1, "output": 2} for m in ('before', 'after', 'unrelated')}} for _ in range(2)]
+        import hashlib
+        self.source_files = {'tasks/example.yaml': b'id: example\r\n', 'eval/golden/v1/manifest.yaml': b'version: 1\n'}
+        for report in self.reports:
+            report.update(task_sha256={'tasks/example.yaml': hashlib.sha256(self.source_files['tasks/example.yaml']).hexdigest()},
+                          manifest_path='eval/golden/v1/manifest.yaml',
+                          manifest_sha256=hashlib.sha256(self.source_files['eval/golden/v1/manifest.yaml']).hexdigest())
 
     def git_read(self, args, **kwargs):
         if args[3] == 'diff': output = 'settings.yaml\npricing.yaml\n'
         else:
             commit, file = args[-1].split(':'); i = 0 if commit[0] == 'a' else 1
-            output = yaml.safe_dump(self.settings[i] if file == 'settings.yaml' else self.prices[i])
+            if file in self.source_files:
+                output = self.source_files[file]
+                if kwargs.get('text'): output = output.decode()
+            elif file in ('settings.yaml', 'pricing.yaml'):
+                output = yaml.safe_dump(self.settings[i] if file == 'settings.yaml' else self.prices[i])
+            else:
+                return subprocess.CompletedProcess(args, 128, '', 'missing source')
         return subprocess.CompletedProcess(args, 0, output, '')
 
     def test_source_check_binds_settings_digest_and_allows_only_model_price_changes(self):
@@ -179,3 +191,13 @@ class SourceEvidenceTests(unittest.TestCase):
         self.reports[0]['configuration']['commit'] = '--output=unexpected-file'
         with patch('eval.gate.subprocess.run', side_effect=AssertionError('invalid revision reached git')):
             self.assertFalse(source_evidence(*self.reports, Path('.'))['verified'])
+
+    def test_source_check_rejects_copied_receipts_and_missing_task_objects(self):
+        from eval.gate import source_evidence
+        for change in ('task_hash', 'manifest_hash', 'missing_task'):
+            reports = copy.deepcopy(self.reports)
+            if change == 'task_hash': reports[0]['task_sha256']['tasks/example.yaml'] = '0' * 64
+            elif change == 'manifest_hash': reports[1]['manifest_sha256'] = '0' * 64
+            else: reports[1]['task_sha256'] = {'tasks/missing.yaml': '0' * 64}
+            with self.subTest(change=change), patch('eval.gate.subprocess.run', side_effect=self.git_read):
+                self.assertFalse(source_evidence(*reports, Path('.'))['verified'])

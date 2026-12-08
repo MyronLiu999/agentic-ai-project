@@ -1,7 +1,7 @@
 """Validate saved post-run judgments locally; never invoke a model or invent labels."""
 import math
 
-from eval.judge import _digest, judge_version, output_digest, validate
+from eval.judge import _digest, content_digest, judge_version, output_digest, validate
 
 
 def evaluate_bundle(bundle, manifest, records, entries):
@@ -19,8 +19,8 @@ def evaluate_bundle(bundle, manifest, records, entries):
     if not validation["usable"]:
         raise ValueError("judge calibration is ineffective; fix it before scoring")
     measured_ids = {r["run_id"] for r in records}
-    measured_hashes = {output_digest(r) for r in records}
-    if any(r["run_id"] in measured_ids or output_digest(r) in measured_hashes for r in calibration["records"]):
+    measured_hashes = {content_digest(r) for r in records}
+    if any(r["run_id"] in measured_ids or content_digest(r) in measured_hashes for r in calibration["records"]):
         raise ValueError("calibration and measurement outputs must be disjoint")
     required_tasks = {e["id"] for e in entries if e["judge_required"]}
     required = {r["run_id"]: r for r in records if r["task"] in required_tasks}
