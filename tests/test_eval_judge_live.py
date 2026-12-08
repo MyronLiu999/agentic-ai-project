@@ -14,16 +14,18 @@ class LiveJudgeTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             path = Path(tmp) / 'budget.sqlite3'
             budget = Budget(path)
-            first = budget.reserve(2_000_000, {'run_id': 'one'})
+            first = budget.reserve(4_000_000, {'run_id': 'one'})
             with self.assertRaises(ValueError):
                 Budget(path).reserve(1_000_001, {'run_id': 'two'})
             budget.settle(first, 500_000, {'usage': 'test'})
-            Budget(path).reserve(2_500_000, {'run_id': 'uncertain'})
+            Budget(path).reserve(4_500_000, {'run_id': 'uncertain'})
             with self.assertRaises(ValueError):
                 Budget(path).reserve(1, {'run_id': 'blocked'})
             summary = Budget(path).summary()
-            self.assertEqual(summary['accounted_usd'], 3)
-            self.assertEqual(summary['pending_usd'], 2.5)
+            self.assertEqual(summary['limit_usd'], 5)
+            self.assertEqual(summary['accounted_usd'], 5)
+            self.assertEqual(summary['pending_usd'], 4.5)
+            self.assertEqual(summary['remaining_usd'], 0)
             with self.assertRaises(ValueError):
                 budget.settle(first, 0, {})
 
@@ -31,7 +33,7 @@ class LiveJudgeTests(unittest.TestCase):
         from eval.judge_live import Budget
         with TemporaryDirectory() as tmp:
             budget = Budget(Path(tmp) / 'budget.sqlite3')
-            for invalid in (0, -1, True, 3_000_001):
+            for invalid in (0, -1, True, 5_000_001):
                 with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                     budget.reserve(invalid, {})
             token = budget.reserve(100, {})
@@ -47,14 +49,14 @@ class LiveJudgeTests(unittest.TestCase):
             Budget(path)
             def reserve(n):
                 try:
-                    Budget(path).reserve(750_000, {'run': n})
+                    Budget(path).reserve(1_000_000, {'run': n})
                     return True
                 except ValueError:
                     return False
             with ThreadPoolExecutor(max_workers=6) as pool:
                 accepted = list(pool.map(reserve, range(6)))
-            self.assertEqual(sum(accepted), 4)
-            self.assertEqual(Budget(path).summary()['accounted_usd'], 3)
+            self.assertEqual(sum(accepted), 5)
+            self.assertEqual(Budget(path).summary()['accounted_usd'], 5)
 
     def request(self):
         return {'run_id': 'held-out', 'model': 'gpt-6-luna',
@@ -145,7 +147,7 @@ class LiveJudgeTests(unittest.TestCase):
             judge = LiveJudge(budget, send=lambda **kw: attempts.append(kw))
             request = self.request(); request['settings']['max_completion_tokens'] = 50000
             with self.assertRaises(ValueError): judge(request)
-            budget.reserve(3_000_000, {})
+            budget.reserve(5_000_000, {})
             with self.assertRaises(ValueError): judge(self.request())
             self.assertEqual(attempts, [])
 

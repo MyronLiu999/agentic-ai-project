@@ -2,15 +2,19 @@
 
 Abraham volunteered to supply the current human labels; Myron remains the plan's
 labeling collaborator. Abraham owns validation and judge integration.
-No human labels or real judge verdicts were generated during this offline work.
+The offline foundation generated no human labels or real judge verdicts. Round 1
+now contains Abraham's confirmed labels and the first live judge results below.
 
 ## Current human-label handoff and live budget
 
-On December 8 the user authorized live A5 work with a **$3 total cap** and volunteered
-to label the outputs. Start with [round1/PACKET.md](round1/PACKET.md), fill
-[round1/labels.json](round1/labels.json), and record actual time in
-[round1/samples.json](round1/samples.json). All labels start null; the packet hides
-historical grades and model critiques. Do not change assigned splits or source hashes.
+On December 8 the user raised the initial $3 authorization to a **$5 total cap**
+and authorized the live calibration after configuring the key. Abraham completed
+all 12 labels in [round1/labels.json](round1/labels.json) through conversation,
+using [round1/PACKET.md](round1/PACKET.md). Several decisions followed assistant
+verdicts: these are model-assisted labels, not independent human validation.
+[round1/samples.json](round1/samples.json) records his approximate 45-minute
+labeling estimate (0.75 hours), not stopwatch timing. The packet hides historical
+grades and model critiques. Do not change assigned splits or source hashes.
 
 The live configuration pins the independently selected `gpt-6-luna` model ID, with
 reasoning disabled and at most 512 output tokens. Its official page currently lists
@@ -37,7 +41,7 @@ tier and regional rates. It settles to conservative usage-based accounting, not
 a tokenizer estimate. Accounting may exceed the standard-price estimate reported
 with a verdict. Pending/uncertain calls retain their full reservations. Identical pending requests
 are blocked; settled responses are replayed from the ledger without another charge. Atomic
-transactions enforce the $3 total across processes/restarts. SDK retries, automatic
+transactions enforce the $5 total across processes/restarts. SDK retries, automatic
 fallbacks and tools are disabled. Do not delete the ledger or use another accounting
 path to restart the budget. Unknown outcomes must be reconciled before retrying;
 raw returned responses are retained in the local ledger when usage can be priced.
@@ -51,8 +55,53 @@ requests and uses settled provider responses in the ledger. This prevents script
 verdicts from being relabeled as live evidence.
 
 Budget exhaustion or bad/ineffective evidence stops the command. Spending permission
-does not replace human labels or establish calibration quality. No live call has
-been made as part of preparing this handoff.
+does not replace human labels or establish calibration quality.
+
+## Round 1 live result (December 8, 2026)
+
+Saved evidence: [round1/calibration.json](round1/calibration.json). The frozen
+configuration and labels were used unchanged; no test answers entered the judge's
+requests. Two cases supplied examples, two were reserved for tuning (unused in this
+run), and eight were held out for testing. Eight provider calls completed.
+
+| Measurement | Result |
+|---|---|
+| True positive rate (human passes correctly identified) | 3/3 = 1.0 |
+| True negative rate (human failures correctly identified) | 5/5 = 1.0 |
+| Agreement | 8/8 |
+| Numeric admission check | TPR + TNR = 2.0 > 1.1; validator reports `usable: true` |
+| Total judge tokens | 115,298 |
+| Estimated Standard API cost from returned usage | $0.014637775 |
+| Conservative cumulative ledger accounting | $0.064081 of $5 |
+| Pending reservations | $0 |
+| Remaining conservative budget | $4.935919 |
+
+The cost estimate uses the linked official rates; it is not a provider invoice.
+The local ledger retains the returned responses and usage. Replaying all eight
+requests with network transport disabled reproduced the saved bundle exactly,
+with no new charges. Budget/restart/concurrency and judge tests passed (31 tests).
+
+**Interpretation: preliminary agreement, not release readiness.** The test set is
+small and several labels were confirmed after assistant guidance. Matching labels
+also does not mean matching valid reasons: for example, the judge's Case 09 failure
+reason claims the report stored 99,999.99 revenue and 215 units. Those are logged
+`save_report` inputs, not returned stored figures. The original run enabled
+`tools.computed_figures`; the implementation at source commit
+`368d4b0a9abc41b690330b69afe8b35159616a62` replaces those database fields before the
+write. Its save receipt returns an ID/version, not a read-back of figures. Thus the
+judge's asserted saved values are unsupported. Abraham's Case 09 label instead
+cites the unsupported dollar sign in the email. Other matching failures also use
+different reasons; this run does not demonstrate that the judge detects currency
+assumptions consistently.
+
+Keep the raw verdicts and labels unchanged. Before relying on this judge for a
+release decision, address the evidence interpretation issue and validate with an
+independently labeled test set. These eight cases are now observed test evidence;
+do not tune against them and call them untouched. The config's frozen
+`pending_human_calibration` status is retained because changing any config field
+changes the judge version; current run status is recorded in `samples.json` here.
+
+## Labeling procedure
 
 1. Select saved outputs from real runs (including successes and failures). Inspect
    the actual task, replies, tool outputs, sandbox evidence and trace. Agree a

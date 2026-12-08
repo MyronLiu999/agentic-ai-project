@@ -1,10 +1,12 @@
-# Abraham's final-project work: offline handoff
+# Abraham's final-project work: handoff
 
 Work stays on `abraham-final`, separate from `main`, in focused commits. The user
 authorized committing/pushing this branch and continuing between increments.
-Live A5 work is now authorized up to **$3 total**, with durable accounting;
-human labels and a locally configured API key are still pending. No human labels, real pilot, accepted bars,
-model-change result or operational sign-off has been invented.
+Live A5 work is authorized up to **$5 total**, with durable accounting. Abraham
+confirmed 12 labels with assistant guidance and configured the local API key.
+The first live calibration matched all eight test labels, but remains preliminary:
+the labels are not independent and one judge rationale misinterprets saved state.
+No real pilot, accepted bars, model-change result or operational sign-off is implied.
 
 ## Delivered and remaining
 
@@ -14,7 +16,7 @@ model-change result or operational sign-off has been invented.
 | A2 — golden set | 14 tasks: 11 launch variants for scenarios 1–9, historical quarter comparison and unusual semicolon export, and a hand-written abstention case. Independent checks include protected state and planted wrong effects. | Teammates' 21 launch variants, adversarial cases and remaining use-case coverage; actual labeling hours and live scenario behavior. |
 | A3 — harness | Combinatorial scores/intervals, trajectory metrics, costs, saved judged scoring, receipt binding and saved-arm comparison. Missing data stays unknown. | Claudea's full request/dataflow telemetry and actual measured inputs. |
 | A4 — pilot/thresholds | Eligible five-task subset, fixed k=3, three-sweep protocol and tested sizing. A 15-run scripted rehearsal passed plumbing checks in temporary storage. | Real authorized pilot, spread/cost estimates, team-selected bars/gain/limits, sized counts and publication before measured arms. |
-| A5 — judge | Separate draft rubric/config, offline verdict runner with fake responses, saved-verdict validation, disjoint calibration/measurement data, TPR/TNR and grounded-AND-judged scoring. | Abraham volunteered to label the prepared historical packet; completed human labels, local API credentials and usable real calibration are still needed. |
+| A5 — judge | Offline and budgeted live runners; 12 confirmed labels; eight live test verdicts, TPR=1 and TNR=1. See the [calibration result](../eval/labels/README.md#round-1-live-result-december-8-2026). | Correct the evidence interpretation issue and independently validate labels/judge before relying on this preliminary result. |
 | A6 — model comparison | Draft release file, threshold/stratum/scenario/cost/latency report and local model-only source checks. | Candidate/pricing verification, real arms, independent preregistration publication evidence and final model decision. |
 | A7 — coordination | Failure table with last-good/first-wrong steps; existing early-stop controls and limits documented. | Team integration/game day, two measured improvement passes, consequential reruns, frozen build, final sweeps and measured accuracy-cost plot. |
 | A8 — launch/report | Draft launch coverage audit, owners, blind spots, unmeasurable claims and conditions to reopen. | Real gate/security/operations evidence, independent readiness confirmation, final launch call and report/video. |
@@ -42,10 +44,11 @@ real spread, prices, latency or model accuracy for pilot sizing.
 Saved judgments must match the task/output hashes and independent judge version.
 Both comparison arms reuse the same calibration evidence. A calibrated verdict
 cannot override a grounded failure. The live judge model ID is pinned independently to `gpt-6-luna`; its calibration
-remains unvalidated and the human-label template is still blank. Test fixtures are explicitly synthetic.
-The A5 runner now generates and validates bundles using injected fake responses;
-a separate live calibration command now enforces the shared $3 budget. Actual
-provider execution and real calibration remain pending.
+passed the numeric admission check on eight cases. The result is preliminary,
+with a documented rationale error and model-assisted labels. Test fixtures remain
+explicitly synthetic. The separate live command enforces the shared $5 budget;
+the completed run used $0.064081 in conservative accounting ($0.014637775 estimated
+Standard API cost), with no pending charges. Exact offline replay was verified.
 
 The comparison's `statistical_verdict` applies conditionally to the supplied
 numbers. Final offline admission remains withheld because remote publication
@@ -67,8 +70,9 @@ chronology and operational readiness require independent evidence.
   telemetry, then the operational readiness evidence required by the plan.
 
 These are proposed interfaces, not messages sent to teammates or evidence of their
-agreement. Actual deadlines, labeling hours and final launch approval remain
-external inputs. Live A5 work has a shared $3 authorization. The previous large unfinished batch is preserved locally
+agreement. Actual deadlines and final launch approval remain external inputs.
+Abraham estimates labeling took 45 minutes; this is approximate. Live A5 work has
+a shared $5 authorization. The previous large unfinished batch is preserved locally
 in a stash; only scoped increments belong to this branch.
 
 ## Verification

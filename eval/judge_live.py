@@ -1,4 +1,4 @@
-"""Explicit live A5 calibration, sharing one durable $3 authorization ledger."""
+"""Explicit live A5 calibration, sharing one durable $5 authorization ledger."""
 import argparse
 from contextlib import closing
 from decimal import Decimal, ROUND_CEILING
@@ -24,7 +24,7 @@ MODEL = 'gpt-6-luna'
 CONTEXT = 1_050_000
 SETTINGS = {'temperature': 0, 'max_completion_tokens': 512,
             'reasoning_effort': 'none', 'service_tier': 'default'}
-LIMIT_MICRO_USD = 3_000_000
+LIMIT_MICRO_USD = 5_000_000
 # Keep this outside disposable app/test state. Never reset it to obtain more budget.
 LEDGER = ROOT / '.a5-budget/ledger.sqlite3'
 
@@ -48,7 +48,7 @@ class Budget:
 
     def reserve(self, amount, request):
         if type(amount) is not int or not 0 < amount <= LIMIT_MICRO_USD:
-            raise ValueError('invalid reservation or $3 A5 budget exceeded')
+            raise ValueError('invalid reservation or $5 A5 budget exceeded')
         payload = json.dumps(request, allow_nan=False)
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute('BEGIN IMMEDIATE')
@@ -56,7 +56,7 @@ class Budget:
                 raise ValueError('request already recorded; reuse settled evidence or reconcile its pending charge')
             used = db.execute('SELECT COALESCE(SUM(amount),0) FROM calls').fetchone()[0]
             if used + amount > LIMIT_MICRO_USD:
-                raise ValueError('$3 total A5 budget has insufficient unreserved funds')
+                raise ValueError('$5 total A5 budget has insufficient unreserved funds')
             return db.execute('INSERT INTO calls(amount,pending,request_key,request) VALUES (?,1,?,?)',
                               (amount, _digest(request), payload)).lastrowid
 
@@ -73,7 +73,7 @@ class Budget:
         with closing(sqlite3.connect(self.path)) as db:
             total, pending = db.execute('SELECT COALESCE(SUM(amount),0), '
                                        'COALESCE(SUM(CASE WHEN pending=1 THEN amount ELSE 0 END),0) FROM calls').fetchone()
-        return {'limit_usd': 3, 'accounted_usd': total / 1_000_000,
+        return {'limit_usd': LIMIT_MICRO_USD / 1_000_000, 'accounted_usd': total / 1_000_000,
                 'pending_usd': pending / 1_000_000, 'remaining_usd': (LIMIT_MICRO_USD - total) / 1_000_000}
 
 

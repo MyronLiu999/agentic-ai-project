@@ -14,7 +14,9 @@ owns orchestration, Myron tools and policy, and Claudea state, recovery and the 
 saved-judge scoring, saved-arm comparison and 14 golden tasks; scenarios 1–9 have
 11 variants, and all 246 retained historical runs have retrospective review notes. See [the handoff](docs/abraham-final-handoff.md) for
 completed infrastructure, validation and remaining evidence. Live A5 work is now
-authorized up to $3 total; Abraham will supply the human labels.
+authorized up to $5 total. The first live calibration matched all eight held-out
+labels; model-assisted labeling and a judge rationale error keep this preliminary.
+See [the calibration result](eval/labels/README.md#round-1-live-result-december-8-2026).
 
 The handout header shows December 10, 2026. Its submission instructions separately require
 the `final` build and scenario video **the day before presentations**, and the `report` tag
@@ -71,7 +73,7 @@ The [retrospective](docs/final-failure-analysis.md) now annotates all 85 failure
 and audits all 161 historical passes. Teammate agreement remains pending; the
 finite review does not establish saturation. Continue Abraham's work
 in focused commits on `abraham-final`, without permission stops between increments;
-live A5 execution must respect the shared $3 cap and requires completed human labels.
+live A5 execution must respect the shared $5 cap and requires completed human labels.
 
 | ID | Task | Completion evidence / handoff |
 |---|---|---|
