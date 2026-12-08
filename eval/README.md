@@ -91,7 +91,7 @@ sizing needs `--allow-free` and remains explicitly synthetic.
 Before any measured arm, the team must choose acceptance bars and detectable gain,
 write `eval/thresholds/acceptance.yaml`, record uncertainty and budget, and obtain
 authorization for live measurements. Human validation of the selected judge,
-a two-arm gate report and the final release decision remain future work.
+real model-comparison measurements and the final release decision remain future work.
 This package cannot authorize live actions.
 
 ## Adding team cases
@@ -142,3 +142,24 @@ appear beside judged results. See [the bundle contract](labels/README.md).
 the team selects it and supplies real human labels. Unit-test labels are synthetic
 fixtures. Missing per-turn timing stays unknown; a partial maximum is separately
 reported as the slowest observed turn.
+
+## Comparing saved arms
+
+```sh
+.venv/bin/python -m eval gate results/BEFORE results/AFTER --thresholds eval/thresholds/acceptance.yaml --k 3 --before-judgments results/BEFORE/judgments/bundle.json --after-judgments results/AFTER/judgments/bundle.json
+```
+
+Omit the judgment arguments only if every selected task is decided by its grounded
+check. `--allow-free` permits synthetic plumbing tests, always marked synthetic.
+The command recomputes both arms, compares strict interval boundaries, checks each
+stratum for regression, and reports scenario results plus cost/latency limits.
+Unknown intervals or missing turn timing remain unsettled. Both arms must reuse
+the same calibration evidence. Local git objects verify model-only settings and
+permitted pricing changes, including recorded settings digests.
+
+`statistical_verdict` is conditional on the supplied observations. The final
+`verdict` still withholds admission while publication-before-measurement and
+operational evidence are unverified. The acceptance file and model-change record
+are drafts with undecided bars, counts, models and predictions. Real pilot spread,
+human calibration, complete coverage and independent publication evidence remain
+required. No draft is a preregistration or release decision.

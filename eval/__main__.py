@@ -54,7 +54,7 @@ def report_arm(folder, manifest, k, allow_free=False, judgments=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("validate", "report", "run", "judge-validate"):
+    for name in ("validate", "report", "run", "judge-validate", "gate"):
         p = commands.add_parser(name)
         p.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
         p.add_argument("--root", type=Path, default=ROOT)
@@ -66,6 +66,13 @@ def main(argv=None):
             p.add_argument("folder", type=Path)
             p.add_argument("--allow-free", action="store_true")
             p.add_argument("--judgments", type=Path, required=name == "judge-validate")
+        if name == "gate":
+            p.add_argument("before", type=Path)
+            p.add_argument("after", type=Path)
+            p.add_argument("--thresholds", required=True, type=Path)
+            p.add_argument("--before-judgments", type=Path)
+            p.add_argument("--after-judgments", type=Path)
+            p.add_argument("--allow-free", action="store_true")
         if name == "run":
             p.add_argument("--arm", required=True)
             p.add_argument("--sweeps", type=int, default=3)
@@ -123,6 +130,12 @@ def main(argv=None):
                 result = report_arm(folder, manifest, args.k, allow_free=True)
                 if result["sweeps"] != args.sweeps:
                     raise ValueError("existing arm has a different sweep count; use a fresh arm")
+            elif args.command == "gate":
+                from eval.gate import compare, source_evidence
+                spec = yaml.safe_load(args.thresholds.read_text(encoding="utf-8"))
+                before = report_arm(args.before, manifest, args.k, args.allow_free, args.before_judgments)
+                after = report_arm(args.after, manifest, args.k, args.allow_free, args.after_judgments)
+                result = compare(before, after, spec, source_check=source_evidence(before, after, args.root))
             else:
                 result = report_arm(args.folder, manifest, args.k, args.allow_free, args.judgments)
                 if args.command == "judge-validate":

@@ -75,6 +75,24 @@ class EvaluationCommandTests(ScratchTest):
             self.assertEqual(main(["run", "--arm", "must-not-run", "--backend", "openai-compatible"]), 2)
         self.assertFalse((self.tmp / "results/must-not-run").exists())
 
+    def test_gate_recomputes_scripted_arms_and_cannot_ship(self):
+        from eval.__main__ import main
+        import yaml
+        from eval.manifest import STRATA
+        spec = {"version": 1, "status": "draft", "k": 3,
+                "thresholds": [{"id": s, "stratum": s, "metric": "pass_all_k", "bar": None,
+                                "sweeps": None, "pilot_sd": None} for s in ("overall", "launch", *STRATA)]}
+        path = self.tmp / "thresholds.yaml"; path.write_text(yaml.safe_dump(spec))
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            for arm in ("before", "after"):
+                self.assertEqual(main(["run", "--arm", arm, "--task-id", "launch_04_workflow"]), 0)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(main(["gate", str(self.tmp / "results/_free/before"),
+                                  str(self.tmp / "results/_free/after"), "--thresholds", str(path), "--allow-free"]), 0)
+        data = json.loads(out.getvalue())
+        self.assertEqual(data["verdict"], "cannot_be_settled")
+        self.assertTrue(any("synthetic" in b for b in data["blockers"]))
 
     def test_saved_judge_bundle_can_be_validated_without_a_model_call(self):
         from eval.__main__ import main

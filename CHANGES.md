@@ -1,5 +1,10 @@
 # Changes
 
+**Abraham A4/A6 increment (2026-12-07):** added saved-arm threshold comparison,
+stratum intervals, scenario/cost/latency summaries, and local source/configuration
+isolation checks. Acceptance and model-comparison files remain explicit drafts;
+missing publication, calibration or measurement evidence cannot produce admission.
+
 **Abraham A3/A5 increment (2026-12-07):** combined grounded and saved calibrated
 judge outcomes without changing historical records. Added judge validation CLI,
 output/version/calibration binding, separate draft judge configuration, and receipt
