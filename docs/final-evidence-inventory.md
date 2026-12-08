@@ -41,7 +41,13 @@ The command below recomputes counts, task metadata, source hashes and failure lo
 
 ## Causal annotation boundary
 
-The JSON has `first_wrong_step: null` and `last_good_step: null` for unreviewed runs.
+The [per-run retrospective](final-failure-analysis.md) now annotates all 85 retained
+failed runs, including the last supported good step and earliest observable
+mistake. It is model-assisted analysis; no human calibration labels or saturation
+claim are inferred. The automatic inventory remains deliberately unannotated.
+
+The automatic JSON keeps `first_wrong_step: null` and `last_good_step: null`;
+manual interpretations live in the separate retrospective, not in the detector.
 `last_observed_success` means a tool reported success before the first explicit
 failure signal. It does not mean the content or choice was correct. The source
 hashes and physical line numbers support later manual annotation without silently
@@ -56,8 +62,8 @@ agreement with Myron and Claudea remains pending.
 
 ## All failure locators
 
-The final column is an observation only; causal first-wrong/last-good labels remain
-pending except where a manual note above or the M2 review supports a specific claim.
+The final column is an observation only. The separate retrospective supplies
+per-run interpretations without changing these automatically located signals.
 
 | Run | First explicit failure | Last observed successful tool before it |
 |---|---|---|

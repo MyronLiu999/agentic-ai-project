@@ -1,5 +1,11 @@
 # Changes
 
+**Abraham A1/A7 increment (2026-12-07):** added model-assisted retrospective
+notes for all 85 retained failed runs, with physical trace references, last-good
+and first-wrong steps, mode counts and deduplicated case recommendations. Probable
+checker errors and recovered early mistakes are distinguished from final failures;
+no human judge labels or prototype-wide saturation claim.
+
 **Abraham A4/A6 increment (2026-12-07):** added saved-arm threshold comparison,
 stratum intervals, scenario/cost/latency summaries, and local source/configuration
 isolation checks. Acceptance and model-comparison files remain explicit drafts;
