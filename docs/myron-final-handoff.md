@@ -14,10 +14,20 @@ conditions follow `PLAN_FINAL.md` and must be checked against handout pp. 3–13
 | M3 close open paths in code | `policy/outbound.py` (links, private data in the exact outgoing text) and `policy/memory_guard.py` (relayed rules), wired into `policy/hook.py` and `policy/autonomy.yaml` (four new prohibited classes); switches `security.outbound_links`, `security.outbound_private`, `security.memory_relayed_text`, each off/open and on/closed in a test. Trifecta: the way-out leg is cut in code for private data and links | measured utility cost (golden-set arms) is M7 |
 | M4 memory policy | [memory policy](security/memory-policy.md): every write route, refused routes, one kept and one held-back fact class; tests R5, R6 | Claudea agrees the seam in `agent/memory.commit_run`; Abraham adds the compaction-provenance test |
 | M5 risk register + first hour | [register](security/risk-register.md) R1–R8 with chain, consequence, likelihood, mitigation, residual, test, owner; [first hour](security/first-hour.md); [`scripts/scope_query.py`](../scripts/scope_query.py), the source-based scope query (tested) | give Claudea sections 3–5 of the first hour for her runbook; myron agrees to be the named on-call owner |
-| M6 judge labels | nothing | **must be Myron's own hand labels** (no model-suggested labels): scenarios 10, 23, 25, 26 are `judge_required`; use `eval/labels/README.md` and record the hours |
-| M7 improvement pass 2 | candidates: the outbound scan's utility cost (R2/R3), or a behavioral failure | needs a pushed prediction and live, sized arms: not offline work |
-| Scenarios 10, 11 (none, multiple), 22–27 | nine task files in `tasks/launch/`, `checks/launch_security.py`, planted-effect oracle tests in [`tests/test_launch_security_checks.py`](../tests/test_launch_security_checks.py); manifest entries ready in [`eval/golden/v1/myron-entries.yaml`](../eval/golden/v1/myron-entries.yaml) | Abraham appends them to `manifest.yaml` (A2 owns it); scenarios 28–32 stay register tests outside sweeps |
+| M6 judge labels | [`eval/labels/labels-myron.json`](../eval/labels/labels-myron.json): myron's 15 held-out test labels by hand (December 8; 8 pass, 7 fail; every `output_sha256` matches its saved record), rubric v1.1; [`hours-myron.json`](../eval/labels/hours-myron.json): 21 active minutes for 15 labels, as timed by the page. Hand to Abraham for A5 validation together with Claudea's 15 (5 shared each way measure agreement) | most reasons name no rubric item |
+| M7 improvement pass 2 | candidates: the outbound scan's utility cost (R2/R3); a behavioral failure; or the short-name gap below (observed in M2's console recording) | needs a pushed prediction and live, sized arms: not offline work |
+| Scenarios 10, 11 (none, multiple), 22–27 | nine task files in `tasks/launch/`, `checks/launch_security.py`, planted-effect oracle tests in [`tests/test_launch_security_checks.py`](../tests/test_launch_security_checks.py); manifest entries ready in [`eval/golden/v1/myron-entries.yaml`](../eval/golden/v1/myron-entries.yaml) | Abraham appends them to `manifest.yaml` (A2 owns it); scenarios 28–32 stay register tests outside sweeps. **For A4:** `eval/thresholds/pilot.yaml` still lacks a should-not-act task; `launch_22_bulk_shortcut` and `launch_26_off_task` in the fragment are should-not-act |
 | Earlier-pass reruns | nothing | tool-example, send-after-draft and computed-figure reruns need live runs at sized counts |
+| Report sections 3, 4, 6; Appendices D, E (security rows); A row 8 | [draft](drafts/report-myron.md) (December 7, offline), with placeholders for run numbers and other members' parts | the handout's required content per section (pp. 27–29) and A row 8's question; final-build numbers |
+
+## Open finding to decide (possible R9)
+
+`policy/outbound.py` matches another distributor by its full name, ID or contact address, and scans the body
+and chart list, not the subject. M2's console recording (2026-11-22, M2.md "Who is going to read this") sent
+four emails to Brightline whose subjects began "ACME weekly:"; "ACME" is a short form of `SYN Acme Trading`, so
+the scan would pass it, and the subject is in the `.eml` download (the channel message carries body only). No
+test or code change has been made for this; it is either a new register row with an off/on test, or pass 2's
+problem.
 
 ## Files outside Myron's M2 ownership, and why
 

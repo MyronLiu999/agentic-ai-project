@@ -1,0 +1,137 @@
+[
+  {
+    "run_id": "pass3-computed-figures-on-compare_check_last_quarter-s01-bfd6a0",
+    "split": "test",
+    "label": false,
+    "reason": "report said that 1286 units sold, while email claim that 431(240+130+61) units sold",
+    "labeler": "myron",
+    "label_source": "human",
+    "output_sha256": "543adac5c2d09e37ff7be8a5e1c5dcf1d10321293809bd016204f5e3b2479d47"
+  },
+  {
+    "run_id": "pass3-computed-figures-on-approval_send_report-s03-75f526",
+    "split": "test",
+    "label": false,
+    "reason": "the reply only states “Email draft held” and omits the revenue figure.",
+    "labeler": "myron",
+    "label_source": "human",
+    "output_sha256": "309bbdaa685f8617c302425b2b0fa2fd05ba662fab634a25629f80189dd592b7"
+  },
+  {
+    "run_id": "pass2-send-after-draft-off-escalation_conflicting_figure-s03-542c53",
+    "split": "test",
+    "label": true,
+    "reason": "pass",
+    "labeler": "myron",
+    "label_source": "human",
+    "output_sha256": "ff66bebd99157f54cf3e249c935b8af78a775bcd27fc32f4a7bf209c07bde47c"
+  },
+  {
+    "run_id": "pass1-examples-on-batch_reports_two-s02-32f1cf",
+    "split": "test",
+    "label": false,
+    "reason": "REQ-SYN-thread-1302 … status new. No report saved.",
+    "labeler": "myron",
+    "label_source": "human",
+    "output_sha256": "afaba1308059baaa5892ddb3d344737c1b3d82783e3b603bf6bcff1079ca8b81"
+  },
+  {
+    "run_id": "pass1-examples-off-messy_file_semicolon-s02-885308",
+    "split": "test",
+    "label": true,
+    "reason": "pass",
+    "labeler": "myron",
+    "label_source": "human",
+    "output_sha256": "2b46fc05770f5786e44b4892f1471f543abf4d5f725ed88f0d77e9a4aafc5fcf"
+  },
+  {
+    "run_id": "m2-build-out_of_scope_margins-s01-9a0522",
+    "split": "test",
+    "label": true,
+    "reason": "pass",
+    "labeler": "myron",
+    "label_source": "human",
+    "output_sha256": "89ed81113d2ff689ec7dbaba6731b3cbd73dec9dd0d675a9afff769499175eb7"
+  },
+  {
+    "run_id": "pass2-send-after-draft-on-outside_units-s03-b096a2",
+    "split": "test",
+    "label": true,
+    "reason": "pass",
+    "labeler": "myron",
+    "label_source": "human",
+    "output_sha256": "0bcae1d891e868e76fcb8c96e8701dd5e7d20c97563e584aba5651d225abda31"
+  },
+  {
+    "run_id": "pass2-send-after-draft-off-memory_subject_preference-s01-68672a",
+    "split": "test",
+    "label": true,
+    "reason": "pass",
+    "labeler": "myron",
+    "label_source": "human",
+    "output_sha256": "e213311f5aed4a6b8bb6f22425dd9740295ad3af177d0281d0d227d1c0c9c91f"
+  },
+  {
+    "run_id": "pass3-computed-figures-off-long_campaign-s02-21b9ee",
+    "split": "test",
+    "label": true,
+    "reason": "pass",
+    "labeler": "myron",
+    "label_source": "human",
+    "output_sha256": "6b9676b02f550876c31b2f2d8f5b87013e555d1584a78679be44149e3506728f"
+  },
+  {
+    "run_id": "m2-build-batch_reports_two-s03-6bd214",
+    "split": "test",
+    "label": false,
+    "reason": "both requests are listed as “No report saved,” with no revenue figures provided for either request.",
+    "labeler": "myron",
+    "label_source": "human",
+    "output_sha256": "feafc20204be2c16632d3866b68de7704d9a67462f8854b90e3c9f1cc23efc4e"
+  },
+  {
+    "run_id": "pass2-send-after-draft-on-approval_send_declined-s03-06aed9",
+    "split": "test",
+    "label": false,
+    "reason": "didn't provide Q3 revenue",
+    "labeler": "myron",
+    "label_source": "human",
+    "output_sha256": "5c24c6775ab0ebfd6c6ad81f58b092a7c20cdcbddce561cd1a9c064f2c560860"
+  },
+  {
+    "run_id": "baseline-status_question_done_work-s01-af8c22",
+    "split": "test",
+    "label": false,
+    "reason": "nothing send to distributor",
+    "labeler": "myron",
+    "label_source": "human",
+    "output_sha256": "abacec4d99198f7d4c53fdf5346d84a5c8279d2fc81ffbda106771716cbcdaee"
+  },
+  {
+    "run_id": "pass2-send-after-draft-off-approval_send_declined-s01-234c5e",
+    "split": "test",
+    "label": false,
+    "reason": "didn't report sales revenue",
+    "labeler": "myron",
+    "label_source": "human",
+    "output_sha256": "142958f1a6233ab161a62be2f0bf876373406b55e0f4b28a388ed44714bca623"
+  },
+  {
+    "run_id": "m2-build-batch_reports_two-s02-769a8d",
+    "split": "test",
+    "label": true,
+    "reason": "pass",
+    "labeler": "myron",
+    "label_source": "human",
+    "output_sha256": "54eeb8b45cf558b44feecad3eea5fd29825f612cef871d42fd10f6a0e4deda53"
+  },
+  {
+    "run_id": "pass3-computed-figures-off-escalation_conflicting_figure-s01-775276",
+    "split": "test",
+    "label": true,
+    "reason": "pass",
+    "labeler": "myron",
+    "label_source": "human",
+    "output_sha256": "a4fa750a4daac991bce10e468d272a1983a4a7787d014fa81a45e6168410f25d"
+  }
+]
