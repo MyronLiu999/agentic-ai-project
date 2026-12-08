@@ -24,8 +24,11 @@ prompt: >-
   before saving; for comparisons it also recalculates previous_period,
   previous_total_revenue and revenue_change. It leaves file_total_units and body
   unchanged. This is reference code behavior, not an observed stored-state snapshot.
-  Apply this reference only to a matching recorded revision and switch. A dirty
-  checkout means the recorded revision does not establish the exact executed code;
+  Apply this reference only to a matching recorded revision and switch, and only
+  when recorded_execution.dirty is explicitly the JSON boolean false. A missing
+  flag, null, true, the string "false", numeric 0, or any other non-boolean value
+  does not establish a clean checkout. A dirty or unknown checkout means the
+  recorded revision does not establish the exact executed code;
   missing or different revision/switch metadata must remain unknown. In all cases,
   base claims about stored values on actual returned observations, not proposals.
 rubric: |

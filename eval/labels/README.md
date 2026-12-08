@@ -137,16 +137,36 @@ is `pending_independent_calibration`.
 
 Four live development calls added $0.0017115 in estimated Standard API cost and
 $0.007503 in conservative ledger accounting. Across calibration and these checks,
-the ledger accounts for **$0.071584 of $5**, with **$0 pending** and **$4.928416
-remaining**. It is the same ledger; no budget was reset.
+the ledger then accounted for **$0.071584 of $5**, with **$0 pending** and
+**$4.928416 remaining**. It is the same ledger; no budget was reset.
 
 Verification: 714 offline tests and all four `make check` checks passed. The four
 development responses replayed identically with network transport disabled and
-no new charges. A separate code review found no blocking issues. One minor
-hardening remains: explicitly require `dirty: false` before applying the source
-reference when the dirty flag is absent. Missing flags are currently passed as
-null; the prompt independently requires returned observations for stored-value
-claims, regardless of the reference behavior.
+no new charges. A separate code review found no blocking issues and identified
+the minor clean-checkout clarification addressed below.
+
+## Explicit clean-checkout requirement (December 8, 2026)
+
+The prompt now requires `recorded_execution.dirty` to be the JSON boolean `false`
+before applying the audited reference, in addition to the matching revision and
+switch. Missing/null, `true`, string `"false"`, numeric `0`, and other non-boolean
+values cannot establish a clean checkout. Returned observations are still required
+for claims about stored values; a clean checkout does not supply a read-back.
+
+[Checkout development evidence](checkout-development.json) preserves one baseline
+request and five checks of the revised prompt. The baseline already rejected an
+unknown dirty flag: this change makes that requirement explicit, rather than
+claiming a reproduced baseline misclassification. Under the revised prompt, the
+otherwise identical reply applying the reference passed only for boolean `false`;
+it failed for null, `true`, string `"false"`, and numeric `0`, with reasons matching
+the flag evidence. These are synthetic development checks, not independent
+calibration. The earlier evidence files and labels remain unchanged.
+
+All 34 targeted judge tests and all four `make check` checks passed. The six live
+requests (baseline plus five revised cases) added $0.003465 in conservative
+accounting. Cumulative accounting is now **$0.075049 of $5**, with **$0 pending**
+and **$4.924951 remaining**, using the original ledger. The new prompt version
+still requires independent calibration before release use.
 
 ## Labeling procedure
 

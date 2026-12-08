@@ -51,8 +51,10 @@ with a documented rationale error and model-assisted labels. Test fixtures remai
 explicitly synthetic. The separate live command enforces the shared $5 budget;
 the original run used $0.064081 in conservative accounting ($0.014637775 estimated
 Standard API cost), with exact offline replay verified before the evidence fix.
-The four development checks bring cumulative accounting to $0.071584, with no
-pending charges. They are separate from calibration, and round-1 evidence is unchanged.
+The evidence-handling and clean-checkout development checks bring cumulative
+accounting to $0.075049, with no pending charges. They are separate from calibration,
+and round-1 evidence is unchanged. The prompt now explicitly requires boolean
+`dirty: false` before applying the audited source reference.
 
 The comparison's `statistical_verdict` applies conditionally to the supplied
 numbers. Final offline admission remains withheld because remote publication
