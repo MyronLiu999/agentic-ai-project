@@ -1,5 +1,13 @@
 # Changes
 
+**Abraham A5 judge runner (2026-12-08):** added offline post-run verdict generation
+with an injected fake model and a scripted-response CLI. Requests use task/output
+evidence and only the examples split; held-out labels remain excluded. Strict
+response checks and the existing bundle validator gate saving, calibration can be
+reused unchanged across arms, and existing records/bundles are preserved. No
+provider calls, human labels or real calibration claim. Validation: 696 tests and
+all four repository checks passed.
+
 **Abraham evidence/handoff increment (2026-12-08):** completed the raw-run survey
 with all 161 historical passes, bringing coverage to 246 retained runs. Recorded
 trace-linked repairs, possible checker mismatches and later semantic failure modes

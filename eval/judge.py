@@ -32,9 +32,8 @@ def judge_version(config: dict, manifest: dict) -> str:
     return _digest({"judge": config, "manifest_sha256": manifest["sha256"], "task_sha256": fingerprints})
 
 
-def validate(labels: list[dict], verdicts: list[dict], version: str, *, records: list[dict]) -> dict:
-    if not version:
-        raise ValueError("judge version is required")
+def validate_labels(labels: list[dict], *, records: list[dict]) -> dict:
+    """Validate supplied labels before inference, without synthesizing verdicts."""
     ids, hashes, contents, splits = set(), set(), set(), {"examples": [], "tuning": [], "test": []}
     saved = {r["run_id"]: r for r in records}
     if len(saved) != len(records):
@@ -56,11 +55,18 @@ def validate(labels: list[dict], verdicts: list[dict], version: str, *, records:
         splits[row["split"]].append(row)
     if any(not rows for rows in splits.values()):
         raise ValueError("examples, tuning and held-out test splits must all be nonempty")
+    if {r["label"] for r in splits["test"]} != {True, False}:
+        raise ValueError("held-out test needs both human pass and fail labels")
+    return splits
+
+
+def validate(labels: list[dict], verdicts: list[dict], version: str, *, records: list[dict]) -> dict:
+    if not version:
+        raise ValueError("judge version is required")
+    splits = validate_labels(labels, records=records)
     test = {r["run_id"]: r for r in splits["test"]}
     positive = sum(r["label"] for r in test.values())
     negative = len(test) - positive
-    if not positive or not negative:
-        raise ValueError("held-out test needs both human pass and fail labels")
     seen, tp, tn = set(), 0, 0
     for v in verdicts:
         label = test.get(v.get("run_id"))

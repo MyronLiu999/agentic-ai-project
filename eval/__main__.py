@@ -31,7 +31,7 @@ def _binding(manifest, entries, k, *, synthetic=True):
             "task_ids": [e["id"] for e in entries], "k": k, "synthetic": synthetic}
 
 
-def report_arm(folder, manifest, k, allow_free=False, judgments=None):
+def read_bound_arm(folder, manifest, k):
     receipt = folder / "evaluation.json"
     entries = manifest["tasks"]
     bound = receipt.exists()
@@ -44,6 +44,11 @@ def report_arm(folder, manifest, k, allow_free=False, judgments=None):
             raise ValueError("receipt synthetic flag differs from the saved records")
         if binding != _binding(manifest, entries, k, synthetic=synthetic):
             raise ValueError("manifest, task files or k changed since these runs")
+    return rows, entries, bound
+
+
+def report_arm(folder, manifest, k, allow_free=False, judgments=None):
+    rows, entries, bound = read_bound_arm(folder, manifest, k)
     bundle = json.loads(judgments.read_text(encoding="utf-8")) if judgments else None
     result = analyze(rows, entries, k, allow_free=allow_free, judge_bundle=bundle, manifest=manifest)
     result.update(manifest_bound=bound, manifest_sha256=manifest["sha256"], manifest_path=manifest.get("source_path"),
@@ -54,7 +59,7 @@ def report_arm(folder, manifest, k, allow_free=False, judgments=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("validate", "report", "run", "judge-validate", "gate"):
+    for name in ("validate", "report", "run", "judge-validate", "judge-run", "gate"):
         p = commands.add_parser(name)
         p.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
         p.add_argument("--root", type=Path, default=ROOT)
@@ -66,6 +71,11 @@ def main(argv=None):
             p.add_argument("folder", type=Path)
             p.add_argument("--allow-free", action="store_true")
             p.add_argument("--judgments", type=Path, required=name == "judge-validate")
+        if name == "judge-run":
+            p.add_argument("folder", type=Path)
+            p.add_argument("--config", type=Path, required=True)
+            p.add_argument("--calibration", type=Path, required=True)
+            p.add_argument("--responses", type=Path, required=True, help="Scripted response text; no live backend")
         if name == "gate":
             p.add_argument("before", type=Path)
             p.add_argument("after", type=Path)
@@ -132,6 +142,21 @@ def main(argv=None):
                 result = report_arm(folder, manifest, args.k, allow_free=True)
                 if result["sweeps"] != args.sweeps:
                     raise ValueError("existing arm has a different sweep count; use a fresh arm")
+            elif args.command == "judge-run":
+                from eval.judge_runner import run_judge, ScriptedResponses, load_json, save_bundle
+                rows, entries, bound = read_bound_arm(args.folder, manifest, args.k)
+                result = analyze(rows, entries, args.k, allow_free=True)
+                if not result['synthetic'] or not bound:
+                    raise ValueError('offline judge requires a bound synthetic arm')
+                target = args.folder / 'judgments' / 'bundle.json'
+                if target.exists():
+                    raise ValueError('judge bundle already exists; keep it or use a fresh arm directory')
+                config = yaml.safe_load(args.config.read_text(encoding='utf-8'))
+                calibration = load_json(args.calibration)
+                complete = ScriptedResponses(load_json(args.responses))
+                bundle = run_judge(rows, manifest, config, calibration, complete=complete, root=args.root)
+                save_bundle(bundle, target)
+                result = {'bundle': str(target), 'synthetic': True, 'verdicts': len(bundle['verdicts'])}
             elif args.command == "gate":
                 from eval.gate import compare, source_evidence
                 spec = yaml.safe_load(args.thresholds.read_text(encoding="utf-8"))

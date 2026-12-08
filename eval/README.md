@@ -144,6 +144,10 @@ the team selects it and supplies real human labels. Unit-test labels are synthet
 fixtures. Missing per-turn timing stays unknown; a partial maximum is separately
 reported as the slowest observed turn.
 
+The [offline judge runner](labels/README.md#offline-verdict-runner) now generates
+validated synthetic bundles with `python -m eval judge-run`. It uses supplied fake
+responses, keeps held-out labels out of prompts, and makes no provider calls.
+
 ## Comparing saved arms
 
 ```sh

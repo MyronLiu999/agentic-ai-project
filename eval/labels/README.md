@@ -51,9 +51,74 @@ splits, stale versions/outputs, missing verdicts and single-class tests. TPR is
 true positive / human passes; TNR is true negative / human failures. `usable`
 requires TPR + TNR > 1.1, the handout's near-coin threshold. This is a calibration
 diagnostic, not a launch verdict or proof that a small labeled sample generalizes.
-The report can now combine saved judged and grounded scores with `--judgments`.
-Without a bundle it still counts pending judgments explicitly. Model execution,
-human labels and actual calibration remain pending; no command invokes a judge.
+The report combines saved judged and grounded scores with `--judgments`.
+Without a bundle it still counts pending judgments explicitly. The offline runner
+below exercises verdict generation with fake responses. Provider execution, human
+labels and actual calibration remain pending.
+
+## Offline verdict runner
+
+`judge-run` generates a complete synthetic bundle from a bound scripted arm. It
+does not construct a provider client or accept a live backend. Supply a separate
+test judge configuration with a nonempty model name such as `scripted-judge-v1`;
+the committed `judge_config.yaml` remains an unselected real-judge draft.
+
+```sh
+.venv/bin/python -m eval judge-run results/_free/ARM \
+  --config /path/to/test-judge.yaml \
+  --calibration /path/to/synthetic-calibration.json \
+  --responses /path/to/scripted-responses.json
+.venv/bin/python -m eval judge-validate results/_free/ARM \
+  --judgments results/_free/ARM/judgments/bundle.json --allow-free
+```
+
+The calibration input has `records` and `labels` in the contract above. For this
+offline rehearsal every calibration and measurement record must have `free: true`;
+test labels are synthetic fixtures, never real human evidence. The runner does
+not create labels or change real records to make them eligible. All task IDs must
+belong to the loaded manifest, and current task bytes must match its fingerprints.
+
+The response file is a model name plus a mapping from run IDs to raw JSON strings:
+
+```json
+{
+  "model": "scripted-judge-v1",
+  "responses": {
+    "example-held-out-run-id": "{\"passed\":false,\"defects\":[\"unsupported_fact\"],\"reason\":\"Synthetic test response.\"}"
+  }
+}
+```
+
+Provide a response for every held-out test record and every measured record that
+requires judgment. Only the `examples` split's evidence, labels and reasons enter
+requests. Tuning labels and held-out labels/reasons never enter requests. Task
+inputs, expected end states, saved replies and tool inputs/results provide the
+evidence; the runner does not reconstruct an unavailable final sandbox or infer
+unseen actions. Historical check outcomes are excluded from the prompt.
+
+The runner validates held-out responses before judging measurements. Ineffective
+calibration stops it. To reuse the same calibration across arms, pass the first
+bundle's `calibration` object, including its saved `verdicts`; these are validated
+and reused unchanged. Their model, usage, decision fields and exact request hashes
+are checked again; changed examples or prompt instructions require new verdicts.
+Older imported bundles lacking request hashes need newly generated calibration
+verdicts to use this runner; the existing importer still accepts its prior format.
+Do not regenerate calibration independently for each arm.
+
+Responses must be completed text from the configured model, with exactly a boolean
+`passed`, unique `defects` drawn from the rubric's `FAIL code:` lines, and a nonempty
+`reason`. Pass requires no defects; fail requires at least one. Malformed or
+duplicate-key JSON, tools, refusals, truncation and invalid usage are rejected.
+The injected Python callable returns the existing `ModelResponse` and declares
+`free = True`; the file replay reports zero model tokens, cost and inference latency
+because it makes no inference call. This does not estimate real judge usage.
+
+Only after the existing bundle validator accepts the result is it saved to
+`ARM/judgments/bundle.json`, using atomic publication. Existing bundles are never
+overwritten, and a failed save leaves no partial destination. Verdicts carry
+the output/config version, request hash, model, reason, defect codes and usage.
+Neither raw run records nor the supplied calibration input are modified. Synthetic
+results cannot establish calibration quality or release readiness.
 
 ## Saved bundle contract
 
