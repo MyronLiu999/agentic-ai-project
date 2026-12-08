@@ -1,5 +1,10 @@
 # Changes
 
+**Abraham A3/A5 increment (2026-12-07):** combined grounded and saved calibrated
+judge outcomes without changing historical records. Added judge validation CLI,
+output/version/calibration binding, separate draft judge configuration, and receipt
+checks for real versus scripted evidence. No judge calls or human labels created.
+
 **Abraham A2/A4 increment (2026-12-07):** added the required should-not-act
 fixture, checks for unchanged business tables/uploads and no outgoing messages,
 and an eligible five-task pilot subset. Validation uses scripted and planted

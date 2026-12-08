@@ -46,6 +46,9 @@ def _validate(rows, entries, k, allow_free):
     if len(free) != 1 or (True in free and not allow_free):
         raise ValueError("scripted runs are not evidence; never mix free and real runs")
     synthetic = True in free
+    models = {r.get("model") for r in rows if r.get("model") is not None}
+    if len(models) > 1:
+        raise ValueError("an arm must have one model")
     config, pairs, run_ids = set(), set(), set()
     for r in rows:
         if r.get("task") not in by_id or type(r.get("sweep")) is not int or r["sweep"] < 1:
@@ -74,7 +77,9 @@ def _validate(rows, entries, k, allow_free):
         keys = ("arm", "model", "backend", "settings", "switches", "commit")
         if any(r.get(key) is None for key in keys if key != "model" or not synthetic):
             raise ValueError("record lacks configuration identity")
-        config.add(json.dumps({key: r.get(key) for key in keys}, sort_keys=True))
+        if synthetic and r.get("model") is None and r.get("model_calls") != 0:
+            raise ValueError("a missing scripted model name requires zero model calls")
+        config.add(json.dumps({key: r.get(key) for key in keys if key != "model"}, sort_keys=True))
     if len(config) != 1:
         raise ValueError("an arm must have one source revision and configuration")
     sweeps = sorted({s for _, s in pairs})
@@ -95,22 +100,38 @@ def _group(task_ids, per_task, rows, sweeps):
             "pass_all_k": {**interval(per_task[t]["pass_all_k"] for t in task_ids), "spread_unit": "tasks"}}
 
 
-def analyze(rows: list[dict], entries: list[dict], k: int, *, allow_free=False) -> dict:
+def analyze(rows: list[dict], entries: list[dict], k: int, *, allow_free=False,
+            judge_bundle=None, manifest=None) -> dict:
     by_id, sweeps, synthetic = _validate(rows, entries, k, allow_free)
+    judge = None
+    if judge_bundle is not None:
+        from eval.judgments import evaluate_bundle
+        if manifest is None:
+            raise ValueError("judged scoring requires the loaded manifest")
+        judge = evaluate_bundle(judge_bundle, manifest, rows, entries)
+    # Preserve the immutable grounded flags; use a separate list for combined scoring.
+    scored = [{**r, "passed": r["passed"] and (judge["verdicts"].get(r["run_id"], True) if judge else True)} for r in rows]
     per_task = {}
     for task, entry in by_id.items():
-        runs = [r for r in rows if r["task"] == task]
+        runs = [r for r in scored if r["task"] == task]
         passed = sum(r["passed"] and r["outcome"] == "completed" for r in runs)
         per_task[task] = {"n": len(runs), "passes": passed, "stratum": entry["stratum"],
-                          "scenario": entry.get("scenario"), **pass_rates(len(runs), passed, k)}
+                          "scenario": entry.get("scenario"), "provenance": entry["provenance"], **pass_rates(len(runs), passed, k)}
     trajectory_rows = [trajectory(r, by_id[r["task"]]["reference"], r.get("_trace", [])) for r in rows]
-    pending = sum(by_id[r["task"]]["judge_required"] for r in rows)
+    pending = 0 if judge else sum(by_id[r["task"]]["judge_required"] for r in rows)
+    missing_turns = sum(not r.get("turn_latency_s") for r in rows)
+    slowest_observed = max((x for r in rows for x in r.get("turn_latency_s", [])), default=None)
     return {"arm": rows[0]["arm"], "k": k, "runs": len(rows), "sweeps": len(sweeps),
-            "synthetic": synthetic, "score_basis": "grounded_checks_only", "pending_judgments": pending,
+            "synthetic": synthetic, "score_basis": "grounded_and_judged" if judge else "grounded_checks_only",
+            "pending_judgments": pending, "judge": judge,
+            "configuration": {**{key: rows[0][key] for key in ("backend", "settings", "switches", "commit")},
+                              "model": next((r["model"] for r in rows if r.get("model") is not None), None)},
             "release_ready": False, "release_note": "requires preregistered thresholds, bound manifest, judgments and complete launch coverage",
             "coverage": coverage(entries), "tasks": per_task,
-            "overall": _group(set(by_id), per_task, rows, sweeps),
-            "strata": {s: _group({t for t, e in by_id.items() if e["stratum"] == s}, per_task, rows, sweeps)
+            "overall": _group(set(by_id), per_task, scored, sweeps),
+            "launch": _group({t for t, e in by_id.items() if e["provenance"] == "launch"}, per_task, scored, sweeps)
+                      if any(e["provenance"] == "launch" for e in entries) else None,
+            "strata": {s: _group({t for t, e in by_id.items() if e["stratum"] == s}, per_task, scored, sweeps)
                        for s in STRATA if any(e["stratum"] == s for e in entries)},
             "cost_usd": {"total": sum(r["cost_usd"] for r in rows), **interval(r["cost_usd"] for r in rows),
                          "p50": percentile([r["cost_usd"] for r in rows], 50),
@@ -119,7 +140,8 @@ def analyze(rows: list[dict], entries: list[dict], k: int, *, allow_free=False) 
             "latency_s": {**interval(r["latency_s"] for r in rows), "slowest": max(r["latency_s"] for r in rows),
                           "p50": percentile([r["latency_s"] for r in rows], 50),
                           "p99": percentile([r["latency_s"] for r in rows], 99),
-                          "slowest_turn": max((x for r in rows for x in r.get("turn_latency_s", [])), default=None)},
+                          "slowest_turn": None if missing_turns else slowest_observed,
+                          "slowest_observed_turn": slowest_observed, "runs_without_turn_latency": missing_turns},
             "trajectory": {"no_tool_runs": sum(t["no_tool"] for t in trajectory_rows),
                            "runs_with_unknown_orphans": sum(t["orphan_reads"] is None for t in trajectory_rows),
                            "per_run": {r["run_id"]: t for r, t in zip(rows, trajectory_rows)}}}

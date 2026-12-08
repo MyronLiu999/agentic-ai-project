@@ -51,7 +51,40 @@ splits, stale versions/outputs, missing verdicts and single-class tests. TPR is
 true positive / human passes; TNR is true negative / human failures. `usable`
 requires TPR + TNR > 1.1, the handout's near-coin threshold. This is a calibration
 diagnostic, not a launch verdict or proof that a small labeled sample generalizes.
-The current report does not combine judged and grounded scores; it clearly counts
-pending judgments instead. Binding new measured outputs, grounded-plus-judge
-scoring, inference cost and a versioned validation artifact remain to implement
-when the rubric and human labels exist.
+The report can now combine saved judged and grounded scores with `--judgments`.
+Without a bundle it still counts pending judgments explicitly. Model execution,
+human labels and actual calibration remain pending; no command invokes a judge.
+
+## Saved bundle contract
+
+Store a JSON bundle under `results/<arm>/judgments/bundle.json` so it cannot be
+mistaken for a top-level harness run record. Never modify those run records.
+
+- `version: 1`, boolean `synthetic`, `config`, and `judge_version`.
+- `config` contains the independently pinned `model`, full `prompt`, full `rubric`
+  and `settings`. It is read from this bundle, never from the agent's settings.
+  [judge_config.yaml](../judge_config.yaml) is an unusable draft until a model is
+  chosen and the team reviews the rubric; changing it requires fresh validation.
+- `calibration` contains `records`, `labels`, and held-out `verdicts` arrays consumed
+  by `eval.judge.validate`. Records must state whether they are free. Calibration
+  run IDs and output hashes must be disjoint from the measured outputs.
+- Top-level `verdicts` covers every run whose task requires judgment, exactly once.
+  Each verdict has `run_id`, `output_sha256`, `judge_version`, boolean `passed`,
+  `cost_usd`, `tokens_total`, `latency_s` and `unpriced_calls: 0`. Record inference
+  usage honestly. The real run and real calibration provenance cannot be mixed
+  with a synthetic bundle.
+
+```sh
+.venv/bin/python -m eval judge-validate results/ARM --judgments results/ARM/judgments/bundle.json
+.venv/bin/python -m eval report results/ARM --judgments results/ARM/judgments/bundle.json
+```
+
+The importer recalculates validation and output/version hashes each time. It
+rejects incomplete/stale verdicts, calibration leakage and an ineffective judge.
+The report preserves original grounded flags and computes the AND score separately.
+TPR/TNR, validation counts, bundle hash and post-run evaluation inference cost are
+reported alongside the combined score. Declared human provenance still requires
+actual human labeling; unit-test fixtures are never published as human evidence.
+Both compared arms must reuse the identical calibration records, split labels and
+held-out verdicts, tracked by `calibration_sha256`. This prevents an arm's measured
+output from entering the other arm's calibration under an unchanged judge version.

@@ -6,6 +6,23 @@ from tests.support import ScratchTest
 
 
 class EvaluationCommandTests(ScratchTest):
+    def test_receipt_synthetic_flag_must_match_records_and_real_receipts_are_supported(self):
+        from eval.__main__ import report_arm, _binding
+        from tests.test_eval_manifest import entry
+        from tests.test_eval_judgments import manifest_for
+        from tests.test_eval_report import record
+        manifest = manifest_for([entry("a")]); folder = self.tmp / "saved-arm"; folder.mkdir()
+        for n in (1, 2, 3):
+            (folder / f"run-{n}.json").write_text(json.dumps(record("a", n)))
+        receipt = _binding(manifest, manifest["tasks"], 3)
+        (folder / "evaluation.json").write_text(json.dumps(receipt))
+        with self.assertRaises(ValueError): report_arm(folder, manifest, 3)
+        receipt["synthetic"] = False
+        (folder / "evaluation.json").write_text(json.dumps(receipt))
+        result = report_arm(folder, manifest, 3)
+        self.assertTrue(result["manifest_bound"])
+        self.assertFalse(result["synthetic"])
+
     def test_sizing_requires_an_eligible_pilot(self):
         from eval.__main__ import main
         pilot = {"synthetic": False, "k": 3, "overall": {"tasks": 5, "sweep_scores": [.6, .8, .4]},
@@ -57,3 +74,21 @@ class EvaluationCommandTests(ScratchTest):
         with contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(main(["run", "--arm", "must-not-run", "--backend", "openai-compatible"]), 2)
         self.assertFalse((self.tmp / "results/must-not-run").exists())
+
+
+    def test_saved_judge_bundle_can_be_validated_without_a_model_call(self):
+        from eval.__main__ import main
+        from eval.manifest import load_manifest
+        from eval.report import read_arm
+        from tests.test_eval_judgments import bundle_for
+        from harness import ROOT
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(main(["run", "--arm", "judge-cli", "--task-id", "launch_04_workflow"]), 0)
+        folder = self.tmp / "results/_free/judge-cli"
+        manifest = load_manifest(ROOT / "eval/golden/v1/manifest.yaml")
+        bundle = bundle_for(read_arm(folder), manifest)
+        path = self.tmp / "judge.json"; path.write_text(json.dumps(bundle))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertEqual(main(["judge-validate", str(folder), "--judgments", str(path), "--allow-free"]), 0)
+        self.assertEqual(json.loads(out.getvalue())["validation"]["tpr"], 1)

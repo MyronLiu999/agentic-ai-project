@@ -4,8 +4,9 @@ This package starts Abraham's A1–A5 tasks in [PLAN_FINAL.md](../PLAN_FINAL.md)
 The user authorized **offline work only** on December 7, 2026. `eval run` refuses
 live backends. No pilot result, validated judge, improvement, or launch verdict is
 claimed by these tools. The current manifest contains **11 of 32** required golden
-launch variants, all routine. The other strata and 21 launch variants need the
-remaining team work. Scenario 20 and scenarios 28–32 belong in separate tests.
+launch variants, all routine, plus one hand-written should-not-act task. Unusual
+and adversarial cases and 21 launch variants need the remaining team work.
+Scenario 20 and scenarios 28–32 belong in separate tests.
 
 ## Commands
 
@@ -59,8 +60,9 @@ historical milestone fixtures are preserved.
   orphan. Extending this to typed intermediate/reply nodes is a handoff to Claudea,
   not a claim that current traces establish full dataflow.
 
-Reports are labeled `grounded_checks_only`, count pending semantic judgments, and
-always set `release_ready: false`. The launch checks establish structured facts,
+Reports without a judge bundle are labeled `grounded_checks_only` and count
+pending semantic judgments; validated bundles produce `grounded_and_judged`.
+Reports always set `release_ready: false`. The launch checks establish structured facts,
 preservation and ordering. Natural-language adequacy, unsupported claims, and
 contradictions still need the separately validated judge where `judge_required`
 is true. Correct numbers appearing in prose do not establish its whole meaning.
@@ -88,9 +90,9 @@ sizing needs `--allow-free` and remains explicitly synthetic.
 
 Before any measured arm, the team must choose acceptance bars and detectable gain,
 write `eval/thresholds/acceptance.yaml`, record uncertainty and budget, and obtain
-authorization to commit/push that preregistration. A live-run entry point, validated
-judge integration, two-arm gate report and final release decision remain future
-work. This package cannot authorize those actions.
+authorization for live measurements. Human validation of the selected judge,
+a two-arm gate report and the final release decision remain future work.
+This package cannot authorize live actions.
 
 ## Adding team cases
 
@@ -123,3 +125,20 @@ variants and this abstention case.
 abstention case, with three sweeps and fixed k=3. The composition is eligible;
 a real pilot, measured spread, accepted bars and live-run authorization are still
 needed. Scripted tests do not estimate agent quality or measurement costs.
+
+## Scoring saved judge verdicts
+
+```sh
+.venv/bin/python -m eval judge-validate results/ARM --judgments results/ARM/judgments/bundle.json --k 3
+.venv/bin/python -m eval report results/ARM --judgments results/ARM/judgments/bundle.json --k 3
+```
+
+These commands read saved outputs and make no model calls. A judged task requires
+both its grounded check and its calibrated judge to pass. The bundle must match
+the task/output hashes and pinned configuration, contain every required verdict,
+and keep calibration and measurement outputs disjoint. TPR/TNR and judge cost
+appear beside judged results. See [the bundle contract](labels/README.md).
+`eval/judge_config.yaml` is a draft rubric: its model is deliberately unset until
+the team selects it and supplies real human labels. Unit-test labels are synthetic
+fixtures. Missing per-turn timing stays unknown; a partial maximum is separately
+reported as the slowest observed turn.
