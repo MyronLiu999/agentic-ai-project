@@ -137,8 +137,15 @@ def commit_run(session_id: str | None) -> list[dict]:
     for line in lines[done:]:
         if line.get("type") != "operator":
             continue
-        for draft in extract(str(line.get("text") or "")):
-            if not _switch_on(draft.pop("kind_of_fact")):
+        text = str(line.get("text") or "")
+        for draft in extract(text):
+            kind_of_fact = draft.pop("kind_of_fact")
+            if not _switch_on(kind_of_fact):
+                continue
+            # Seam (myron, final project M4; policy/memory_guard.py): a rule relayed from someone else's words
+            # is not the operator's own. MERGE-CHECK (claudea): agree this seam in your file.
+            from policy import memory_guard
+            if kind_of_fact == "standing_rule" and not memory_guard.admit(text):
                 continue
             written.append(write({**draft, "source": "operator", "derived_or_ingested": "ingested",
                                   "confirmed": True, "session_id": session_id, "written_at": line.get("at") or _now()}))

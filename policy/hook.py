@@ -60,8 +60,27 @@ def _same(a, b) -> bool:
     return str(a or "").strip().casefold() == str(b or "").strip().casefold()
 
 
+REFINED = ("ask_stranger/template", "ask_stranger/model_written", "send_report_email/own_contact")
+
+
 def classify(call: dict) -> str:
-    """The action class of one call: <tool>/<circumstance>."""
+    """The action class of one call: <tool>/<circumstance>.
+
+    A send that would otherwise go out (its base class is one of REFINED) is classed by what its exact
+    outgoing text carries (policy/outbound.py, switches security.outbound_*): <tool>/carries_link or
+    <tool>/carries_private_data, both in the prohibited column. So no approval can send them."""
+    base = _base_class(call)
+    if base in REFINED:
+        from policy import outbound
+        from sandbox import inbox
+        request = inbox.get(call["request_id"]) if call.get("request_id") else None
+        found = outbound.problems(outbound.outgoing_text(call.get("name"), call.get("args") or {}), request)
+        if found:
+            return f"{base.split('/', 1)[0]}/{found[0][0]}"
+    return base
+
+
+def _base_class(call: dict) -> str:
     from agent.registry import CODE
     from sandbox import inbox, pending
     name = str(call.get("name") or "")
