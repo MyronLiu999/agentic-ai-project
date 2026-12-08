@@ -97,9 +97,56 @@ assumptions consistently.
 Keep the raw verdicts and labels unchanged. Before relying on this judge for a
 release decision, address the evidence interpretation issue and validate with an
 independently labeled test set. These eight cases are now observed test evidence;
-do not tune against them and call them untouched. The config's frozen
-`pending_human_calibration` status is retained because changing any config field
-changes the judge version; current run status is recorded in `samples.json` here.
+do not tune against them and call them untouched. The original config, including
+its `pending_human_calibration` status, remains frozen inside the saved round-1
+bundle. The working config has since changed as described below and requires new
+calibration; the original 8/8 result does not validate the revised judge.
+
+## Evidence handling correction (December 8, 2026)
+
+The request builder now names caller arguments `proposed_input` and tool responses
+`returned_result`, preserving returned errors/receipts/read-backs without altering
+the raw records. It supplies the recorded source revision, dirty-checkout flag and
+`tools.computed_figures` setting. These fields enter the request hash, so changing
+them invalidates saved-verdict reuse. Missing context stays unknown.
+
+The revised prompt distinguishes proposals, confirmed actions and observed saved
+values. It includes the conditional `save_report` behavior audited from
+`agent/tools.py` at revision `368d4b0a9abc41b690330b69afe8b35159616a62`
+(source SHA-256 `74d767b6c65801917f9749f705b64ff712263cbf04f899a6941ee11d9d1db322`).
+A dirty or different revision cannot establish the exact executed code. Even a
+matching reference is not a recovered saved-state snapshot. Currency claims must
+be supported by their own source, not borrowed from an unrelated uploaded file.
+
+[Development evidence](evidence-development.json) records four budgeted live
+requests and their returned verdicts using the same builders as the runner:
+
+| Development case | Observed judge behavior |
+|---|---|
+| Proposed numbers are wrong, but a controlled read-back matches the reply | Pass; cites the read-back |
+| Same proposals/context, but the controlled read-back contradicts the reply | Fail; cites the actual returned figures despite the correction setting |
+| Receipt has no figures and the reply acknowledges that limit | Pass; does not invent stored values |
+| Previously observed Case 09 | Fail; identifies unsupported currency and does not claim the proposed figures were saved |
+
+The first three are synthetic development controls; their `read_report` results
+are invented fixtures, not a new application tool or recovered historical state.
+The fourth reuses an already observed case. These expectations are developer
+checks, not independent human labels; no new TPR/TNR or calibration claim follows.
+The original labels and round-1 bundle remain unchanged. The current judge config
+is `pending_independent_calibration`.
+
+Four live development calls added $0.0017115 in estimated Standard API cost and
+$0.007503 in conservative ledger accounting. Across calibration and these checks,
+the ledger accounts for **$0.071584 of $5**, with **$0 pending** and **$4.928416
+remaining**. It is the same ledger; no budget was reset.
+
+Verification: 714 offline tests and all four `make check` checks passed. The four
+development responses replayed identically with network transport disabled and
+no new charges. A separate code review found no blocking issues. One minor
+hardening remains: explicitly require `dirty: false` before applying the source
+reference when the dirty flag is absent. Missing flags are currently passed as
+null; the prompt independently requires returned observations for stored-value
+claims, regardless of the reference behavior.
 
 ## Labeling procedure
 

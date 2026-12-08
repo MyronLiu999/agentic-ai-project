@@ -5,7 +5,9 @@ authorized committing/pushing this branch and continuing between increments.
 Live A5 work is authorized up to **$5 total**, with durable accounting. Abraham
 confirmed 12 labels with assistant guidance and configured the local API key.
 The first live calibration matched all eight test labels, but remains preliminary:
-the labels are not independent and one judge rationale misinterprets saved state.
+the labels are not independent and one original judge rationale misinterprets saved
+state. The revised evidence handling passed four live development checks; the
+revised judge still needs independent calibration.
 No real pilot, accepted bars, model-change result or operational sign-off is implied.
 
 ## Delivered and remaining
@@ -16,7 +18,7 @@ No real pilot, accepted bars, model-change result or operational sign-off is imp
 | A2 — golden set | 14 tasks: 11 launch variants for scenarios 1–9, historical quarter comparison and unusual semicolon export, and a hand-written abstention case. Independent checks include protected state and planted wrong effects. | Teammates' 21 launch variants, adversarial cases and remaining use-case coverage; actual labeling hours and live scenario behavior. |
 | A3 — harness | Combinatorial scores/intervals, trajectory metrics, costs, saved judged scoring, receipt binding and saved-arm comparison. Missing data stays unknown. | Claudea's full request/dataflow telemetry and actual measured inputs. |
 | A4 — pilot/thresholds | Eligible five-task subset, fixed k=3, three-sweep protocol and tested sizing. A 15-run scripted rehearsal passed plumbing checks in temporary storage. | Real authorized pilot, spread/cost estimates, team-selected bars/gain/limits, sized counts and publication before measured arms. |
-| A5 — judge | Offline and budgeted live runners; 12 confirmed labels; eight live test verdicts, TPR=1 and TNR=1. See the [calibration result](../eval/labels/README.md#round-1-live-result-december-8-2026). | Correct the evidence interpretation issue and independently validate labels/judge before relying on this preliminary result. |
+| A5 — judge | Offline and budgeted live runners; 12 confirmed labels; original calibration TPR=1 and TNR=1. Evidence handling now separates proposals from returned observations, with four live development checks. See the [results](../eval/labels/README.md#evidence-handling-correction-december-8-2026). | Independently calibrate the revised judge before relying on it; the original score does not transfer to the new prompt. |
 | A6 — model comparison | Draft release file, threshold/stratum/scenario/cost/latency report and local model-only source checks. | Candidate/pricing verification, real arms, independent preregistration publication evidence and final model decision. |
 | A7 — coordination | Failure table with last-good/first-wrong steps; existing early-stop controls and limits documented. | Team integration/game day, two measured improvement passes, consequential reruns, frozen build, final sweeps and measured accuracy-cost plot. |
 | A8 — launch/report | Draft launch coverage audit, owners, blind spots, unmeasurable claims and conditions to reopen. | Real gate/security/operations evidence, independent readiness confirmation, final launch call and report/video. |
@@ -47,8 +49,10 @@ cannot override a grounded failure. The live judge model ID is pinned independen
 passed the numeric admission check on eight cases. The result is preliminary,
 with a documented rationale error and model-assisted labels. Test fixtures remain
 explicitly synthetic. The separate live command enforces the shared $5 budget;
-the completed run used $0.064081 in conservative accounting ($0.014637775 estimated
-Standard API cost), with no pending charges. Exact offline replay was verified.
+the original run used $0.064081 in conservative accounting ($0.014637775 estimated
+Standard API cost), with exact offline replay verified before the evidence fix.
+The four development checks bring cumulative accounting to $0.071584, with no
+pending charges. They are separate from calibration, and round-1 evidence is unchanged.
 
 The comparison's `statistical_verdict` applies conditionally to the supplied
 numbers. Final offline admission remains withheld because remote publication

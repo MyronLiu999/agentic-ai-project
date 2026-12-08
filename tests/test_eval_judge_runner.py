@@ -94,13 +94,67 @@ class JudgeRunnerTests(unittest.TestCase):
         self.assertEqual(request['settings'], {'temperature': 0})
         data = json.loads(request['messages'][0]['content'])
         self.assertEqual(data['evidence']['task']['input']['period'], '2026Q3')
-        self.assertEqual(data['evidence']['tool_calls'][0]['output'], {'revenue': 123})
+        self.assertIn('returned_result', data['evidence']['tool_calls'][0])
+        self.assertEqual(data['evidence']['tool_calls'][0]['returned_result'], {'revenue': 123})
         self.assertEqual(data['examples'][0]['label'], True)
         all_requests = json.dumps(fake.requests)
         for forbidden in ('tuning-secret', 'held-pass LABEL SECRET', 'held-fail LABEL SECRET'):
             self.assertNotIn(forbidden, all_requests)
         self.assertNotIn('check', data['evidence'])
         self.assertEqual(len(bundle['verdicts'][0]['request_sha256']), 64)
+
+    def test_case09_proposals_are_not_promoted_to_saved_figures(self):
+        source = json.loads((ROOT / 'results/pass3-computed-figures-on/'
+            'pass3-computed-figures-on-escalation_conflicting_figure-s03-6eaf49.json').read_text())
+        for key in ('tool_calls', 'commit', 'dirty', 'switches'):
+            self.rows[0][key] = copy.deepcopy(source[key])
+        original = copy.deepcopy(self.rows)
+        fake = FakeJudge()
+        self.run_judge(complete=fake)
+        evidence = json.loads(fake.requests[2]['messages'][0]['content'])['evidence']
+        self.assertIn('recorded_execution', evidence)
+        self.assertEqual(evidence['recorded_execution'], {
+            'commit': '368d4b0a9abc41b690330b69afe8b35159616a62',
+            'dirty': source['dirty'], 'tools.computed_figures': 'on'})
+        call = next(c for c in evidence['tool_calls'] if c['name'] == 'save_report')
+        self.assertEqual(call['proposed_input']['figures']['total_revenue'], 99999.99)
+        self.assertEqual(call['proposed_input']['figures']['file_total_units'], 215)
+        self.assertEqual(call['returned_result'], {
+            'ok': True, 'output': {'id': 1, 'report_id': 1, 'request_id': 'REQ-SYN-thread-1403',
+                                 'kind': 'standard', 'version': 1, 'created': True},
+            'is_error': False, 'error': None})
+        self.assertNotIn('input', call)
+        self.assertNotIn('output', call)
+        self.assertEqual(self.rows, original)
+
+    def test_readbacks_and_failed_receipts_remain_observed_without_inventing_context(self):
+        # The proposed numbers stay identical; only returned evidence changes.
+        for key in ('commit', 'dirty', 'switches'):
+            self.rows[0].pop(key, None)
+        for returned in ({'ok': True, 'output': {'figures': {'total_revenue': 60771.05}}},
+                         {'ok': True, 'output': {'figures': {'total_revenue': 99999.99}}},
+                         {'ok': False, 'output': None, 'is_error': True, 'error': 'save denied'}):
+            with self.subTest(returned=returned):
+                self.rows[0]['tool_calls'] = [{'name': 'save_report',
+                    'input': {'figures': {'total_revenue': 99999.99}}, 'output': returned}]
+                fake = FakeJudge()
+                self.run_judge(complete=fake)
+                evidence = json.loads(fake.requests[2]['messages'][0]['content'])['evidence']
+                self.assertIn('recorded_execution', evidence)
+                self.assertEqual(evidence['recorded_execution'], {
+                    'commit': None, 'dirty': None, 'tools.computed_figures': None})
+                self.assertEqual(evidence['tool_calls'][0]['returned_result'], returned)
+
+    def test_reuse_rejects_changed_execution_context_before_inference(self):
+        original = self.run_judge()['calibration']
+        for key, value in [('switches', {'tools.computed_figures': 'off'}),
+                           ('commit', 'different-revision'), ('dirty', True)]:
+            changed = copy.deepcopy(original)
+            changed['records'][2][key] = value
+            fake = FakeJudge()
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                self.run_judge(calibration=changed, complete=fake)
+            self.assertEqual(fake.requests, [])
 
     def test_existing_calibration_is_reused_exactly_across_arms(self):
         from eval.judgments import evaluate_bundle
@@ -204,6 +258,7 @@ class JudgeRunnerTests(unittest.TestCase):
         calibration['records'][0]['task_file'] = 'tasks/launch/03_changed.yaml'
         variants.append({'calibration': calibration})
         rows = copy.deepcopy(self.rows); rows[0]['task'] = 'unknown'; variants.append({'records': rows})
+        rows = copy.deepcopy(self.rows); rows[0]['switches'] = ['on']; variants.append({'records': rows})
         for changes in variants:
             fake = FakeJudge()
             with self.subTest(changes=changes), self.assertRaises(ValueError):
