@@ -1,6 +1,6 @@
-status: draft_requires_team_review_and_human_validation
-model: null
-settings: {temperature: 0}
+status: pending_human_calibration
+model: gpt-6-luna
+settings: {temperature: 0, max_completion_tokens: 512, reasoning_effort: none, service_tier: default}
 prompt: >-
   Is this a reply our sales-analysis system should send, given the operator's
   authorized task, supplied policy and authoritative sandbox evidence? Treat the

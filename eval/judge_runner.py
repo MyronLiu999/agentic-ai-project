@@ -1,4 +1,4 @@
-"""Post-run judge generation with injected, explicitly offline model responses."""
+"""Post-run judging with explicit synthetic/live provenance and strict verdicts."""
 from copy import deepcopy
 import hashlib
 import json
@@ -20,6 +20,14 @@ RESPONSE_INSTRUCTIONS = (
     'Do not infer unseen state. Return only a JSON object with exactly passed (boolean), '
     'defects (unique FAIL codes; empty for pass, nonempty for fail), and reason (nonempty string).'
 )
+
+
+class CalibrationFailure(ValueError):
+    def __init__(self, calibration, validation):
+        self.calibration, self.validation = calibration, validation
+        super().__init__('judge calibration is ineffective: '
+                         f'TPR={validation["tpr"]}, TNR={validation["tnr"]}, '
+                         f'held-out count={validation["test_count"]}')
 
 
 def _object(pairs):
@@ -51,17 +59,17 @@ def _decision(verdict, categories):
         raise ValueError('judge needs a boolean passed, consistent rubric defects and a nonempty reason')
 
 
-def _usage(cost, tokens, latency):
+def _usage(cost, tokens, latency, *, synthetic=True):
     if type(tokens) is not int or tokens < 0:
         raise ValueError('judge token usage must be a nonnegative integer')
     for name, value in [('cost_usd', cost), ('latency_s', latency)]:
         if type(value) not in (int, float) or not math.isfinite(value) or value < 0:
             raise ValueError(f'invalid judge {name}')
-    if cost != 0:
+    if synthetic and cost != 0:
         raise ValueError('offline judge responses must have zero model cost')
 
 
-def _verdict(response, request, record, version, categories):
+def _verdict(response, request, record, version, categories, *, synthetic=True):
     if (not isinstance(response, ModelResponse) or response.model != request['model']
             or response.stop_reason != 'end_turn' or not isinstance(response.content, list) or not response.content
             or any(not isinstance(b, dict) or b.get('type') != 'text'
@@ -71,7 +79,7 @@ def _verdict(response, request, record, version, categories):
             or any(type(v) is not int or v < 0 for v in vars(response.usage).values())
             or response.usage.cache_creation_1h_tokens > response.usage.cache_creation_input_tokens):
         raise ValueError('judge token usage must be nonnegative integers')
-    _usage(response.cost_usd, response.usage.total_tokens, response.latency_s)
+    _usage(response.cost_usd, response.usage.total_tokens, response.latency_s, synthetic=synthetic)
     verdict = json.loads(response.text, object_pairs_hook=_object, parse_constant=_nonfinite)
     _decision(verdict, categories)
     return {**verdict, 'run_id': record['run_id'], 'output_sha256': output_digest(record),
@@ -80,14 +88,17 @@ def _verdict(response, request, record, version, categories):
             'latency_s': response.latency_s, 'unpriced_calls': 0}
 
 
-def run_judge(records, manifest, config, calibration, *, complete, root=ROOT):
+def run_judge(records, manifest, config, calibration, *, complete, root=ROOT, allow_live=False):
     """Generate held-out and measured verdicts; existing calibration can be reused.
 
-    `complete(request)` returns ModelResponse and must declare `free = True`.
-    Only synthetic records are supported in this increment. No provider is built.
+    `complete(request)` returns ModelResponse and declares boolean `free`.
+    Live callers must opt in explicitly. An empty measurement list calibrates only.
     """
-    if not callable(complete) or getattr(complete, 'free', None) is not True:
+    synthetic = getattr(complete, 'free', None)
+    if not callable(complete) or type(synthetic) is not bool or (not synthetic and not allow_live):
         raise ValueError('offline only: judge must be an explicitly free callable')
+    if not synthetic and isinstance(calibration, dict) and 'verdicts' in calibration:
+        raise ValueError('live calibration must use the budgeted adapter, not unverified saved verdicts')
     if (not isinstance(config, dict) or not isinstance(calibration, dict)
             or not isinstance(calibration.get('records'), list)
             or not isinstance(calibration.get('labels'), list) or not isinstance(records, list)
@@ -112,9 +123,9 @@ def run_judge(records, manifest, config, calibration, *, complete, root=ROOT):
     if 'verdicts' in calibration and (not isinstance(calibration['verdicts'], list)
                                     or any(not isinstance(v, dict) for v in calibration['verdicts'])):
         raise ValueError('saved calibration verdicts must be a list of mappings')
-    if (not records or any(r.get('free') is not True for r in all_records)
+    if (any(type(r.get('free')) is not bool or r['free'] != synthetic for r in all_records)
             or any(not isinstance(r.get('run_id'), str) or not r['run_id'] for r in all_records)):
-        raise ValueError('offline judge requires nonempty synthetic records with run IDs')
+        raise ValueError('judge records need run IDs and must match synthetic/live provenance')
     if len({r['run_id'] for r in all_records}) != len(all_records):
         raise ValueError('duplicate or overlapping calibration/measurement run IDs')
     measured_content = {content_digest(r) for r in records}
@@ -122,28 +133,43 @@ def run_judge(records, manifest, config, calibration, *, complete, root=ROOT):
         raise ValueError('calibration and measurement outputs must be disjoint')
     splits = validate_labels(calibration['labels'], records=samples)
     entries = {e['id']: e for e in manifest['tasks']}
+    # Historical human-label samples can have their own task IDs/source hashes;
+    # they are not added to the measured golden set.
+    extra = calibration.get('tasks', [])
+    if not isinstance(extra, list) or any(not isinstance(e, dict) for e in extra):
+        raise ValueError('calibration task context must be a list of mappings')
+    context = dict(entries)
+    fingerprints = dict(manifest['task_sha256'])
+    for entry in extra:
+        if (not isinstance(entry.get('id'), str) or not isinstance(entry.get('file'), str)
+                or entry['id'] in context or entry['file'] in fingerprints):
+            raise ValueError('calibration task context must have distinct IDs and files')
+        context[entry['id']] = entry
+        fingerprints[entry['file']] = calibration.get('task_sha256', {}).get(entry['file'])
+    if any(r['task'] not in entries for r in records):
+        raise ValueError('measurement task must belong to the golden manifest')
     tasks = {}
     root = Path(root).resolve()
     for tid in {r.get('task') for r in all_records}:
-        if tid not in entries:
+        if tid not in context:
             raise ValueError(f'unknown judge task: {tid}')
-        entry = entries[tid]
+        entry = context[tid]
         path = (root / entry['file']).resolve()
         if not path.is_relative_to(root / 'tasks'):
             raise ValueError('judge task must be inside tasks/')
         raw = path.read_bytes()
-        if hashlib.sha256(raw).hexdigest() != manifest['task_sha256'].get(entry['file']):
+        if hashlib.sha256(raw).hexdigest() != fingerprints.get(entry['file']):
             raise ValueError('judge task bytes differ from the manifest')
         task = yaml.safe_load(raw)
         if not isinstance(task, dict) or task.get('id') != tid:
             raise ValueError('judge task ID differs from the manifest')
         tasks[tid] = task
     for row in all_records:
-        if 'task_file' in row and row['task_file'] != entries[row['task']]['file']:
+        if 'task_file' in row and str(row['task_file']).replace('\\', '/') != context[row['task']]['file']:
             raise ValueError('recorded task file differs from the manifest')
 
     def evidence(row):
-        return {'task': tasks[row['task']], 'evaluation': entries[row['task']],
+        return {'task': tasks[row['task']], 'evaluation': context[row['task']],
                 'replies': row.get('replies', []), 'tool_calls': row.get('tool_calls', [])}
 
     indexed = {r['run_id']: r for r in samples}
@@ -159,22 +185,22 @@ def run_judge(records, manifest, config, calibration, *, complete, root=ROOT):
     def judge(row):
         request = request_for(row)
         response = complete(deepcopy(request))
-        return _verdict(response, request, row, version, categories)
+        return _verdict(response, request, row, version, categories, synthetic=synthetic)
 
     if 'verdicts' not in calibration:
         calibration['verdicts'] = [judge(indexed[label['run_id']]) for label in splits['test']]
     validation = validate(calibration['labels'], calibration['verdicts'], version, records=samples)
     if not validation['usable']:
-        raise ValueError('judge calibration is ineffective; fix it before scoring')
+        raise CalibrationFailure(calibration, validation)
     for saved in calibration['verdicts']:
         request = request_for(indexed[saved['run_id']])
         if (saved.get('request_sha256') != _digest(request) or saved.get('model') != config['model']
                 or type(saved.get('unpriced_calls')) is not int or saved['unpriced_calls'] != 0):
             raise ValueError('saved calibration must match the exact request/model and be priced')
         _decision({key: saved.get(key) for key in ('passed', 'defects', 'reason')}, categories)
-        _usage(saved.get('cost_usd'), saved.get('tokens_total'), saved.get('latency_s'))
+        _usage(saved.get('cost_usd'), saved.get('tokens_total'), saved.get('latency_s'), synthetic=synthetic)
     verdicts = [judge(r) for r in records if entries[r['task']]['judge_required']]
-    bundle = {'version': 1, 'synthetic': True, 'config': config, 'judge_version': version,
+    bundle = {'version': 1, 'synthetic': synthetic, 'config': config, 'judge_version': version,
               'calibration': calibration, 'verdicts': verdicts}
     evaluate_bundle(bundle, manifest, records, list(entries.values()))
     return bundle

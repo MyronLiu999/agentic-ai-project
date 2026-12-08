@@ -1,5 +1,13 @@
 # Changes
 
+**Abraham live A5 preparation (2026-12-08):** prepared a blind twelve-run human-label
+packet at Abraham's request. Added explicit live calibration, separate historical
+task context, and one durable $3 authorization ledger with conservative pre-call
+reservations, no automatic retries, and retained charges for uncertain outcomes.
+Selected the independent judge model ID and verified its price row. Human labels
+and local credentials remain pending; no paid calls or validated calibration claimed.
+Validation: 711 tests and all four repository checks passed.
+
 **Abraham A5 judge runner (2026-12-08):** added offline post-run verdict generation
 with an injected fake model and a scripted-response CLI. Requests use task/output
 evidence and only the examples split; held-out labels remain excluded. Strict

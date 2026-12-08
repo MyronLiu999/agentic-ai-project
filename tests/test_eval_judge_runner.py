@@ -115,6 +115,32 @@ class JudgeRunnerTests(unittest.TestCase):
         self.assertEqual(evaluate_bundle(first, self.manifest, self.rows, self.entries)['calibration_sha256'],
                          evaluate_bundle(second, self.manifest, rows, self.entries)['calibration_sha256'])
 
+    def test_explicit_live_calibration_can_use_historical_task_context_without_measurements(self):
+        from eval.judgments import evaluate_bundle
+        calibration = copy.deepcopy(self.calibration)
+        task = 'standard_report_clean'
+        path = ROOT / 'tasks/standard_report_clean.yaml'
+        import hashlib
+        calibration['tasks'] = [{'id': task, 'file': 'tasks/standard_report_clean.yaml', 'judge_required': True}]
+        calibration['task_sha256'] = {'tasks/standard_report_clean.yaml': hashlib.sha256(path.read_bytes()).hexdigest()}
+        for row, label in zip(calibration['records'], calibration['labels']):
+            row.update(task=task, free=False, task_file='tasks\\standard_report_clean.yaml')
+            label['output_sha256'] = output_digest(row)
+        fake = FakeJudge(); fake.free = False
+        bundle = self.run_judge(records=[], calibration=calibration, complete=fake, allow_live=True)
+        self.assertFalse(bundle['synthetic'])
+        self.assertEqual(bundle['verdicts'], [])
+        self.assertEqual(evaluate_bundle(bundle, self.manifest, [], [])['validation']['tpr'], 1)
+        self.assertEqual(len(fake.requests), 2)
+
+    def test_saved_scripted_verdicts_cannot_be_reclassified_as_live_calibration(self):
+        calibration = self.run_judge()['calibration']
+        for row in calibration['records']: row['free'] = False
+        fake = FakeJudge(); fake.free = False
+        with self.assertRaises(ValueError):
+            self.run_judge(records=[], calibration=calibration, complete=fake, allow_live=True)
+        self.assertEqual(fake.requests, [])
+
     def test_reuse_rejects_changed_prompts_and_corrupt_saved_verdicts_before_inference(self):
         original = self.run_judge()['calibration']
         variants = []

@@ -1,7 +1,58 @@
 # Human labels and judge validation
 
-Myron owns human labeling; Abraham owns validation and later judge integration.
+Abraham volunteered to supply the current human labels; Myron remains the plan's
+labeling collaborator. Abraham owns validation and judge integration.
 No human labels or real judge verdicts were generated during this offline work.
+
+## Current human-label handoff and live budget
+
+On December 8 the user authorized live A5 work with a **$3 total cap** and volunteered
+to label the outputs. Start with [round1/PACKET.md](round1/PACKET.md), fill
+[round1/labels.json](round1/labels.json), and record actual time in
+[round1/samples.json](round1/samples.json). All labels start null; the packet hides
+historical grades and model critiques. Do not change assigned splits or source hashes.
+
+The live configuration pins the independently selected `gpt-6-luna` model ID, with
+reasoning disabled and at most 512 output tokens. Its official page currently lists
+that ID without a dated snapshot; no immutable snapshot or calibration-quality claim
+is implied. Rates and limits were checked on December 8 against the
+[official model page](https://developers.openai.com/api/docs/models/gpt-6-luna).
+
+After the human labels are complete and the key is configured locally:
+
+```sh
+.venv/bin/python scripts/with_env.py -m eval.judge_live --packet eval/labels/round1
+```
+
+This separate command validates the historical source files, labels and split
+assignment before inference, then generates held-out calibration without requiring
+a new agent evaluation. It saves `round1/calibration.json` only if calibration is
+usable. Original historical records and the measured golden set are unchanged.
+The original `eval judge-run --responses ...` remains a scripted rehearsal.
+
+The shared ledger is `.a5-budget/ledger.sqlite3`, outside disposable app state and
+ignored by Git. Before every request, it reserves the cost of the full documented
+context plus the output cap at the highest documented token-class, long-context,
+tier and regional rates. It settles to conservative usage-based accounting, not
+a tokenizer estimate. Accounting may exceed the standard-price estimate reported
+with a verdict. Pending/uncertain calls retain their full reservations. Identical pending requests
+are blocked; settled responses are replayed from the ledger without another charge. Atomic
+transactions enforce the $3 total across processes/restarts. SDK retries, automatic
+fallbacks and tools are disabled. Do not delete the ledger or use another accounting
+path to restart the budget. Unknown outcomes must be reconciled before retrying;
+raw returned responses are retained in the local ledger when usage can be priced.
+
+The command reports held-out TPR/TNR, class counts and split counts. Ineffective
+calibration is saved separately as `calibration.failed-*.json`, marked unusable,
+and cannot be admitted as a scoring bundle.
+
+Live generation does not accept arbitrary precomputed verdicts: it reconstructs
+requests and uses settled provider responses in the ledger. This prevents scripted
+verdicts from being relabeled as live evidence.
+
+Budget exhaustion or bad/ineffective evidence stops the command. Spending permission
+does not replace human labels or establish calibration quality. No live call has
+been made as part of preparing this handoff.
 
 1. Select saved outputs from real runs (including successes and failures). Inspect
    the actual task, replies, tool outputs, sandbox evidence and trace. Agree a
@@ -61,7 +112,7 @@ labels and actual calibration remain pending.
 `judge-run` generates a complete synthetic bundle from a bound scripted arm. It
 does not construct a provider client or accept a live backend. Supply a separate
 test judge configuration with a nonempty model name such as `scripted-judge-v1`;
-the committed `judge_config.yaml` remains an unselected real-judge draft.
+the committed `judge_config.yaml` selects the live judge and still awaits human calibration.
 
 ```sh
 .venv/bin/python -m eval judge-run results/_free/ARM \

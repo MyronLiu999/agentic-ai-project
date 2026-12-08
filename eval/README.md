@@ -1,8 +1,10 @@
 # Final-project evaluation (offline foundation)
 
 This package starts Abraham's A1–A5 tasks in [PLAN_FINAL.md](../PLAN_FINAL.md).
-The user authorized **offline work only** on December 7, 2026. `eval run` refuses
-live backends. No pilot result, validated judge, improvement, or launch verdict is
+The user initially authorized offline work, then allowed live A5 work on December 8
+with a **$3 total cap**. `eval run` still refuses live backends; the separate
+[live calibration command](labels/README.md#current-human-label-handoff-and-live-budget)
+uses a persistent budget ledger. No pilot result, validated judge, improvement, or launch verdict is
 claimed by these tools. The current manifest contains **11 of 32** required golden
 launch variants, all routine, plus a hand-written should-not-act task and two historical failure-derived tasks.
 There are 14 tasks: 12 routine, one unusual and one should-not-act. Adversarial
@@ -139,8 +141,8 @@ both its grounded check and its calibrated judge to pass. The bundle must match
 the task/output hashes and pinned configuration, contain every required verdict,
 and keep calibration and measurement outputs disjoint. TPR/TNR and judge cost
 appear beside judged results. See [the bundle contract](labels/README.md).
-`eval/judge_config.yaml` is a draft rubric: its model is deliberately unset until
-the team selects it and supplies real human labels. Unit-test labels are synthetic
+`eval/judge_config.yaml` now selects an independent live model; the rubric and
+calibration still require the supplied human labels. Unit-test labels are synthetic
 fixtures. Missing per-turn timing stays unknown; a partial maximum is separately
 reported as the slowest observed turn.
 
