@@ -10,6 +10,7 @@ import sys
 import yaml
 
 from eval.manifest import coverage, load_manifest
+from eval.inventory import inventory
 from eval.metrics import size_sweeps
 from eval.report import analyze, read_arm
 from harness import ROOT, records, runner
@@ -34,6 +35,8 @@ def _binding(manifest, entries, k):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
+    p = commands.add_parser("inventory", help="Inventory saved tasks and historical run evidence")
+    p.add_argument("--root", type=Path, default=ROOT)
     for name in ("validate", "report", "run"):
         p = commands.add_parser(name)
         p.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
@@ -59,7 +62,9 @@ def main(argv=None):
     p.add_argument("--allow-free", action="store_true")
     args = parser.parse_args(argv)
     try:
-        if args.command == "size":
+        if args.command == "inventory":
+            result = inventory(args.root)
+        elif args.command == "size":
             pilot = json.loads(args.pilot_report.read_text(encoding="utf-8"))
             if pilot["synthetic"] and not args.allow_free:
                 raise ValueError("scripted scores cannot size a live measurement")

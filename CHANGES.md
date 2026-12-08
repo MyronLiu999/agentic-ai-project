@@ -1,5 +1,10 @@
 # Changes
 
+**Abraham A1 increment (2026-12-07):** added a read-only historical task/run
+inventory and [failure notes](docs/final-evidence-inventory.md) covering 246 retained
+runs and 85 failures. The command excludes discarded/scripted records and keeps
+observed failure signals separate from causal labels. No new model runs.
+
 **Final evaluation foundation (Abraham, 2026-12-07):** added the offline `eval`
 package, an explicit 11-variant launch manifest for scenarios 1–9, independent
 sandbox/original-state checks, statistical computations, report contamination

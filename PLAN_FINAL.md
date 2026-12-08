@@ -63,6 +63,11 @@ threads, approvals and traces; app and experiments reach the agent through
 
 ## 3. Abraham: evaluation, integration and launch decision
 
+**Increment 1 — A1:** [historical evidence inventory](docs/final-evidence-inventory.md)
+and `python -m eval inventory` cover 246 retained runs and 85 failure locators.
+Full causal annotation and teammate agreement remain pending. Continue Abraham's
+work one reviewable increment at a time; live measurements remain unauthorized.
+
 | ID | Task | Completion evidence / handoff |
 |---|---|---|
 | A1 | Inventory existing tasks and read failing Milestone 2 runs. Agree the task metadata, run IDs, trace references and success-check outputs with both teammates. | A shared format and first-failure notes tied to actual run IDs; no expected result derived from an agent's answer. |
