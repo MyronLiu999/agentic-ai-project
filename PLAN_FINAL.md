@@ -110,6 +110,11 @@ remain on wherever needed to close an open path.
 - A5 remains open: round-two guided-label agreement is 5/6, with substantive rationale
   defects. Independent labels/rubric agreement are still required. Assistance flags
   remain unset as requested; independence is not inferred.
+- A5 update, December 9: shared [rubric v2.0](eval/labels/rubric.md), chronological
+  evidence, source-reference/hash checks and independent-label admission are prepared.
+  [Round 3](eval/labels/round3/PACKET.md) contains twelve blank cases (2/2/8), without
+  verdicts. A5 still needs rubric acknowledgment, independent human decisions and
+  live calibration/rationale review. This revision makes no paid calls.
 - A6 records [cannot be settled at this budget](experiments/releases/0001-model-change.md):
   the balanced comparison projects more than the remaining $5 authorization.
   No candidate is shipped and no unmeasured comparison is claimed.

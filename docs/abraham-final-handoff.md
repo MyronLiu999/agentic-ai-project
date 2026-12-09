@@ -1,4 +1,4 @@
-# Abraham's final-project handoff — December 8, 2026
+# Abraham's final-project handoff — December 9, 2026
 
 Work remains on **abraham-final**, separate from main. Authorized increments are
 committed/pushed there; no new branch or final/report tag is created. The cumulative
@@ -14,7 +14,7 @@ conservative reservations are different quantities; no invoice total is asserted
 | A2 — golden set | Abraham's 11 launch variants; integrated Myron's 9; 23 tasks total, 20/32 launch, all four strata; provenance compaction regression | Claudea's 12 variants and explicit final scenario 20 evidence; real recording of Abraham's cases |
 | A3 — harness | Combinatorial scores/intervals, trajectories, costs, version-bound judge and gate, no-call real-workflow support without changing shared harness | Complete read-consumption telemetry; custom observed/configured model identity must be verified before a future model-only gate |
 | A4 — pilot | **Complete:** 15 real runs, 9 grounded passes; fixed k=3; observed cost/spread; fallback sizing and user-authorized placeholder bars | Resize when final set changes; do not treat pilot as final acceptance |
-| A5 — judge | Round 2 six-case calibration, exact evidence/replay and rationale audit; TPR 1/1, TNR 4/5; Myron label compatibility audit | Independent labels under one agreed rubric, sound frozen-judge validation; guided agreement does not complete A5 |
+| A5 — judge | Historical round-2 rationale audit; shared rubric v2, chronological evidence, source checks and twelve blank round-3 cases | Independent labels under one agreed rubric, sound frozen-judge validation; guided agreement does not complete A5 |
 | A6 — comparison | Candidate/prices checked; release file explains **cannot settle at this budget**; current model retained | Missing cases/valid judge, complete preregistration and budget-feasible matched arms; no measured comparison claimed |
 | A7 — analysis/coordination | Six new pilot failures localized; historical plot and Appendix C assembly; existing stop/detector limits documented | Team game days, two measured improvement passes, earlier-pass reruns, frozen final sweeps and independent plot review |
 | A8 — launch/report | No-go audit; report opening/sections 1 and 5 plus orchestration/context/topology/stop contributions; Appendix A/C drafts | Team review and full report assembly, operations sign-off, video and final submission checks |
@@ -56,8 +56,20 @@ reuse them as a fresh held-out validation set.
 Myron's 15 labels record 21 active minutes, but their rubric differs and four outputs
 overlap earlier packets (including a round 2 example). The
 [compatibility audit](../eval/labels/myron-handoff-audit.md) identifies each overlap.
-Next human input is an agreed rubric and independent compatible labels, not more
-assistant-provided verdicts. New validation must bind to the expanded manifest.
+The [round-3 packet](../eval/labels/round3/PACKET.md) is now prepared: twelve blank
+cases, fixed 2/2/8 splits, full chronology and no suggested verdicts. It excludes all
+earlier packets, duplicate content and disclosed pilot runs. It is fresh human
+labeling from the previously analyzed corpus, not a wholly unseen benchmark.
+The [shared rubric v2.0](../eval/labels/rubric.md) is embedded identically in the
+packet and judge. No stored values are inferred from code or switches. Version 2
+checks source references and binds timeline/config/rubric bytes before inference.
+Reference validity alone does not prove a sound explanation.
+
+Next: acknowledge the rubric and record independent decisions with reasons and
+source references, assistance status and time. Uncertain/null decisions block
+calibration. Earlier assistance flags remain unchanged. Then run budgeted
+calibration and audit its reasons; no live validation of v2 has occurred yet.
+No paid calls were made for this preparation.
 
 ## Abraham's scenario/recording handoff
 

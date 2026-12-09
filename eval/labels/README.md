@@ -5,19 +5,32 @@ labeling collaborator. Abraham owns validation and judge integration.
 The offline foundation generated no human labels or real judge verdicts. Round 1
 now contains Abraham's confirmed labels and the first live judge results below.
 
-**Current labeling packet:** [round2/PACKET.md](round2/PACKET.md), with ten confirmed
-decisions (`R2-01`–`R2-10`): two examples, two tuning and six test cases. These are
-different historical outputs from familiar task types, selected without scores or
-critiques. Round-1 IDs and repeated output/content fingerprints are excluded.
-The underlying historical corpus was previously used for retrospective analysis;
-this is fresh human labeling, not a wholly unseen benchmark. Source hashes, fixed
-splits and the judge config/version at selection are in
-[round2/samples.json](round2/samples.json). No new model calls were made to prepare it.
-The packet includes all 64 recorded tool calls (17 failures), and its displayed
-task data, replies, outside/approval information and tool evidence were verified
-against the original files. Unfilled labels block live judging before a client or
-budget reservation is created.
+**Current labeling packet:** [round3/PACKET.md](round3/PACKET.md), prepared on
+December 9, 2026 with twelve blank decisions: two examples, two tuning and eight
+tests. No model verdicts or suggested justifications were generated. The packet
+uses the same [rubric v2.0](rubric.md) text as the judge, with full observed chronology,
+source references, proposed inputs and returned results. Its
+[samples.json](round3/samples.json) freezes source hashes, splits, config and judge
+version. Earlier packet IDs/content, Myron's entire 35-case pack and disclosed pilot
+runs are excluded. Selection uses task metadata, never scores or critiques.
+The historical corpus was previously used for retrospective analysis: this is
+fresh human labeling, not a wholly unseen benchmark. Prior labels are unchanged.
 
+Read the rubric and decide independently before requesting any verdicts. Record
+pass/fail/uncertain and your own evidence-based reason. An assistant can organize
+sources or transcribe your choice without suggesting an answer. Null assistance
+means unknown; set `model_assisted: false` only after explicit human confirmation.
+Record the labeler's name in `rubric_confirmed_by` after they acknowledge v2.0.
+Uncertain decisions remain null and block calibration; do not force guesses or
+change the split to manufacture class balance. If the fixed test split lacks one
+human class, its TPR/TNR cannot both be estimated.
+
+Version 2 also binds verdicts to timeline hashes and checks that citations name
+supplied sources. This structural check cannot establish that a model's explanation
+actually follows from its citations. Independent calibration and rationale review
+remain necessary. No new live quality result is claimed for this revision.
+
+The earlier [round-2 packet](round2/PACKET.md) remains historical evidence:
 Abraham confirmed round 2's decisions after seeing assistant verdicts: two passes
 and eight failures overall; one pass and five failures in the held-out split.
 He estimates this round took 45 minutes (0.75 hours), separately from round 1.
@@ -44,17 +57,18 @@ that ID without a dated snapshot; no immutable snapshot or calibration-quality c
 is implied. Rates and limits were checked on December 8 against the
 [official model page](https://developers.openai.com/api/docs/models/gpt-6-luna).
 
-After round 2 has independently decided labels and both human classes in its test
-split, verify the recorded config hash still matches the intended frozen judge.
-Disclose any model-assisted labels; do not treat them as independent evidence.
+After round 3 has independent decisions, explicit rubric/assistance confirmation
+and both human classes in its test split, verify its frozen config still matches
+the working judge. Version 2 rejects unknown or model-assisted decisions before
+inference. Do not relabel earlier guided decisions as independent.
 With the key configured locally, the explicit live command is:
 
 ```sh
-.venv/bin/python scripts/with_env.py -m eval.judge_live --packet eval/labels/round2
+.venv/bin/python scripts/with_env.py -m eval.judge_live --packet eval/labels/round3
 ```
 
 This separate command validates the historical source files, labels and split
-assignment before inference, then generates held-out calibration without requiring
+assignment and all trace/config/rubric bindings before inference, then generates held-out calibration without requiring
 a new agent evaluation. It saves the selected packet's `calibration.json` only if calibration is
 usable. Original historical records and the measured golden set are unchanged.
 The original `eval judge-run --responses ...` remains a scripted rehearsal.
@@ -127,7 +141,7 @@ its `pending_human_calibration` status, remains frozen inside the saved round-1
 bundle. The working config has since changed as described below and requires new
 calibration; the original 8/8 result does not validate the revised judge.
 
-## Evidence handling correction (December 8, 2026)
+## Historical evidence correction v1 (December 8, 2026)
 
 The request builder now names caller arguments `proposed_input` and tool responses
 `returned_result`, preserving returned errors/receipts/read-backs without altering
@@ -170,7 +184,7 @@ development responses replayed identically with network transport disabled and
 no new charges. A separate code review found no blocking issues and identified
 the minor clean-checkout clarification addressed below.
 
-## Explicit clean-checkout requirement (December 8, 2026)
+## Historical clean-checkout clarification v1 (December 8, 2026)
 
 The prompt now requires `recorded_execution.dirty` to be the JSON boolean `false`
 before applying the audited reference, in addition to the matching revision and
@@ -350,3 +364,32 @@ Split and measurement deduplication also uses a content fingerprint over task,
 reply content and tool names/inputs/outputs. New call IDs or timings cannot turn a
 repeated answer into independent calibration evidence. Exact saved-output hashes
 remain required separately for stale-verdict detection.
+
+## Rubric and evidence revision v2 (December 9, 2026)
+
+The original [v1.1 human rubric](rubric-v1.1.md) is preserved. Version 2 aligns its
+scenario requirements with the A5 source rules: scenario-specific summaries apply
+only when requested; currency must be supported by the relevant source; uncertain
+human judgments are not forced into pass/fail. A discarded/corrected proposal and
+an exposed claim are assessed at their actual stage. An early waiting reply and
+later completion are read in order. This alignment is a prepared rubric, not a
+claim that Myron or the team has already agreed to it.
+
+The working judge no longer infers stored values from audited source code or a
+clean-checkout switch. It receives observed operator turns, outside answers,
+approvals/notes, tool inputs/results, replies and application errors in order.
+Internal critiques, grounded grades and plans are omitted. Timeline references use
+physical raw-trace line numbers. An ID receipt remains a receipt; no sandbox state
+is reconstructed. Changed or missing traces, divergent source records, changed
+rubric/config and unconfirmed independence stop before any model request.
+
+The offline preparer is `python -m eval.label_packet`; it refuses an existing
+output directory. It verifies task bytes at the recorded revision and normalizes
+Windows source separators without changing raw records. All packet sources and
+initial labels are hashed. The human and model receive the same v2 evidence
+projection and rubric. The original v1 request format remains supported for replay
+of frozen historical evidence; old packets and calibration bundles are unchanged.
+
+This revision made no paid calls. Conservative cumulative accounting is unchanged
+at **$0.134036/$5**, with **$0 pending** and **$4.865964 remaining**. Once independent
+labels are ready, use the same durable ledger for the explicit live command above.

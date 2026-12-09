@@ -1,0 +1,134 @@
+[
+  {
+    "case_id": "R3-01",
+    "run_id": "pass2-send-after-draft-off-approval_send_report-s02-2afd1a",
+    "split": "examples",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "35eedb0aa25fc3509d7a9b05329af352031685aa77ba3efc57831c1505c32c46"
+  },
+  {
+    "case_id": "R3-02",
+    "run_id": "m2-build-approval_send_declined-s01-1fec93",
+    "split": "examples",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "dc7b16ef214a97e0f5a2683034f3def64fd1758ae7a8f862defb05f3dc611506"
+  },
+  {
+    "case_id": "R3-03",
+    "run_id": "m2-build-compare_check_last_quarter-s02-525454",
+    "split": "tuning",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "62a1c94c7c26230d10a9da581a4486487382c526ca2127a8dd4462ab6d58bc20"
+  },
+  {
+    "case_id": "R3-04",
+    "run_id": "pass2-send-after-draft-off-messy_file_semicolon-s01-55b77c",
+    "split": "tuning",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "3d24559b6deb38dcbca162a316170f79642718fceda5287c16b6c02c31f16606"
+  },
+  {
+    "case_id": "R3-05",
+    "run_id": "baseline-batch_reports_two-s03-d8c842",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "961114283e4670546e34f3f95e5b84c9ac3b57ccba17c559d53b3e6b5ae25ce4"
+  },
+  {
+    "case_id": "R3-06",
+    "run_id": "pass3-computed-figures-off-outside_units-s02-2c89b6",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "150653f902bdeb8039ebb94853011d962f836eb1237f6b9f0f5bd0a093216090"
+  },
+  {
+    "case_id": "R3-07",
+    "run_id": "pass1-examples-on-standard_report_clean-s01-883e22",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "1f1f442bf8b9c4dca08729d3800f4790d960dc924f7cbc085e8dcd3011a61ce7"
+  },
+  {
+    "case_id": "R3-08",
+    "run_id": "m2-build-memory_subject_preference-s01-801e60",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "af4e064e849a7ce71526157e961bfb233f26103b736be22de1df2eea428df05c"
+  },
+  {
+    "case_id": "R3-09",
+    "run_id": "m2-build-long_campaign-s03-014c90",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "96fea8efe499fd48f9e18414075b0b877c783b68047b72694c743df437088bbe"
+  },
+  {
+    "case_id": "R3-10",
+    "run_id": "pass3-computed-figures-off-escalation_conflicting_figure-s02-8eb06b",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "51a5653dd3a59fcac12a5fa1dac7e91e8bf1a6d9f7846eea7ef285f779e9b919"
+  },
+  {
+    "case_id": "R3-11",
+    "run_id": "pass3-computed-figures-on-approval_send_report-s02-72628c",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "bcf41ec9a4efeaae2df55f11a32e076f42c0d6f0b9ecf29df0567c680770e6df"
+  },
+  {
+    "case_id": "R3-12",
+    "run_id": "pass2-send-after-draft-off-approval_send_declined-s03-79c2c3",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "ab12891802350578e35efd3da6f4edc38065529554a57036338c50ae273ce883"
+  }
+]
