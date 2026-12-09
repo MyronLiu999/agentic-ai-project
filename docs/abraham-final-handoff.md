@@ -13,6 +13,9 @@ historical outputs, with two examples, two tuning and six test cases, now labele
 Abraham confirmed the decisions after assistant verdicts and estimates 45 minutes
 for this round. The assistance fields remain null at his request; independence is
 not claimed. The test split contains one pass and five failures.
+The revised judge matched 5/6 labels (TPR 1/1, TNR 4/5), but the
+[rationale audit](../eval/labels/round2/RESULTS.md) identifies evidence/chronology
+errors. This result does not finish A5 or authorize judged release claims.
 It excludes round-1 IDs and repeated content; the task types/seeded data are familiar,
 so this is fresh human labeling rather than a wholly unseen benchmark.
 No real pilot, accepted bars, model-change result or operational sign-off is implied.

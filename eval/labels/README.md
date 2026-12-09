@@ -24,6 +24,8 @@ He estimates this round took 45 minutes (0.75 hours), separately from round 1.
 At his request, `model_assisted` remains null for him to update later; this is not
 an assertion of independence. Any agreement measurement from these labels remains
 preliminary and cannot fulfill the handout's independent-label requirement.
+The [round-2 result and rationale audit](round2/RESULTS.md) records 5/6 agreement,
+TPR 1/1 and TNR 4/5, but several unsound explanations. A5 remains incomplete.
 
 ## Current human-label handoff and live budget
 
