@@ -107,6 +107,42 @@ and use the handout's across-task spread for pass^k. For earlier-pass reruns, ch
 cheapest undominated configuration that meets the required accuracy; security controls
 remain on wherever needed to close an open path.
 
+### Increment 5 — scenario 14 cross-session approval
+
+Scope (December 9, 2026): enforce the existing confirmed operator standing rule
+before a covered action in a later session. Abraham authorized this focused fix
+while taking over the team's remaining work. Work stays offline on `abraham-final`.
+
+The raw scenario-14 task, persisted rule, approval record and outgoing channel
+determine correctness. The regression uses the real registry and approval store;
+the task's grounded checker independently checks approval before the effect.
+Before the fix, the registry sent immediately and the later-session checker failed.
+The hook now combines current-session limits with the existing trusted standing-rule
+reader. Both scenario-14 variants already use supported wording, so no parser or
+memory-policy expansion is required.
+
+- [x] Reproduce the missing approval before changing production code.
+- [x] Enforce confirmed operator standing rules alongside session rules.
+- [x] Verify approval before sending, one effect after retries, untrusted-memory
+  exclusion, and both later-session and compacted-session task variants offline.
+- [x] Complete the full offline suite, structural/manifest checks and final review;
+  record the evidence and commit locally.
+
+Review: the implementation preserves prohibited-action and deny-rule precedence.
+The reviewer found the dated fixture could expire as the real calendar advances;
+this was reproduced with an April 5, 2027 clock and fixed by anchoring the test to
+October 5, 2026, the next day after its saved rule. The corrected test passed.
+Parser expansion and production expiry changes fall outside this scenario's fix;
+the existing supported wording and expiry policy remain the scope boundary.
+
+Final verification: **889 tests passed** with `make test`, all four `make check`
+checks passed, and `python -m eval validate --require-complete` confirmed the
+35-task manifest covers all 32 required launch variants. `git diff --check` passed.
+Execution used the existing dependency-complete Python at
+`/private/tmp/main-assignment-audit.YV0aqB/repo/.venv/bin/python`, with provider keys
+unset. No dependencies were downloaded or paid model calls made. The change is
+committed locally on `abraham-final`.
+
 ### Increment 4 — fresh A5 packet for the 35-task set
 
 Scope: prepare Round 4 from unused, verified historical run/trace files, with the

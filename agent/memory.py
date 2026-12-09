@@ -250,9 +250,8 @@ def reconcile(session_id: str | None = None) -> list[dict]:
 def standing_limits(session_id: str | None = None) -> list[dict]:
     """The operator's confirmed standing rules that state a limit, as policy/rules.py rules, parsed by code
     (policy/limits.parse_limit), never by the model. A rule from an earlier session outlives it here.
-    MERGE-CHECK (myron): policy/hook.decide reads these beside rules.rules_for(session_id), so a rule set in an
-    earlier session still asks first; and policy/limits.py needs a pattern for each kind of rule the operator
-    states ("ask me before you save ..."). Until then only the patterns limits.py has are returned."""
+    policy/hook.decide reads these beside rules.rules_for(session_id), so a rule set in an earlier session
+    still applies. Only the rule wording supported by policy/limits.py is returned."""
     if not _switch_on("standing_rule"):
         return []
     from policy import limits
