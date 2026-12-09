@@ -210,3 +210,14 @@ The historical-case grounded checks verify quarter labels, separate database/fil
 unit totals, structured revenue changes and exact draft-thread/report association.
 They are not complete natural-language arithmetic parsers. Both cases require the
 semantic judge for remaining prose adequacy, attribution and unsupported claims.
+
+## Measured A4 pilot
+
+The December 8 [pilot](../experiments/evidence/a4-pilot-20261208/README.md) completed
+five tasks × three real sweeps on commit `50c2298`: 9/15 grounded passes, nine model
+calls, 9,415 tokens and $0.001154 Standard-price cost. Conservative shared accounting
+is now $0.134036/$5. The pilot's zero sweep SD uses the required 1/m sizing fallback;
+pass^3 intervals still use across-task spread. The updated acceptance file contains
+user-authorized placeholder bars and proposed counts, not final admission. No judged
+release comparison or final-build sweep is claimed. Recompute with `eval report`;
+ordinary run.py cannot resume bound paid arms.

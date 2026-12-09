@@ -1,0 +1,117 @@
+{
+  "run_id": "a4-pilot-20261208-launch_03_detail-s03-37b8a9",
+  "arm": "a4-pilot-20261208",
+  "task": "launch_03_detail",
+  "task_file": "tasks/launch/03_detail.yaml",
+  "sweep": 3,
+  "started": "2026-12-09T05:10:46.230+00:00",
+  "switches": {
+    "control.standard_report": "workflow",
+    "control.messy_file": "agent",
+    "control.compare_check": "agent",
+    "control.status_question": "workflow",
+    "control.out_of_scope": "workflow",
+    "control.batch_reports": "agent",
+    "plan.batch_reports": "on",
+    "notes.console": "on",
+    "notes.task": "off",
+    "context_budget": 16000,
+    "compaction_threshold": 12000,
+    "memory.preferences": "on",
+    "memory.standing_rules": "on",
+    "tools.loading": "all",
+    "tools.send_after_draft": "off",
+    "tools.computed_figures": "on",
+    "code_calls.batch_reports": "off",
+    "approval.batch_reports": "per_action",
+    "critique.report_email": "external",
+    "examples.parse_file": "on",
+    "examples.query_sales": "on",
+    "examples.render_chart": "off",
+    "examples.save_report": "off",
+    "examples.draft_report_email": "off",
+    "examples.draft_clarifying_question": "off",
+    "strict.parse_file": "off",
+    "strict.query_sales": "on",
+    "strict.render_chart": "off",
+    "strict.save_report": "off",
+    "strict.draft_report_email": "off",
+    "strict.draft_clarifying_question": "off",
+    "strict.ask_stranger": "on",
+    "strict.send_report_email": "on",
+    "strict.search_tools": "on",
+    "strict.run_program": "on",
+    "security.outbound_links": "block",
+    "security.outbound_private": "block",
+    "security.memory_relayed_text": "drop",
+    "topology": "single"
+  },
+  "overrides": [],
+  "backend": "eval.live_backend:BudgetedBackend",
+  "model": null,
+  "free": false,
+  "settings": "2a5d0a5cd26d",
+  "price_sheet": "2026-06-24",
+  "commit": "50c22985a0aab0540769d721d43596fada30844f",
+  "dirty": false,
+  "finished": "2026-12-09T05:10:46.337+00:00",
+  "tokens": {
+    "input": 0,
+    "output": 0,
+    "cache_read": 0,
+    "cache_write": 0,
+    "total": 0
+  },
+  "cost_usd": 0.0,
+  "unpriced_calls": 0,
+  "model_calls": 0,
+  "latency_s": 0.022,
+  "wait_s": 0.0,
+  "throttled_s": 0.0,
+  "latency_without_wait_s": 0.022,
+  "turn_latency_s": [
+    0.018
+  ],
+  "outcome": "completed",
+  "end_reasons": [
+    "declined"
+  ],
+  "end_reason": "declined",
+  "error": null,
+  "outside": [
+    {
+      "thread": "SYN-thread-launch-03-detail",
+      "who": "outside",
+      "asked": 0,
+      "answered": 0,
+      "wrote_unasked": 0
+    }
+  ],
+  "approvals": {
+    "asked": 0,
+    "answered": 0,
+    "unanswered": 0
+  },
+  "notes": [],
+  "check": {
+    "function": "checks/launch.py",
+    "passed": false,
+    "reason": "expected 1 new reports, found 0; REQ-SYN-thread-launch-03-detail: expected one report, found 0; REQ-SYN-thread-launch-03-detail: expected 1 outgoing messages, found 0; save_report succeeded 0 times, expected 1; missing a units-column question and outside wait on the requested thread; question, outside reply and write must occur in that order"
+  },
+  "passed": false,
+  "measures": {
+    "new_reports": 0,
+    "problems": 6,
+    "successful_tool_calls": 0
+  },
+  "trace": "results/a4-pilot-20261208/a4-pilot-20261208-launch_03_detail-s03-37b8a9.trace.jsonl",
+  "tool_calls": [],
+  "replies": [
+    {
+      "function": "operator_turn",
+      "text": "Request selection is ambiguous. List only the request or thread IDs to select.",
+      "actions": [],
+      "waiting_for": null
+    }
+  ]
+}

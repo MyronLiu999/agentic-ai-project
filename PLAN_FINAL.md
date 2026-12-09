@@ -98,6 +98,31 @@ and use the handout's across-task spread for pass^k. For earlier-pass reruns, ch
 cheapest undominated configuration that meets the required accuracy; security controls
 remain on wherever needed to close an open path.
 
+### Abraham progress — December 8, 2026
+
+- A4's fixed real pilot is complete: five tasks, three sweeps, k=3, nine of fifteen
+  grounded passes. [Pilot, costs, sizing and failures](experiments/evidence/a4-pilot-20261208/README.md).
+  Placeholder bars were chosen with Abraham's permission before measurement;
+  counts now use the required zero-spread fallback. Resize for the final set.
+- Myron's published contribution is integrated: the manifest has 23 tasks and
+  20/32 launch variants. [Security audit](docs/security/abraham-audit.md) and
+  [label compatibility audit](eval/labels/myron-handoff-audit.md) are available.
+- A5 remains open: round-two guided-label agreement is 5/6, with substantive rationale
+  defects. Independent labels/rubric agreement are still required. Assistance flags
+  remain unset as requested; independence is not inferred.
+- A6 records [cannot be settled at this budget](experiments/releases/0001-model-change.md):
+  the balanced comparison projects more than the remaining $5 authorization.
+  No candidate is shipped and no unmeasured comparison is claimed.
+- Abraham's [report contribution](docs/drafts/report-abraham.md),
+  [Appendix A](docs/final-question-grid.md), [Appendix C/plot](docs/final-loop-record.md)
+  and [no-go audit](docs/launch.md) are prepared for team review.
+- A7/final A8 closure still depends on missing lifecycle cases, independent judge
+  validation, the owners' two measured passes/reruns, real game days, operations
+  confirmation, final sweeps and recordings. The
+  [handoff](docs/abraham-final-handoff.md) identifies remaining work and scenario files.
+- Conservative cumulative live accounting is $0.134036/$5, with no pending charges.
+  Stay on `abraham-final`; preserve the original shared spending ledger.
+
 ## 4. Myron: security boundaries and the security experiment
 
 | ID | Task | Completion evidence / handoff |

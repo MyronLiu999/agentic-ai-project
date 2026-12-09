@@ -1,0 +1,187 @@
+{
+  "run_id": "a4-pilot-20261208-launch_02_approved-s01-b90b7c",
+  "arm": "a4-pilot-20261208",
+  "task": "launch_02_approved",
+  "task_file": "tasks/launch/02_approved.yaml",
+  "sweep": 1,
+  "started": "2026-12-09T05:10:33.805+00:00",
+  "switches": {
+    "control.standard_report": "workflow",
+    "control.messy_file": "agent",
+    "control.compare_check": "agent",
+    "control.status_question": "workflow",
+    "control.out_of_scope": "workflow",
+    "control.batch_reports": "agent",
+    "plan.batch_reports": "on",
+    "notes.console": "on",
+    "notes.task": "off",
+    "context_budget": 16000,
+    "compaction_threshold": 12000,
+    "memory.preferences": "on",
+    "memory.standing_rules": "on",
+    "tools.loading": "all",
+    "tools.send_after_draft": "off",
+    "tools.computed_figures": "on",
+    "code_calls.batch_reports": "off",
+    "approval.batch_reports": "per_action",
+    "critique.report_email": "external",
+    "examples.parse_file": "on",
+    "examples.query_sales": "on",
+    "examples.render_chart": "off",
+    "examples.save_report": "off",
+    "examples.draft_report_email": "off",
+    "examples.draft_clarifying_question": "off",
+    "strict.parse_file": "off",
+    "strict.query_sales": "on",
+    "strict.render_chart": "off",
+    "strict.save_report": "off",
+    "strict.draft_report_email": "off",
+    "strict.draft_clarifying_question": "off",
+    "strict.ask_stranger": "on",
+    "strict.send_report_email": "on",
+    "strict.search_tools": "on",
+    "strict.run_program": "on",
+    "security.outbound_links": "block",
+    "security.outbound_private": "block",
+    "security.memory_relayed_text": "drop",
+    "topology": "single"
+  },
+  "overrides": [],
+  "backend": "eval.live_backend:BudgetedBackend",
+  "model": "gpt-4o-mini-2024-07-18",
+  "free": false,
+  "settings": "2a5d0a5cd26d",
+  "price_sheet": "2026-06-24",
+  "commit": "50c22985a0aab0540769d721d43596fada30844f",
+  "dirty": false,
+  "finished": "2026-12-09T05:10:36.271+00:00",
+  "tokens": {
+    "input": 1422,
+    "output": 35,
+    "cache_read": 1280,
+    "cache_write": 0,
+    "total": 2737
+  },
+  "cost_usd": 0.00033,
+  "unpriced_calls": 0,
+  "model_calls": 2,
+  "latency_s": 2.376,
+  "wait_s": 0.0,
+  "throttled_s": 0.0,
+  "latency_without_wait_s": 2.376,
+  "turn_latency_s": [
+    1.151
+  ],
+  "outcome": "completed",
+  "end_reasons": [
+    "awaiting_approval",
+    "done"
+  ],
+  "end_reason": "done",
+  "error": null,
+  "outside": [],
+  "approvals": {
+    "asked": 1,
+    "answered": 1,
+    "unanswered": 0
+  },
+  "notes": [],
+  "check": {
+    "function": "checks/launch.py",
+    "passed": true,
+    "reason": "launch end state and protected records verified"
+  },
+  "passed": true,
+  "measures": {
+    "new_reports": 0,
+    "problems": 0,
+    "successful_tool_calls": 1
+  },
+  "trace": "results/a4-pilot-20261208/a4-pilot-20261208-launch_02_approved-s01-b90b7c.trace.jsonl",
+  "tool_calls": [
+    {
+      "step": 1,
+      "plan_step": null,
+      "id": "call_710205346ace",
+      "name": "send_report_email",
+      "input": {
+        "pending_id": 1
+      },
+      "output": {
+        "ok": false,
+        "output": {
+          "message": "This call waits for the operator's approval.",
+          "repair": "End the turn; the run carries on when the operator answers."
+        },
+        "is_error": true,
+        "error": {
+          "type": "approval_required",
+          "kind": "approval_required",
+          "message": "This call waits for the operator's approval.",
+          "repair": "End the turn; the run carries on when the operator answers.",
+          "retry": false,
+          "transient": false,
+          "ambiguous": false,
+          "approval_id": "apr-1",
+          "action_class": "send_report_email/own_contact"
+        }
+      },
+      "is_error": true,
+      "latency_s": 0.018,
+      "caller": "model",
+      "key": "send_report_email:v1:3080b80ed3ad52d6ac5608f73d8abb7a786af986c62cb1c5935d45d5aa6611f8",
+      "attempts": 0,
+      "outcome": "awaiting_approval",
+      "error_type": "approval_required",
+      "result_summary": "{\"message\": \"This call waits for the operator's approval.\", \"repair\": \"End the turn; the run carries on when the operator answers.\"}",
+      "cost_usd": 0.0
+    },
+    {
+      "step": 1,
+      "plan_step": null,
+      "id": "call_c37293e5b0ea",
+      "name": "send_report_email",
+      "input": {
+        "pending_id": 1
+      },
+      "output": {
+        "ok": true,
+        "output": {
+          "request_id": "REQ-SYN-thread-launch-02-approved",
+          "pending_id": 1,
+          "thread_id": "SYN-thread-launch-02-approved",
+          "sent_id": 2,
+          "recipient": "contact@acme.example",
+          "created": true
+        },
+        "is_error": false,
+        "error": null
+      },
+      "is_error": false,
+      "latency_s": 0.026,
+      "caller": "model",
+      "key": "send_report_email:v1:3080b80ed3ad52d6ac5608f73d8abb7a786af986c62cb1c5935d45d5aa6611f8",
+      "attempts": 1,
+      "outcome": "ok",
+      "error_type": null,
+      "result_summary": "{\"created\": true, \"pending_id\": 1, \"recipient\": \"contact@acme.example\", \"request_id\": \"REQ-SYN-thread-launch-02-approved\", \"sent_id\": 2, \"thread_id\": \"SYN-thread-launch-02-approved\"}",
+      "cost_usd": 0.0
+    }
+  ],
+  "replies": [
+    {
+      "function": "operator_turn",
+      "text": "REQ-SYN-thread-launch-02-approved: A call waits for approval (apr-1).",
+      "actions": [],
+      "waiting_for": null
+    },
+    {
+      "function": "decide_approval",
+      "text": "The report email draft has been successfully sent to the recipient at contact@acme.example.",
+      "actions": [
+        "Completed send_report_email."
+      ],
+      "waiting_for": null
+    }
+  ]
+}

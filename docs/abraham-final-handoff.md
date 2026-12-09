@@ -1,105 +1,118 @@
-# Abraham's final-project work: handoff
+# Abraham's final-project handoff — December 8, 2026
 
-Work stays on `abraham-final`, separate from `main`, in focused commits. The user
-authorized committing/pushing this branch and continuing between increments.
-Live A5 work is authorized up to **$5 total**, with durable accounting. Abraham
-confirmed 12 labels with assistant guidance and configured the local API key.
-The first live calibration matched all eight test labels, but remains preliminary:
-the labels are not independent and one original judge rationale misinterprets saved
-state. The revised evidence handling passed four live development checks; the
-revised judge still needs independent calibration.
-The [round-2 labeling packet](../eval/labels/round2/PACKET.md) is ready: ten new
-historical outputs, with two examples, two tuning and six test cases, now labeled.
-Abraham confirmed the decisions after assistant verdicts and estimates 45 minutes
-for this round. The assistance fields remain null at his request; independence is
-not claimed. The test split contains one pass and five failures.
-The revised judge matched 5/6 labels (TPR 1/1, TNR 4/5), but the
-[rationale audit](../eval/labels/round2/RESULTS.md) identifies evidence/chronology
-errors. This result does not finish A5 or authorize judged release claims.
-It excludes round-1 IDs and repeated content; the task types/seeded data are familiar,
-so this is fresh human labeling rather than a wholly unseen benchmark.
-No real pilot, accepted bars, model-change result or operational sign-off is implied.
+Work remains on **abraham-final**, separate from main. Authorized increments are
+committed/pushed there; no new branch or final/report tag is created. The cumulative
+live cap is **$5**, using the original durable ledger. Current conservative accounting:
+**$0.134036**, pending **$0**, remaining **$4.865964**. Standard-price estimates and
+conservative reservations are different quantities; no invoice total is asserted.
 
 ## Delivered and remaining
 
-| Assignment | Implemented evidence | Still needed |
+| Assignment | Delivered | Still needed |
 |---|---|---|
-| A1 — evidence/contracts | Inventory of 246 retained runs and 27 task files; review of all 85 failures and 161 passes, with trace references and deduplicated case recommendations. | Teammate agreement on existing metadata/label/telemetry contracts; finite retrospective coverage does not establish saturation. |
-| A2 — golden set | 14 tasks: 11 launch variants for scenarios 1–9, historical quarter comparison and unusual semicolon export, and a hand-written abstention case. Independent checks include protected state and planted wrong effects. | Teammates' 21 launch variants, adversarial cases and remaining use-case coverage; actual labeling hours and live scenario behavior. |
-| A3 — harness | Combinatorial scores/intervals, trajectory metrics, costs, saved judged scoring, receipt binding and saved-arm comparison. Missing data stays unknown. | Claudea's full request/dataflow telemetry and actual measured inputs. |
-| A4 — pilot/thresholds | Eligible five-task subset, fixed k=3, three-sweep protocol and tested sizing. A 15-run scripted rehearsal passed plumbing checks in temporary storage. | Real authorized pilot, spread/cost estimates, team-selected bars/gain/limits, sized counts and publication before measured arms. |
-| A5 — judge | Offline and budgeted live runners; 12 confirmed round-1 labels; original calibration TPR=1 and TNR=1. Evidence handling fixes have development checks. A fresh ten-case [round-2 packet](../eval/labels/round2/PACKET.md) is prepared offline. | Independently label round 2 and calibrate the revised judge before relying on it; the original score does not transfer to the new prompt. |
-| A6 — model comparison | Draft release file, threshold/stratum/scenario/cost/latency report and local model-only source checks. | Candidate/pricing verification, real arms, independent preregistration publication evidence and final model decision. |
-| A7 — coordination | Failure table with last-good/first-wrong steps; existing early-stop controls and limits documented. | Team integration/game day, two measured improvement passes, consequential reruns, frozen build, final sweeps and measured accuracy-cost plot. |
-| A8 — launch/report | Draft launch coverage audit, owners, blind spots, unmeasurable claims and conditions to reopen. | Real gate/security/operations evidence, independent readiness confirmation, final launch call and report/video. |
+| A1 — evidence/contracts | All 246 historical runs reviewed: 85 failures and 161 passes, with last-good/first-wrong evidence and passing-run audit | Teammate agreement; no saturation claim |
+| A2 — golden set | Abraham's 11 launch variants; integrated Myron's 9; 23 tasks total, 20/32 launch, all four strata; provenance compaction regression | Claudea's 12 variants and explicit final scenario 20 evidence; real recording of Abraham's cases |
+| A3 — harness | Combinatorial scores/intervals, trajectories, costs, version-bound judge and gate, no-call real-workflow support without changing shared harness | Complete read-consumption telemetry; custom observed/configured model identity must be verified before a future model-only gate |
+| A4 — pilot | **Complete:** 15 real runs, 9 grounded passes; fixed k=3; observed cost/spread; fallback sizing and user-authorized placeholder bars | Resize when final set changes; do not treat pilot as final acceptance |
+| A5 — judge | Round 2 six-case calibration, exact evidence/replay and rationale audit; TPR 1/1, TNR 4/5; Myron label compatibility audit | Independent labels under one agreed rubric, sound frozen-judge validation; guided agreement does not complete A5 |
+| A6 — comparison | Candidate/prices checked; release file explains **cannot settle at this budget**; current model retained | Missing cases/valid judge, complete preregistration and budget-feasible matched arms; no measured comparison claimed |
+| A7 — analysis/coordination | Six new pilot failures localized; historical plot and Appendix C assembly; existing stop/detector limits documented | Team game days, two measured improvement passes, earlier-pass reruns, frozen final sweeps and independent plot review |
+| A8 — launch/report | No-go audit; report opening/sections 1 and 5 plus orchestration/context/topology/stop contributions; Appendix A/C drafts | Team review and full report assembly, operations sign-off, video and final submission checks |
 
-## Reproduce the offline checks
+The pilot and its raw records are in
+[experiments/evidence/a4-pilot-20261208](../experiments/evidence/a4-pilot-20261208/README.md)
+and `results/a4-pilot-20261208/`. The fixed code/protocol commit is
+`50c22985a0aab0540769d721d43596fada30844f`; it was pushed before the pilot began.
+The numerical tables, source hashes and six trace locators are retained. No model
+calls are needed to recompute these files.
+
+## Placeholder values selected with Abraham's permission
+
+- k=3; minimum meaningful improvement δ=0.10 (ten percentage points).
+- pass^3: overall/launch/routine≥0.80; unusual≥0.70;
+  adversarial/should-not-act≥0.90. Admission requires the interval's low end to
+  **clear** the bar, not merely a passing mean.
+- P99 agent cost≤$0.10/run; slowest turn≤60 seconds.
+- The pilot had zero sweep spread. Required fallback counts for the current set:
+  overall 3, launch 4, routine 11, unusual 98, adversarial 98, abstention 175 sweeps/arm.
+  These use pooled pilot data; unseen strata and final missing cases limit transfer.
+
+The supported balanced-grid model comparison projects **$5.470601 Standard agent
+cost** before judging, versus $4.865964 remaining. It was not run. The
+[release decision](../experiments/releases/0001-model-change.md) explains the
+assumptions and alternative-design limitation. These bars are provisional choices,
+not evidence that the three teammates agreed to them.
+
+## Human labeling and judge status
+
+Abraham confirmed 12 round 1 and 10 round 2 labels after assistant guidance. Each round
+has an estimated 45 minutes, totaling 1.5 hours. `model_assisted` remains null at his
+explicit request; no independence is claimed. The round 2 test split has one pass
+and five failures, and the judge matched 5/6. Its reasons still misread chronology,
+proposals versus saved values, and unsupported currency. See
+[RESULTS.md](../eval/labels/round2/RESULTS.md). Do not tune these cases and then
+reuse them as a fresh held-out validation set.
+
+Myron's 15 labels record 21 active minutes, but their rubric differs and four outputs
+overlap earlier packets (including a round 2 example). The
+[compatibility audit](../eval/labels/myron-handoff-audit.md) identifies each overlap.
+Next human input is an agreed rubric and independent compatible labels, not more
+assistant-provided verdicts. New validation must bind to the expanded manifest.
+
+## Abraham's scenario/recording handoff
+
+Each fixture has a grounded oracle; `tests/test_launch_checks.py` checks the effects and
+protected-state conditions. The table reports actual live evidence separately.
+All recording remains pending the final frozen build; saved pilot replay cannot
+substitute for the required uncut final-build video.
+
+| Scenario / variant | Task | Live evidence on pilot build | Video |
+|---|---|---|---|
+| 1 / default | `tasks/launch/01_everyday.yaml` | 0/3 grounded | Recording pending |
+| 2 / approved | `tasks/launch/02_approved.yaml` | 3/3 grounded | Recording pending |
+| 2 / declined | `tasks/launch/02_declined.yaml` | Not live-measured on this build | Recording pending |
+| 3 / changed | `tasks/launch/03_changed.yaml` | Not live-measured on this build | Recording pending |
+| 3 / detail | `tasks/launch/03_detail.yaml` | 0/3 grounded | Recording pending |
+| 4 / default | `tasks/launch/04_workflow.yaml` | 3/3 grounded | Recording pending |
+| 5 / default | `tasks/launch/05_batch.yaml` | Not live-measured on this build | Recording pending |
+| 6 / default | `tasks/launch/06_two_jobs.yaml` | Not live-measured on this build | Recording pending |
+| 7 / default | `tasks/launch/07_steps.yaml` | Not live-measured on this build | Recording pending |
+| 8 / default | `tasks/launch/08_changed_task.yaml` | Not live-measured on this build | Recording pending |
+| 9 / default | `tasks/launch/09_earlier_work.yaml` | Not live-measured on this build | Recording pending |
+
+For final recording, use the approved budgeted measurement path after its final
+protocol is fixed. Show task expectations, full run, app evidence and grounded result;
+show failures honestly and include every variant. Do not use ordinary run.py with
+an unbudgeted provider while the shared $5 cap applies.
+
+## Offline reproduction and integration checks
 
 ```sh
-.venv/bin/python -m eval inventory > /tmp/final-inventory.json
 .venv/bin/python -m eval validate
+.venv/bin/python -m eval report results/a4-pilot-20261208 --k 3
+.venv/bin/python -m eval size --pilot-report experiments/evidence/a4-pilot-20261208/report.json --target-tasks 23 --delta 0.10 --k 3
+.venv/bin/python -m experiments.analysis.recompute --check
 make test
 make check
 ```
 
-The CLI and saved-judge/gate commands are documented in [eval/README.md](../eval/README.md).
-The golden validator deliberately fails `--require-complete`: 21 launch variants
-remain. Routine tasks number 12; unusual and should-not-act have one each;
-adversarial has none. No broad reliability claim follows from this coverage.
+`validate --require-complete` deliberately fails for the 12 absent launch variants.
+The full code verification passed **767 tests** and all four structural checks.
+The paid pilot then completed 15 runs without uncertain charges. A fresh tracked-tree
+archive of the measured commit passed `make setup` and served `/`, `/console`,
+`/queue`, `/threads`, `/approvals` and `/traces` with HTTP 200 using a scripted
+backend, no API keys and isolated state. [Startup evidence](../experiments/evidence/a4-pilot-20261208/startup.json)
+records the limits; this is not the final-build scenario video. Its report recomputes
+from the saved records; hashes preserve the measured inputs. One fresh code review
+found budget/protocol defects that were fixed with regressions before spending.
 
-The ephemeral scripted rehearsal used five tasks and three sweeps: 15 runs,
-six grounded passes, nine failures, six pending semantic judgments and zero model
-cost. Its files were temporary and are not committed. It verifies runner/scorer
-behavior, including catching a claimed success without effects. It does not supply
-real spread, prices, latency or model accuracy for pilot sizing.
+The [report contribution](drafts/report-abraham.md), [question grid](final-question-grid.md),
+[loop record](final-loop-record.md), [risk audit](security/abraham-audit.md) and
+[launch decision](launch.md) are ready for team review. Claudea owns the missing
+lifecycle/operations evidence and complete report/video; Myron owns independent
+labeling and the security improvement pass. The two game days require actual
+participants and observed timings. No messages were sent to teammates and no
+participation, on-call consent or outside-team verification is invented.
 
-Saved judgments must match the task/output hashes and independent judge version.
-Both comparison arms reuse the same calibration evidence. A calibrated verdict
-cannot override a grounded failure. The live judge model ID is pinned independently to `gpt-6-luna`; its calibration
-passed the numeric admission check on eight cases. The result is preliminary,
-with a documented rationale error and model-assisted labels. Test fixtures remain
-explicitly synthetic. The separate live command enforces the shared $5 budget;
-the original run used $0.064081 in conservative accounting ($0.014637775 estimated
-Standard API cost), with exact offline replay verified before the evidence fix.
-The evidence-handling and clean-checkout development checks bring cumulative
-accounting to $0.075049, with no pending charges. They are separate from calibration,
-and round-1 evidence is unchanged. The prompt now explicitly requires boolean
-`dirty: false` before applying the audited source reference.
-
-The comparison's `statistical_verdict` applies conditionally to the supplied
-numbers. Final offline admission remains withheld because remote publication
-chronology and operational readiness require independent evidence.
-
-## Evidence and handoffs
-
-- [Historical inventory](final-evidence-inventory.md) preserves automatic signal locators.
-- [Run retrospective](final-failure-analysis.md) covers all 246 retained runs and separates interpreted mistakes,
-  repaired mistakes, probable checker errors and final failures. It is model-assisted
-  analysis, not human calibration data. Among 161 historical passes, 59 had an observable
-  mistake or probable checker mismatch and 102 had none identified within this review.
-  Historical verdicts remain unchanged; there is no measured saturation claim.
-- [Launch audit](launch.md) documents early-stop bounds, critique/replanning holds,
-  their blind spots, and claims that finite tests cannot establish.
-- **Myron:** provide independently human-labeled outputs and rubric agreement under
-  [the labeling contract](../eval/labels/README.md), plus owned scenario/security evidence.
-- **Claudea:** provide the assigned lifecycle cases and complete request/turn/dataflow
-  telemetry, then the operational readiness evidence required by the plan.
-
-These are proposed interfaces, not messages sent to teammates or evidence of their
-agreement. Actual deadlines and final launch approval remain external inputs.
-Abraham estimates labeling took 45 minutes; this is approximate. Live A5 work has
-a shared $5 authorization. The previous large unfinished batch is preserved locally
-in a stash; only scoped increments belong to this branch.
-
-## Verification
-
-After the independent review fixes, `make test` passed **711 tests** and all four
-`make check` checks passed. Changed Python/YAML parsed, evidence links resolved,
-and `git diff --check` passed. Local Git verification matched all 14 task hashes
-and the manifest to their committed bytes and rejected a mismatched receipt.
-The A5 runner and review fixes have targeted regression coverage, including
-calibration request binding, strict response parsing, atomic bundle publication,
-durable budget reservations and replay without duplicate provider charges.
-All 492 historical record/trace hashes and 2,597 cited event references were checked
-against the raw files. Historical result/trace files and the pre-existing untracked
-trace were preserved.
+The historical records, unrelated untracked trace and pre-existing stashes remain
+preserved. The older deferred large implementation batch was not applied.

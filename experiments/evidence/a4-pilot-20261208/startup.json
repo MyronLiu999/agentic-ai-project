@@ -1,0 +1,37 @@
+{
+  "source_commit": "50c22985a0aab0540769d721d43596fada30844f",
+  "source": "git archive of tracked committed tree; no .env, ledger, .git or workspace state",
+  "setup": "make setup in fresh temporary directory: exit0",
+  "command": "make app BACKEND=never-stops PORT=<ephemeral localhost port>",
+  "model_calls": 0,
+  "http_checks": {
+    "/": {
+      "status": 200,
+      "nonempty_html": true
+    },
+    "/console": {
+      "status": 200,
+      "nonempty_html": true
+    },
+    "/queue": {
+      "status": 200,
+      "nonempty_html": true
+    },
+    "/threads": {
+      "status": 200,
+      "nonempty_html": true
+    },
+    "/approvals": {
+      "status": 200,
+      "nonempty_html": true
+    },
+    "/traces": {
+      "status": 200,
+      "nonempty_html": true
+    }
+  },
+  "limit": "Startup smoke only, not an interactive final-build scenario recording; app process group stopped after checks.",
+  "python": "Python 3.14.4",
+  "setup_log": "python3 -m venv .venv\n.venv/bin/pip install -q -r requirements.txt\n\n[notice] A new release of pip is available: 26.0.1 -> 26.3\n[notice] To update, run: /private/tmp/abraham-clean-checkout-50c2298/.venv/bin/python3.14 -m pip install --upgrade pip\nready. Next: set your model in settings.yaml and its price line in pricing.yaml, set your key, then make ping.\n",
+  "server_shutdown": "SIGTERM sent to the isolated process group after successful checks; application shutdown complete"
+}

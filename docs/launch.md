@@ -1,31 +1,41 @@
-# Launch evidence — draft assessment
+# Launch evidence — no-go assessment
 
-As of December 8, 2026, **launch is not demonstrated**. This is a draft coverage
-audit of available evidence, not a final measured launch decision. No model change
-or operational rollout is authorized by this document.
+As of December 8, 2026, **no-go: launch is not demonstrated**. The fixed pilot
+passed 9/15 grounded checks; two tasks failed in all three sweeps. This is an
+assessment of available evidence, not a final-build measurement or production approval.
+The current model and shipped switches remain unchanged.
 
-| Requirement | Available evidence | Gap / condition for a final decision | Owner from plan |
+| Requirement | Available evidence | Gap / condition to reopen | Owner from plan |
 |---|---|---|---|
-| Grounded golden set | 14 tasks; 11 required launch variants, two failure-derived cases and one hand-written abstention case | 21 launch variants and integration of remaining team cases | All |
-| Strata/use cases | Routine: 12; unusual: 1; should-not-act: 1; adversarial: 0 | Adversarial cases and remaining team use-case coverage | Abraham / case owners |
-| Evaluation computations | Tested combinatorial scoring, intervals, sizing, saved-judge scoring and local gate | Real measurements on frozen inputs | Abraham |
-| Acceptance thresholds | Draft file explicitly leaves bars, spread, counts and limits null | Real pilot and team decisions, published before measurements | Abraham |
-| Semantic judge | Draft rubric and output/version-bound importer | Myron's human labels; pinned judge; valid held-out calibration and actual saved verdicts | Myron / Abraham |
-| Model comparison | Offline recomputation/gate commands; draft release record | Candidate selection, verified pricing and two sized arms | Abraham |
-| Security | Historical controls/tests remain available | Final 28–32 register tests, extra finding, closed paths and risk-register audit | Myron |
-| Operations | Existing bounds, checkpoints and run records | Release IDs, cap/alerts, independent rollback/kill drill and confirmed readiness table | Claudea |
-| Improvements/final runs | Historical records inventoried | Two new measured passes, relevant earlier-pass reruns and final build sweeps | Pass owners / Abraham |
-| Submission | Team plan and evidence links | Final report, complete uncut scenario video, chapter index, clean-checkout proof, actual deadlines | All / Claudea |
+| Golden set | 23 tasks; 20/32 launch variants; routine 12, unusual 4, adversarial 4, should-not-act 3 | Twelve variants: 12(after/before/refused), 13, 14(compacted/later_session), 15–19, 21; final scenario-20 demonstrations also not supplied | Claudea / case owners |
+| Evaluation computations | Tested combinatorial scores, intervals, sizing, saved-judge scoring and local gate | Final frozen-set inputs and complete telemetry | Abraham / Claudea |
+| Pilot | Five tasks × three sweeps, k=3, clean source `50c2298`; 9/15 grounded passes | This is sizing evidence, not final acceptance | Abraham |
+| Acceptance thresholds | User-authorized placeholders and measured zero-SD fallback counts in acceptance.yaml | Team confirmation and final-set sizing/publication; current pilot reliability intervals are unsettled | Abraham / team |
+| Semantic judge | Round 2 TPR 1/1, TNR 4/5, six test cases with saved evidence and rationale audit | Guided labels, rationale errors, different Myron rubric and content overlaps; independent validation missing | Myron / Abraham |
+| Model comparison | Verified candidate/prices and explicit budget projection | Balanced comparison projects $5.470601 Standard before judging, above $4.865964 remaining; no two release arms | Abraham |
+| Security | Published Myron controls integrated; 20 security tests and full 767-test suite pass; every R1–R8 row mapped in independent audit | Finite channels only; final utility comparison and audit limitations remain | Myron |
+| Operations | Stop/checkpoints and request/turn records exist | Release IDs, dollar session cap, composite alerts, outside-team rollback/kill verifier, runbook and readiness confirmation not supplied | Claudea |
+| Improvements/final runs | Three historical passes preserved; plot and first-failure evidence assembled | Two new measured passes, consequential earlier reruns, game days and final sweeps | Pass owners / Abraham |
+| Submission | Abraham report contribution, question grid and loop-record assembly | Current measured-code startup passed in a fresh archive; team report, uncut video, chapter index, final-build recheck and submission remain | All / Claudea |
 
-No threshold is claimed met here. Null values are missing decisions, not favorable
-thresholds. Scripted results are plumbing tests and do not estimate model accuracy,
-real spread, paid cost, or production latency. One abstention case cannot establish
-general restraint; the empty adversarial stratum establishes no performance evidence.
+The [pilot report](../experiments/evidence/a4-pilot-20261208/README.md) records
+pass^3=.60 with task-based 95% interval .119900–1.080100. Routine/launch=.50,
+interval −.065803–1.065803. The one abstention task has no task-based interval;
+unusual and adversarial were not sampled. The .80/.70/.90 provisional reliability
+bars are not claimed met by these data. Observed cost P99 $.00033688 and slowest
+turn 3.760 s are below the provisional $.10/60s limits in this pilot only; final tails
+remain unmeasured. Budget accounting is $0.134036/$5 with no pending charges.
 
-For context only, the handout's approximate one-sweep detectable drop at p=0.5 is
-2.80 × √(0.5/m): about 57 percentage points for 12 routine tasks and greater than
-100 points for each one-task unusual/abstention stratum. More repetitions do not replace missing kinds
-of task. Human annotation hours remain unknown.
+The thinnest full-set stratum has three tasks, giving an approximate one-sweep
+resolvable drop of 114 percentage points at p=.5. Repetition does not replace missing
+coverage. Abraham's two guided labeling rounds total an estimated 1.5 hours; Myron's 21
+active minutes are separately reported because their label contracts are not yet
+compatible. Golden-task construction hours remain unknown.
+
+Current scenario results: 1 everyday 0/3; 2 approved 3/3; 3 detail 0/3; 4 workflow 3/3;
+extra abstention 3/3. Every other variant is **not live-measured on this build**.
+The complete inventory and recording handoff are in
+[Abraham's handoff](abraham-final-handoff.md). Final tags and rollout remain unwarranted.
 
 ## Failure localization and early stopping
 
@@ -53,6 +63,13 @@ checks also cannot interrupt an in-flight synchronous call. Repeated-call events
 are diagnostics, not a promise that repeats are automatically stopped. A broader
 semantic early-stop detector remains unvalidated; do not claim prevented failures
 or saved cost from a retrospective signal.
+
+The new pilot adds six trace-backed failures in
+[failures.json](../experiments/evidence/a4-pilot-20261208/failures.json). Three end
+at a pending draft instead of the requested send; three decline before asking for a
+missing column. The router's global negative-word check mistakes “do not email” for
+an ambiguous selection. Neither triggers resource bounds. These observations nominate
+improvement problems; they do not show a detector preventing them.
 
 ## Claims the available evidence cannot settle
 

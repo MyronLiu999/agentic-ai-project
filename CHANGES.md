@@ -499,3 +499,11 @@ separate integration dependencies.
 ## Abraham — budgeted A4 pilot, December 8
 
 Added the fixed five-task, three-sweep grounded pilot and a transport using the original $5 A5 ledger, official endpoint, no retries and full-context reservations. Pending charges stop all further reservations; paid entry points require the pre-pilot spending history. Protocol, placeholder bars and pricing are checked against committed inputs before measurement. Ordinary run.py cannot resume bound paid evaluations. Zero-call workflows retain the shared harness's raw model field; evaluation accepts them only alongside a named-model arm and zero calls. No shared harness implementation changed. These are measurement tools, not Claudea's restart-safe production session cap.
+
+## Abraham — pilot evidence and report contribution, December 8
+
+Saved the 15-run grounded A4 pilot and traces, immutable source hashes, sizing and
+first-failure locations. Added Abraham's report/appendix contributions, historical
+accuracy–cost plot and no-go/release-budget assessment. The plot uses matplotlib
+outside runtime dependencies and reads saved runs only. No new improvement pass,
+independent human label, operational sign-off or final release is claimed.
