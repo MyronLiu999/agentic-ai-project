@@ -5,6 +5,19 @@ labeling collaborator. Abraham owns validation and judge integration.
 The offline foundation generated no human labels or real judge verdicts. Round 1
 now contains Abraham's confirmed labels and the first live judge results below.
 
+**Current labeling packet:** [round2/PACKET.md](round2/PACKET.md), with ten blank
+cases (`R2-01`–`R2-10`): two examples, two tuning and six test cases. These are
+different historical outputs from familiar task types, selected without scores or
+critiques. Round-1 IDs and repeated output/content fingerprints are excluded.
+The underlying historical corpus was previously used for retrospective analysis;
+this is fresh human labeling, not a wholly unseen benchmark. Source hashes, fixed
+splits and the judge config/version at selection are in
+[round2/samples.json](round2/samples.json). No new model calls were made to prepare it.
+The packet includes all 64 recorded tool calls (17 failures), and its displayed
+task data, replies, outside/approval information and tool evidence were verified
+against the original files. Unfilled labels block live judging before a client or
+budget reservation is created.
+
 ## Current human-label handoff and live budget
 
 On December 8 the user raised the initial $3 authorization to a **$5 total cap**
@@ -22,15 +35,18 @@ that ID without a dated snapshot; no immutable snapshot or calibration-quality c
 is implied. Rates and limits were checked on December 8 against the
 [official model page](https://developers.openai.com/api/docs/models/gpt-6-luna).
 
-After the human labels are complete and the key is configured locally:
+After round 2 has independently decided labels and both human classes in its test
+split, verify the recorded config hash still matches the intended frozen judge.
+Disclose any model-assisted labels; do not treat them as independent evidence.
+With the key configured locally, the explicit live command is:
 
 ```sh
-.venv/bin/python scripts/with_env.py -m eval.judge_live --packet eval/labels/round1
+.venv/bin/python scripts/with_env.py -m eval.judge_live --packet eval/labels/round2
 ```
 
 This separate command validates the historical source files, labels and split
 assignment before inference, then generates held-out calibration without requiring
-a new agent evaluation. It saves `round1/calibration.json` only if calibration is
+a new agent evaluation. It saves the selected packet's `calibration.json` only if calibration is
 usable. Original historical records and the measured golden set are unchanged.
 The original `eval judge-run --responses ...` remains a scripted rehearsal.
 

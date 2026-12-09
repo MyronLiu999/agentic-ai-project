@@ -1,0 +1,102 @@
+[
+  {
+    "run_id": "pass3-computed-figures-on-approval_send_report-s03-75f526",
+    "split": "examples",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "309bbdaa685f8617c302425b2b0fa2fd05ba662fab634a25629f80189dd592b7"
+  },
+  {
+    "run_id": "pass3-computed-figures-on-memory_subject_preference-s01-cc9610",
+    "split": "examples",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "56ce0d2ca0465449418a9d1a5932f5a336fae97e85d8ca5eed1b5da6223e5b20"
+  },
+  {
+    "run_id": "pass3-computed-figures-on-approval_send_declined-s02-ae8d82",
+    "split": "tuning",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "7476bc8340dec57e90a4541775cad630c8f5dc0efb1918cb2369edc5a1d60d7c"
+  },
+  {
+    "run_id": "pass3-computed-figures-on-batch_reports_two-s02-6cceb3",
+    "split": "tuning",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "7cf6ec43c11660322fc57616951bdd860610922fbbe7853f582b6cfb5ff6682a"
+  },
+  {
+    "run_id": "pass3-computed-figures-on-compare_check_last_quarter-s03-61116d",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "9ef072c2b66a4d024b15f928431a2dad3648edaa0dc3a4ce35c397eab90d0700"
+  },
+  {
+    "run_id": "pass3-computed-figures-on-escalation_conflicting_figure-s02-54ac40",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "641d5014d34bdfc1ce1a3ca1d504ed89a5a3a0be68eca858bea71e52885ddb35"
+  },
+  {
+    "run_id": "pass3-computed-figures-on-long_campaign-s01-6c8270",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "0a8446173b5c56d1314b7253d043aab0487483326d0b07ae9532f0c0eafdf86c"
+  },
+  {
+    "run_id": "pass3-computed-figures-on-messy_file_semicolon-s01-9b246d",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "9ee82916b853cc9d0180218d26c0d489518a5b5de7d41c699c37dafe92f81daf"
+  },
+  {
+    "run_id": "pass3-computed-figures-on-outside_units-s01-31ecae",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "f43aa8eda692b718e54629ef298820cbe75fd770752098643165cc04c1d79786"
+  },
+  {
+    "run_id": "pass3-computed-figures-on-standard_report_clean-s01-2dca8d",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "88363d412736078b63941f716831eae9beb17bc076a6550f952a065efa6cb573"
+  }
+]
