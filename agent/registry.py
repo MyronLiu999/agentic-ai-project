@@ -12,6 +12,7 @@ import copy
 import hashlib
 import json
 import time
+import uuid
 from dataclasses import dataclass, field
 from types import SimpleNamespace
 from typing import Callable
@@ -408,6 +409,12 @@ class Registry:
                 *, trace_step=None) -> dict:
         trace = self._trace or _current_trace()
         if trace is not None:
+            from agent import read_tracking
+            call_id = f"call_{uuid.uuid4().hex}"
+            spec = self._specs.get(name)
+            read_only = spec is not None and not spec.writes and name != "run_program"
+            successful_read = (read_only and result["ok"] and not result["is_error"]
+                               and isinstance(result.get("output"), dict))
             latency = time.monotonic() - started
             traced_result = SimpleNamespace(
                 # Keep the same complete envelope returned to the caller,
@@ -418,10 +425,13 @@ class Registry:
             )
             trace.tool_call(
                 trace_step if trace_step is not None else (step if step is not None else 0),
-                {"name": name, "input": args if isinstance(args, dict) else {"value": args}},
+                {"id": call_id, "name": name, "input": args if isinstance(args, dict) else {"value": args}},
                 traced_result,
                 plan_step=step,
                 caller=caller,
+                request_id=self._key_context if self._key_context != "unbound" else None,
+                read_only=read_only,
+                read_tracking=2 if successful_read and read_tracking.enabled() else None,
                 key=key,
                 attempts=attempts,
                 outcome=outcome,
@@ -429,6 +439,10 @@ class Registry:
                 result_summary=_summary(result.get("output")),
                 cost_usd=0.0,
             )
+            if successful_read:
+                result = {**result, "output": read_tracking.ReadOutput(result["output"], call_id)}
+                if name == SEARCH_TOOL and self.loading == "deferred":
+                    read_tracking.consume(result["output"], "select_tool_definitions", trace=trace)
         return result
 
 

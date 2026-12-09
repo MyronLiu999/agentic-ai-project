@@ -121,16 +121,29 @@ historical milestone fixtures are preserved.
   p50/p99 using linear interpolation. Slowest-turn latency is unknown until records
   include `turn_latency_s`; it is not inferred from total run latency.
 - Trajectory rows include tool steps, excess over reference, distinct-tool set
-  precision/recall, repeats within a request, and no-tool runs. Missing tool lists
-  are rejected. Calls without request identity make the total repeat count unknown;
-  the count of known scoped repeats is still available.
-- Orphan reads require explicit `read_consumption` trace events. Without those
-  events the result is **null**, even for unexpected reads outside the reference
-  solution. Current agent telemetry does not emit them. The current contract is
-  `{"type":"read_consumption","read_id":"call-a","consumers":["call-b"]}`:
-  consumers are actual later tool-call IDs; an empty list explicitly marks an
-  orphan. Extending this to typed intermediate/reply nodes is a handoff to Claudea,
-  not a claim that current traces establish full dataflow.
+  precision/recall, repeats within a request, and no-tool runs. New registry records
+  carry their code-bound request ID even on denied/failed attempts; loop rejections
+  do too. Repeats count each later attempt with the same request, tool and arguments.
+  An approval continuation can therefore be a repeat without being a duplicate effect.
+  Missing identities keep historical totals unknown; known scoped repeats remain available.
+- Read tracking counts **observed use**, not hidden model reasoning or beneficial use.
+  Successful reads have unique call IDs. Code records a consumer when it reads a result
+  to calculate figures, check a plan result, select tool definitions, extract identifiers
+  into structured notes or decide whether to clarify. Reactive tool-result IDs survive pending-result checkpoints and compaction;
+  a model consumer is recorded only after a successful request containing the admitted
+  result (possibly its compacted summary). Merely fetching, logging or serializing a
+  result does not establish consumption. Internal IDs are removed from provider messages
+  and token-budget estimates.
+- New events have the form
+  `{"type":"read_consumption","version":2,"read_id":"call-a","consumer":{"kind":"code","name":"report_figures"}}`;
+  `model_input` is the other consumer kind. Repeated consumers are allowed and each
+  read counts once. The evaluator checks source identity and chronological order.
+  The final successful completion for the same run and session closes the observation window: an explicitly
+  instrumented read (`read_tracking: 2`) with no consumer is an orphan for that run.
+  Failed reads produce no usable result and are excluded. Without an observed consumer,
+  missing/incomplete/crashed traces, historical missing tracking, non-object outputs
+  and arbitrary-program reads leave the count **null**, not zero. The legacy explicit tool-to-tool
+  `consumers` list is still supported. No old run or label is rewritten.
 
 Reports without a judge bundle are labeled `grounded_checks_only` and count
 pending semantic judgments; validated bundles produce `grounded_and_judged`.

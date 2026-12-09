@@ -703,7 +703,9 @@ class _Batch:
                                               "args": deepcopy(args), "step": sid, "request_id": rid})
         if name not in READS:
             stop.notice(self.run_key)
-        result = self.registries[rid].call(name, deepcopy(args), MODEL, step=sid)
+        from agent import read_tracking
+        with read_tracking.tracking(name != 'run_program'):
+            result = self.registries[rid].call(name, deepcopy(args), MODEL, step=sid)
         result = exits.resolve(self.registries[rid], name, args, MODEL, result,
                                request_id=rid, run_key=self.run_key, step=sid)
         if not result["ok"] or result["is_error"]:
@@ -723,6 +725,7 @@ class _Batch:
                 raise _Replan(f"{sid}: tool_error; inspect the call's arguments and read checkpoint")
             raise PlanError(f"{sid}: call failed with an uncertain outcome; no further writes authorized")
         output = result["output"]
+        read_tracking.consume(output, "plan_result_check", trace=self.trace)
         predicate_passed = matches(step["expect"], output)
         passed = predicate_passed and observe(step, args, output)
         status = "verified" if passed else ("observation_failed" if predicate_passed else "predicate_failed")

@@ -5,7 +5,7 @@ from datetime import datetime, timedelta, timezone
 import json
 import re
 
-from agent import checkpoints, disclosure, events, exits, runs, tools
+from agent import checkpoints, disclosure, events, exits, read_tracking, runs, tools
 from agent.registry import CODE, MODEL
 from harness import runtime
 from harness.turns import Reply
@@ -22,6 +22,7 @@ UNIT_HEADERS = {'units', 'units_sold', 'quantity', 'qty', 'menge', 'quantity_sol
 
 def needs_clarification(parsed):
     """A missing semantic header is observable; model uncertainty is not a trigger."""
+    read_tracking.consume(parsed, "clarification_header_check")
     columns = parsed.get('columns', []) if isinstance(parsed, dict) else []
     if len(columns) < 2 or not parsed.get('rows'):
         return False

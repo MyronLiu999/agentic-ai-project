@@ -19,7 +19,7 @@ from __future__ import annotations
 import json
 import re
 
-from agent import checkpoints, context, critique, disclosure, escalation, events, exits, runs
+from agent import checkpoints, context, critique, disclosure, escalation, events, exits, read_tracking, runs
 from agent.registry import CODE
 from harness import runtime
 from harness.turns import Reply
@@ -71,7 +71,8 @@ def _call(reg, name: str, args: dict, step: str, actions: list[str], *, request_
     checkpoints.before_step(run_key, {"path": "workflow", "workflow": use_case, "use_case": use_case,
                                       "request_id": request_id, "step": step, "tool": name, "args": args,
                                       "args_from_model": args_from_model})
-    result = reg.call(name, args, CODE, step=step)
+    with read_tracking.tracking():
+        result = reg.call(name, args, CODE, step=step)
     if not result.get("ok") and request_id and exits.unsettled(name, result):
         result = _three_exits(reg, name, args, step, request_id, run_key, result)
     if not result.get("ok"):
@@ -148,6 +149,7 @@ def _summary(name: str, out: dict) -> str:
 
 def file_units(parsed: dict) -> dict[str, int]:
     """Units per SKU from a parsed known-layout file; raises _Stop if the layout is not the known one."""
+    read_tracking.consume(parsed, "file_units")
     columns = [str(c).strip().lower() for c in parsed.get("columns") or []]
     sku = next((columns.index(c) for c in SKU_COLUMNS if c in columns), None)
     units = next((columns.index(c) for c in UNIT_COLUMNS if c in columns), None)
@@ -261,6 +263,7 @@ def _fresh(call, trace, req, period, data):
     """Scenario 19 (final, claudea): read the record again just before the first write that rests on it. Code
     reads the sales database directly (no tool call when nothing changed); if the totals moved since the tool's
     read, the query runs again through the registry and every write uses what the record says now."""
+    read_tracking.consume(data, "compare_current_sales", trace=trace)
     now = sales.distributor_sales(req["distributor_id"], period)
     if (round(float(now["total_revenue"]), 2), int(now["total_units"])) == \
             (round(float(data["total_revenue"]), 2), int(data["total_units"])):
@@ -313,6 +316,7 @@ def standard_report(session_id: str, request_id: str, registry=None, event: dict
         period = req["period"]
         data = call("query_sales", {"period": period}, "2-query")
         data = _fresh(call, trace, req, period, data)
+        read_tracking.consume(data, "report_figures", trace=trace)
         names = [r.get("name") or r.get("sku") for r in data.get("by_product") or []]
         values = [float(r.get("revenue") or 0) for r in data.get("by_product") or []]
         chart = call("render_chart", {"title": f"{period} revenue by product", "labels": names,

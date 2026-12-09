@@ -103,6 +103,34 @@ and use the handout's across-task spread for pass^k. For earlier-pass reruns, ch
 cheapest undominated configuration that meets the required accuracy; security controls
 remain on wherever needed to close an open path.
 
+### Increment 2 — repeated calls and unused reads
+
+Goal: measure observed tool use from execution records, without model judgments or
+changing tool arguments, prompts, policy, effects or historical evidence.
+
+Design: the registry stamps the bound request on every attempt, including denials.
+Successful reads carry an internal source ID. Workflows and plan checks record actual
+code consumption; reactive tool results retain that ID through checkpoints and context
+assembly, and record model consumption only after an admitted model request succeeds.
+Internal IDs never enter provider payloads or token-budget estimates. These events prove
+input use, not the model's hidden reasoning. A completed harness trace closes the
+observation window; missing/unsupported tracking remains unknown, not zero unused reads.
+The optional arbitrary-program path remains unknown unless consumption is evidenced.
+
+- [x] Add failing regressions for request-scoped repeats (including denied calls),
+  an unused read, a read passed to code/model, context omission, and resumed results.
+- [x] Add minimal registry/source tracking and instrument the existing execution paths.
+- [x] Extend the evaluator to validate observed-use events and reject invalid references;
+  preserve historical trace compatibility and unknown counts on incomplete evidence.
+- [x] Run targeted tests, the full offline suite and structural checks; review and
+  document the observable-use definition, then commit this increment on `abraham-final`.
+
+Verification (December 9, 2026): 55 targeted tests and all 872 offline tests passed;
+all four `make check` checks and the complete 35-task manifest validation passed.
+Review findings around missing traces, run/session boundaries and identifiers consumed
+by structured notes were reproduced, fixed and checked. No task, threshold, historical
+run or human label was changed. No model calls; the existing ledger remains $0.134036.
+
 ### Increment 1 — merged 35-task evaluation setup, December 9, 2026
 
 - Fast-forwarded the existing `abraham-final` to merged main `f80b46a`; no new branch.
