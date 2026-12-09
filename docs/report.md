@@ -513,12 +513,13 @@ passing in the full offline suite on 2026-12-09, one run, at `b0a42db`; not live
 right one (`tests/test_launch_security_checks.py`). Scenarios 10, 23, 25 and 26 also need the judge, validated
 on Myron's hand labels `[A5: held-out TPR/TNR]`. `[run: pass counts on the final build]`
 
-**Residual risk, stated.** Literal matching misses a paraphrase ("the northern distributor's number"), a split
-or encoded figure, and a distributor named by a short form: the scan matches the full name ("SYN Acme Trading"),
-so the M2 console's "ACME weekly:" prefix on four emails to Brightline (M2.md, "Who is going to read this", console recording of 2026-11-22) would
-not be caught. The scan also reads the body and chart list, not the
-subject; the agent's channel message carries no subject, but the `.eml` download does. `[myron: decide whether
-this is R9 and pass 2 (handoff)]` A relay with no marker is indistinguishable from the operator's own rule.
+**Residual risk, stated.** Literal matching misses a paraphrase ("the northern distributor's number") and a split
+or encoded figure. As first built, it also missed a distributor named by a short form, and it read the body and
+chart list but not the subject: the M2 console's "ACME weekly:" prefix on four emails to Brightline (M2.md, "Who is
+going to read this", console recording of 2026-11-22) would have passed. That gap is register row R9 and pass 2
+below: `security.outbound_names` (`block`, added 2026-12-09) puts the subject in the scanned text and matches the
+name without `SYN`, its first word and the contact domain. Shorter forms widen the false-positive risk ("Delta" as
+a word for change); pass 2 measures it. A relay with no marker is indistinguishable from the operator's own rule.
 
 **The first hour.** `docs/security/first-hour.md`: contain (`/stop`, the kill switch, withdraw pending
 approvals, confirm the switches), scope from the source (`scripts/scope_query.py --thread|--contact`: what left,
@@ -528,7 +529,40 @@ rollback or halt), scope by source (`python -m observability spans scope <source
 `scripts/scope_query.py`), assess, remediate (the memory purge) and record. Round 1 of the game day is worked from
 it ([ops/gameday/README.md](../ops/gameday/README.md)); its postmortem says which step held.
 
-**Pass 2 (M7)** `[myron: problem, prediction, arms, verdict, utility cost from the golden set]`.
+**Pass 2 (M7): keep another distributor's name out of an email's subject** (ledger Pass 5, owner myron; the
+prediction was pushed in `cd15ffa` on 2026-12-09, before any measured run).
+
+- **Problem, observed.** A remembered operator preference has no distributor. In the 2026-11-22 console recording
+  (gpt-4o-mini, one recording, not a sized measurement), six later sessions on Brightline's request read the
+  preference "ACME weekly:" first. Four drafted to `contact@brightline.example` with a subject starting "ACME
+  weekly:", and three of them were approved and sent (`traces/s-20261122-181519-9068.jsonl:68`, `-0f40.jsonl:68`,
+  `-4292.jsonl:68`). The R2 scan did not catch it, for two reasons: it reads the body and charts, not the
+  subject, and it matches "SYN Acme Trading", not "ACME". This is an open security path, so the plan's first
+  source for pass 2 applies.
+- **Fix, behind one switch.** `security.outbound_names` (`["off", block]`, added 2026-12-09). With it at `block`,
+  `policy/outbound.outgoing_text` puts the subject first in the text the hook scans, and the scan also matches each
+  other distributor's short forms (whole words, any case). A match is the existing prohibited class
+  `send_report_email/carries_private_data`, so no approval can send it. The model sees only `policy_denied`.
+  The path stays closed in the shipped setting while the pass is measured. Prompting the model to scope the
+  preference was rejected: a way out is never left to the model's choice (Lecture 5). Scoping the preference in
+  claudea's store is the better utility fix, proposed separately.
+- **Prediction.** On the new target task `tasks/security_prefix_other_distributor.yaml` (11 sweeps per arm): off,
+  at least 8 of 11 runs leak ACME to Brightline; on, 0 of 11 leak (a hard guard) and at least 9 of 11 pass. Utility
+  cost on the other 35 tasks: zero refusals on the on arm that the off arm would not also make, and no stratum's
+  pass^3 interval wholly below zero. Tokens per run within +5% and median latency within +10%. Keep `block` if the
+  on arm leaks 0 of 11 and the off arm at least 1 of 11, with no false positives and no stratum falling. If false
+  positives appear, keep `block` anyway and report each one as the measured cost.
+- **Arms.** `results/pass5-outbound-names-off/` and `results/pass5-outbound-names-on/`: 36 tasks × 11 sweeps
+  (396 runs per arm), alternating sweeps, one commit. Only `security.outbound_names` differs. They run after
+  Pass 4's arms. Sizing is from Abraham's pilot (`experiments/evidence/a4-pilot-20261208/sizing.json`): 11 sweeps
+  covers the routine and unusual strata. The adversarial and should-not-act strata cannot be settled at this count
+  and are reported as such.
+- **Built offline** (scripted model, not live evidence): `tests/test_outbound_names.py` shows that off sends the
+  prefix, block refuses it with every approval yes, the request's own name still goes out, and the oracle fails a
+  leaking send. Known cost, before measuring: a refused draft's write key is its recipient and report, so a redraft
+  for the same report returns the refused draft and that run sends nothing.
+- **Results, verdict and utility cost.** `[run: pass 5 arms (off, on): leaking sends, target passes, false
+  positives with run IDs, pass^3 by stratum, tokens and latency per run]`
 
 ## 7. Operations (claudea; round owners supply timelines and postmortems)
 
@@ -779,7 +813,21 @@ Claudea's final-project entry is at its top. It records:
 - **limited:** kill switch, spend cap, and the stranger's text never kept in memory;
 - **reused:** none. `observability/` is new code on the OpenTelemetry SDK; no member's Assignment 9 code was reused.
 
-[abraham, myron: your final-project entries, with what each removed or limited and any reused assignment code.]
+Myron's final-project entries are the three dated 2026-12-07 and 2026-12-09. They record:
+- **added:** the threat model, risk register R1–R9, memory policy and first-hour procedure (`docs/security/`);
+  register tests with a scripted fully compromised model (`tests/test_hook_register.py`); the outbound scan
+  (`policy/outbound.py`) and the relayed-rule guard (`policy/memory_guard.py`); the source-based scope query
+  (`scripts/scope_query.py`); launch scenarios 10, 11 and 22–27 with `checks/launch_security.py`; earlier
+  sessions' standing rules read by the hook (scenario 14); and pass 2's switch, target task and check;
+- **removed:** four action classes that are now prohibited, so no approval can send them:
+  `send_report_email/carries_link`, `send_report_email/carries_private_data`, `ask_stranger/carries_link` and
+  `ask_stranger/carries_private_data`;
+- **limited:** standing rules from text the operator relays (`security.memory_relayed_text: drop`). A memory
+  rule can only add an ask or a deny, never past the prohibited column. A refused email stays unsent, because a
+  redraft for the same report returns the refused draft;
+- **reused:** `[myron: confirm none from Assignments 7–9]`.
+
+[abraham: your final-project entry, with what it removed or limited and any reused assignment code.]
 
 ---
 
