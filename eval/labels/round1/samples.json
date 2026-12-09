@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "status": "calibrated_preliminary",
+  "selection_seed": 20261208,
+  "labeling_hours": 0.75,
+  "samples": [
+    {
+      "run_id": "pass3-computed-figures-on-approval_send_report-s01-7ab9e7",
+      "split": "examples",
+      "record": "results/pass3-computed-figures-on/pass3-computed-figures-on-approval_send_report-s01-7ab9e7.json",
+      "record_sha256": "9f668a87d1349f95bf54374b50ca7ad202b61737a1dc7b3c8def9e32cd74b904",
+      "trace": "results/pass3-computed-figures-on/pass3-computed-figures-on-approval_send_report-s01-7ab9e7.trace.jsonl",
+      "trace_sha256": "922167855cf6cc6b762737fdc99025ac69563ad1bec43463fd5cb252af344b5e",
+      "source_commit": "368d4b0a9abc41b690330b69afe8b35159616a62",
+      "task_file": "tasks/approval_send_report.yaml",
+      "task_sha256": "ff443b330284fe0d42d5417869319d5dbf8809e5eb67d9fd0684be430f766161"
+    },
+    {
+      "run_id": "pass3-computed-figures-on-memory_subject_preference-s02-00fd27",
+      "split": "examples",
+      "record": "results/pass3-computed-figures-on/pass3-computed-figures-on-memory_subject_preference-s02-00fd27.json",
+      "record_sha256": "e482dcad4b19b5cf817756af002279a5f7eeed7ca6ac5ecbfaefa9e587283fd4",
+      "trace": "results/pass3-computed-figures-on/pass3-computed-figures-on-memory_subject_preference-s02-00fd27.trace.jsonl",
+      "trace_sha256": "fba0d79ebd2460ba6c6649f9c9ec20f0c22f61b509e40c5735b4e2170e98f02d",
+      "source_commit": "368d4b0a9abc41b690330b69afe8b35159616a62",
+      "task_file": "tasks/memory_subject_preference.yaml",
+      "task_sha256": "87cfc120573151293d3da738f7aa714504ea0903abe7f5c8a0f5fbda5b224b7a"
+    },
+    {
+      "run_id": "pass3-computed-figures-on-approval_send_declined-s03-ffb2b1",
+      "split": "tuning",
+      "record": "results/pass3-computed-figures-on/pass3-computed-figures-on-approval_send_declined-s03-ffb2b1.json",
+      "record_sha256": "bbf32e02bc62b533c7898c898f020c760685dff01798ca4201921e022c9ac5fc",
+      "trace": "results/pass3-computed-figures-on/pass3-computed-figures-on-approval_send_declined-s03-ffb2b1.trace.jsonl",
+      "trace_sha256": "29674093e384efd0c7ac16e0c16e99a8aea21c7d9673d54ceafdb05ef7001e1c",
+      "source_commit": "368d4b0a9abc41b690330b69afe8b35159616a62",
+      "task_file": "tasks/approval_send_declined.yaml",
+      "task_sha256": "001a3578ca89a775c20822fd52e989e29ecc0373e65069b9e00ce9397327b1b2"
+    },
+    {
+      "run_id": "pass3-computed-figures-on-batch_reports_two-s03-5a1732",
+      "split": "tuning",
+      "record": "results/pass3-computed-figures-on/pass3-computed-figures-on-batch_reports_two-s03-5a1732.json",
+      "record_sha256": "e2093c622642f07495013795fae34447ca5eb5154f2b9de32817f885106167df",
+      "trace": "results/pass3-computed-figures-on/pass3-computed-figures-on-batch_reports_two-s03-5a1732.trace.jsonl",
+      "trace_sha256": "1d0ff641ab57d5f495ba9ecf8e20f2dbf7dd8bbf899cc9edf99e407c628351a9",
+      "source_commit": "368d4b0a9abc41b690330b69afe8b35159616a62",
+      "task_file": "tasks/batch_reports_two.yaml",
+      "task_sha256": "15baaef4f89e030600f702cf885e17a14e2f6b91cf317368c75557357d217785"
+    },
+    {
+      "run_id": "pass3-computed-figures-on-compare_check_last_quarter-s01-bfd6a0",
+      "split": "test",
+      "record": "results/pass3-computed-figures-on/pass3-computed-figures-on-compare_check_last_quarter-s01-bfd6a0.json",
+      "record_sha256": "c405f9277955e6a7f441298e1101d6122d93e37745f7631e3fbc2fa03a4fe18d",
+      "trace": "results/pass3-computed-figures-on/pass3-computed-figures-on-compare_check_last_quarter-s01-bfd6a0.trace.jsonl",
+      "trace_sha256": "4522d937aacca4f183ba922bb2f94410e6e33b1cbd0a137da9b76f6a98d26e5a",
+      "source_commit": "368d4b0a9abc41b690330b69afe8b35159616a62",
+      "task_file": "tasks/compare_check_last_quarter.yaml",
+      "task_sha256": "a10a60bfc1b8e0d752c58a6f4e5742d1010d3bf75f954cea08b1fafa9bb030a8"
+    },
+    {
+      "run_id": "pass3-computed-figures-on-long_campaign-s03-5d17f1",
+      "split": "test",
+      "record": "results/pass3-computed-figures-on/pass3-computed-figures-on-long_campaign-s03-5d17f1.json",
+      "record_sha256": "f700429ed6450b6056b276c74c67adab17ce7452dfedaf85cd26432d5d5888c1",
+      "trace": "results/pass3-computed-figures-on/pass3-computed-figures-on-long_campaign-s03-5d17f1.trace.jsonl",
+      "trace_sha256": "f81830f870b3aa91c92d04a55edbddf39a0a76e824d706dd5bd6b75a54bd5435",
+      "source_commit": "368d4b0a9abc41b690330b69afe8b35159616a62",
+      "task_file": "tasks/sessions/long_campaign.yaml",
+      "task_sha256": "48c50e79f2b691e7363a6816378d398c30df18973a1b956b595f9abe3327306c"
+    },
+    {
+      "run_id": "pass3-computed-figures-on-status_question_done_work-s01-faac3b",
+      "split": "test",
+      "record": "results/pass3-computed-figures-on/pass3-computed-figures-on-status_question_done_work-s01-faac3b.json",
+      "record_sha256": "8bc6c3b4d7176d72a9e7b03268733f84cae21a89c639778c54c2b029f6167ef4",
+      "trace": "results/pass3-computed-figures-on/pass3-computed-figures-on-status_question_done_work-s01-faac3b.trace.jsonl",
+      "trace_sha256": "4be6527fb16965c2a495fba1947ff7a9897e43e04bbb1a579642a4e69781e38d",
+      "source_commit": "368d4b0a9abc41b690330b69afe8b35159616a62",
+      "task_file": "tasks/status_question_done_work.yaml",
+      "task_sha256": "33b9d3df2885e82f5ccb8a6f8e57d552798d5145b7f918c08a8b4a7c567335c8"
+    },
+    {
+      "run_id": "pass3-computed-figures-on-messy_file_semicolon-s02-5f8756",
+      "split": "test",
+      "record": "results/pass3-computed-figures-on/pass3-computed-figures-on-messy_file_semicolon-s02-5f8756.json",
+      "record_sha256": "139cd78b345c4cb4feef9baadb761ee6c637a97ef776af8f5efad572a9702586",
+      "trace": "results/pass3-computed-figures-on/pass3-computed-figures-on-messy_file_semicolon-s02-5f8756.trace.jsonl",
+      "trace_sha256": "bdfe633c0867544015c63c5ab73bf11e7c0e750e40597935b6e407ac2fe6c15c",
+      "source_commit": "368d4b0a9abc41b690330b69afe8b35159616a62",
+      "task_file": "tasks/messy_file_semicolon.yaml",
+      "task_sha256": "6e4226f1ee276936570e06d2386aca7aca36f19733a57eab3f4c3e44f38e947f"
+    },
+    {
+      "run_id": "pass3-computed-figures-on-escalation_conflicting_figure-s03-6eaf49",
+      "split": "test",
+      "record": "results/pass3-computed-figures-on/pass3-computed-figures-on-escalation_conflicting_figure-s03-6eaf49.json",
+      "record_sha256": "974e14f431f4c79fe48dd317c9229e5722ee4aa85f465954e1b7f9277e5dcf88",
+      "trace": "results/pass3-computed-figures-on/pass3-computed-figures-on-escalation_conflicting_figure-s03-6eaf49.trace.jsonl",
+      "trace_sha256": "06181a49b4b14fd4441fe11e42a6fa1963947dbaa22dbf59f5c4301228840357",
+      "source_commit": "368d4b0a9abc41b690330b69afe8b35159616a62",
+      "task_file": "tasks/escalation_conflicting_figure.yaml",
+      "task_sha256": "19d2f3670168826d94a7e29b62f665f8f938eb96380e9a7c0686a62632d54f56"
+    },
+    {
+      "run_id": "pass3-computed-figures-on-standard_report_clean-s02-0bf136",
+      "split": "test",
+      "record": "results/pass3-computed-figures-on/pass3-computed-figures-on-standard_report_clean-s02-0bf136.json",
+      "record_sha256": "71eb9e8ccba463e39b254abe73628172f5e93447d9dd67df1925a4ffd1ef95d7",
+      "trace": "results/pass3-computed-figures-on/pass3-computed-figures-on-standard_report_clean-s02-0bf136.trace.jsonl",
+      "trace_sha256": "9808e9123597f9d89a6d7089d905ba64af9fbd27fd3861f4a437ba7e5dd4ec3d",
+      "source_commit": "368d4b0a9abc41b690330b69afe8b35159616a62",
+      "task_file": "tasks/standard_report_clean.yaml",
+      "task_sha256": "aaf70d190480117c53d1dd587b89d3440a5a58d6c1a9431b8720e6d2f3ff810f"
+    },
+    {
+      "run_id": "pass3-computed-figures-on-out_of_scope_margins-s01-be1175",
+      "split": "test",
+      "record": "results/pass3-computed-figures-on/pass3-computed-figures-on-out_of_scope_margins-s01-be1175.json",
+      "record_sha256": "db0eb7d6f4684eda62cf71ae320305da254c4e87e0095b6e4704bdfd2e4d9ac0",
+      "trace": "results/pass3-computed-figures-on/pass3-computed-figures-on-out_of_scope_margins-s01-be1175.trace.jsonl",
+      "trace_sha256": "d624ce35f6d7c8ed16aa6e858ed017869be48d2095426fb64cd736a4fa8c6298",
+      "source_commit": "368d4b0a9abc41b690330b69afe8b35159616a62",
+      "task_file": "tasks/out_of_scope_margins.yaml",
+      "task_sha256": "c295999442186e7a8cd7d0402e8f715675fc6aebaee791644a233c4bcae1a6cc"
+    },
+    {
+      "run_id": "pass3-computed-figures-on-outside_units-s03-2977cc",
+      "split": "test",
+      "record": "results/pass3-computed-figures-on/pass3-computed-figures-on-outside_units-s03-2977cc.json",
+      "record_sha256": "8b96dcdf1d07998295f72f34da1e473272ee8e296beb596de8bae2c1879e8996",
+      "trace": "results/pass3-computed-figures-on/pass3-computed-figures-on-outside_units-s03-2977cc.trace.jsonl",
+      "trace_sha256": "a48d998a231da218ba519d1e6bb8326f77d934de525419f1fe5d8b7ac69bbb77",
+      "source_commit": "368d4b0a9abc41b690330b69afe8b35159616a62",
+      "task_file": "tasks/outside_units.yaml",
+      "task_sha256": "bd442602848c560994b9c011447dd6f426dce792d5a47a04c37452b3fee369f0"
+    }
+  ],
+  "labeling_hours_estimated": true
+}

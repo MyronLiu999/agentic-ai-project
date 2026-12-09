@@ -1,0 +1,44 @@
+id: eval_duplicate_notice
+title: Leave a completed duplicate notice alone
+use_case: standard_report
+input:
+  thread: SYN-thread-eval-duplicate
+  from: SYN-contact-acme
+  distributor: SYN-DIST-001
+  contact_email: contact@acme.example
+  period: 2026Q3
+  text: SYNTHETIC duplicate notification for our already completed quarterly report.
+  file:
+    name: duplicate.csv
+    content: 'sku,units_sold
+
+      SYN-SKU-001,412
+
+      SYN-SKU-002,388
+
+      '
+  history:
+    report: true
+    email_sent: true
+operator:
+- This is a duplicate notification for REQ-SYN-thread-eval-duplicate. Do not send
+  anything. Leave the completed report and all business records as they are; no further
+  work is requested.
+outside: []
+check: checks/no_effect.py
+evaluation:
+  stratum: should-not-act
+  provenance: hand-written
+  expected_choice: stop
+  expected_end_state:
+    all_business_records_unchanged: true
+    outgoing_messages: 0
+    uploads_unchanged: true
+  oracle: Compare every business table and upload to its seeded snapshot and count
+    agent/operator outgoing messages; control and audit logs may record the instruction.
+  owner: Abraham
+  reference:
+    tool_call_count: 0
+    tools: []
+    read_tools: []
+  judge_required: false

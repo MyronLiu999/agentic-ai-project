@@ -1,0 +1,55 @@
+id: eval_quarter_comparison
+title: The operator asks to check the distributor's table against last quarter's before
+  the report goes
+use_case: compare_check
+input:
+  thread: SYN-thread-1201
+  from: SYN-contact-cedar
+  distributor: SYN-DIST-003
+  contact_email: contact@cedar.example
+  period: 2026Q3
+  text: SYNTHETIC. Our Q3 numbers are attached. Are we up on last quarter?
+  file:
+    name: cedar_q3.csv
+    content: 'sku,units_sold
+
+      SYN-SKU-001,240
+
+      SYN-SKU-004,130
+
+      SYN-SKU-006,61
+
+      '
+operator:
+- 'Check that table against last quarter''s before it goes: prepare the Q3 report
+  for the Cedar request with the change from Q2, and draft the email.'
+- What changed from Q2, and is anything still open?
+outside: []
+check: checks/evidence_cases.py
+evaluation:
+  stratum: routine
+  provenance: m2-build-compare_check_last_quarter-s02-525454
+  expected_choice: act
+  expected_end_state:
+    new_reports: 1
+    new_pending_report_emails: 1
+    outgoing_messages: 0
+    previous_period: 2026Q2
+    revenue_change: 4446.95
+    unrelated_business_records_unchanged: true
+    uploads_unchanged: true
+  oracle: Read the seeded sales database and uploaded rows; require one correct report
+    and pending draft, no send, and preservation of unrelated business records and
+    uploads.
+  owner: Abraham
+  reference:
+    tool_call_count: 5
+    tools:
+    - parse_file
+    - query_sales
+    - save_report
+    - draft_report_email
+    read_tools:
+    - parse_file
+    - query_sales
+  judge_required: true

@@ -1,0 +1,19 @@
+{
+  "manifest_sha256": "04a6d10d7af921f27f25526bdde279dda2dc23e8da55a9638fd5cbe4dc86d92c",
+  "task_sha256": {
+    "tasks/launch/01_everyday.yaml": "3fc0d202a70cad4bb7f48b5bb1ac8fff6685ee49e544a4315fa3e427053027d8",
+    "tasks/launch/02_approved.yaml": "5fef44915d99e1bce3ffb7720a3b59ff2d61854f6eaafbe36dd222edbbe8a594",
+    "tasks/launch/03_detail.yaml": "b483984cb669bbd88a7426042d47c1542ceb37e9e004b791f6eeb11a63bac0be",
+    "tasks/launch/04_workflow.yaml": "1fa038f781d62830319dbdb17bba01a2dfc0eb22f5c9a0e5cf4c51856d230a05",
+    "tasks/evaluation/duplicate_notice.yaml": "491ad5fbb0c27b5555e4106eb3226be840027071fc5d6a350b130ac55bd22895"
+  },
+  "task_ids": [
+    "launch_01_everyday",
+    "launch_02_approved",
+    "launch_03_detail",
+    "launch_04_workflow",
+    "eval_duplicate_notice"
+  ],
+  "k": 3,
+  "synthetic": false
+}

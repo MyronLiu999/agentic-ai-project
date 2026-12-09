@@ -10,14 +10,22 @@ are this team's proposed plan. Nothing below asserts that the final-project work
 built or tested. The split follows the existing responsibilities in `PLAN_M2.md`: Abraham
 owns orchestration, Myron tools and policy, and Claudea state, recovery and the application.
 
-**Abraham's implementation status (December 7):** the offline evaluation foundation
-and scenarios 1–9 are started. See [the handoff](docs/abraham-final-handoff.md) for
-completed infrastructure, validation and remaining evidence; live runs remain unauthorized.
+**Abraham's implementation status (December 9):** evaluation tooling, the grounded
+pilot, all 11 owned launch variants, the historical evidence review, report contributions
+and the v2 judge/blank labeling packet are delivered on `abraham-final`. The integrated
+manifest has 23 tasks and 20/32 launch variants. See the
+[final checks and acceptance audit](docs/abraham-final-checks.md) for requirement-by-requirement
+status. A5 still needs independent human decisions; remaining team scenarios, operations,
+passes, final measurements and recordings are not claimed complete. Total live authorization
+remains $5; conservative cumulative accounting is $0.134036 with no pending charges.
 
 The handout header shows December 10, 2026. Its submission instructions separately require
 the `final` build and scenario video **the day before presentations**, and the `report` tag
-**after presentations**. Abraham confirms the actual presentation slot and both deadlines
-from the course schedule before assigning clock times to the stages below.
+**after presentations**. The [project sign-up sheet](https://docs.google.com/spreadsheets/d/19TYahpWJaf0nppsXr-XX7xOV5hYdAu6yhSI4N_JFVyw/edit#gid=0&range=A8:F8), checked December 9,
+lists the Data Analyst team (Abraham, Myron, Claudea) at **2:21–2:37 pm** in row 8.
+That row states no presentation date or time zone. Confirm those from the course
+timetable before assigning exact submission clock times; the header alone does not
+establish them.
 
 ## 1. A deeper version of the task
 
@@ -63,6 +71,14 @@ threads, approvals and traces; app and experiments reach the agent through
 
 ## 3. Abraham: evaluation, integration and launch decision
 
+**Increment 1 — A1:** [historical evidence inventory](docs/final-evidence-inventory.md)
+and `python -m eval inventory` cover 246 retained runs and 85 failure locators.
+The [retrospective](docs/final-failure-analysis.md) now annotates all 85 failures
+and audits all 161 historical passes. Teammate agreement remains pending; the
+finite review does not establish saturation. Continue Abraham's work
+in focused commits on `abraham-final`, without permission stops between increments;
+live A5 execution must respect the shared $5 cap and requires completed human labels.
+
 | ID | Task | Completion evidence / handoff |
 |---|---|---|
 | A1 | Inventory existing tasks and read failing Milestone 2 runs. Agree the task metadata, run IDs, trace references and success-check outputs with both teammates. | A shared format and first-failure notes tied to actual run IDs; no expected result derived from an agent's answer. |
@@ -85,6 +101,39 @@ must meet the thresholds it touches without a stratum regression. Report 95% int
 and use the handout's across-task spread for pass^k. For earlier-pass reruns, choose the
 cheapest undominated configuration that meets the required accuracy; security controls
 remain on wherever needed to close an open path.
+
+### Abraham progress — December 9, 2026
+
+- A4's fixed real pilot is complete: five tasks, three sweeps, k=3, nine of fifteen
+  grounded passes. [Pilot, costs, sizing and failures](experiments/evidence/a4-pilot-20261208/README.md).
+  Placeholder bars were chosen with Abraham's permission before measurement;
+  counts now use the required zero-spread fallback. Resize for the final set.
+- Myron's published contribution is integrated: the manifest has 23 tasks and
+  20/32 launch variants. [Security audit](docs/security/abraham-audit.md) and
+  [label compatibility audit](eval/labels/myron-handoff-audit.md) are available.
+- A5 remains open: round-two guided-label agreement is 5/6, with substantive rationale
+  defects. Independent labels/rubric agreement are still required. Assistance flags
+  remain unset as requested; independence is not inferred.
+- A5 update, December 9: shared [rubric v2.0](eval/labels/rubric.md), chronological
+  evidence, source-reference/hash checks and independent-label admission are prepared.
+  [Round 3](eval/labels/round3/PACKET.md) contains twelve blank cases (2/2/8), without
+  verdicts. A5 still needs rubric acknowledgment, independent human decisions and
+  live calibration/rationale review. This revision makes no paid calls.
+- A6 records [cannot be settled at this budget](experiments/releases/0001-model-change.md):
+  the balanced comparison projects more than the remaining $5 authorization.
+  No candidate is shipped and no unmeasured comparison is claimed.
+- Abraham's [report contribution](docs/drafts/report-abraham.md),
+  [Appendix A](docs/final-question-grid.md), [Appendix C/plot](docs/final-loop-record.md)
+  and [no-go audit](docs/launch.md) are prepared for team review.
+- A7/final A8 closure still depends on missing lifecycle cases, independent judge
+  validation, the owners' two measured passes/reruns, real game days, operations
+  confirmation, final sweeps and recordings. The
+  [handoff](docs/abraham-final-handoff.md) identifies remaining work and scenario files.
+- Final checks are recorded [here](docs/abraham-final-checks.md). The owned report
+  text and [presentation/recording handoff](docs/abraham-final-handoff.md#abrahams-presentation-and-recording-notes)
+  are prepared; no rehearsal, final video, teammate consent or independent sign-off is invented.
+- Conservative cumulative live accounting is $0.134036/$5, with no pending charges.
+  Stay on `abraham-final`; preserve the original shared spending ledger.
 
 ## 4. Myron: security boundaries and the security experiment
 

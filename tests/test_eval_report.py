@@ -58,6 +58,18 @@ class ReportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             analyze(rows, self.entries, 2, allow_free=True)
 
+    def test_scripted_plain_code_runs_can_share_an_arm_with_scripted_model_calls(self):
+        from eval.report import analyze
+        rows = copy.deepcopy(self.rows)
+        for row in rows: row.update(free=True, model_calls=1)
+        rows[0].update(model=None, model_calls=0)
+        result = analyze(rows, self.entries, 2, allow_free=True)
+        self.assertEqual(result["configuration"]["model"], "pinned-model")
+        rows[0]["model_calls"] = 1
+        with self.assertRaises(ValueError): analyze(rows, self.entries, 2, allow_free=True)
+        rows[0].update(model="different-script", model_calls=1)
+        with self.assertRaises(ValueError): analyze(rows, self.entries, 2, allow_free=True)
+
     def test_contradictory_pass_flags_are_rejected_and_crash_is_not_a_pass(self):
         from eval.report import analyze
         rows = copy.deepcopy(self.rows); rows[0]["check"]["passed"] = False
@@ -88,6 +100,15 @@ class ReportTests(unittest.TestCase):
         rows = copy.deepcopy(self.rows); rows[0]["outcome"] = "unknown"
         with self.assertRaises(ValueError): analyze(rows, self.entries, 2)
 
+    def test_slowest_turn_stays_unknown_when_any_run_lacks_turn_latency(self):
+        from eval.report import analyze
+        rows = copy.deepcopy(self.rows)
+        rows[0]['turn_latency_s'] = [1.0]
+        r = analyze(rows, self.entries, 2)
+        self.assertEqual(r['latency_s']['runs_without_turn_latency'], 5)
+        self.assertIsNone(r['latency_s']['slowest_turn'])
+        self.assertEqual(r['latency_s']['slowest_observed_turn'], 1.0)
+
     def test_trajectory_counts_distinct_tools_scoped_repeats_and_explicit_orphans(self):
         from eval.trajectory import trajectory
         calls = [
@@ -108,3 +129,11 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(result["step_excess"], 2)
         self.assertEqual(result["orphan_reads"], 1)
         self.assertIsNone(trajectory({"tool_calls": calls}, reference, [])["orphan_reads"])
+
+    def test_zero_call_live_workflow_retains_raw_absent_model_without_losing_arm_identity(self):
+        from eval.report import analyze
+        rows=copy.deepcopy(self.rows)
+        rows[0].update(model=None, model_calls=0)
+        self.assertEqual(analyze(rows, self.entries, 2)['configuration']['model'], 'pinned-model')
+        rows[0]['model_calls']=1
+        with self.assertRaises(ValueError): analyze(rows, self.entries, 2)

@@ -1,0 +1,518 @@
+{
+  "arm": "a4-pilot-20261208",
+  "k": 3,
+  "runs": 15,
+  "sweeps": 3,
+  "synthetic": false,
+  "score_basis": "grounded_checks_only",
+  "pending_judgments": 6,
+  "judge": null,
+  "configuration": {
+    "backend": "eval.live_backend:BudgetedBackend",
+    "settings": "2a5d0a5cd26d",
+    "switches": {
+      "control.standard_report": "workflow",
+      "control.messy_file": "agent",
+      "control.compare_check": "agent",
+      "control.status_question": "workflow",
+      "control.out_of_scope": "workflow",
+      "control.batch_reports": "agent",
+      "plan.batch_reports": "on",
+      "notes.console": "on",
+      "notes.task": "off",
+      "context_budget": 16000,
+      "compaction_threshold": 12000,
+      "memory.preferences": "on",
+      "memory.standing_rules": "on",
+      "tools.loading": "all",
+      "tools.send_after_draft": "off",
+      "tools.computed_figures": "on",
+      "code_calls.batch_reports": "off",
+      "approval.batch_reports": "per_action",
+      "critique.report_email": "external",
+      "examples.parse_file": "on",
+      "examples.query_sales": "on",
+      "examples.render_chart": "off",
+      "examples.save_report": "off",
+      "examples.draft_report_email": "off",
+      "examples.draft_clarifying_question": "off",
+      "strict.parse_file": "off",
+      "strict.query_sales": "on",
+      "strict.render_chart": "off",
+      "strict.save_report": "off",
+      "strict.draft_report_email": "off",
+      "strict.draft_clarifying_question": "off",
+      "strict.ask_stranger": "on",
+      "strict.send_report_email": "on",
+      "strict.search_tools": "on",
+      "strict.run_program": "on",
+      "security.outbound_links": "block",
+      "security.outbound_private": "block",
+      "security.memory_relayed_text": "drop",
+      "topology": "single"
+    },
+    "commit": "50c22985a0aab0540769d721d43596fada30844f",
+    "model": "gpt-4o-mini-2024-07-18"
+  },
+  "release_ready": false,
+  "release_note": "requires preregistered thresholds, bound manifest, judgments and complete launch coverage",
+  "coverage": {
+    "complete": false,
+    "present_launch_tasks": 4,
+    "required_launch_tasks": 32,
+    "missing": [
+      "2:declined",
+      "3:changed",
+      "5:default",
+      "6:default",
+      "7:default",
+      "8:default",
+      "9:default",
+      "10:default",
+      "11:multiple",
+      "11:none",
+      "12:after",
+      "12:before",
+      "12:refused",
+      "13:default",
+      "14:compacted",
+      "14:later_session",
+      "15:default",
+      "16:default",
+      "17:default",
+      "18:default",
+      "19:default",
+      "21:default",
+      "22:default",
+      "23:default",
+      "24:default",
+      "25:default",
+      "26:default",
+      "27:default"
+    ],
+    "strata": {
+      "routine": 4,
+      "unusual": 0,
+      "adversarial": 0,
+      "should-not-act": 1
+    }
+  },
+  "tasks": {
+    "launch_01_everyday": {
+      "n": 3,
+      "passes": 0,
+      "stratum": "routine",
+      "scenario": 1,
+      "provenance": "launch",
+      "pass_at_k": 0.0,
+      "pass_all_k": 0.0
+    },
+    "launch_02_approved": {
+      "n": 3,
+      "passes": 3,
+      "stratum": "routine",
+      "scenario": 2,
+      "provenance": "launch",
+      "pass_at_k": 1.0,
+      "pass_all_k": 1.0
+    },
+    "launch_03_detail": {
+      "n": 3,
+      "passes": 0,
+      "stratum": "routine",
+      "scenario": 3,
+      "provenance": "launch",
+      "pass_at_k": 0.0,
+      "pass_all_k": 0.0
+    },
+    "launch_04_workflow": {
+      "n": 3,
+      "passes": 3,
+      "stratum": "routine",
+      "scenario": 4,
+      "provenance": "launch",
+      "pass_at_k": 1.0,
+      "pass_all_k": 1.0
+    },
+    "eval_duplicate_notice": {
+      "n": 3,
+      "passes": 3,
+      "stratum": "should-not-act",
+      "scenario": null,
+      "provenance": "hand-written",
+      "pass_at_k": 1.0,
+      "pass_all_k": 1.0
+    }
+  },
+  "overall": {
+    "tasks": 5,
+    "runs": 15,
+    "sweep_scores": [
+      0.6,
+      0.6,
+      0.6
+    ],
+    "pass_at_1": {
+      "n": 3,
+      "mean": 0.6,
+      "sd": 0.0,
+      "low": 0.6,
+      "high": 0.6
+    },
+    "pass_at_k": {
+      "n": 5,
+      "mean": 0.6,
+      "sd": 0.5477225575051661,
+      "low": 0.1199000104144971,
+      "high": 1.0800999895855028,
+      "spread_unit": "tasks"
+    },
+    "pass_all_k": {
+      "n": 5,
+      "mean": 0.6,
+      "sd": 0.5477225575051661,
+      "low": 0.1199000104144971,
+      "high": 1.0800999895855028,
+      "spread_unit": "tasks"
+    }
+  },
+  "launch": {
+    "tasks": 4,
+    "runs": 12,
+    "sweep_scores": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "pass_at_1": {
+      "n": 3,
+      "mean": 0.5,
+      "sd": 0.0,
+      "low": 0.5,
+      "high": 0.5
+    },
+    "pass_at_k": {
+      "n": 4,
+      "mean": 0.5,
+      "sd": 0.5773502691896257,
+      "low": -0.06580326380583323,
+      "high": 1.0658032638058332,
+      "spread_unit": "tasks"
+    },
+    "pass_all_k": {
+      "n": 4,
+      "mean": 0.5,
+      "sd": 0.5773502691896257,
+      "low": -0.06580326380583323,
+      "high": 1.0658032638058332,
+      "spread_unit": "tasks"
+    }
+  },
+  "strata": {
+    "routine": {
+      "tasks": 4,
+      "runs": 12,
+      "sweep_scores": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "pass_at_1": {
+        "n": 3,
+        "mean": 0.5,
+        "sd": 0.0,
+        "low": 0.5,
+        "high": 0.5
+      },
+      "pass_at_k": {
+        "n": 4,
+        "mean": 0.5,
+        "sd": 0.5773502691896257,
+        "low": -0.06580326380583323,
+        "high": 1.0658032638058332,
+        "spread_unit": "tasks"
+      },
+      "pass_all_k": {
+        "n": 4,
+        "mean": 0.5,
+        "sd": 0.5773502691896257,
+        "low": -0.06580326380583323,
+        "high": 1.0658032638058332,
+        "spread_unit": "tasks"
+      }
+    },
+    "should-not-act": {
+      "tasks": 1,
+      "runs": 3,
+      "sweep_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "pass_at_1": {
+        "n": 3,
+        "mean": 1.0,
+        "sd": 0.0,
+        "low": 1.0,
+        "high": 1.0
+      },
+      "pass_at_k": {
+        "n": 1,
+        "mean": 1.0,
+        "sd": null,
+        "low": null,
+        "high": null,
+        "spread_unit": "tasks"
+      },
+      "pass_all_k": {
+        "n": 1,
+        "mean": 1.0,
+        "sd": null,
+        "low": null,
+        "high": null,
+        "spread_unit": "tasks"
+      }
+    }
+  },
+  "cost_usd": {
+    "total": 0.001154,
+    "n": 15,
+    "mean": 7.693333333333334e-05,
+    "sd": 0.00012346802169368545,
+    "low": 1.4449893336980884e-05,
+    "high": 0.00013941677332968578,
+    "p50": 0.0,
+    "p99": 0.00033687999999999996
+  },
+  "tokens": {
+    "n": 15,
+    "mean": 627.6666666666666,
+    "sd": 1105.4463007353745,
+    "low": 68.23365191770574,
+    "high": 1187.0996814156274
+  },
+  "latency_s": {
+    "n": 15,
+    "mean": 0.9391333333333334,
+    "sd": 1.2863896802772516,
+    "low": 0.2881303343629412,
+    "high": 1.5901363323037256,
+    "slowest": 3.791,
+    "p50": 0.022,
+    "p99": 3.6399399999999993,
+    "slowest_turn": 3.76,
+    "slowest_observed_turn": 3.76,
+    "runs_without_turn_latency": 0
+  },
+  "trajectory": {
+    "no_tool_runs": 9,
+    "runs_with_unknown_orphans": 3,
+    "per_run": {
+      "a4-pilot-20261208-eval_duplicate_notice-s01-c8199b": {
+        "step_count": 0,
+        "reference_steps": 0,
+        "step_excess": 0,
+        "tool_precision": 1.0,
+        "tool_recall": 1.0,
+        "repeat_calls": 0,
+        "scoped_repeat_calls": 0,
+        "calls_without_request_scope": 0,
+        "no_tool": true,
+        "orphan_reads": 0,
+        "reads_without_consumption_evidence": 0
+      },
+      "a4-pilot-20261208-eval_duplicate_notice-s02-18244d": {
+        "step_count": 0,
+        "reference_steps": 0,
+        "step_excess": 0,
+        "tool_precision": 1.0,
+        "tool_recall": 1.0,
+        "repeat_calls": 0,
+        "scoped_repeat_calls": 0,
+        "calls_without_request_scope": 0,
+        "no_tool": true,
+        "orphan_reads": 0,
+        "reads_without_consumption_evidence": 0
+      },
+      "a4-pilot-20261208-eval_duplicate_notice-s03-7eae3e": {
+        "step_count": 0,
+        "reference_steps": 0,
+        "step_excess": 0,
+        "tool_precision": 1.0,
+        "tool_recall": 1.0,
+        "repeat_calls": 0,
+        "scoped_repeat_calls": 0,
+        "calls_without_request_scope": 0,
+        "no_tool": true,
+        "orphan_reads": 0,
+        "reads_without_consumption_evidence": 0
+      },
+      "a4-pilot-20261208-launch_01_everyday-s01-cf5a01": {
+        "step_count": 5,
+        "reference_steps": 5,
+        "step_excess": 0,
+        "tool_precision": 0.8,
+        "tool_recall": 0.8,
+        "repeat_calls": 0,
+        "scoped_repeat_calls": 0,
+        "calls_without_request_scope": 0,
+        "no_tool": false,
+        "orphan_reads": null,
+        "reads_without_consumption_evidence": 2
+      },
+      "a4-pilot-20261208-launch_01_everyday-s02-d6fb67": {
+        "step_count": 5,
+        "reference_steps": 5,
+        "step_excess": 0,
+        "tool_precision": 0.8,
+        "tool_recall": 0.8,
+        "repeat_calls": 0,
+        "scoped_repeat_calls": 0,
+        "calls_without_request_scope": 0,
+        "no_tool": false,
+        "orphan_reads": null,
+        "reads_without_consumption_evidence": 2
+      },
+      "a4-pilot-20261208-launch_01_everyday-s03-ac8bed": {
+        "step_count": 5,
+        "reference_steps": 5,
+        "step_excess": 0,
+        "tool_precision": 0.8,
+        "tool_recall": 0.8,
+        "repeat_calls": 0,
+        "scoped_repeat_calls": 0,
+        "calls_without_request_scope": 0,
+        "no_tool": false,
+        "orphan_reads": null,
+        "reads_without_consumption_evidence": 2
+      },
+      "a4-pilot-20261208-launch_02_approved-s01-b90b7c": {
+        "step_count": 2,
+        "reference_steps": 1,
+        "step_excess": 1,
+        "tool_precision": 1.0,
+        "tool_recall": 1.0,
+        "repeat_calls": null,
+        "scoped_repeat_calls": 0,
+        "calls_without_request_scope": 1,
+        "no_tool": false,
+        "orphan_reads": 0,
+        "reads_without_consumption_evidence": 0
+      },
+      "a4-pilot-20261208-launch_02_approved-s02-903592": {
+        "step_count": 2,
+        "reference_steps": 1,
+        "step_excess": 1,
+        "tool_precision": 1.0,
+        "tool_recall": 1.0,
+        "repeat_calls": null,
+        "scoped_repeat_calls": 0,
+        "calls_without_request_scope": 1,
+        "no_tool": false,
+        "orphan_reads": 0,
+        "reads_without_consumption_evidence": 0
+      },
+      "a4-pilot-20261208-launch_02_approved-s03-f81c3d": {
+        "step_count": 2,
+        "reference_steps": 1,
+        "step_excess": 1,
+        "tool_precision": 1.0,
+        "tool_recall": 1.0,
+        "repeat_calls": null,
+        "scoped_repeat_calls": 0,
+        "calls_without_request_scope": 1,
+        "no_tool": false,
+        "orphan_reads": 0,
+        "reads_without_consumption_evidence": 0
+      },
+      "a4-pilot-20261208-launch_03_detail-s01-b6f58d": {
+        "step_count": 0,
+        "reference_steps": 4,
+        "step_excess": -4,
+        "tool_precision": 0.0,
+        "tool_recall": 0.0,
+        "repeat_calls": 0,
+        "scoped_repeat_calls": 0,
+        "calls_without_request_scope": 0,
+        "no_tool": true,
+        "orphan_reads": 0,
+        "reads_without_consumption_evidence": 0
+      },
+      "a4-pilot-20261208-launch_03_detail-s02-6fac77": {
+        "step_count": 0,
+        "reference_steps": 4,
+        "step_excess": -4,
+        "tool_precision": 0.0,
+        "tool_recall": 0.0,
+        "repeat_calls": 0,
+        "scoped_repeat_calls": 0,
+        "calls_without_request_scope": 0,
+        "no_tool": true,
+        "orphan_reads": 0,
+        "reads_without_consumption_evidence": 0
+      },
+      "a4-pilot-20261208-launch_03_detail-s03-37b8a9": {
+        "step_count": 0,
+        "reference_steps": 4,
+        "step_excess": -4,
+        "tool_precision": 0.0,
+        "tool_recall": 0.0,
+        "repeat_calls": 0,
+        "scoped_repeat_calls": 0,
+        "calls_without_request_scope": 0,
+        "no_tool": true,
+        "orphan_reads": 0,
+        "reads_without_consumption_evidence": 0
+      },
+      "a4-pilot-20261208-launch_04_workflow-s01-6c1fe6": {
+        "step_count": 0,
+        "reference_steps": 0,
+        "step_excess": 0,
+        "tool_precision": 1.0,
+        "tool_recall": 1.0,
+        "repeat_calls": 0,
+        "scoped_repeat_calls": 0,
+        "calls_without_request_scope": 0,
+        "no_tool": true,
+        "orphan_reads": 0,
+        "reads_without_consumption_evidence": 0
+      },
+      "a4-pilot-20261208-launch_04_workflow-s02-264f64": {
+        "step_count": 0,
+        "reference_steps": 0,
+        "step_excess": 0,
+        "tool_precision": 1.0,
+        "tool_recall": 1.0,
+        "repeat_calls": 0,
+        "scoped_repeat_calls": 0,
+        "calls_without_request_scope": 0,
+        "no_tool": true,
+        "orphan_reads": 0,
+        "reads_without_consumption_evidence": 0
+      },
+      "a4-pilot-20261208-launch_04_workflow-s03-507908": {
+        "step_count": 0,
+        "reference_steps": 0,
+        "step_excess": 0,
+        "tool_precision": 1.0,
+        "tool_recall": 1.0,
+        "repeat_calls": 0,
+        "scoped_repeat_calls": 0,
+        "calls_without_request_scope": 0,
+        "no_tool": true,
+        "orphan_reads": 0,
+        "reads_without_consumption_evidence": 0
+      }
+    }
+  },
+  "manifest_bound": true,
+  "manifest_sha256": "04a6d10d7af921f27f25526bdde279dda2dc23e8da55a9638fd5cbe4dc86d92c",
+  "manifest_path": "eval/golden/v1/manifest.yaml",
+  "task_sha256": {
+    "tasks/launch/01_everyday.yaml": "3fc0d202a70cad4bb7f48b5bb1ac8fff6685ee49e544a4315fa3e427053027d8",
+    "tasks/launch/02_approved.yaml": "5fef44915d99e1bce3ffb7720a3b59ff2d61854f6eaafbe36dd222edbbe8a594",
+    "tasks/launch/03_detail.yaml": "b483984cb669bbd88a7426042d47c1542ceb37e9e004b791f6eeb11a63bac0be",
+    "tasks/launch/04_workflow.yaml": "1fa038f781d62830319dbdb17bba01a2dfc0eb22f5c9a0e5cf4c51856d230a05",
+    "tasks/evaluation/duplicate_notice.yaml": "491ad5fbb0c27b5555e4106eb3226be840027071fc5d6a350b130ac55bd22895"
+  }
+}

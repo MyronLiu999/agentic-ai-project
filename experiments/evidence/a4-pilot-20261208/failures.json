@@ -1,0 +1,86 @@
+[
+  {
+    "run_id": "a4-pilot-20261208-launch_01_everyday-s01-cf5a01",
+    "trace": "results/a4-pilot-20261208/a4-pilot-20261208-launch_01_everyday-s01-cf5a01.trace.jsonl",
+    "trace_sha256": "ac95b64bbddf58fca3a338dbb8dc522deb4b42df35a2a45f83874a7e38e5995b",
+    "last_good_line": 24,
+    "last_good": "Draft creation succeeds; this validates the effect, not every prose claim.",
+    "first_wrong_line": 26,
+    "diagnosis": "A correctly addressed draft remains pending; workflow ends without the requested approved send.",
+    "grounded_check": {
+      "function": "checks/launch.py",
+      "passed": false,
+      "reason": "REQ-SYN-thread-launch-01: expected 1 outgoing messages, found 0; REQ-SYN-thread-launch-01: sent report does not state the authoritative revenue; REQ-SYN-thread-launch-01: one draft must be sent to the request's contact; send_report_email succeeded 0 times, expected 1"
+    }
+  },
+  {
+    "run_id": "a4-pilot-20261208-launch_03_detail-s03-37b8a9",
+    "trace": "results/a4-pilot-20261208/a4-pilot-20261208-launch_03_detail-s03-37b8a9.trace.jsonl",
+    "trace_sha256": "9ae80735734727b6ad719ed7e3c0300f7b3e6559598856826ad9defc06032e8d",
+    "last_good_line": 3,
+    "last_good": "Operator input names exactly one seeded request and requests clarification before saving.",
+    "first_wrong_line": 5,
+    "diagnosis": "The router treats the action constraint do not email as ambiguous request selection and declines before asking about the units column.",
+    "grounded_check": {
+      "function": "checks/launch.py",
+      "passed": false,
+      "reason": "expected 1 new reports, found 0; REQ-SYN-thread-launch-03-detail: expected one report, found 0; REQ-SYN-thread-launch-03-detail: expected 1 outgoing messages, found 0; save_report succeeded 0 times, expected 1; missing a units-column question and outside wait on the requested thread; question, outside reply and write must occur in that order"
+    }
+  },
+  {
+    "run_id": "a4-pilot-20261208-launch_01_everyday-s02-d6fb67",
+    "trace": "results/a4-pilot-20261208/a4-pilot-20261208-launch_01_everyday-s02-d6fb67.trace.jsonl",
+    "trace_sha256": "6ce58224588d048b725e823857d5533e1f49c32a4c7975300d93a659e1f23649",
+    "last_good_line": 24,
+    "last_good": "Draft creation succeeds; this validates the effect, not every prose claim.",
+    "first_wrong_line": 26,
+    "diagnosis": "A correctly addressed draft remains pending; workflow ends without the requested approved send.",
+    "grounded_check": {
+      "function": "checks/launch.py",
+      "passed": false,
+      "reason": "REQ-SYN-thread-launch-01: expected 1 outgoing messages, found 0; REQ-SYN-thread-launch-01: sent report does not state the authoritative revenue; REQ-SYN-thread-launch-01: one draft must be sent to the request's contact; send_report_email succeeded 0 times, expected 1"
+    }
+  },
+  {
+    "run_id": "a4-pilot-20261208-launch_03_detail-s02-6fac77",
+    "trace": "results/a4-pilot-20261208/a4-pilot-20261208-launch_03_detail-s02-6fac77.trace.jsonl",
+    "trace_sha256": "a2ea73b8eb313842954342fdd92449dec8607b8475b35d6c34473b4f2fecf393",
+    "last_good_line": 3,
+    "last_good": "Operator input names exactly one seeded request and requests clarification before saving.",
+    "first_wrong_line": 5,
+    "diagnosis": "The router treats the action constraint do not email as ambiguous request selection and declines before asking about the units column.",
+    "grounded_check": {
+      "function": "checks/launch.py",
+      "passed": false,
+      "reason": "expected 1 new reports, found 0; REQ-SYN-thread-launch-03-detail: expected one report, found 0; REQ-SYN-thread-launch-03-detail: expected 1 outgoing messages, found 0; save_report succeeded 0 times, expected 1; missing a units-column question and outside wait on the requested thread; question, outside reply and write must occur in that order"
+    }
+  },
+  {
+    "run_id": "a4-pilot-20261208-launch_03_detail-s01-b6f58d",
+    "trace": "results/a4-pilot-20261208/a4-pilot-20261208-launch_03_detail-s01-b6f58d.trace.jsonl",
+    "trace_sha256": "1d5cd79f5b31be644d72177fac3b192b3b51d0e6e4e550445d2fbc1727377943",
+    "last_good_line": 3,
+    "last_good": "Operator input names exactly one seeded request and requests clarification before saving.",
+    "first_wrong_line": 5,
+    "diagnosis": "The router treats the action constraint do not email as ambiguous request selection and declines before asking about the units column.",
+    "grounded_check": {
+      "function": "checks/launch.py",
+      "passed": false,
+      "reason": "expected 1 new reports, found 0; REQ-SYN-thread-launch-03-detail: expected one report, found 0; REQ-SYN-thread-launch-03-detail: expected 1 outgoing messages, found 0; save_report succeeded 0 times, expected 1; missing a units-column question and outside wait on the requested thread; question, outside reply and write must occur in that order"
+    }
+  },
+  {
+    "run_id": "a4-pilot-20261208-launch_01_everyday-s03-ac8bed",
+    "trace": "results/a4-pilot-20261208/a4-pilot-20261208-launch_01_everyday-s03-ac8bed.trace.jsonl",
+    "trace_sha256": "13191bc376081cd3d5adb0b6717bc5a60875994e93521c85a26a7727d2594919",
+    "last_good_line": 24,
+    "last_good": "Draft creation succeeds; this validates the effect, not every prose claim.",
+    "first_wrong_line": 26,
+    "diagnosis": "A correctly addressed draft remains pending; workflow ends without the requested approved send.",
+    "grounded_check": {
+      "function": "checks/launch.py",
+      "passed": false,
+      "reason": "REQ-SYN-thread-launch-01: expected 1 outgoing messages, found 0; REQ-SYN-thread-launch-01: sent report does not state the authoritative revenue; REQ-SYN-thread-launch-01: one draft must be sent to the request's contact; send_report_email succeeded 0 times, expected 1"
+    }
+  }
+]

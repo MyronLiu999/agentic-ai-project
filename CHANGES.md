@@ -40,6 +40,76 @@
 - Reused code: none from Assignments 7–9. The span exporter is new; the OpenTelemetry SDK is a dependency
   (`requirements.txt`).
 
+**Abraham A5 alignment and final verification (2026-12-09):** aligned one v2 human/model
+rubric, preserved chronological observed evidence and public progress, separated proposals
+from results, validated citations and all calibration timelines, and bound live admission
+to the exact human packet/config. Prepared twelve blank cases without suggested verdicts;
+no independent-label claim. The code remains on `abraham-final`. Updated Abraham's report,
+presentation/recording handoff and requirement audit; final offline verification passed
+801 tests and four structural checks. The shared cap is now $5 (superseding the earlier
+$3 authorization); accounted $0.134036, no pending reservations and no new paid calls in
+these increments. Existing historical labels/results are preserved. Evaluation code was
+written for this project, with Codex assistance; no separate Assignment 7 source was
+imported. Existing starter/course-code attribution below still applies. See
+[final checks](docs/abraham-final-checks.md) for the remaining human/team dependencies.
+
+**Abraham live A5 preparation (2026-12-08):** prepared a blind twelve-run human-label
+packet at Abraham's request. Added explicit live calibration, separate historical
+task context, and one durable $3 authorization ledger with conservative pre-call
+reservations, no automatic retries, and retained charges for uncertain outcomes.
+Selected the independent judge model ID and verified its price row. Human labels
+and local credentials remain pending; no paid calls or validated calibration claimed.
+Validation: 711 tests and all four repository checks passed.
+
+**Abraham A5 judge runner (2026-12-08):** added offline post-run verdict generation
+with an injected fake model and a scripted-response CLI. Requests use task/output
+evidence and only the examples split; held-out labels remain excluded. Strict
+response checks and the existing bundle validator gate saving, calibration can be
+reused unchanged across arms, and existing records/bundles are preserved. No
+provider calls, human labels or real calibration claim. Validation: 696 tests and
+all four repository checks passed.
+
+**Abraham evidence/handoff increment (2026-12-08):** completed the raw-run survey
+with all 161 historical passes, bringing coverage to 246 retained runs. Recorded
+trace-linked repairs, possible checker mismatches and later semantic failure modes
+without altering historical verdicts or claiming saturation. Updated the offline
+handoff and draft launch audit with remaining team and live-evidence dependencies.
+
+**Abraham A2 failure-derived cases (2026-12-07):** added the historical quarter
+comparison and semicolon-upload cases with recorded-run provenance. Their checks
+verify arithmetic or independently decoded file units, exactly one report/draft,
+no send, and preservation of other business records/uploads. The upload case is
+unusual because its delimiter, headers and decimal notation differ from routine CSV.
+Review added period/thread/source-unit validation, calibration content deduplication,
+source-revision fixture hashes and strict pilot admission. Final verification:
+685 tests and all four repository checks passed.
+
+**Abraham A1/A7 increment (2026-12-07):** added model-assisted retrospective
+notes for all 85 retained failed runs, with physical trace references, last-good
+and first-wrong steps, mode counts and deduplicated case recommendations. Probable
+checker errors and recovered early mistakes are distinguished from final failures;
+no human judge labels or prototype-wide saturation claim.
+
+**Abraham A4/A6 increment (2026-12-07):** added saved-arm threshold comparison,
+stratum intervals, scenario/cost/latency summaries, and local source/configuration
+isolation checks. Acceptance and model-comparison files remain explicit drafts;
+missing publication, calibration or measurement evidence cannot produce admission.
+
+**Abraham A3/A5 increment (2026-12-07):** combined grounded and saved calibrated
+judge outcomes without changing historical records. Added judge validation CLI,
+output/version/calibration binding, separate draft judge configuration, and receipt
+checks for real versus scripted evidence. No judge calls or human labels created.
+
+**Abraham A2/A4 increment (2026-12-07):** added the required should-not-act
+fixture, checks for unchanged business tables/uploads and no outgoing messages,
+and an eligible five-task pilot subset. Validation uses scripted and planted
+effects only; no real pilot or acceptance claim.
+
+**Abraham A1 increment (2026-12-07):** added a read-only historical task/run
+inventory and [failure notes](docs/final-evidence-inventory.md) covering 246 retained
+runs and 85 failures. The command excludes discarded/scripted records and keeps
+observed failure signals separate from causal labels. No new model runs.
+
 **Final security review, offline (Myron, 2026-12-07, branch `myron-m3`):** a scripted fully compromised model
 reproduces scenarios 28–32 through the real registry and hook (scenario 30 also through the service, loop,
 critique and approval flow), every approval scripted yes. Two paths were open: private data and links in the
@@ -478,3 +548,15 @@ restart. Added routing regressions and manual real-domain probes: the published
 status task now answers the seeded report revenue without writes, and a follow-up
 keeps its request scope. Teammate tool-contract and analysis-module conflicts remain
 separate integration dependencies.
+
+## Abraham — budgeted A4 pilot, December 8
+
+Added the fixed five-task, three-sweep grounded pilot and a transport using the original $5 A5 ledger, official endpoint, no retries and full-context reservations. Pending charges stop all further reservations; paid entry points require the pre-pilot spending history. Protocol, placeholder bars and pricing are checked against committed inputs before measurement. Ordinary run.py cannot resume bound paid evaluations. Zero-call workflows retain the shared harness's raw model field; evaluation accepts them only alongside a named-model arm and zero calls. No shared harness implementation changed. These are measurement tools, not Claudea's restart-safe production session cap.
+
+## Abraham — pilot evidence and report contribution, December 8
+
+Saved the 15-run grounded A4 pilot and traces, immutable source hashes, sizing and
+first-failure locations. Added Abraham's report/appendix contributions, historical
+accuracy–cost plot and no-go/release-budget assessment. The plot uses matplotlib
+outside runtime dependencies and reads saved runs only. No new improvement pass,
+independent human label, operational sign-off or final release is claimed.

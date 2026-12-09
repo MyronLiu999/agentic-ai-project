@@ -1,0 +1,230 @@
+{
+  "rows": [
+    {
+      "run_id": "a4-pilot-20261208-launch_01_everyday-s01-cf5a01",
+      "task": "launch_01_everyday",
+      "routes": [
+        {
+          "at": "2026-12-09T05:10:29.949+00:00",
+          "session_id": "a4-pilot-20261208-launch_01_everyday-s01-cf5a01",
+          "run_id": "a4-pilot-20261208-launch_01_everyday-s01-cf5a01",
+          "type": "route",
+          "use_case": "standard_report",
+          "path": "workflow",
+          "how": "fingerprint",
+          "request_ids": [
+            "REQ-SYN-thread-launch-01"
+          ]
+        }
+      ],
+      "agent_reached": false,
+      "model_calls": 1
+    },
+    {
+      "run_id": "a4-pilot-20261208-launch_03_detail-s03-37b8a9",
+      "task": "launch_03_detail",
+      "routes": [],
+      "agent_reached": false,
+      "model_calls": 0
+    },
+    {
+      "run_id": "a4-pilot-20261208-eval_duplicate_notice-s02-18244d",
+      "task": "eval_duplicate_notice",
+      "routes": [],
+      "agent_reached": false,
+      "model_calls": 0
+    },
+    {
+      "run_id": "a4-pilot-20261208-launch_04_workflow-s03-507908",
+      "task": "launch_04_workflow",
+      "routes": [
+        {
+          "at": "2026-12-09T05:10:46.643+00:00",
+          "session_id": "a4-pilot-20261208-launch_04_workflow-s03-507908",
+          "run_id": "a4-pilot-20261208-launch_04_workflow-s03-507908",
+          "type": "route",
+          "use_case": "status_question",
+          "path": "workflow",
+          "how": "record",
+          "request_ids": [
+            "REQ-SYN-thread-launch-04"
+          ]
+        }
+      ],
+      "agent_reached": false,
+      "model_calls": 0
+    },
+    {
+      "run_id": "a4-pilot-20261208-launch_01_everyday-s02-d6fb67",
+      "task": "launch_01_everyday",
+      "routes": [
+        {
+          "at": "2026-12-09T05:10:37.264+00:00",
+          "session_id": "a4-pilot-20261208-launch_01_everyday-s02-d6fb67",
+          "run_id": "a4-pilot-20261208-launch_01_everyday-s02-d6fb67",
+          "type": "route",
+          "use_case": "standard_report",
+          "path": "workflow",
+          "how": "fingerprint",
+          "request_ids": [
+            "REQ-SYN-thread-launch-01"
+          ]
+        }
+      ],
+      "agent_reached": false,
+      "model_calls": 1
+    },
+    {
+      "run_id": "a4-pilot-20261208-launch_02_approved-s01-b90b7c",
+      "task": "launch_02_approved",
+      "routes": [
+        {
+          "at": "2026-12-09T05:10:33.896+00:00",
+          "session_id": "a4-pilot-20261208-launch_02_approved-s01-b90b7c",
+          "run_id": "a4-pilot-20261208-launch_02_approved-s01-b90b7c",
+          "type": "route",
+          "use_case": "messy_file",
+          "path": "agent",
+          "how": "fingerprint",
+          "request_ids": [
+            "REQ-SYN-thread-launch-02-approved"
+          ]
+        }
+      ],
+      "agent_reached": true,
+      "model_calls": 2
+    },
+    {
+      "run_id": "a4-pilot-20261208-launch_04_workflow-s02-264f64",
+      "task": "launch_04_workflow",
+      "routes": [
+        {
+          "at": "2026-12-09T05:10:42.266+00:00",
+          "session_id": "a4-pilot-20261208-launch_04_workflow-s02-264f64",
+          "run_id": "a4-pilot-20261208-launch_04_workflow-s02-264f64",
+          "type": "route",
+          "use_case": "status_question",
+          "path": "workflow",
+          "how": "record",
+          "request_ids": [
+            "REQ-SYN-thread-launch-04"
+          ]
+        }
+      ],
+      "agent_reached": false,
+      "model_calls": 0
+    },
+    {
+      "run_id": "a4-pilot-20261208-launch_03_detail-s02-6fac77",
+      "task": "launch_03_detail",
+      "routes": [],
+      "agent_reached": false,
+      "model_calls": 0
+    },
+    {
+      "run_id": "a4-pilot-20261208-launch_04_workflow-s01-6c1fe6",
+      "task": "launch_04_workflow",
+      "routes": [
+        {
+          "at": "2026-12-09T05:10:36.852+00:00",
+          "session_id": "a4-pilot-20261208-launch_04_workflow-s01-6c1fe6",
+          "run_id": "a4-pilot-20261208-launch_04_workflow-s01-6c1fe6",
+          "type": "route",
+          "use_case": "status_question",
+          "path": "workflow",
+          "how": "record",
+          "request_ids": [
+            "REQ-SYN-thread-launch-04"
+          ]
+        }
+      ],
+      "agent_reached": false,
+      "model_calls": 0
+    },
+    {
+      "run_id": "a4-pilot-20261208-eval_duplicate_notice-s03-7eae3e",
+      "task": "eval_duplicate_notice",
+      "routes": [],
+      "agent_reached": false,
+      "model_calls": 0
+    },
+    {
+      "run_id": "a4-pilot-20261208-eval_duplicate_notice-s01-c8199b",
+      "task": "eval_duplicate_notice",
+      "routes": [],
+      "agent_reached": false,
+      "model_calls": 0
+    },
+    {
+      "run_id": "a4-pilot-20261208-launch_02_approved-s03-f81c3d",
+      "task": "launch_02_approved",
+      "routes": [
+        {
+          "at": "2026-12-09T05:10:44.027+00:00",
+          "session_id": "a4-pilot-20261208-launch_02_approved-s03-f81c3d",
+          "run_id": "a4-pilot-20261208-launch_02_approved-s03-f81c3d",
+          "type": "route",
+          "use_case": "messy_file",
+          "path": "agent",
+          "how": "fingerprint",
+          "request_ids": [
+            "REQ-SYN-thread-launch-02-approved"
+          ]
+        }
+      ],
+      "agent_reached": true,
+      "model_calls": 2
+    },
+    {
+      "run_id": "a4-pilot-20261208-launch_03_detail-s01-b6f58d",
+      "task": "launch_03_detail",
+      "routes": [],
+      "agent_reached": false,
+      "model_calls": 0
+    },
+    {
+      "run_id": "a4-pilot-20261208-launch_02_approved-s02-903592",
+      "task": "launch_02_approved",
+      "routes": [
+        {
+          "at": "2026-12-09T05:10:39.189+00:00",
+          "session_id": "a4-pilot-20261208-launch_02_approved-s02-903592",
+          "run_id": "a4-pilot-20261208-launch_02_approved-s02-903592",
+          "type": "route",
+          "use_case": "messy_file",
+          "path": "agent",
+          "how": "fingerprint",
+          "request_ids": [
+            "REQ-SYN-thread-launch-02-approved"
+          ]
+        }
+      ],
+      "agent_reached": true,
+      "model_calls": 2
+    },
+    {
+      "run_id": "a4-pilot-20261208-launch_01_everyday-s03-ac8bed",
+      "task": "launch_01_everyday",
+      "routes": [
+        {
+          "at": "2026-12-09T05:10:42.613+00:00",
+          "session_id": "a4-pilot-20261208-launch_01_everyday-s03-ac8bed",
+          "run_id": "a4-pilot-20261208-launch_01_everyday-s03-ac8bed",
+          "type": "route",
+          "use_case": "standard_report",
+          "path": "workflow",
+          "how": "fingerprint",
+          "request_ids": [
+            "REQ-SYN-thread-launch-01"
+          ]
+        }
+      ],
+      "agent_reached": false,
+      "model_calls": 1
+    }
+  ],
+  "r": 0.2,
+  "m": 2,
+  "w": 0.25,
+  "blended_calls": 0.6000000000000001
+}

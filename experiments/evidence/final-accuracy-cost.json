@@ -1,0 +1,162 @@
+[
+  {
+    "title": "Historical pass 1 \u00b7 6 tasks",
+    "arms": [
+      {
+        "label": "off",
+        "arm": "pass1-examples-off",
+        "runs": 18,
+        "tasks": 6,
+        "grounded_passes": 15,
+        "pass_all_3": {
+          "n": 6,
+          "mean": 0.6666666666666666,
+          "sd": 0.5163977794943223,
+          "low": 0.2534623857379983,
+          "high": 1.079870947595335
+        },
+        "cost_usd_total": 0.010039,
+        "cost_usd_mean": 0.0005577222222222221,
+        "tokens": 66030,
+        "commits": [
+          "2e18da0dca47b211ea516fe1a0fa1e1dd49d08c2"
+        ]
+      },
+      {
+        "label": "on",
+        "arm": "pass1-examples-on",
+        "runs": 18,
+        "tasks": 6,
+        "grounded_passes": 14,
+        "pass_all_3": {
+          "n": 6,
+          "mean": 0.6666666666666666,
+          "sd": 0.5163977794943223,
+          "low": 0.2534623857379983,
+          "high": 1.079870947595335
+        },
+        "cost_usd_total": 0.009143,
+        "cost_usd_mean": 0.0005079444444444444,
+        "tokens": 64615,
+        "commits": [
+          "2e18da0dca47b211ea516fe1a0fa1e1dd49d08c2"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Historical pass 2 \u00b7 12 tasks",
+    "arms": [
+      {
+        "label": "off",
+        "arm": "pass2-send-after-draft-off",
+        "runs": 36,
+        "tasks": 12,
+        "grounded_passes": 21,
+        "pass_all_3": {
+          "n": 12,
+          "mean": 0.4166666666666667,
+          "sd": 0.5149286505444373,
+          "low": 0.12531835556149074,
+          "high": 0.7080149777718426
+        },
+        "cost_usd_total": 0.083509,
+        "cost_usd_mean": 0.0023196944444444445,
+        "tokens": 650661,
+        "commits": [
+          "845f1ad6d2f7a9f6620be103a7f2a43ca581dba3"
+        ]
+      },
+      {
+        "label": "on",
+        "arm": "pass2-send-after-draft-on",
+        "runs": 36,
+        "tasks": 12,
+        "grounded_passes": 21,
+        "pass_all_3": {
+          "n": 12,
+          "mean": 0.5,
+          "sd": 0.5222329678670935,
+          "low": 0.20451888231379162,
+          "high": 0.7954811176862084
+        },
+        "cost_usd_total": 0.092432,
+        "cost_usd_mean": 0.0025675555555555556,
+        "tokens": 686783,
+        "commits": [
+          "845f1ad6d2f7a9f6620be103a7f2a43ca581dba3"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Historical pass 3 \u00b7 12 tasks",
+    "arms": [
+      {
+        "label": "off",
+        "arm": "pass3-computed-figures-off",
+        "runs": 36,
+        "tasks": 12,
+        "grounded_passes": 20,
+        "pass_all_3": {
+          "n": 12,
+          "mean": 0.4166666666666667,
+          "sd": 0.5149286505444373,
+          "low": 0.12531835556149074,
+          "high": 0.7080149777718426
+        },
+        "cost_usd_total": 0.087788,
+        "cost_usd_mean": 0.002438555555555556,
+        "tokens": 714314,
+        "commits": [
+          "368d4b0a9abc41b690330b69afe8b35159616a62"
+        ]
+      },
+      {
+        "label": "on",
+        "arm": "pass3-computed-figures-on",
+        "runs": 36,
+        "tasks": 12,
+        "grounded_passes": 25,
+        "pass_all_3": {
+          "n": 12,
+          "mean": 0.5,
+          "sd": 0.5222329678670935,
+          "low": 0.20451888231379162,
+          "high": 0.7954811176862084
+        },
+        "cost_usd_total": 0.08042,
+        "cost_usd_mean": 0.002233888888888889,
+        "tokens": 663507,
+        "commits": [
+          "368d4b0a9abc41b690330b69afe8b35159616a62"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "A4 pilot \u00b7 5 tasks (no comparison)",
+    "arms": [
+      {
+        "label": "current",
+        "arm": "a4-pilot-20261208",
+        "runs": 15,
+        "tasks": 5,
+        "grounded_passes": 9,
+        "pass_all_3": {
+          "n": 5,
+          "mean": 0.6,
+          "sd": 0.5477225575051661,
+          "low": 0.1199000104144971,
+          "high": 1.0800999895855028
+        },
+        "cost_usd_total": 0.001154,
+        "cost_usd_mean": 7.693333333333334e-05,
+        "tokens": 9415,
+        "commits": [
+          "50c22985a0aab0540769d721d43596fada30844f"
+        ]
+      }
+    ]
+  }
+]

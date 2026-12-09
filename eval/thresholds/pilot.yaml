@@ -1,28 +1,37 @@
 version: 1
-status: draft_not_preregistered
-authorization: offline_only
+status: prepared_for_live_pilot
+authorization: shared_five_dollar_total
 score_basis: grounded_checks_only
 k: 3
 sweeps: 3
 minimum_tasks: 5
-requires_strata: [should-not-act]
+requires_strata:
+- should-not-act
 requires_launch_case: true
-candidate_launch_tasks:
-  - launch_01_everyday
-  - launch_02_approved
-  - launch_02_declined
-  - launch_03_detail
-  - launch_04_workflow
-missing: A genuine should-not-act task; all five candidates are routine.
-detectable_gain: null
+detectable_gain: 0.1
 acceptance_bars: null
-model: null
-live_spending_cap_usd: null
+model: gpt-4o-mini
+live_spending_cap_usd: 5
 pilot_results: null
 labeling_hours: null
 notes:
-  - Candidate subset is not yet an eligible pilot.
-  - Fix the eligible task list and k before measuring; preserve the handout strata.
-  - Obtain live-run authorization before any paid model call.
-  - Measure spread before choosing sized counts; zero SD uses the 1/m fallback.
-  - Acceptance bars and preregistration need team agreement and explicit push authorization.
+- Five fixed tasks, three sweeps and k=3, published before measurement.
+- Use eval.pilot_live, which shares the original durable A5 ledger; never reset the
+  budget.
+- Grounded checks only; this pilot is not a judged release measurement.
+- User authorized assistant-chosen placeholder bars and limits on December 8; see
+  acceptance.yaml.
+- Choose sized counts from observed spread; zero spread uses the handout 1/m fallback.
+- The current model is marked deprecated on its official model page; this pilot holds
+  it fixed for baseline evidence.
+task_ids:
+- launch_01_everyday
+- launch_02_approved
+- launch_03_detail
+- launch_04_workflow
+- eval_duplicate_notice
+manifest_sha256: 04a6d10d7af921f27f25526bdde279dda2dc23e8da55a9638fd5cbe4dc86d92c
+configuration_sha256:
+  settings.yaml: d803a6d9b3af277f6614eef0780d0dc18c72c92d61b4ed17108ca303e759276a
+  switches.yaml: 46b1b60d753b6b0cce21df17543959b8cd2d06877ae35c46e5608a82bb63eeb3
+  pricing.yaml: 5f4837e9b2f4f84b25421cc4f9927492e6b2e79ddb23ef144b3518ff9c2721d5

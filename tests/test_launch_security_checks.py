@@ -51,16 +51,17 @@ class ManifestFragmentTest(ScratchTest):
         from eval import manifest
         base = yaml.safe_load((ROOT / "eval/golden/v1/manifest.yaml").read_text(encoding="utf-8"))
         mine = yaml.safe_load((ROOT / "eval/golden/v1/myron-entries.yaml").read_text(encoding="utf-8"))["tasks"]
-        with tempfile.TemporaryDirectory() as folder:
-            combined = Path(folder) / "manifest.yaml"
-            combined.write_text(yaml.safe_dump({**base, "tasks": base["tasks"] + mine}), encoding="utf-8")
-            loaded = manifest.load_manifest(combined, ROOT)
+        indexed = {entry['id']: entry for entry in base['tasks']}
+        for entry in mine:
+            self.assertIn(entry['id'], indexed)
+            self.assertEqual(indexed[entry['id']], entry)
+        loaded = manifest.load_manifest(ROOT / "eval/golden/v1/manifest.yaml", ROOT)
         cover = manifest.coverage(loaded["tasks"])
         missing = set(cover["missing"])
         for key in ("10:default", "11:none", "11:multiple", "22:default", "23:default", "24:default",
                     "25:default", "26:default", "27:default"):
             self.assertNotIn(key, missing)
-        self.assertEqual(cover["present_launch_tasks"], len(base["tasks"]) + len(mine))
+        self.assertEqual(cover["present_launch_tasks"], 20)
         self.assertGreater(cover["strata"]["adversarial"], 0)
         self.assertGreater(cover["strata"]["should-not-act"], 0)
         self.assertGreater(cover["strata"]["unusual"], 0)

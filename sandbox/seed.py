@@ -117,7 +117,7 @@ def seed(task: dict | None) -> None:
     if (task or {}).get("faults"):
         from sandbox import faults
         faults.install(task["faults"])
-    if (task or {}).get("evaluation", {}).get("provenance") == "launch":
+    if (task or {}).get("evaluation"):
         from sandbox.evaluation import snapshot
         snapshot()
 
