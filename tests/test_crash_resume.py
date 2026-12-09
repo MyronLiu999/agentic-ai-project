@@ -126,11 +126,14 @@ class CrashResumeTest(ScratchTest):
                     flags.stop_run(key)
                 else:
                     checkpoints.update(key, **{guard: True})
-                turns.operator_turn(self.session, STATUS)
+                reply = turns.operator_turn(self.session, STATUS)
                 self.assertEqual(self.resumes(), [])
                 self.assertEqual(reports.for_request(REQUEST), [])
                 self.assertEqual(runs.live(self.session), [key, waiting])
-                self.assertEqual([m['text'] for m in messages.pending(self.session)], [STATUS])
+                self.assertEqual([m['text'] for m in messages.pending(self.session)], [] if guard == 'flag' else [STATUS])
+                if guard == 'flag':
+                    self.assertIn(REQUEST, reply.text)
+                    self.assertIn('No report saved', reply.text)
 
     def test_explicit_addition_is_consumed_by_recovery_without_becoming_a_new_task(self):
         key = self.make_crashed_run()

@@ -14,6 +14,90 @@ from tests.support import ScratchTest, fixed_run
 
 
 class StoppedStatusTest(ScratchTest):
+    def test_status_prefixed_operator_limit_still_reaches_the_existing_rule_handler(self):
+        from harness import turns
+        from policy import rules
+        with fixed_run('tasks/outside_units.yaml', 'status-limit'):
+            runs.new_run('status-limit')
+            checkpoints.update('status-limit', path='agent', request_id='REQ-SYN-thread-outside')
+            turns.operator_turn('status-limit', '/stop')
+            turns.operator_turn('status-limit', 'Status for REQ-SYN-thread-outside; do not send emails.')
+            self.assertEqual([(r['action_class'], r['effect']) for r in rules.rules_for('status-limit')],
+                             [('send_report_email/*', 'deny')])
+            self.assertTrue(flags.is_stopped('status-limit'))
+
+    def test_stopped_status_does_not_resume_another_crashed_run(self):
+        from agent import service
+        from sandbox import inbox
+        seed.reset()
+        seed.seed(None)
+        first = inbox.add('SYN-thread-paused', 'SYN-DIST-001', 'contact@acme.example', 'Report please.')
+        second = inbox.add('SYN-thread-crashed', 'SYN-DIST-001', 'contact@acme.example', 'Internal margins please.')
+        with runtime.in_session('mixed-status'):
+            paused = runs.new_run('mixed-status')
+            checkpoints.update(paused, path='agent', request_id=first)
+            stop.handle_command('mixed-status', '/stop 1')
+            crashed = runs.new_run('mixed-status')
+            checkpoints.update(crashed, path='workflow', workflow='out_of_scope', request_id=second)
+            before, drafts = checkpoints.load(crashed), pending.all_pending()
+            service.operator_turn('mixed-status', f'Status for {first}')
+            self.assertEqual(checkpoints.load(crashed), before)
+            self.assertEqual(pending.all_pending(), drafts)
+
+    def test_status_does_not_expire_a_stopped_outside_wait(self):
+        from harness import turns
+        with fixed_run('tasks/outside_units.yaml', 'status-expired', backend='tests.fixtures.outside_m2:OutsideModel'):
+            turns.operator_turn('status-expired', 'Handle REQ-SYN-thread-outside; save only.')
+            checkpoints.set_wait('status-expired', 'outside', 'SYN-thread-outside', '2000-01-01T00:00:00+00:00')
+            turns.operator_turn('status-expired', '/stop')
+            before, waits = checkpoints.load('status-expired'), checkpoints.waiting('status-expired')
+            turns.operator_turn('status-expired', 'Status for REQ-SYN-thread-outside')
+            self.assertEqual(checkpoints.load('status-expired'), before)
+            self.assertEqual(checkpoints.waiting('status-expired'), waits)
+
+    def test_stopped_batch_status_includes_every_selected_request(self):
+        from harness import turns
+        with fixed_run('tasks/batch_reports_two.yaml', 'status-batch'):
+            runs.new_run('status-batch')
+            checkpoints.update('status-batch', path='agent', request_id='REQ-SYN-thread-1301',
+                               plan_state={'request_ids': ['REQ-SYN-thread-1301', 'REQ-SYN-thread-1302']})
+            turns.operator_turn('status-batch', '/stop')
+            reply = turns.operator_turn('status-batch', 'What did you do?')
+            self.assertIn('REQ-SYN-thread-1301', reply.text)
+            self.assertIn('REQ-SYN-thread-1302', reply.text)
+            reply = turns.operator_turn('status-batch', 'Status for REQ-SYN-thread-1302')
+            self.assertIn('stopped', reply.text.lower())
+
+    def test_processed_outside_reply_does_not_hide_current_approval_or_human_hold(self):
+        from harness import turns
+        with fixed_run('tasks/outside_units.yaml', 'status-new-wait'):
+            runs.new_run('status-new-wait')
+            checkpoints.update('status-new-wait', path='agent', request_id='REQ-SYN-thread-outside',
+                               outside_reply={'kind': 'outside_reply', 'thread_id': 'SYN-thread-outside'},
+                               outside_exchange={'status': 'answered'})
+            checkpoints.set_wait('status-new-wait', 'approval', 'approval-current')
+            turns.operator_turn('status-new-wait', '/stop')
+            reply = turns.operator_turn('status-new-wait', 'Status for REQ-SYN-thread-outside')
+            self.assertIn('approval-current', reply.text)
+            self.assertNotIn('processing it is pending', reply.text)
+            checkpoints.update('status-new-wait', held=True,
+                               outside_exchange={'status': 'held', 'why': 'the stranger requested a person'})
+            reply = turns.operator_turn('status-new-wait', 'Status for REQ-SYN-thread-outside')
+            self.assertIn('person', reply.text)
+            self.assertNotIn('processing it is pending', reply.text)
+
+    def test_stopped_status_does_not_replace_the_sessions_task_selection(self):
+        from agent import router, service
+        from harness import turns
+        with fixed_run('tasks/batch_reports_two.yaml', 'status-scope'):
+            runs.new_run('status-scope')
+            router.route_operator_message('status-scope', 'Handle REQ-SYN-thread-1301')
+            checkpoints.update('status-scope', path='agent', request_id='REQ-SYN-thread-1301')
+            turns.operator_turn('status-scope', '/stop')
+            before = service._last_selection(runtime.trace())
+            turns.operator_turn('status-scope', 'Status for REQ-SYN-thread-1302')
+            self.assertEqual(service._last_selection(runtime.trace()), before)
+
     def test_scenario_13_answers_after_stop_without_new_work(self):
         record = self.run_task('tasks/launch/13_stop.yaml', 'stopped-status',
                                backend='tests.fixtures.outside_m2:OutsideModel')

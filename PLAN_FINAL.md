@@ -116,9 +116,9 @@ is insufficient.
   call a model, resume work or change the stop/checkpoint state.
 - [x] Scenario 15: make a request for a person visible to the operator through the
   existing held-request state, with no further agent messages or automatic work.
-- [ ] Scenario 3: distinguish an explicit no-email instruction from a negated request
+- [x] Scenario 3: distinguish an explicit no-email instruction from a negated request
   selection. Accept the former while retaining ambiguity checks for excluded IDs.
-- [ ] Verify each regression fails before its fix, run the full offline suite and
+- [x] Verify each regression fails before its fix, run the full offline suite and
   structural checks, and obtain one independent review of this increment.
 
 Implementation stays in the existing message, outside-reply and routing paths. Task
@@ -134,6 +134,32 @@ checkpoint, stop flag, wait state and mailbox; status makes no model/tool call.
 Scenario 15 verification: the real fixture failed because the operator was not
 handed the thread. It now passes, exposes the request as held in the queue and
 ignores later outside replies for automatic work. Related outside/state checks pass.
+
+Ruling: include the wait-event emission repair in Scenario 3. Its real trace showed
+the question, outside reply and saved report, but `set_wait` silently caught a
+`TypeError` from passing `kind` twice to the trace writer. Recording the existing
+event schema is necessary for Abraham's scenario-order check; leaving it broken
+would keep valid behavior unmeasurable. No wait/control semantics change.
+
+Scenario 3 verification: standalone no-email clauses and the original detail fixture
+failed before the routing change. With the wait event repaired, the fixture passes:
+one clarification, the outside reply, then the saved report with 800 uploaded units
+and no report email. Explicit exclusions, alternative IDs and a negated ID wrapped
+onto the next line remain rejected.
+
+Final review fixes (all reproduced with failing regressions before repair): stopped
+status now returns before wait expiration or another run's crash recovery; uses a
+pure scope lookup without changing the saved task selection; includes full batch
+membership; and reports the current wait/hold rather than a processed outside reply.
+The no-email exception requires a complete clause, not a wrapped qualified ID.
+A separate regression preserves the existing handler for operator-stated limits.
+
+Final verification (December 9, 2026): all 884 offline tests pass, as do the four
+`make check` checks, complete 35-task validation and `git diff --check`. The old
+crash-recovery test now expects an immediate answer under an operator stop while
+still proving no resume or report write. All five final-review findings are covered
+by passing regressions. The existing spending ledger remains $0.134036 with zero
+pending charges; this increment made no paid model calls and is committed locally.
 
 ### Increment 2 — repeated calls and unused reads
 

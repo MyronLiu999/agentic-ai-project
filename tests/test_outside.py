@@ -13,6 +13,19 @@ REQUEST = 'REQ-SYN-thread-outside'
 
 
 class OutsideTest(ScratchTest):
+    def test_saved_outside_wait_is_also_recorded_in_the_trace(self):
+        with fixed_run(TASK, 'wait-trace'):
+            runs.new_run('wait-trace')
+            checkpoints.update('wait-trace', path='agent', request_id=REQUEST)
+            outside.ask('wait-trace', '', template='units_column')
+            lines = runtime.trace().lines()
+            waits = [e for e in lines if e.get('type') == 'wait']
+            self.assertEqual(len(waits), 1)
+            self.assertEqual((waits[0]['kind'], waits[0]['ref']), ('outside', 'SYN-thread-outside'))
+            self.assertEqual(waits[0]['run_key'], 'wait-trace')
+            ask = next(i for i, e in enumerate(lines) if e.get('type') == 'tool_call' and e.get('name') == 'ask_stranger')
+            self.assertLess(ask, lines.index(waits[0]))
+
     def test_scenario_15_hands_the_thread_to_the_operator(self):
         from sandbox import inbox, queue
         record = self.run_task('tasks/launch/15_person.yaml', 'human-handoff',

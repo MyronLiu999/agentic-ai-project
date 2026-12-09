@@ -76,7 +76,7 @@ def intercept(session_id: str, text: str) -> Reply | None:
         return None
     way = classify(session, text)
     if way == "queue":
-        status = _stopped_status(session, text, live)
+        status = stopped_status(session, text)
         if status is not None:
             return status
     trace = runtime.trace(session)
@@ -111,40 +111,51 @@ def intercept(session_id: str, text: str) -> Reply | None:
     return Reply("Queued until the current task ends. Use /add or /replace to change that task explicitly.")
 
 
-def _stopped_status(session, text, live):
+def _request_ids(state):
+    return ((state.get('plan_state') or {}).get('request_ids') or state.get('request_ids')
+            or ([state['request_id']] if state.get('request_id') else []))
+
+
+def stopped_status(session, text):
     """Read the stopped work without ending/resuming it or consuming its mailbox."""
     from agent import domain_workflows, router
-    from policy import flags
+    from policy import flags, limits
     from sandbox import inbox
-    stopped = {key: checkpoints.load(key) or {} for key in live if flags.is_stopped(key)}
-    if not stopped or not router.status_requested(text):
+    if (classify(session, text) != 'queue' or not router.status_requested(text)
+            or limits.parse_limit(text) is not None):
+        return None
+    stopped = {key: checkpoints.load(key) or {} for key in runs.live(session) if flags.is_stopped(key)}
+    if not stopped:
         return None
     try:
-        route = router.route_operator_message(session, text)
+        selected = router.status_requests(text)
     except router.RoutingError as exc:
         return Reply(str(exc))
-    ids = route.request_ids or tuple(dict.fromkeys(
-        rid for state in stopped.values()
-        for rid in ([state['request_id']] if state.get('request_id') else state.get('request_ids', []))))
+    ids = [r['id'] for r in selected] or list(dict.fromkeys(
+        rid for state in stopped.values() for rid in _request_ids(state)))
     lines = []
     for rid in ids:
         request = inbox.get(rid)
         if request:
             lines.extend(domain_workflows._request_lines(request)[0])
     for key, state in stopped.items():
-        scope = [state['request_id']] if state.get('request_id') else state.get('request_ids', [])
-        if not set(scope).intersection(ids):
+        if not set(_request_ids(state)).intersection(ids):
             continue
         done = [c['tool'] for c in state.get('completed_calls', []) if c.get('result', {}).get('ok')]
         lines.append(f"{key}: completed recorded effects: {', '.join(done) or 'none'}. "
                      "Unfinished work remains stopped; /resume is required to continue.")
         wait = state.get('waiting_for') or state.get('stopped_wait') or {}
-        if state.get('outside_reply'):
+        held = state.get('held')
+        if held:
+            why = (held if isinstance(held, dict) else state.get('outside_exchange') or {}).get('why')
+            lines.append(f"Held for operator review: {why or 'operator action required'}.")
+        elif state.get('withdrawn_approvals'):
+            lines.append("Pending: withdrawn approvals must be requested again on resume.")
+        elif wait.get('kind') == 'outside' and (state.get('outside_reply') or {}).get('thread_id') == wait.get('ref'):
             lines.append("Outside reply received; processing it is pending operator resume.")
         elif wait:
-            lines.append(f"Still pending: waiting for {wait['kind']} on {wait['ref']}.")
-        if state.get('withdrawn_approvals'):
-            lines.append("Withdrawn approvals must be requested again on resume.")
+            lines.append(f"Still pending for {state.get('request_id') or key}: "
+                         f"waiting for {wait['kind']} on {wait['ref']}.")
     lines.append("Only recorded work is shown; an in-flight call may still finish.")
     return Reply('\n'.join(lines), ['read stopped-work records; continued no work'])
 

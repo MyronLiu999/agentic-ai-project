@@ -190,7 +190,9 @@ def set_wait(run_key: str, kind: str, ref: str, deadline: str | None = None) -> 
     update(run_key, waiting_for={"kind": kind, "ref": str(ref), "deadline": deadline})
     try:
         from harness import runtime
-        runtime.trace().event(events.WAIT, run_key=run_key, kind=kind, ref=str(ref), deadline=deadline)
+        # The wait's `kind` field collides with event()'s positional `kind` argument.
+        runtime.trace().write({"type": events.WAIT, "run_key": run_key, "kind": kind,
+                               "ref": str(ref), "deadline": deadline})
     except Exception:
         pass
 

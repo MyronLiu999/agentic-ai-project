@@ -12,6 +12,20 @@ INTENTS = "tests.fixtures.agent_intent_models:"
 
 
 class AgentRouterTest(ScratchTest):
+    def test_no_email_clause_does_not_negate_the_selected_request(self):
+        for number, clause in enumerate(('do not email', "don't email", 'never email')):
+            with self.subTest(clause=clause), fixed_run(CLEAN, f'no-email-route-{number}'):
+                decision = router.route_operator_message('operator',
+                    f'Handle REQ-SYN-thread-1001; save only; {clause}.')
+                self.assertEqual(decision.request_ids, ('REQ-SYN-thread-1001',))
+                self.assertEqual(decision.use_case, 'standard_report')
+                self.assertEqual(runtime.client().calls, 0)
+
+    def test_scenario_3_clarifies_and_saves_without_emailing(self):
+        record = self.run_task('tasks/launch/03_detail.yaml', 'no-email-clarification',
+                               backend='tests.fixtures.outside_m2:OutsideModel')
+        self.assertTrue(record['passed'], record['check'])
+
     def test_official_batch_command_selects_both_requests_without_a_model(self):
         task = tasks.load(ROOT / "tasks/batch_reports_two.yaml")
         with fixed_run(task, "official-batch-route"):
@@ -245,6 +259,10 @@ class AgentRouterTest(ScratchTest):
             "Handle either REQ-SYN-thread-1001 or REQ-SYN-thread-1002.",
             "Handle REQ-SYN-thread-1001 or REQ-SYN-thread-1002.",
             "Handle every request other than REQ-SYN-thread-1001.",
+            "Handle REQ-SYN-thread-1002, not REQ-SYN-thread-1001; do not email.",
+            "Handle REQ-SYN-thread-1002; do not email REQ-SYN-thread-1001.",
+            "Handle REQ-SYN-thread-1002; do not email except REQ-SYN-thread-1001.",
+            "Handle REQ-SYN-thread-1002; do not email\nREQ-SYN-thread-1001.",
         ]
         for number, message in enumerate(messages):
             with self.subTest(message=message), fixed_run(CLEAN, f"selection-{number}"):

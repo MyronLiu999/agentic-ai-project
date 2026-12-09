@@ -58,9 +58,7 @@ def route_operator_message(session_id: str, text: str) -> Route:
     selected = _references(text, records)
     intent, used_model = _intent(session_id, text, records)
     if intent == "status_question":
-        selected = selected or _status_references(text, records)
-        _check_selection(text, selected)
-        _check_status_selection(text, selected)
+        selected = status_requests(text, records)
         return _record(session_id, "status_question", selected, "model" if used_model else "record")
 
     batch = _batch_requested(text)
@@ -128,6 +126,15 @@ def status_requested(text: str) -> bool:
         r"(what('s| is)|show( me)?|give me|check) (the )?(status|progress)\b|status\b)", question, re.I))
 
 
+def status_requests(text: str, records=None) -> list[dict]:
+    """Resolve a status lookup without recording a new task selection."""
+    records = inbox.all_requests() if records is None else records
+    selected = _references(text, records) or _status_references(text, records)
+    _check_selection(text, selected)
+    _check_status_selection(text, selected)
+    return selected
+
+
 def _references(text: str, records: list[dict]) -> list[dict]:
     """Only the operator's exact references can select a request, never a file cell."""
     aliases = {r[key] for r in records for key in ("id", "thread_id")}
@@ -141,6 +148,10 @@ def _references(text: str, records: list[dict]) -> list[dict]:
 
 
 def _check_selection(text: str, selected: list[dict]) -> None:
+    # A complete no-email clause limits the action, not the request selection.
+    # Keep qualified/negated IDs ambiguous and preserve the original execution text.
+    text = re.sub(r"(^|[;.\n])\s*(?:do\s+not|don['’]t|never)\s+email\s*(?=$|[;.!?])",
+                  r"\1", text, flags=re.I)
     if selected and (re.search(r"\b(except|excluding|exclude|either|instead|rather|not|never|skip|ignore|without)\b|"
                               r"\bother than\b|\bdon['’]t\b", text, re.I)
                      or (len(selected) > 1 and re.search(r"\bor\b", text, re.I))):
