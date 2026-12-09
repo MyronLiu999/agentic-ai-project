@@ -3,7 +3,7 @@
 set -u
 cd "$1"
 PY=${PY:-.venv/bin/python}
-export PROJECT_BACKEND=tests.test_approval:SendsAfterApproval
+export PROJECT_BACKEND=tests.fixtures.agent_milestone_model:MilestoneModel   # a scripted model that also drafts the workflow email
 PORT=8799
 ts() { date -u +%Y-%m-%dT%H:%M:%S.%3NZ 2>/dev/null || $PY -c 'import datetime;print(datetime.datetime.utcnow().isoformat(timespec="milliseconds")+"Z")'; }
 now() { $PY -c 'import time;print(time.time())'; }

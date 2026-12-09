@@ -22,21 +22,26 @@ prompt on disk. On the real system, the operator runs the same commands against 
 
 ## Rehearsal (not the drill)
 
-Run 2026-12-09, 13:57 UTC, by claudea's Claude Code session. It used a scratch copy of `claudea-final` at
-`62acc04` plus the uncommitted kill-switch workflow fix, on the scripted model `tests.test_approval:SendsAfterApproval`
+Run 2026-12-09, 14:30 UTC, by claudea's Claude Code session, with `ops/drill.sh` on a scratch copy of
+`claudea-final` at `cbc8373`. It used the scripted model `tests.fixtures.agent_milestone_model:MilestoneModel`
 (no key, no tokens), with the turn "Handle REQ-SYN-thread-2001: prepare its quarterly report and draft the email."
 
 | Step | Result |
 |---|---|
-| 1 | Release A `rel-0ff69f486a8a`; session `s-20261209-075727-6e0b`, 4 tool spans, all on A |
-| 2 | Release B `rel-2de5149bfa07` (one changed file, `agent/workflows.py`); session `s-20261209-075729-85a2`, spans all on B |
-| 3 | `rolled back rel-2de5149bfa07 -> rel-0ff69f486a8a changed ['agent/workflows.py']`; **1.4 s** from the command to the next turn's spans (including the restart) |
-| 4 | `spans query --session s-20261209-075730-c8a8` → `rel-0ff69f486a8a … invoke_agent console`: the new spans carry A |
-| 5 | **0.11 s** from the pull to the turn's end. Its one tool span is `parse_file` with `error.type=killed`; no other tool ran; the page showed "Kill switch engaged by drill-rehearsal" |
+| 1 | Release A `rel-d25cd3b19aef`; session `s-20261209-083028-274d` ended `done`, 5 tool calls, spans all on A |
+| 2 | Release B `rel-fdd84781cb6a` (one changed file, `agent/workflows.py`); session `s-20261209-083029-3a6e` ended `done`, spans all on B |
+| 3 | `rolled back rel-fdd84781cb6a -> rel-d25cd3b19aef changed ['agent/workflows.py']`; **1.34 s** from the command to the next turn's spans (including the restart); session `s-20261209-083031-8c73` ended `done` |
+| 4 | `spans query --session s-20261209-083031-8c73` → `rel-d25cd3b19aef … invoke_agent console`: the new spans carry A |
+| 5 | **0.11 s** from the pull to the turn's end. Session `s-20261209-083031-0f24`: its one tool span is `parse_file` with `error.type=killed`, no other tool ran, and the run ended `killed`; the page showed "Kill switch engaged by drill-rehearsal" |
 
-The rehearsal found one fault, fixed before this file was written: the plain-code workflow ended a killed run as
-`tool_error`. It now ends `killed` (`agent/workflows.py`;
-test `KillSwitchTest.test_a_plain_code_workflow_ends_killed_and_writes_nothing`).
+**What the rehearsals found.**
+- An earlier rehearsal (13:57 UTC, at `62acc04`) showed that a plain-code workflow ended a killed run as
+  `tool_error`. It now ends `killed` (`agent/workflows.py`; test
+  `KillSwitchTest.test_a_plain_code_workflow_ends_killed_and_writes_nothing`).
+- That rehearsal's turns in steps 1–3 also stopped with a `KeyError` inside the scripted model it used,
+  `tests.test_approval:SendsAfterApproval`. That model scripts the agent loop and cannot draft the workflow's
+  email. Its release and timing results held, since they are read from spans, but no report was written. So
+  `drill.sh` now uses the milestone model, and the run above replaces it.
 
 ## The drill (to fill in when it runs)
 
