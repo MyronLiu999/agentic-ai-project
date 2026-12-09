@@ -60,8 +60,9 @@ git show 50c22985a0aab0540769d721d43596fada30844f:eval/golden/v1/manifest.yaml >
 This is a planning update, not a published release protocol or permission to run paid
 arms. Keep thresholds draft until complete prospective predictions are published.
 Increment 4 prepared [Round 4](labels/round4/PACKET.md) against the current 35-task
-manifest. Human labels remain blank. Abraham requested the separate assistant
-[cross-check](labels/round4/CROSSCHECK.md) before deciding, so his guided decisions
+manifest. Abraham confirmed all twelve labels (two passes, ten failures), leaving
+`model_assisted` unset for manual updating. He saw the separate assistant
+[cross-check](labels/round4/CROSSCHECK.md) before deciding, so these guided decisions
 cannot establish independent A5 validation. Independent labels and live calibration
 remain pending; the earlier round-3 packet is preserved with its original binding.
 

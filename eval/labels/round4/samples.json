@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "status": "pending_human_labels_assistant_crosscheck_disclosed",
+  "status": "human_labels_recorded_independent_calibration_pending",
   "round_number": 4,
   "manifest_sha256": "8c853dc351e60943532cbcf850c907602041ad0852b972fe92e92a5d23c2d36d",
   "manifest_task_sha256": {
@@ -302,6 +302,28 @@
     "file": "eval/labels/round4/CROSSCHECK.md",
     "sha256": "3a4e6712ce8b56ed511600d08fc2398527602df77b8ca44f03e08d83ab7c294e",
     "requested_before_human_decisions": true,
-    "note": "Abraham requested assistant verdicts now and will manually update assistance flags later. Human decisions and model_assisted remain unset; guided decisions do not establish independent A5 validation."
+    "note": "Abraham explicitly confirmed all twelve assistant verdicts and reasons in conversation. model_assisted remains null at his request for manual updating later; these guided decisions do not establish independent A5 validation."
+  },
+  "label_confirmation": {
+    "date": "2026-12-09",
+    "labeler": "Abraham",
+    "source": "explicit confirmation in conversation after reviewing assistant verdicts and reasons",
+    "cases": [
+      "R4-01",
+      "R4-02",
+      "R4-03",
+      "R4-04",
+      "R4-05",
+      "R4-06",
+      "R4-07",
+      "R4-08",
+      "R4-09",
+      "R4-10",
+      "R4-11",
+      "R4-12"
+    ],
+    "pass_count": 2,
+    "fail_count": 10,
+    "model_assisted_update": "left null at Abraham's explicit request"
   }
 }

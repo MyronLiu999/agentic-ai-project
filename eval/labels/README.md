@@ -6,8 +6,9 @@ The offline foundation generated no human labels or real judge verdicts. Round 1
 now contains Abraham's confirmed labels and the first live judge results below.
 
 **Current labeling packet:** [round4/PACKET.md](round4/PACKET.md), prepared on
-December 9, 2026 with twelve blank decisions: two examples, two tuning and eight
-tests. It binds the current **35-task manifest**, unchanged judge and
+December 9, 2026 with twelve cases: two examples, two tuning and eight
+tests. Abraham has now confirmed all twelve decisions: two passes and ten failures,
+including two passes and six failures in the test split. It binds the current **35-task manifest**, unchanged judge and
 [rubric v2.0](rubric.md), with full observed chronology, source references,
 proposed inputs and returned results. Its [samples.json](round4/samples.json)
 freezes the source/config/manifest hashes and splits. Selection excluded earlier
@@ -22,10 +23,14 @@ for retrospective analysis, so this is not a wholly unseen benchmark.
 **Assisted cross-check:** Abraham explicitly requested assistant verdicts before
 recording his own decisions. Those opinions and justifications are separate in
 [round4/CROSSCHECK.md](round4/CROSSCHECK.md); the packet itself contains no verdicts.
-All human decision/source/assistance fields remain blank at his request, including
-`model_assisted`, which he will update manually. This known disclosure is recorded
-in packet metadata. These guided decisions cannot establish independent A5
-validation. No human rubric acknowledgment or labeling time has been inferred.
+His confirmed decisions and reasons are recorded in [round4/labels.json](round4/labels.json),
+with `labeler: Abraham` and `label_source: human` recording who approved them.
+`model_assisted` remains null at his request; he will update it manually. The known
+assistant guidance and explicit human confirmation are recorded in packet metadata.
+These guided decisions cannot establish independent A5 validation. No human rubric
+acknowledgment or labeling time has been inferred. The blank packet and the original
+assistant cross-check are preserved as prepared; their initial-labeling instructions
+describe the state before this confirmation.
 
 The [round-3 packet](round3/PACKET.md) remains unchanged, without suggested
 verdicts, but binds the earlier manifest and cannot calibrate the current judge.
@@ -77,8 +82,11 @@ is implied. Rates and limits were checked on December 8 against the
 Calibration requires a compatible packet with independent decisions, explicit
 rubric/assistance confirmation and both human classes in its test split. Verify
 its frozen config still matches the working judge. Version 2 rejects unknown or
-model-assisted decisions before inference. Round 4's blank labels and disclosed
-cross-check do not meet that gate; do not relabel guided decisions as independent.
+model-assisted decisions before inference. Round 4's confirmed decisions with unset
+assistance flags and disclosed cross-check do not meet that gate; do not relabel
+guided decisions as independent. Next, obtain labels from a person who has not seen
+suggested verdicts, in a separate blind packet preserving these confirmed decisions.
+Then run compatible live calibration and review the judge's reasons against the evidence.
 For an eligible independent packet, the explicit live command is:
 
 ```sh

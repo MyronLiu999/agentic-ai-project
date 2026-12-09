@@ -19,7 +19,8 @@ and the [earlier acceptance audit](docs/abraham-final-checks.md), which predates
 A5's [Round 4 packet](eval/labels/round4/PACKET.md) now binds the 35-task manifest,
 but independent human decisions and calibration remain pending. Abraham requested
 early assistant verdicts in a separate [cross-check](eval/labels/round4/CROSSCHECK.md);
-his labels and assistance flags remain unset. Operational
+he has now confirmed all twelve labels (two passes, ten failures), while assistance
+flags remain unset at his request. Operational
 confirmation, passes, final measurements and recordings are not claimed complete. Total live authorization
 remains $5; conservative cumulative accounting is $0.134036 with no pending charges.
 
@@ -114,9 +115,12 @@ current 35-task manifest and unchanged rubric/judge configuration. Preserve fixe
 
 Abraham explicitly requested assistant verdicts before recording his own decisions,
 and will set the assistance flags himself. Keep those verdicts in a separate
-`CROSSCHECK.md`; the blank packet contains no verdicts. Leave `label`, `reason`,
-`labeler`, `label_source` and `model_assisted` unset. These guided decisions cannot
-establish independent A5 validation. No human acknowledgment, time or decision is inferred.
+`CROSSCHECK.md`; the blank packet contains no verdicts. All label fields were initially
+unset. Abraham subsequently confirmed R4-01 through R4-12 with the suggested reasons:
+R4-07/R4-08 pass; the other ten fail. Those decisions are recorded with source
+references, `labeler: Abraham` and `label_source: human`. `model_assisted` stays
+null at his explicit request. These guided decisions cannot establish independent
+A5 validation. No rubric acknowledgment or labeling time is inferred.
 
 - [x] Add only the round-number support needed to generate distinct Round 4 IDs.
 - [x] Freeze fresh cases, source hashes, splits and the current manifest binding.
@@ -144,6 +148,12 @@ that wording and the cross-check hash were corrected, then the integrity audit p
 again. Historical sources, earlier packets, rubric and judge configuration are unchanged.
 The twelve cases cover ten historical task types, not new executions of all 35 tasks.
 No live calls: the ledger remains 33 calls / $0.134036 / no pending charges.
+
+Next A5 step: obtain independently decided labels in a separate blind packet without
+showing the labeler suggested verdicts, preserving these confirmed guided decisions.
+Myron is the planned labeling collaborator. Once the rubric/independence requirements
+are met, run compatible judge calibration within the remaining shared budget and
+review both its held-out TPR/TNR and the evidence behind its reasons.
 
 ### Increment 3 — owned behavior gaps
 
