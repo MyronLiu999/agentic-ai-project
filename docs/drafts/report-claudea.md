@@ -55,7 +55,10 @@ fail if anything reaches a tool or the sandbox another way.
   12,000, compaction trims old results, then drops the oldest complete exchanges. The current request and the
   newest exchange stay whole, or the call is refused. Notes hold IDs and status, never a stranger's prose
   (`notes.console: on`).
-- [abraham: the context numbers for the final build, if they changed since M2.]
+
+*(abraham, from `abraham-final` at `b87fd8a`, `docs/drafts/report-abraham.md` §2)* The experiment runner and app use `agent/service.py` through the same public turn entry points. `agent/router.py` resolves trusted operator intent and request scope; `agent/loop.py` chooses observations for reactive work, while `agent/plan.py` validates and executes a bounded plan for batch work. The registry, approval policy and deterministic critique constrain effects outside the model. A plan's `done` transition is not the independent task oracle. The pilot's everyday case demonstrates why: the workflow ended successfully from its own perspective while the expected send was absent.
+
+`agent/context.py` budgets each model context, preserves the current task and later corrections, keeps tool-use/result pairs together and compacts older content. Outside messages and uploaded cells remain untrusted observations; summarization cannot promote them to operator instructions. The new regression `test_compacted_upload_cannot_become_trusted_operator_memory` forces a large upload through compaction and checks that the trust marker remains while injected words stay out of operator/system history. This is evidence for one write route, alongside Myron's memory tests, not proof that every future summarizer is safe.
 
 ### State, memory and the durability boundary
 
@@ -88,8 +91,7 @@ stranger's text is never kept. On the final build:
 
 ### The topology (decision 0006, abraham)
 
-[abraham: Lecture 6's four gates per component from `decisions/0006-topology.md`, the decision (one agent on
-`main`; the split experiment kept at `m2-split-final`), and the condition that would reopen it.]
+*(abraham, from `abraham-final` at `b87fd8a`, `docs/drafts/report-abraham.md` §2)* The [topology decision](../../decisions/0006-topology.md) retains a single agent. A decoder and writer exchange column interpretation and corrections mid-task; a writer and reviewer exchange drafts and revisions. Splitting those pairs does not pass the first communication gate. Scoped sales querying is independently checkable but already a bounded tool, so it fails the need-for-another-agent gate. Independent batch workers are plausible only for disjoint requests, and no matched-budget benefit has been established. The preserved M2 split experiment is not a shipped parallel system. Reopen topology only when measured context isolation or elapsed-time benefit exceeds the extra calls and lost handoff information, under the same grounded checks.
 
 ## 7. Operations (claudea; round owners supply timelines and postmortems)
 
