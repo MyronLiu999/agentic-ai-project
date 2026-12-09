@@ -10,7 +10,7 @@ import tempfile
 
 import yaml
 
-from eval.judge import _digest, content_digest, judge_version, output_digest, validate, validate_labels
+from eval.judge import _digest, content_digest, judge_version, output_digest, validate, validate_labels, validate_independence
 from eval.judgments import evaluate_bundle
 from harness import ROOT
 from harness.client import ModelResponse, Usage
@@ -50,8 +50,8 @@ def load_json(path):
                       parse_constant=_nonfinite)
 
 
-def _decision(verdict, categories):
-    if (not isinstance(verdict, dict) or set(verdict) != {'passed', 'defects', 'reason'}
+def _decision(verdict, categories, *, version=1):
+    if (not isinstance(verdict, dict) or set(verdict) != ({'passed', 'defects', 'reason', 'evidence_refs'} if version == 2 else {'passed', 'defects', 'reason'})
             or type(verdict['passed']) is not bool
             or not isinstance(verdict['reason'], str) or not verdict['reason'].strip()
             or not isinstance(verdict['defects'], list)
@@ -83,15 +83,26 @@ def _verdict(response, request, record, version, categories, *, synthetic=True):
         raise ValueError('judge token usage must be nonnegative integers')
     _usage(response.cost_usd, response.usage.total_tokens, response.latency_s, synthetic=synthetic)
     verdict = json.loads(response.text, object_pairs_hook=_object, parse_constant=_nonfinite)
-    _decision(verdict, categories)
-    return {**verdict, 'run_id': record['run_id'], 'output_sha256': output_digest(record),
+    evidence_version = request.get('evidence_version', 1)
+    _decision(verdict, categories, version=evidence_version)
+    bound = {}
+    if evidence_version == 2:
+        from eval.evidence import check_references, evidence_digest
+        check_references(verdict, record)
+        bound['evidence_sha256'] = evidence_digest(record)
+    return {**verdict, **bound, 'run_id': record['run_id'], 'output_sha256': output_digest(record),
             'judge_version': version, 'request_sha256': _digest(request), 'model': response.model,
             'cost_usd': response.cost_usd, 'tokens_total': response.usage.total_tokens,
             'latency_s': response.latency_s, 'unpriced_calls': 0}
 
 
-def judge_evidence(row, task, evaluation):
+def judge_evidence(row, task, evaluation, *, version=1):
     """Describe the saved observations without promoting arguments to effects."""
+    if version == 2:
+        from eval.evidence import evidence_v2
+        return evidence_v2(row, task, evaluation)
+    if version != 1:
+        raise ValueError('unsupported judge evidence version')
     switches = row.get('switches') or {}
     return {'task': task, 'evaluation': evaluation, 'replies': row.get('replies', []),
             'recorded_execution': {'commit': row.get('commit'), 'dirty': row.get('dirty'),
@@ -102,8 +113,17 @@ def judge_evidence(row, task, evaluation):
 
 def judge_request(row, config, evidence, examples):
     """One request format for calibration, measurements and development checks."""
-    return {'run_id': row['run_id'], 'model': config['model'], 'settings': config['settings'],
-            'system': config['prompt'] + '\n' + config['rubric'] + '\n' + RESPONSE_INSTRUCTIONS,
+    instructions = RESPONSE_INSTRUCTIONS
+    extra = {}
+    if config.get('evidence_version', 1) == 2:
+        instructions = ('Return only JSON with exactly passed (boolean), defects (unique FAIL codes; '
+                        'empty for pass and nonempty for fail), reason (nonempty evidence-based explanation), '
+                        'and evidence_refs (nonempty unique source refs such as trace:L3 or task_setup). '
+                        'Cite only the supplied timeline/setup. References must support the reason; '
+                        'do not treat internal diagnostics or scripts as observed outcomes.')
+        extra['evidence_version'] = 2
+    return {'run_id': row['run_id'], 'model': config['model'], 'settings': config['settings'], **extra,
+            'system': config['prompt'] + '\n' + config['rubric'] + '\n' + instructions,
             'messages': [{'role': 'user', 'content': json.dumps(
                 {'evidence': evidence, 'examples': examples}, allow_nan=False)}]}
 
@@ -129,6 +149,16 @@ def run_judge(records, manifest, config, calibration, *, complete, root=ROOT, al
     # Keep caller-owned evidence unchanged, even if a fake mutates its request.
     records, manifest, config, calibration = deepcopy((records, manifest, config, calibration))
     version = judge_version(config, manifest)
+    evidence_version = config.get('evidence_version', 1)
+    if evidence_version not in (1, 2):
+        raise ValueError('unsupported judge evidence version')
+    if evidence_version == 2:
+        rubric = (Path(root)/'eval/labels/rubric.md').read_bytes()
+        if (config.get('rubric_file') != 'eval/labels/rubric.md'
+                or rubric.decode() != config['rubric']
+                or hashlib.sha256(rubric).hexdigest() != config.get('rubric_sha256')):
+            raise ValueError('human and model rubrics differ; freeze one shared version before judging')
+        validate_independence(config, calibration)
     categories = set(re.findall(r'^FAIL ([a-z][a-z0-9_]*):', config['rubric'], re.M))
     if not categories:
         raise ValueError('judge rubric needs named FAIL defect categories')
@@ -190,14 +220,15 @@ def run_judge(records, manifest, config, calibration, *, complete, root=ROOT, al
             raise ValueError('recorded task file differs from the manifest')
 
     def evidence(row):
-        return judge_evidence(row, tasks[row['task']], context[row['task']])
+        return judge_evidence(row, tasks[row['task']], context[row['task']], version=evidence_version)
 
+    prepared = {r['run_id']: evidence(r) for r in all_records}
     indexed = {r['run_id']: r for r in samples}
-    examples = [{'evidence': evidence(indexed[label['run_id']]), 'label': label['label'],
+    examples = [{'evidence': prepared[label['run_id']], 'label': label['label'],
                  'reason': label['reason']} for label in splits['examples']]
 
     def request_for(row):
-        return judge_request(row, config, evidence(row), examples)
+        return judge_request(row, config, prepared[row['run_id']], examples)
 
     def judge(row):
         request = request_for(row)
@@ -214,7 +245,8 @@ def run_judge(records, manifest, config, calibration, *, complete, root=ROOT, al
         if (saved.get('request_sha256') != _digest(request) or saved.get('model') != config['model']
                 or type(saved.get('unpriced_calls')) is not int or saved['unpriced_calls'] != 0):
             raise ValueError('saved calibration must match the exact request/model and be priced')
-        _decision({key: saved.get(key) for key in ('passed', 'defects', 'reason')}, categories)
+        keys = ('passed', 'defects', 'reason', 'evidence_refs') if evidence_version == 2 else ('passed', 'defects', 'reason')
+        _decision({key: saved.get(key) for key in keys}, categories, version=evidence_version)
         _usage(saved.get('cost_usd'), saved.get('tokens_total'), saved.get('latency_s'), synthetic=synthetic)
     verdicts = [judge(r) for r in records if entries[r['task']]['judge_required']]
     bundle = {'version': 1, 'synthetic': synthetic, 'config': config, 'judge_version': version,

@@ -83,3 +83,17 @@ def validate(labels: list[dict], verdicts: list[dict], version: str, *, records:
     return {"judge_version": version, "test_count": len(test), "human_pass_count": positive,
             "human_fail_count": negative, "tpr": tpr, "tnr": tnr,
             "usable": tpr + tnr > 1.1, "split_counts": {s: len(rows) for s, rows in splits.items()}}
+
+
+def validate_independence(config, calibration):
+    """Only explicitly confirmed human decisions can validate the version-2 judge."""
+    if config.get('evidence_version', 1) != 2:
+        return
+    version = config.get('rubric_version')
+    confirmed = calibration.get('rubric_confirmed_by')
+    if (not version or calibration.get('rubric_version') != version
+            or not isinstance(confirmed, list) or not confirmed
+            or any(not isinstance(name, str) or not name.strip() for name in confirmed)
+            or any(label.get('model_assisted') is not False or label.get('labeler') not in confirmed
+                   for label in calibration.get('labels', []))):
+        raise ValueError('version-2 calibration needs rubric acknowledgment and explicit independent human labels')

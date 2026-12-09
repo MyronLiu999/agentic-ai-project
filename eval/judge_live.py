@@ -13,7 +13,7 @@ import time
 
 import yaml
 
-from eval.judge import _digest, validate, validate_labels
+from eval.judge import _digest, judge_version, validate, validate_labels, validate_independence
 from eval.judge_runner import CalibrationFailure, load_json, run_judge, save_bundle
 from eval.manifest import load_manifest
 from harness import ROOT
@@ -183,6 +183,8 @@ def load_packet(packet, root=ROOT):
     if (not isinstance(samples, list) or not samples or not isinstance(labels, list)
             or any(not isinstance(s, dict) for s in [*samples, *labels])):
         raise ValueError('label packet needs nonempty sample mappings and a labels array')
+    frozen = metadata.get('judge_config') or {}
+    version = frozen.get('evidence_version', 1) if isinstance(frozen, dict) else 1
     records, tasks, hashes = [], {}, {}
     for sample in samples:
         path = (root / sample['record']).resolve()
@@ -196,23 +198,49 @@ def load_packet(packet, root=ROOT):
         record = json.loads(raw)
         if record['run_id'] != sample['run_id'] or record.get('free') is not False:
             raise ValueError('live calibration requires the original real run records')
+        if version == 2:
+            trace = (root / sample['trace']).resolve()
+            if not trace.is_relative_to(root / 'results'):
+                raise ValueError('label packet trace must stay inside results/')
+            trace_raw = trace.read_bytes()
+            if (hashlib.sha256(trace_raw).hexdigest() != sample.get('trace_sha256')
+                    or (root / record.get('trace', '').replace(chr(92), '/')).resolve() != trace):
+                raise ValueError('label packet trace source changed')
+            from eval.evidence import read_trace, timeline
+            record['_trace'] = read_trace(trace_raw)
+            timeline(record)  # Validate all event identities and record agreement before inference.
         records.append(record)
         tasks[record['task']] = {'id': record['task'], 'file': sample['task_file'], 'judge_required': True}
         hashes[sample['task_file']] = sample['task_sha256']
     if {l['run_id']: l['split'] for l in labels} != {s['run_id']: s['split'] for s in samples}:
         raise ValueError('keep the assigned labeling splits unchanged')
     validate_labels(labels, records=records)
-    return {'records': records, 'labels': labels, 'tasks': list(tasks.values()), 'task_sha256': hashes}
+    result = {'records': records, 'labels': labels, 'tasks': list(tasks.values()), 'task_sha256': hashes}
+    if version == 2:
+        if metadata.get('judge_config_sha256') != _digest(frozen):
+            raise ValueError('frozen judge configuration differs from its packet hash')
+        result.update({k: metadata.get(k) for k in ('judge_config_sha256', 'judge_version_at_selection',
+                                                  'rubric_version', 'rubric_confirmed_by')})
+        validate_independence(frozen, result)
+    return result
+
+
+def load_config(root=ROOT):
+    return yaml.safe_load((Path(root) / 'eval/judge_config.yaml').read_text())
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--packet', type=Path, default=ROOT / 'eval/labels/round1')
+    parser.add_argument('--packet', type=Path, default=ROOT / 'eval/labels/round3')
     args = parser.parse_args(argv)
     try:
-        calibration = load_packet(args.packet)
+        calibration = load_packet(args.packet, root=ROOT)
         manifest = load_manifest(ROOT / 'eval/golden/v1/manifest.yaml')
-        config = yaml.safe_load((ROOT / 'eval/judge_config.yaml').read_text())
+        config = load_config(ROOT)
+        if config.get('evidence_version', 1) == 2 and (
+                calibration.get('judge_config_sha256') != _digest(config)
+                or calibration.get('judge_version_at_selection') != judge_version(config, manifest)):
+            raise ValueError('packet judge/rubric/manifest changed; prepare a compatible independent packet')
         target = args.packet / 'calibration.json'
         if target.exists():
             raise ValueError('calibration.json already exists; do not overwrite calibrated evidence')

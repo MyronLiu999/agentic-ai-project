@@ -1,7 +1,7 @@
 """Validate saved post-run judgments locally; never invoke a model or invent labels."""
 import math
 
-from eval.judge import _digest, content_digest, judge_version, output_digest, validate
+from eval.judge import _digest, content_digest, judge_version, output_digest, validate, validate_independence
 
 
 def evaluate_bundle(bundle, manifest, records, entries):
@@ -11,6 +11,15 @@ def evaluate_bundle(bundle, manifest, records, entries):
     if bundle.get("judge_version") != version:
         raise ValueError("judge configuration or task version changed; recalibrate")
     calibration = bundle["calibration"]
+    validate_independence(bundle['config'], calibration)
+    if bundle['config'].get('evidence_version', 1) == 2:
+        from eval.evidence import check_references, evidence_digest
+        source = {r['run_id']: r for r in [*calibration['records'], *records]}
+        for verdict in [*calibration['verdicts'], *bundle['verdicts']]:
+            record = source.get(verdict.get('run_id'))
+            if record is None or verdict.get('evidence_sha256') != evidence_digest(record):
+                raise ValueError('saved judgment differs from the recorded chronology/evidence')
+            check_references(verdict, record)
     if any(type(r.get("free")) is not bool or r["free"] != bundle["synthetic"]
            for r in [*records, *calibration["records"]]):
         raise ValueError("synthetic and real judge evidence cannot be mixed")

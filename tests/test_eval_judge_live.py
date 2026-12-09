@@ -197,6 +197,7 @@ class LiveJudgeTests(unittest.TestCase):
             with mock.patch('eval.judge_live.load_packet', return_value=calibration), \
                     mock.patch('eval.judge_live.Budget', return_value=budget), \
                     mock.patch('eval.judge_live.LiveJudge', return_value=judge), \
+                    mock.patch('eval.judge_live.load_config', return_value={**case.config, 'model': 'gpt-6-luna', 'settings': self.request()['settings']}), \
                     contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(main(['--packet', str(packet)]), 2)
             report = json.loads(out.getvalue())
@@ -226,7 +227,8 @@ class LiveJudgeTests(unittest.TestCase):
             judge = LiveJudge(budget, send=send); out = io.StringIO()
             with mock.patch('eval.judge_live.load_packet', return_value=calibration), \
                     mock.patch('eval.judge_live.Budget', return_value=budget), \
-                    mock.patch('eval.judge_live.LiveJudge', return_value=judge), contextlib.redirect_stdout(out):
+                    mock.patch('eval.judge_live.LiveJudge', return_value=judge), \
+                    mock.patch('eval.judge_live.load_config', return_value={**case.config, 'model': 'gpt-6-luna', 'settings': self.request()['settings']}), contextlib.redirect_stdout(out):
                 self.assertEqual(main(['--packet', str(packet)]), 0)
             report = json.loads(out.getvalue())
             self.assertEqual((report['validation']['tpr'], report['validation']['tnr']), (1, 1))
