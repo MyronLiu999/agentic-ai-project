@@ -9,7 +9,10 @@ the labels are not independent and one original judge rationale misinterprets sa
 state. The revised evidence handling passed four live development checks; the
 revised judge still needs independent calibration.
 The [round-2 labeling packet](../eval/labels/round2/PACKET.md) is ready: ten new
-historical outputs, with two examples, two tuning and six test cases, all unlabeled.
+historical outputs, with two examples, two tuning and six test cases, now labeled.
+Abraham confirmed the decisions after assistant verdicts and estimates 45 minutes
+for this round. The assistance fields remain null at his request; independence is
+not claimed. The test split contains one pass and five failures.
 It excludes round-1 IDs and repeated content; the task types/seeded data are familiar,
 so this is fresh human labeling rather than a wholly unseen benchmark.
 No real pilot, accepted bars, model-change result or operational sign-off is implied.

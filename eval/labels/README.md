@@ -5,8 +5,8 @@ labeling collaborator. Abraham owns validation and judge integration.
 The offline foundation generated no human labels or real judge verdicts. Round 1
 now contains Abraham's confirmed labels and the first live judge results below.
 
-**Current labeling packet:** [round2/PACKET.md](round2/PACKET.md), with ten blank
-cases (`R2-01`–`R2-10`): two examples, two tuning and six test cases. These are
+**Current labeling packet:** [round2/PACKET.md](round2/PACKET.md), with ten confirmed
+decisions (`R2-01`–`R2-10`): two examples, two tuning and six test cases. These are
 different historical outputs from familiar task types, selected without scores or
 critiques. Round-1 IDs and repeated output/content fingerprints are excluded.
 The underlying historical corpus was previously used for retrospective analysis;
@@ -17,6 +17,13 @@ The packet includes all 64 recorded tool calls (17 failures), and its displayed
 task data, replies, outside/approval information and tool evidence were verified
 against the original files. Unfilled labels block live judging before a client or
 budget reservation is created.
+
+Abraham confirmed round 2's decisions after seeing assistant verdicts: two passes
+and eight failures overall; one pass and five failures in the held-out split.
+He estimates this round took 45 minutes (0.75 hours), separately from round 1.
+At his request, `model_assisted` remains null for him to update later; this is not
+an assertion of independence. Any agreement measurement from these labels remains
+preliminary and cannot fulfill the handout's independent-label requirement.
 
 ## Current human-label handoff and live budget
 
