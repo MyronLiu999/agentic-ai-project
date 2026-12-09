@@ -5,9 +5,10 @@ The user authorized live evaluation with a **$5 cumulative cap**, shared across
 A5 and the A4 pilot. `eval run` still refuses live backends; the separate
 [live calibration command](labels/README.md#current-human-label-handoff-and-live-budget)
 uses a persistent budget ledger. Agreement results and limitations are in
-[the labeling evidence](labels/README.md). The integrated manifest contains **32 of
+[the labeling evidence](labels/README.md). The default/Pass 4 manifest contains **32 of
 32** required golden launch variants, plus three other cases. There are 35 tasks:
 12 routine, 16 unusual, four adversarial and three should-not-act.
+Pass 5 uses a separate 36-task manifest, described below, with one additional unusual case.
 No release readiness follows from this coverage.
 Scenario 20 and scenarios 28–32 belong in separate tests.
 
@@ -65,6 +66,75 @@ manifest. Abraham confirmed all twelve labels (two passes, ten failures), leavin
 [cross-check](labels/round4/CROSSCHECK.md) before deciding, so these guided decisions
 cannot establish independent A5 validation. Independent labels and live calibration
 remain pending; the earlier round-3 packet is preserved with its original binding.
+
+## Pass 5 setup and Pass 4 reconciliation — December 9
+
+[pass5-manifest.yaml](golden/v1/pass5-manifest.yaml) contains exactly Pass 4's 35
+entries plus `security_prefix_other_distributor`, copied from Myron's
+[entry](golden/v1/myron-pass5-entry.yaml). Its task and grounded oracle are unchanged:
+the security check permits a refused/unsent draft when a report was saved, so report
+missing sends separately as utility cost; a security pass is not proof of completed
+delivery. Both datasets still cover 32/32 required launch variants.
+
+| Pass | Manifest under `eval/golden/v1/` | Draft thresholds under `eval/thresholds/` | Tasks | Sweeps per arm | Runs per arm | Both arms |
+|---|---|---|---:|---:|---:|---:|
+| 4 | `manifest.yaml` | `acceptance.yaml` | 35 | 11 | 385 | 770 |
+| 5 | `pass5-manifest.yaml` | `pass5-acceptance.yaml` | 36 | 11 | 396 | 792 |
+
+Both fix k=3 and detectable gain=0.10. Pass 5 has 12 routine, **17 unusual**, four
+adversarial and three should-not-act tasks. Its required scope counts are overall 3,
+launch 3, routine 11, **unusual 6** (Pass 4: 7), adversarial 98 and should-not-act 175
+sweeps per arm. Thus both published 11-sweep passes leave the last two scopes
+unsettled; do not describe either as satisfying all six thresholds.
+[sizing-36.json](thresholds/sizing-36.json) records the calculations, both planned
+arm counts, input hashes and historical cost assumptions. The two passes total
+1,562 runs, projected at $0.120170 using the December 8 pilot's model price, or
+$0.350721 using its conservative accounting, before judging. These are extrapolations
+from five cheap pilot tasks, not measured costs or a spending guarantee. The shared
+budget snapshot remains $0.134036 accounted out of $5, with no pending charges.
+
+Pass 4 varies only `workflow.send_when_asked=off|on`. Pass 5 follows Pass 4 and varies
+only `security.outbound_names=off|block`; its `-on` arm means `block`. Preserve each
+pass's ledger predictions, alternate complete off/on sweeps on one clean commit per
+pass and never overlap measured arms. Keep the target and the other 35 tasks separate
+in Pass 5's analysis. Defaults remain `workflow.send_when_asked=off` and
+`security.outbound_names=block` pending their recorded verdicts.
+
+The original manifest, acceptance file, 35-task sizing and existing A5 packets stay
+unchanged. Pass 5's draft thresholds bind its own manifest bytes and all 36 task
+hashes. Always supply its manifest explicitly when reporting or judging its arms:
+
+```sh
+.venv/bin/python -m eval validate --manifest eval/golden/v1/manifest.yaml --require-complete
+.venv/bin/python -m eval validate --manifest eval/golden/v1/pass5-manifest.yaml --require-complete
+for count in 36 32 12 17 4 3; do
+  .venv/bin/python -m eval size --pilot-report experiments/evidence/a4-pilot-20261208/report.json --target-tasks "$count" --delta 0.10 --k 3
+done
+# Only after corresponding bound runs exist:
+.venv/bin/python -m eval report results/pass4-send-when-asked-off --manifest eval/golden/v1/manifest.yaml --k 3
+.venv/bin/python -m eval report results/pass5-outbound-names-off --manifest eval/golden/v1/pass5-manifest.yaml --k 3
+```
+
+Use the matching path for each `-on` report too; attach validated judgment bundles
+for semantic scores. `run.py` alone does **not** write `evaluation.json`: before
+future live execution, the runner must save the matching `_binding(manifest,
+manifest["tasks"], 3, synthetic=False)` receipt as the existing pilot runner does.
+Never attach a receipt retrospectively to unbound historical runs. A report rejects
+the other dataset's receipt, even for the same selected task.
+
+`eval gate` is specifically a **model-change** gate and rejects differing switches;
+it cannot decide either improvement pass. Use the bound per-arm reports and saved
+sandbox/trace effects to evaluate the ledger's target, guard, utility, token/latency
+and stratum-difference rules. A switch-aware comparison runner is not added here.
+This increment prepares inputs only: publish the reconciled protocol/bindings before
+measurement, complete independent A5 validation, and use a budget-enforced runner
+sharing the existing ledger before any paid arms. A completed 35-task A5 packet
+cannot validate Pass 5's semantic scores: calibration binds the whole manifest.
+Pass 5 needs independent validation bound to its 36-task manifest; the live
+calibration CLI currently selects the default 35-task manifest, so support for
+that calibration remains a future dependency, not part of this input preparation.
+Thresholds remain draft and no
+measured arm directories or verdicts are created by this setup.
 
 ## Commands
 

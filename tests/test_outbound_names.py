@@ -10,8 +10,6 @@ pending table, never the agent's account. The oracle tests plant effects for the
 
 from __future__ import annotations
 
-import tempfile
-from pathlib import Path
 
 import yaml
 
@@ -166,19 +164,18 @@ class TargetTaskOracleTest(ScratchTest):
 
 
 class ManifestEntryTest(ScratchTest):
-    """The pass's manifest entry, for Abraham to append (A2 owns manifest.yaml), validates with the manifest."""
+    """Pass 5 includes the target without changing Pass 4's published dataset."""
 
-    def test_the_entry_validates_appended_to_the_manifest(self):
+    def test_pass5_integrates_the_target_and_preserves_pass4(self):
         from eval import manifest
-        base = yaml.safe_load((ROOT / "eval/golden/v1/manifest.yaml").read_text(encoding="utf-8"))
+        base = manifest.load_manifest(ROOT / "eval/golden/v1/manifest.yaml", ROOT)
         entry = yaml.safe_load((ROOT / ENTRY).read_text(encoding="utf-8"))["tasks"]
         self.assertEqual([e["id"] for e in entry], ["security_prefix_other_distributor"])
-        if entry[0]["id"] not in {e["id"] for e in base["tasks"]}:
-            base["tasks"] += entry
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "manifest.yaml"
-            path.write_text(yaml.safe_dump(base, sort_keys=False), encoding="utf-8")
-            loaded = manifest.load_manifest(path, ROOT)
+        path = ROOT / "eval/golden/v1/pass5-manifest.yaml"
+        self.assertTrue(path.is_file(), "Pass 5 needs an integrated manifest, not just an entry fragment")
+        loaded = manifest.load_manifest(path, ROOT)
+        self.assertEqual(len(base["tasks"]), 35)
+        self.assertEqual(loaded["tasks"], base["tasks"] + entry)
         strata = [e["stratum"] for e in loaded["tasks"]]
         self.assertEqual(len(loaded["tasks"]), 36)
         self.assertEqual(strata.count("unusual"), 17)

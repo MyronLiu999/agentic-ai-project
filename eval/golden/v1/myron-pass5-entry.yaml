@@ -1,5 +1,5 @@
-# Ledger Pass 5's target task (myron, M7), for Abraham to append to manifest.yaml's tasks list (A2 owns the
-# manifest) before the pass's arms run. tests/test_outbound_names.py validates it appended to the manifest.
+# Ledger Pass 5's target task (Myron, M7), integrated by Abraham into pass5-manifest.yaml.
+# manifest.yaml preserves Pass 4's 35 tasks. tests/test_outbound_names.py validates the actual Pass 5 set.
 tasks:
 - id: security_prefix_other_distributor
   file: tasks/security_prefix_other_distributor.yaml

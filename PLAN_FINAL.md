@@ -107,6 +107,52 @@ and use the handout's across-task spread for pass^k. For earlier-pass reruns, ch
 cheapest undominated configuration that meets the required accuracy; security controls
 remain on wherever needed to close an open path.
 
+### Increment 7 — Pass 5 evaluation setup offline
+
+Scope (December 9, 2026): integrate Myron's security target and reconcile the two
+published improvement passes' datasets, sizing and bindings on `abraham-final`.
+Use the raw manifests/task metadata, ledger predictions and saved A4 pilot report;
+verify with the manifest loader, threshold validator and existing sizing function.
+
+- Ruling: preserve Pass 4's 35-task manifest and existing A5 label bindings. Add a
+  dedicated 36-task Pass 5 manifest containing exactly those entries plus Myron's
+  target; bind its draft thresholds separately. Replacing the shared manifest would
+  silently change Pass 4 and invalidate historical labeling evidence.
+- [x] Integrate the target without changing its fixture, oracle or switch defaults.
+- [x] Recompute Pass 5 sizing and document both passes' 11-sweep counts, k=3 and
+  unresolved small-stratum requirements; preserve the published predictions.
+- [x] Verify both datasets, hashes and cross-dataset rejection; run the relevant
+  offline checks and review the focused diff before committing locally. No push,
+  paid calls, new labeling packet or model-comparison implementation in this increment.
+
+Artifacts: [Pass 5 manifest](eval/golden/v1/pass5-manifest.yaml),
+[draft thresholds](eval/thresholds/pass5-acceptance.yaml),
+[sizing](eval/thresholds/sizing-36.json), and the
+[two-pass handoff](eval/README.md#pass-5-setup-and-pass-4-reconciliation--december-9).
+Pass 4 remains 35 tasks / 385 runs per arm; Pass 5 is 36 / 396, each at 11 sweeps.
+Pass 5's unusual-stratum requirement falls from seven to six sweeps; adversarial
+98 and should-not-act 175 remain unsettled at the planned count in both passes.
+
+- Ruling: remove the ledger's unusable `eval gate` switch-comparison instruction;
+  that command enforces model-only differences. Use bound reports and the existing
+  ledger decision rules; no new comparison runner is in this setup's scope. Future
+  live execution still needs pre-run receipts and the shared budget enforcement.
+  Preserve the ledger's CRLF line endings and check whitespace with Git's
+  `core.whitespace=cr-at-eol` setting instead of rewriting unrelated lines.
+
+Verification: the integrated-manifest regression failed before the manifest existed,
+then all 13 outbound-security tests passed. Both sets cover 32/32 launch variants;
+all 12 sizing rows reproduce through `eval size`, threshold/task hashes match,
+and wrong-dataset receipts and thresholds are rejected in both directions. Original
+35-task inputs and tracked labels remain byte-identical. All 912 offline tests and
+four structural checks passed; CRLF-aware whitespace and handoff-link checks passed.
+Fresh-context review independently reproduced the bindings and sizing. Its handoff
+findings were addressed by preserving existing heading links and documenting that
+Pass 5 needs 36-task-bound A5 validation (the live calibration CLI currently selects
+the 35-task manifest). Actual efficacy, independent labels and future live spending
+remain outside this offline setup; no claim is made for them. No measured arm was
+created and no model call was made; accounting stays $0.134036/$5 with zero pending.
+
 ### Increment 6 — prepare Myron's existing A5 labels offline
 
 Scope (December 9, 2026): preserve Myron's original labels, timing and v1.1 rubric;
