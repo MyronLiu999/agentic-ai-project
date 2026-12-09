@@ -139,6 +139,12 @@ def decide(call: dict, ctx: dict) -> dict:
 
     name = call.get("name", "")
     run_key = ctx.get("run_key")
+    # SEAM (claudea, final C4): the kill switch, pulled outside the agent, refuses every call before anything else.
+    from observability import killswitch
+    pulled = killswitch.engaged()
+    if pulled:
+        return _deny(f"{name}/any", f"the kill switch is engaged by {pulled.get('who')}: no tool call runs",
+                     killswitch.ERROR_TYPE)
     if flags.is_stopped(run_key):
         return _deny(f"{name}/any", "the operator stopped this run", "stopped")
     hold = escalation.active_hold(run_key)

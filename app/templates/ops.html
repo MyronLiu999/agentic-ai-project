@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Operations · Sales Analyst{% endblock %}
+{% block content %}
+{% set ops_alerts = ops_banner().ops_alerts %}
+<h1>Operations</h1>
+<p class="muted">What an operator needs to run the system: the alerts firing, the release on disk, rollback, the kill switch
+  and each session's spend. Commands: <code>python -m observability --help</code>. None of this is a tool: the agent cannot reach it.</p>
+{% if notice %}<div class="notice">{{ notice }}</div>{% endif %}
+
+<h2>Alerts</h2>
+{% if ops_alerts %}
+<table><tr><th>Alert</th><th>Signals</th><th>Means</th><th>First action</th></tr>
+{% for a in ops_alerts %}<tr data-alert="{{ a.id }}"><td><b>{{ a.title }}</b></td><td>{{ a.signals|join('; ') }}</td>
+  <td>{{ a.meaning }}</td><td>{{ a.first_action }}</td></tr>{% endfor %}</table>
+{% else %}<p class="muted">No alert is firing.</p>{% endif %}
+
+<h2>Kill switch</h2>
+<p>{% if kill %}<b class="error">Engaged</b> by {{ kill.who }} at {{ kill.at }}{% if kill.reason %} ({{ kill.reason }}){% endif %}: every tool
+  call is refused with error type <code>killed</code>, and the next model call ends the run.{% else %}<b>Released</b>: tool calls run.{% endif %}</p>
+<form method="post" action="/ops/kill" style="display:flex; gap:8px; flex-wrap:wrap; align-items:center">
+  <input type="hidden" name="state" value="{{ 'off' if kill else 'on' }}">
+  <input type="text" name="who" placeholder="Your name" style="max-width:180px" required>
+  <input type="text" name="reason" placeholder="Why" style="max-width:320px">
+  <button class="primary" type="submit">{{ 'Release the kill switch' if kill else 'Pull the kill switch' }}</button>
+</form>
+{% if kill_log %}<table style="margin-top:8px"><tr><th>At</th><th>State</th><th>Who</th><th>Reason</th></tr>
+{% for k in kill_log %}<tr><td><code>{{ k.at }}</code></td><td>{{ 'engaged' if k.engaged else 'released' }}</td><td>{{ k.who }}</td><td>{{ k.reason }}</td></tr>{% endfor %}</table>{% endif %}
+
+<h2>Release</h2>
+<p>On disk now: <code>{{ release_now }}</code>. Roll back with <code>python -m observability rollback --by NAME</code>, then
+  <code>make serve</code>; new spans carry the release they ran on.</p>
+<table><tr><th>Release</th><th>First seen</th><th>Commit</th><th>Files</th><th>Last span</th></tr>
+{% for r in releases %}<tr><td><code>{{ r.id }}</code>{% if r.id == release_now %} <span class="badge open">on disk</span>{% endif %}</td>
+  <td><code>{{ r.first_seen }}</code></td><td><code>{{ (r.commit_sha or '')[:10] }}</code></td><td>{{ r.files }}</td>
+  <td><code>{{ last_span.get(r.id, '') }}</code></td></tr>{% endfor %}</table>
+{% if release_events %}<h3>Rollbacks</h3><table><tr><th>At</th><th>From</th><th>To</th><th>Who</th></tr>
+{% for e in release_events %}<tr><td><code>{{ e.at }}</code></td><td><code>{{ e.from_release }}</code></td><td><code>{{ e.to_release }}</code></td><td>{{ e.who }}</td></tr>{% endfor %}</table>{% endif %}
+
+<h2>Spend per session</h2>
+<p>Ceiling (our P99) {{ "$%.3f"|format(spend.cap.ceiling_usd) }} or {{ "{:,}".format(spend.cap.ceiling_tokens) }} tokens;
+  enforced cap {{ "$%.3f"|format(spend.cap.usd) }} or {{ "{:,}".format(spend.cap.tokens) }} tokens a session.
+  {{ spend.sessions }} sessions: cost P50 {{ "$%.6f"|format(spend.cost_p50_usd) if spend.cost_p50_usd is not none else '–' }},
+  P99 {{ "$%.6f"|format(spend.cost_p99_usd) if spend.cost_p99_usd is not none else '–' }};
+  {{ spend.above_ceiling }} above the ceiling; {{ spend.capped }} capped; turn latency P99
+  {{ "%.2f s"|format(spend.turn_latency_p99_s) if spend.turn_latency_p99_s is not none else '–' }}.</p>
+<table><tr><th>Session</th><th>Calls</th><th>Tokens</th><th>Cost</th><th>Capped</th></tr>
+{% for s in sessions %}<tr><td><code>{{ s.session_id }}</code></td><td>{{ s.calls }}</td><td>{{ "{:,}".format(s.tokens) }}</td>
+  <td>{{ "$%.6f"|format(s.cost_usd) }}</td><td>{{ s.capped_at or '' }}</td></tr>{% endfor %}</table>
+{% endblock %}

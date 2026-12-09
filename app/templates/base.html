@@ -57,9 +57,13 @@
   pre { background: var(--soft); padding: 10px; overflow-x: auto; }
   .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 24px; }
   @media (max-width: 720px) { .split { grid-template-columns: minmax(0, 1fr); } }
+  .opsbar { padding: 8px 16px; font-size: 14px; border-bottom: 1px solid var(--line); }
+  .opsbar.alert { background: var(--outside); }
+  .opsbar.kill { background: #fdecea; color: #7a1d14; font-weight: 600; }
 </style>
 </head>
 <body>
+{% set ops = ops_banner() %}{% set ops_alerts = ops.ops_alerts %}{% set ops_kill = ops.ops_kill %}
 <nav>
   <a href="/" class="brand" title="Home: the distributors' requests">Sales <span>Analyst</span></a>
   <a href="/" class="{{ 'here' if page == 'home' }}" title="The distributors' requests and the emails waiting for you to send. Everything here works without the agent.">Requests</a>
@@ -71,8 +75,11 @@
     <a href="/threads" class="{{ 'here' if page == 'threads' }}" title="The distributors' email threads. You can also write as a distributor to try a conversation.">Threads</a>
     <a href="/queue" class="{{ 'here' if page == 'queue' }}" title="Work waiting on someone. Used from Milestone 2.">Queue</a>
     <a href="/approvals" class="{{ 'here' if page == 'approvals' }}" title="Actions waiting for your approval. Empty until Milestone 2: for now you send drafts yourself from Requests.">Approvals</a>
+    <a href="/ops" class="{{ 'here' if page == 'ops' }}" title="Operations: alerts, the release, rollback, the kill switch and spend per session.">Ops{% if ops_alerts %} ({{ ops_alerts|length }}){% endif %}</a>
   </span>
 </nav>
+{% if ops_kill %}<div class="opsbar kill">Kill switch engaged by {{ ops_kill.who }}{% if ops_kill.reason %}: {{ ops_kill.reason }}{% endif %}. Every tool call is refused. <a href="/ops">Ops</a></div>{% endif %}
+{% for a in ops_alerts or [] %}<div class="opsbar alert" data-alert="{{ a.id }}"><b>Alert: {{ a.title }}</b>{% if a.signals %} · {{ a.signals|join(' · ') }}{% endif %}<br>First action: {{ a.first_action }}</div>{% endfor %}
 {% block main %}<main>
 {% block content %}{% endblock %}
 </main>{% endblock %}

@@ -81,4 +81,13 @@
     document.querySelectorAll(`.ev[data-kind="${b.dataset.kind}"]`).forEach(e => e.hidden = hide);
   }));
 </script>
+{% if spans %}
+<h2 id="spans">Spans ({{ spans|length }})</h2>
+<p class="muted">The OpenTelemetry spans of this session (observability/spans.py): content off, the release on every span.</p>
+<div class="scroll"><table>
+  <tr><th>Start</th><th>Span</th><th>ms</th><th>Status</th><th>Release</th><th>Attributes</th></tr>
+  {% for s in spans %}<tr><td><code>{{ s.start }}</code></td><td>{{ '· ' if s.depth }}{{ s.name }}</td><td>{{ s.ms }}</td>
+    <td>{{ s.status }}</td><td><code>{{ s.release }}</code></td><td style="font-size:12px">{{ s.attrs }}</td></tr>{% endfor %}
+</table></div>
+{% endif %}
 {% endblock %}

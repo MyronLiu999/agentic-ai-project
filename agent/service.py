@@ -125,7 +125,7 @@ def operator_turn(session_id: str, text: str) -> Reply:
         checkpoints.update(key, stopped=True)
         runs.end(key, exc.reason)
         runtime.trace(session_id).end(exc.reason, detail='Operator control interrupted the run.')
-        reply = Reply('The operator stopped this run; its completed effects are saved.')
+        reply = Reply(_STOP_TEXT.get(exc.reason, 'The operator stopped this run; its completed effects are saved.'))
     except (context.ContextBudgetError, BudgetExceeded) as exc:
         runs.end(runs.current_key(session_id), events.AGENT_BUDGET)
         runtime.trace(session_id).end(events.AGENT_BUDGET, detail=str(exc))
@@ -351,3 +351,16 @@ def decide_approval(approval_id: str, approved: bool, note: str = "") -> Reply |
 def outside_statuses():
     from agent import outside
     return outside.statuses()
+
+
+# SEAM (claudea, final C1/C2/C4): operations. A run the kill switch or the spend cap ends says so; and every
+# entry point flushes its session's spans when it returns (observability/spans.py), on both channels.
+_STOP_TEXT = {
+    events.KILLED: 'The kill switch is engaged: this run stopped and no tool call runs. Its completed effects are saved.',
+    events.SPEND_CAPPED: "This session reached its spend cap; the run stopped and its completed effects are saved.",
+}
+from observability import spans as _spans  # noqa: E402
+
+operator_turn = _spans.instrument(operator_turn, channel="console")
+on_outside_reply = _spans.instrument(on_outside_reply, channel="outside")
+decide_approval = _spans.instrument(decide_approval, channel="approvals")

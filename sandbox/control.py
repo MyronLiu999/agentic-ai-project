@@ -57,11 +57,19 @@ def connect():
         conn.close()
 
 
+QUEUE_TABLES = ("approvals", "held_runs")   # sandbox/queue.py's (myron), created on its first use
+
+
 def reset() -> None:
-    """Empty every table (the sandbox reset calls this; `make serve` never does)."""
+    """Empty every table (the sandbox reset calls this; `make serve` never does), the queue's two included, so
+    `make app` leaves no approval or hold from before it (myron's MERGE-CHECK in sandbox/queue.py)."""
     with connect() as conn:
         for table in ("checkpoints", "journal", "runs", "waits", "stops", "rules"):
             conn.execute(f"DELETE FROM {table}")
+        present = {r["name"] for r in conn.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+        for table in QUEUE_TABLES:
+            if table in present:
+                conn.execute(f"DELETE FROM {table}")
 
 
 def now() -> str:

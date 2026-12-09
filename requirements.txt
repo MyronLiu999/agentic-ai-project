@@ -10,3 +10,6 @@ Pillow>=10,<13
 # MCP server (Milestone 2, myron): the official Python SDK. 2.3.0 implements protocol revision 2026-07-28,
 # the stateless one (per-request _meta envelope, no initialize); checked 2026-11-20.
 mcp==2.3.0
+# Spans (final project, claudea, C1): OpenTelemetry's SDK, for session-scoped spans with GenAI attributes
+# (observability/spans.py). 1.45.1, checked 2026-12-09; the API package comes with it.
+opentelemetry-sdk==1.45.1

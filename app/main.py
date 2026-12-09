@@ -45,6 +45,12 @@ CONSOLE_LINES = ("operator", "reply", "progress", "outside", "error", "approval"
 @asynccontextmanager
 async def lifespan(_app):
     runtime.configure()          # settings, prices and switches, loaded once at start-up
+    try:                         # claudea (final C4): record the release this app starts on, with its files
+        from harness import ROOT
+        from observability import release
+        release.register(ROOT, keep_files=True)
+    except Exception:
+        pass
     yield
 
 
@@ -54,6 +60,20 @@ app.include_router(product.router)
 
 def page(request: Request, name: str, **context):
     return templates.TemplateResponse(request, name, {"page": name.split(".")[0], **context})
+
+
+def _ops_banner() -> dict:
+    """claudea (final C3/C4): the alerts firing and the kill switch, on every page where the operator works."""
+    try:
+        from observability import alerts, killswitch
+        return {"ops_alerts": alerts.current(app_only=False), "ops_kill": killswitch.engaged()}
+    except Exception as exc:     # the banner must never take a page down; say that it could not be read
+        return {"ops_alerts": [{"id": "alerts_unreadable", "title": f"Alerts could not be read: {type(exc).__name__}",
+                                "first_action": "Open /ops and run python -m observability alerts.", "signals": []}],
+                "ops_kill": None}
+
+
+templates.env.globals["ops_banner"] = _ops_banner   # base.html calls it, so the product's pages show it too
 
 
 def _safe(value: str) -> str:
@@ -242,7 +262,8 @@ def traces(request: Request):
     runs.sort(key=lambda r: str(r["started"]), reverse=True)
     sessions = sorted(({"id": p.stem, "lines": sum(1 for _ in p.open()), "modified": time.strftime(
         "%Y-%m-%d %H:%M", time.localtime(p.stat().st_mtime)), "first": _first_message(p)}
-        for p in traces_dir().glob("*.jsonl")), key=lambda s: s["modified"], reverse=True)
+        for p in traces_dir().glob("*.jsonl") if not p.name.endswith(".spans.jsonl")),
+        key=lambda s: s["modified"], reverse=True)
     return page(request, "traces.html", runs=runs[:300], more=max(0, len(runs) - 300), sessions=sessions)
 
 
@@ -329,7 +350,7 @@ def _run_page(request: Request, folder: Path, run_id: str):
                "check": (record.get("check") or {}).get("reason"), "model_calls": record.get("model_calls"),
                "tool_calls": len(record.get("tool_calls") or [])}
     return page(request, "trace.html", title=f"Run {run_id}", record=json.dumps(record, indent=2), summary=summary,
-                lines=_lines(trace_path) if trace_path.exists() else [])
+                lines=_lines(trace_path) if trace_path.exists() else [], spans=_spans(trace_path))
 
 
 @app.get("/traces/session/{session_id}", response_class=HTMLResponse)
@@ -338,4 +359,53 @@ def trace_session(request: Request, session_id: str):
     if not path.exists():
         raise HTTPException(404, "no such session")
     return page(request, "trace.html", title=f"Session {session_id}", record=None, summary=None, lines=_lines(path),
-                session_id=session_id)
+                session_id=session_id, spans=_spans(path))
+
+
+def _spans(trace_path: Path) -> list[dict]:
+    """claudea (final C1): the session's spans beside its dev trace, for the trace page."""
+    from observability import spans
+    out = []
+    for s in spans.read(spans.spans_path(trace_path)):
+        a = s.get("attributes") or {}
+        keys = ("gen_ai.tool.name", "gen_ai.usage.input_tokens", "gen_ai.usage.output_tokens", "app.tool.outcome",
+                "error.type", "app.answer", "app.action_class", "app.end_reason", "app.terminal.request_status",
+                "app.untrusted.source", "app.context.ref", "app.context.untrusted_sources", "app.plan.version",
+                "app.channel", "app.state.write", "app.state.read")
+        out.append({"name": s["name"], "start": str(s.get("start", ""))[11:23], "ms": s.get("duration_ms"),
+                    "status": s.get("status"), "release": a.get("app.release.id"), "depth": 1 if s.get("parent_span_id") else 0,
+                    "attrs": ", ".join(f"{k.split('.', 1)[1]}={a[k]}" for k in keys if a.get(k) not in (None, "", []))})
+    return out
+
+
+# -- operations (claudea, final C2-C4): release, rollback, kill switch, spend, alerts --------------------------
+
+@app.get("/ops", response_class=HTMLResponse)
+def ops(request: Request, notice: str | None = None):
+    from harness import ROOT
+    from observability import killswitch, release, spans, spend
+    rows = spans.all_spans()
+    by_release: dict = {}
+    for s in rows:
+        rid = (s.get("attributes") or {}).get("app.release.id")
+        if rid:
+            by_release[rid] = max(by_release.get(rid, ""), str(s.get("start") or ""))
+    turns = [s["duration_ms"] / 1000 for s in rows if s["name"].startswith("invoke_agent")]
+    money = spend.summary(None, spend.caps())
+    money["turn_latency_p99_s"] = spend.percentile(turns, 0.99)
+    return page(request, "ops.html", release_now=release.current(ROOT), releases=release.history()[::-1][:20],
+                release_events=release.events()[::-1][:10], last_span=by_release, kill=killswitch.engaged(),
+                kill_log=killswitch.log()[::-1][:10], spend=money, sessions=spend.sessions()[::-1][:20],
+                notice=notice)
+
+
+@app.post("/ops/kill", response_class=HTMLResponse)
+def ops_kill(request: Request, state: str = Form(...), who: str = Form(...), reason: str = Form("")):
+    from observability import killswitch
+    if not who.strip():
+        return ops(request, notice="Say who is pulling the kill switch.")
+    if state == "on":
+        killswitch.engage(who, reason)
+        return ops(request, notice=f"Kill switch engaged by {who.strip()}: every tool call is refused.")
+    killswitch.release(who, reason)
+    return ops(request, notice=f"Kill switch released by {who.strip()}.")

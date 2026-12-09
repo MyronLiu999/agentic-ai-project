@@ -79,3 +79,11 @@ security:  # myron (final project, Part 2, M3): mitigations enforced outside the
 
 # Experimental topology; single remains the default.
 topology: {setting: single, values: [single], added: 2026-11-20, about: "Single-agent submission. The unproven analyst/writer experiment remains on m2-split at m2-split-final."}
+
+ops:  # claudea (final project, Part 3, C1-C2): operations settings; observability/
+  spend_ceiling_usd: {setting: 0.025, added: 2026-12-09, about: "The cost ceiling a session should stay under: the P99 of 246 recorded sessions ($0.023543 on gpt-4o-mini, read 2026-12-09), rounded up. Sessions above it are counted (observability/spend.py summary) and feed the runaway_session alert. claudea, C2."}
+  spend_ceiling_tokens: {setting: 175000, added: 2026-12-09, about: "The same ceiling in tokens (P99 170,303 of the same 246 sessions, rounded up), for calls the price sheet does not price. claudea, C2."}
+  spend_cap_usd: {setting: 0.05, added: 2026-12-09, about: "The enforced cap, one per session, every model call counted: twice the ceiling, because the recorded tail above P99 is the legitimate long console session (tasks/sessions/long_campaign.yaml, 155k tokens scripted, up to 222k live). A tripped cap ends the run with end reason spend_capped. claudea, C2."}
+  spend_cap_tokens: {setting: 350000, added: 2026-12-09, about: "The enforced cap in tokens (twice the ceiling), below settings.yaml's session_token_ceiling (400,000), which stays the harness's backstop. claudea, C2."}
+  span_content: {setting: "off", values: ["off", "on"], added: 2026-12-09, about: "off: spans hold names, IDs, counts and digests, never message, prompt or tool-result text (the dev trace keeps content in full). on: on-demand capture of a bounded copy. claudea, C1."}
+  span_sample_rate: {setting: 1.0, added: 2026-12-09, about: "Share of sessions whose spans are kept, whole sessions by a hash of the session ID, never single spans; a session with a deny, an error, a capped spend or the kill switch is kept from that turn on at any rate. 1.0 at our volume. claudea, C1."}

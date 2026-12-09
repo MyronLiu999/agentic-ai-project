@@ -304,8 +304,14 @@ def create(session_id, *, purpose, system, messages, tools=None):
         from harness.settings import load_settings
         output_cap = load_settings(ROOT / 'settings.yaml').max_tokens
     reserved = _count(system, messages, tools or []) + output_cap
+    # SEAM (claudea, final C2/C4): the kill switch and the session's spend cap, both outside the agent, before
+    # every model call; each ends the run as a control stop with its own reason (killed, spend_capped).
+    from observability import killswitch, spend
+    killswitch.check_model_call()
+    spend.before_call(session_id, reserved)
     # Metered usage is durable here; harness totals are process-local.
     notes.reserve_tokens(session_id, reserved, client.session_ceiling)
     response = client.create(system=system, messages=messages, tools=tools)
     notes.settle_tokens(session_id, reserved, response.usage.total_tokens)
+    spend.record(session_id, response, purpose)   # SEAM (claudea, final C2): every call counts in its session
     return response
