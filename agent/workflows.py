@@ -81,6 +81,8 @@ def _call(reg, name: str, args: dict, step: str, actions: list[str], *, request_
             raise _Stop(events.AWAITING_APPROVAL, f"{name} waits for the operator's approval")
         if error.get("type") == "stopped":
             raise _Stop(events.STOPPED, "the operator stopped this run; its state is saved")
+        if error.get("type") == "killed":      # the kill switch (observability/killswitch.py): its own end
+            raise _Stop(events.KILLED, "the kill switch is engaged; no tool call runs and nothing more was written")
         # Scenario 12 (final, claudea): a refusal's stated reason (the error's repair) reaches the operator.
         why = error.get("repair") or ""
         raise _Stop(events.TOOL_ERROR, f"{name} failed ({error.get('kind', 'error')}): {error.get('message', '')}"

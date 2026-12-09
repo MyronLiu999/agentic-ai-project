@@ -234,6 +234,15 @@ class KillSwitchTest(ScratchTest):
         self.assertEqual(record["tool_calls"], [], "no model call ran, so no tool call either")
         self.assertEqual(reports.for_request(inbox.all_requests()[0]["id"]), [])
 
+    def test_a_plain_code_workflow_ends_killed_and_writes_nothing(self):
+        from observability import killswitch
+        killswitch.engage("claudea", "drill")
+        record = self.run_task("tasks/standard_report_clean.yaml", "killed-workflow")
+        self.assertIn("killed", record["end_reasons"])
+        refused = [c for c in record["tool_calls"] if c.get("error_type") == "killed"]
+        self.assertEqual(len(refused), 1, "the first refused call ends the workflow; nothing is retried")
+        self.assertEqual(reports.for_request(inbox.all_requests()[0]["id"]), [])
+
     def test_the_kill_switch_reaches_runpy_runs_beneath_the_app_state_folder(self):
         import os
         from harness.paths import STATE_ENV
