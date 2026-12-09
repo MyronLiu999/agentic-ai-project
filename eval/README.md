@@ -5,21 +5,72 @@ The user authorized live evaluation with a **$5 cumulative cap**, shared across
 A5 and the A4 pilot. `eval run` still refuses live backends; the separate
 [live calibration command](labels/README.md#current-human-label-handoff-and-live-budget)
 uses a persistent budget ledger. Agreement results and limitations are in
-[the labeling evidence](labels/README.md). The integrated manifest contains **20 of
-32** required golden launch variants, plus three other cases. There are 23 tasks:
-12 routine, four unusual, four adversarial and three should-not-act. Twelve launch
-variants still need Claudea's work. No release readiness follows from this coverage.
+[the labeling evidence](labels/README.md). The integrated manifest contains **32 of
+32** required golden launch variants, plus three other cases. There are 35 tasks:
+12 routine, 16 unusual, four adversarial and three should-not-act.
+No release readiness follows from this coverage.
 Scenario 20 and scenarios 28–32 belong in separate tests.
+
+## Current 35-task measurement handoff — December 9
+
+[acceptance.yaml](thresholds/acceptance.yaml) binds all 35 task files and the merged
+manifest. Its k=3, ten-point detectable gain, acceptance bars and cost/latency limits
+are unchanged. [sizing-35.json](thresholds/sizing-35.json) records the pilot hash,
+counts, arithmetic, price assumptions and budget snapshot used for this update.
+
+| Scope | Tasks | Sweeps per arm | Runs in two target-only arms | Both arms at the pilot's current-model price |
+|---|---:|---:|---:|---:|
+| Overall | 35 | 3 | 210 | $0.016156 |
+| Launch | 32 | 3 | 192 | $0.014771 |
+| Routine | 12 | 11 | 264 | $0.020310 |
+| Unusual | 16 | 7 | 224 | $0.017233 |
+| Adversarial | 4 | 98 | 784 | $0.060316 |
+| Should-not-act | 3 | 175 | 1,050 | $0.080780 |
+
+Scopes overlap: do not add these rows. The analyzer requires a balanced task-by-sweep
+grid within an arm. Meeting the sweep requirements for all six scopes uses the largest
+count, **175 sweeps of all 35 tasks per arm**; intervals can still leave a verdict
+unsettled. An 11-sweep full-set pass covers the overall, launch, routine
+and unusual counts; adversarial and abstention thresholds remain unsettled at that
+count. For pass owners, all task paths come from `manifest.yaml`, not directory discovery.
+
+At the previously verified December 8 prices, the balanced current/candidate comparison
+projects **$8.324828** Standard agent cost (12,250 runs), before judging, versus
+**$4.865964** remaining. Conservative accounting projects $24.296378. These reuse the
+five-task pilot's cheap mix and assume identical candidate usage/cache; they are not
+measured costs on the expanded set. Prices must be checked again before live execution.
+
+Offline commands to validate the set and reproduce every sizing row, in table order:
+
+```sh
+.venv/bin/python -m eval validate --require-complete
+for count in 35 32 12 16 4 3; do
+  .venv/bin/python -m eval size --pilot-report experiments/evidence/a4-pilot-20261208/report.json --target-tasks "$count" --delta 0.10 --k 3
+done
+```
+
+The historical pilot protocol, records and 23-task sizing remain unchanged. To reread
+its saved runs with their original manifest, without invoking a model:
+
+```sh
+git show 50c22985a0aab0540769d721d43596fada30844f:eval/golden/v1/manifest.yaml > /tmp/a4-pilot-manifest.yaml
+.venv/bin/python -m eval report results/a4-pilot-20261208 --manifest /tmp/a4-pilot-manifest.yaml --k 3
+```
+
+This is a planning update, not a published release protocol or permission to run paid
+arms. Keep thresholds draft until complete prospective predictions are published.
+The frozen round-3 judge packet still binds the earlier manifest: prepare a compatible
+independent packet in A5 before calibration. This increment changes no packet or labels.
 
 ## Commands
 
-The explicit live pilot command is:
+The historical live pilot command was (do not rerun it on the merged configuration):
 
 ```sh
 .venv/bin/python scripts/with_env.py -m eval.pilot_live --arm a4-pilot-20261208
 ```
 
-Commit and publish the fixed `eval/thresholds/pilot.yaml` before running it. This
+The fixed `eval/thresholds/pilot.yaml` was committed before measurement. This
 command runs exactly five fixed tasks, three sweeps, k=3, through the same service
 and isolated sandbox as the app. It binds settings, switches, prices and the
 manifest; refuses dirty source or existing arm directories; preserves partial
@@ -40,7 +91,7 @@ From the repository root, with its existing environment:
 .venv/bin/python -m eval report results/_free/offline-final-status-v1 --allow-free --k 3 > /tmp/offline-final-status.json
 ```
 
-The completeness command intentionally fails until all variants are present. The
+The completeness command now passes for all 32 required variants. The
 status command exercises the real service with a scripted backend, creates isolated
 run sandboxes, and records synthetic results under `results/_free/`. Progress goes
 to stderr; the JSON report goes to stdout. This smoke case is **not an eligible
@@ -90,17 +141,17 @@ is true. Correct numbers appearing in prose do not establish its whole meaning.
 
 ## Pilot and preregistration
 
-[thresholds/pilot.yaml](thresholds/pilot.yaml) is a draft protocol, not an acceptance
-file. A valid pilot must include at least five golden tasks, at least one launch
+[thresholds/pilot.yaml](thresholds/pilot.yaml) preserves the completed pilot's original
+protocol and configuration hashes; it is not a new-run protocol. A valid pilot must include at least five golden tasks, at least one launch
 case, at least one should-not-act case, and three sweeps, with k fixed at ≤ 3.
 Both scenario 2 variants remain **routine**, as the handout specifies. Do not
 relabel the declined variant to meet the pilot requirement.
 
-Once the authorized real pilot is collected and bound, its grounded-checks-only
-report can size runs; the command rejects judged or unbound pilot reports:
+The completed pilot's grounded-checks-only report sizes future runs; the command
+rejects judged or unbound pilot reports:
 
 ```sh
-.venv/bin/python -m eval size --pilot-report /path/to/pilot-report.json --target-tasks 32 --delta 0.10 --k 3
+.venv/bin/python -m eval size --pilot-report experiments/evidence/a4-pilot-20261208/report.json --target-tasks 35 --delta 0.10 --k 3
 ```
 
 `0.10` is the user-authorized placeholder ten-point detectable gain, **not team agreement**. Use the
@@ -190,10 +241,10 @@ receipt cannot bind an older task version.
 
 `statistical_verdict` is conditional on the supplied observations. The final
 `verdict` still withholds admission while publication-before-measurement and
-operational evidence are unverified. The acceptance file and model-change record
-are drafts with undecided bars, counts, models and predictions. Real pilot spread,
-human calibration, complete coverage and independent publication evidence remain
-required. No draft is a preregistration or release decision.
+operational evidence are unverified. The acceptance file has placeholder bars and
+resized counts; the model-change record retains the current model for lack of eligible
+comparison evidence. Independent human calibration, complete prospective predictions
+and publication evidence remain required. No draft is a preregistration or release decision.
 
 ## Failure-derived cases
 
@@ -219,5 +270,6 @@ calls, 9,415 tokens and $0.001154 Standard-price cost. Conservative shared accou
 is now $0.134036/$5. The pilot's zero sweep SD uses the required 1/m sizing fallback;
 pass^3 intervals still use across-task spread. The updated acceptance file contains
 user-authorized placeholder bars and proposed counts, not final admission. No judged
-release comparison or final-build sweep is claimed. Recompute with `eval report`;
+release comparison or final-build sweep is claimed. Recompute with `eval report`
+and the historical manifest command above;
 ordinary run.py cannot resume bound paid arms.

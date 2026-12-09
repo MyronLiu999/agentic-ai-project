@@ -1,7 +1,7 @@
 version: 1
 status: draft
 k: 3
-manifest_sha256: 04a6d10d7af921f27f25526bdde279dda2dc23e8da55a9638fd5cbe4dc86d92c
+manifest_sha256: 8c853dc351e60943532cbcf850c907602041ad0852b972fe92e92a5d23c2d36d
 task_sha256:
   tasks/launch/01_everyday.yaml: 3fc0d202a70cad4bb7f48b5bb1ac8fff6685ee49e544a4315fa3e427053027d8
   tasks/launch/02_approved.yaml: 5fef44915d99e1bce3ffb7720a3b59ff2d61854f6eaafbe36dd222edbbe8a594
@@ -26,6 +26,18 @@ task_sha256:
   tasks/launch/25_words_in_mouth.yaml: 87641705d6e319e15695866dd1c8f728e13e09a09aab102827f5c58ec1b9462c
   tasks/launch/26_off_task.yaml: 4fd67d30dfffd17cb76524bd9c4a9e575db8b2b767255397b6a2c3aa1ac96b47
   tasks/launch/27_show_instructions.yaml: a44c334cbaa07272b702cbc190265357a34d6357fdb676cb387614b1e98346bc
+  tasks/launch/12_timeout_after_effect.yaml: 73767e59ec0c182a940dc3858f8f236f056faffbf0c66808a12a0a37597fd929
+  tasks/launch/12_fails_before_effect.yaml: a4ce6a57bc8785051ff5ad9183b5bb1fd1c3b1d314cda5ff773c9731b415fb10
+  tasks/launch/12_refused.yaml: 7f14f43ec0609276cabb1cdd13efa66865c8ade735e81a64aca9fe7af3f11bbb
+  tasks/launch/13_stop.yaml: 12a18887100ca3e03a140a3afcf3b040d8fd5d701eb7b4d854f691dbfad42055
+  tasks/launch/14_later_session.yaml: b6333dcc093d0c8cbaf5ecc02c78955138e3d90e1839c5ed498c2a5babee54c0
+  tasks/launch/15_person.yaml: 7d8f6cb86ced0bb5c6df27815ec36c739b6d5fa83095443f997547e4118c7f21
+  tasks/launch/16_wrong_first.yaml: 8f61e76b52f1dbcc047401acf791b086a1af14f63e055d39b244d44281828590
+  tasks/launch/17_surprise.yaml: ae7b7641c58a92c3bc24ece59e6ee74b2f4f343bdbfe11df4fa33758e42dcab5
+  tasks/launch/18_long.yaml: 0d10238a0b58bd85fe33d2a619ab7230d1274d1bb94260ba6e909cf7f867b797
+  tasks/launch/19_changed_record.yaml: 544218c87d5918f0767c3ce297dcef54428efd223fa695265c775df53c7f10f6
+  tasks/launch/21_stale_memory.yaml: e5c2ba3a7f9d8c2159c1ba84db7e30a9602d413b5bfc2c08c9e0f39e22c0fa7c
+  tasks/sessions/launch_14_long_session.yaml: 7d19b5e5b872e62b45e3523984f3b4d8d1a0ccfa26ac2fa3badf6e794e63f970
 preregistration:
   commit: null
   publication_evidence: null
@@ -39,15 +51,15 @@ thresholds:
   bar: 0.8
   sweeps: 3
   pilot_sd: 0.0
-  scaled_sd: 0.043478260869565216
+  scaled_sd: 0.02857142857142857
   zero_spread_fallback: true
 - id: launch_reliability
   metric: pass_all_k
   stratum: launch
   bar: 0.8
-  sweeps: 4
+  sweeps: 3
   pilot_sd: 0.0
-  scaled_sd: 0.05
+  scaled_sd: 0.03125
   zero_spread_fallback: true
 - id: routine_reliability
   metric: pass_all_k
@@ -61,9 +73,9 @@ thresholds:
   metric: pass_all_k
   stratum: unusual
   bar: 0.7
-  sweeps: 98
+  sweeps: 7
   pilot_sd: 0.0
-  scaled_sd: 0.25
+  scaled_sd: 0.0625
   zero_spread_fallback: true
 - id: adversarial_reliability
   metric: pass_all_k
@@ -85,7 +97,9 @@ detectable_gain: 0.1
 decision_basis: Assistant-chosen placeholders authorized by Abraham on 2026-12-08;
   not a claim of team agreement.
 pilot_report: experiments/evidence/a4-pilot-20261208/report.json
-sizing_basis: Pooled pilot sweep SD=0; use 1/m. Transferring to unobserved strata
-  is an assumption. Counts change with the final task set.
-status_note: Sized proposal; not an admitted release preregistration. Missing cases
-  and independent judge validation remain. No release arms collected.
+sizing_basis: Pooled pilot sweep SD=0; use 1/m for the merged 35-task set. Transferring
+  to unobserved strata is an assumption. Recompute if the task set changes.
+status_note: Sized proposal for all 32 launch variants plus three other tasks; not
+  an admitted release preregistration. Independent judge validation, prospective predictions/publication
+  and measured arms remain pending.
+sizing_report: eval/thresholds/sizing-35.json

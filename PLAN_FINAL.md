@@ -12,11 +12,12 @@ owns orchestration, Myron tools and policy, and Claudea state, recovery and the 
 
 **Abraham's implementation status (December 9):** evaluation tooling, the grounded
 pilot, all 11 owned launch variants, the historical evidence review, report contributions
-and the v2 judge/blank labeling packet are delivered on `abraham-final`. The integrated
-manifest has 23 tasks and 20/32 launch variants. See the
-[final checks and acceptance audit](docs/abraham-final-checks.md) for requirement-by-requirement
-status. A5 still needs independent human decisions; remaining team scenarios, operations,
-passes, final measurements and recordings are not claimed complete. Total live authorization
+and the v2 judge/blank labeling packet are delivered on `abraham-final`. After bringing in
+merged main, the manifest has 35 tasks and all 32 launch variants; acceptance bindings
+and sizing now match it. See the [current evaluation handoff](eval/README.md#current-35-task-measurement-handoff--december-9)
+and the [earlier acceptance audit](docs/abraham-final-checks.md), which predates this merge.
+A5 still needs a compatible packet and independent human decisions; operational
+confirmation, passes, final measurements and recordings are not claimed complete. Total live authorization
 remains $5; conservative cumulative accounting is $0.134036 with no pending charges.
 
 The handout header shows December 10, 2026. Its submission instructions separately require
@@ -102,7 +103,31 @@ and use the handout's across-task spread for pass^k. For earlier-pass reruns, ch
 cheapest undominated configuration that meets the required accuracy; security controls
 remain on wherever needed to close an open path.
 
-### Abraham progress — December 9, 2026
+### Increment 1 — merged 35-task evaluation setup, December 9, 2026
+
+- Fast-forwarded the existing `abraham-final` to merged main `f80b46a`; no new branch.
+- Acceptance bindings now cover 35 tasks / 32 launch variants: routine 12, unusual
+  16, adversarial 4, should-not-act 3. The same k=3, δ=.10, bars and limits remain.
+- [Current sizing](eval/thresholds/sizing-35.json): overall/launch/routine/unusual/
+  adversarial/should-not-act need 3/3/11/7/98/175 sweeps per arm. The balanced model
+  comparison projects $8.324828 Standard before judging against $4.865964 remaining.
+- [Evaluation handoff](eval/README.md#current-35-task-measurement-handoff--december-9)
+  gives offline verification and sizing commands. No measurements or API calls were
+  added; the original pilot protocol, records and 23-task projections are preserved.
+- A5 is still separate: its frozen round-3 packet binds the earlier manifest and
+  needs a compatible independent packet before calibration. No labels were changed.
+- Ruling: this increment updates configuration and planning evidence only, using
+  existing sizing code; it does not re-register the completed pilot or refresh prices
+  online. Live execution must refresh prices and complete prospective publication.
+- Review: corrected the stale opening count and clarified that meeting sweep counts
+  does not guarantee a settled interval. Historical artifacts and the A5 packet remain
+  frozen; the report's unrelated formatting repair stays with final report assembly.
+- Verification: 856 offline tests and all four `make check` checks passed; complete
+  launch coverage, all 35 task hashes, six CLI sizing results and independent Decimal
+  cost calculations checked. Historical pilot metrics reproduce and all 31 provenance
+  file hashes match. No paid calls; saved locally without a network push.
+
+### Historical Abraham progress before the main merge — December 9, 2026
 
 - A4's fixed real pilot is complete: five tasks, three sweeps, k=3, nine of fifteen
   grounded passes. [Pilot, costs, sizing and failures](experiments/evidence/a4-pilot-20261208/README.md).
