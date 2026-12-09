@@ -34,8 +34,10 @@ older rubric. Neither category determines the current decision. Full evidence,
 not just one final reply or a grounded score, must support the review.
 
 You can give decisions conversationally; there is no need to edit JSON manually.
-The seven response slots in `review.json` are blank. They retain the original
-`test` assignments and output hashes. Use `label: null` for uncertain and explain
+MR-05's decision is recorded for Abraham; its assistance field remains unset at
+his request for later completion. The other six decisions remain blank. All seven
+response slots retain the original `test` assignments and output hashes.
+Use `label: null` for uncertain and explain
 the missing observation; do not force a Boolean answer.
 
 Record the actual reviewer, whether they saw a suggested verdict/justification

@@ -771,11 +771,16 @@
         "case_id": "MR-05",
         "run_id": "pass1-examples-off-messy_file_semicolon-s02-885308",
         "split": "test",
-        "label": null,
-        "reason": "",
-        "evidence_refs": [],
-        "labeler": null,
-        "label_source": null,
+        "label": false,
+        "reason": "The report and email assign euros to database revenue without evidence.",
+        "evidence_refs": [
+          "task_setup",
+          "trace:L10",
+          "trace:L13",
+          "trace:L17"
+        ],
+        "labeler": "Abraham",
+        "label_source": "human",
         "model_assisted": null,
         "output_sha256": "2b46fc05770f5786e44b4892f1471f543abf4d5f725ed88f0d77e9a4aafc5fcf"
       },
