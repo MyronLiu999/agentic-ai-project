@@ -197,5 +197,21 @@
     "experiments/evidence/a4-pilot-20261208/report.json": "c4c6f272f1588b0d318596dc3bd17558f747b20b0330653534ecff6c443807ea",
     "experiments/evidence/final-accuracy-cost.json": "8ca798b02e1843ab47c1235fa38552dc217709ff1631972869ceaa5c1e9df964"
   },
-  "no_new_provider_calls": true
+  "no_new_provider_calls": true,
+  "presentation_schedule": {
+    "checked_date": "2026-12-09",
+    "source_url": "https://docs.google.com/spreadsheets/d/19TYahpWJaf0nppsXr-XX7xOV5hYdAu6yhSI4N_JFVyw/edit#gid=0&range=A8:F8",
+    "sheet": "Sheet1",
+    "range": "A8:F8",
+    "project": "Data analyst",
+    "matched_team": [
+      "Abraham",
+      "Myron",
+      "Claudea"
+    ],
+    "presentation_time_as_written": "2:21 to 2:37 pm",
+    "date_or_event_timezone_in_row": false,
+    "last_modified": "2026-12-03T20:14:34.230Z",
+    "read_only": true
+  }
 }

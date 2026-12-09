@@ -147,23 +147,23 @@ smoke run as the measured behavior of the shipped model.
 
 ### Segment 1 — problem and boundary, 1 minute 30 seconds
 
-“Our user is a sales analyst responding to distributors' quarterly requests. A
-request can include a spreadsheet, a reporting period, a missing column definition,
-or several reports to prepare. The analyst needs the right report and an accurate
-account of what was saved or sent, with approval respected.
+“Our user is a sales analyst turning distributors' quarterly requests and uploaded
+files into reports and accurate communications, with approval respected.
 
-“We separate three jobs. A status lookup is plain code. A known-layout report can
-follow a fixed workflow. Ambiguous files, comparisons and batches need decisions
-that depend on observations, so those routes use the agent or planner.
+“We use four gates: does the next decision depend on an observation; is the action
+surface bounded; can the environment check success; and does measured benefit justify
+the extra cost? Status lookup is plain code and a known-layout report is a fixed
+workflow. Ambiguous files, comparisons and batches use the agent or planner because
+later observations change the next step. Their incremental benefit over a workflow
+has not been measured, so the fourth gate remains provisional for those routes.
 
-“The distributor can clarify its own data, but cannot approve sending, change our
-policy or select another distributor's records. Approval and request scope are
-checked outside the model.
+“The distributor can clarify its own data, but cannot approve sending, change policy
+or select another distributor's records. Approval and request scope are enforced
+outside the model.
 
-“Success comes from the environment. We inspect saved reports, pending drafts,
-outgoing messages and protected records. The agent saying ‘done’ is not a pass.
-File quantities and database sales remain separate sources, and an unsupported
-claim can still fail semantic review even when the structured numbers are right.”
+“Success comes from saved reports, drafts, outgoing messages and protected records.
+The agent saying ‘done’ is not a pass. File quantities and database sales remain
+separate sources; correct structured numbers do not excuse unsupported prose.”
 
 Handoff to Claudea for architecture and the app tour. The supporting table is in
 [report section 1](drafts/report-abraham.md#1-problem-and-the-agent-boundary).
@@ -179,9 +179,11 @@ settle it. Our manifest currently has 23 tasks, including 20 of the 32 required
 sweep variants. Abraham's eleven variants are present; the remaining twelve need
 Claudea's work.
 
-“We fixed k at three before the pilot. Across five tasks and three sweeps, nine of
-fifteen runs passed their grounded checks. That does not establish 60 percent
-reliability in general: the intervals are wide, and two tasks failed every time.
+“We fixed k at three before the pilot: five tasks, three sweeps, nine of fifteen
+grounded passes. All three sweep scores were .60, so their spread was zero. Across
+tasks, pass^3 was .60 with a 95-percent interval from .120 to 1.080. Our provisional
+.80 overall bar was pushed first; the interval does not clear it, so it is unsettled.
+These are sizing-pilot results, not final acceptance.”
 
 “First, the approved-send case shows the approval decision followed by exactly one
 send to the intended contact.”
@@ -199,7 +201,7 @@ failure honestly; do not substitute a successful closing message.
 “The earlier judge matched five of six guided labels, but some explanations were
 wrong. We corrected the evidence handling and prepared independent labeling; that
 validation is still pending. The proposed model comparison exceeds the remaining
-budget under our current sizing. Our launch call is no-go until the missing cases,
+budget under our current sizing; we retain the current model. Our launch call is no-go until the missing cases,
 valid judge, measured passes and operations evidence are supplied.”
 
 Sources: [pilot report and run locators](../experiments/evidence/a4-pilot-20261208/README.md),
@@ -236,5 +238,7 @@ runner. Do not bypass the shared budget guard to obtain clips.
 **Team scheduling still needed:** Abraham responds and owns the actual postmortem
 in game-day round 1; Abraham privately selects the different fault and publishes
 only its hash before round 2. No game-day participation, hidden fault, timing or
-replay outcome has been fabricated. Confirm the presentation slot before assigning
-submission clock times. The handout's date alone does not establish that slot.
+replay outcome has been fabricated. The [project sign-up sheet](https://docs.google.com/spreadsheets/d/19TYahpWJaf0nppsXr-XX7xOV5hYdAu6yhSI4N_JFVyw/edit#gid=0&range=A8:F8) was checked December 9:
+row 8 names this team and lists **2:21–2:37 pm**. The row gives no presentation date
+or time zone; confirm those before assigning exact submission clock times. The
+handout's December 10 header alone does not establish the presentation date.

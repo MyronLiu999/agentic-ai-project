@@ -21,8 +21,11 @@ remains $5; conservative cumulative accounting is $0.134036 with no pending char
 
 The handout header shows December 10, 2026. Its submission instructions separately require
 the `final` build and scenario video **the day before presentations**, and the `report` tag
-**after presentations**. Abraham confirms the actual presentation slot and both deadlines
-from the course schedule before assigning clock times to the stages below.
+**after presentations**. The [project sign-up sheet](https://docs.google.com/spreadsheets/d/19TYahpWJaf0nppsXr-XX7xOV5hYdAu6yhSI4N_JFVyw/edit#gid=0&range=A8:F8), checked December 9,
+lists the Data Analyst team (Abraham, Myron, Claudea) at **2:21–2:37 pm** in row 8.
+That row states no presentation date or time zone. Confirm those from the course
+timetable before assigning exact submission clock times; the header alone does not
+establish them.
 
 ## 1. A deeper version of the task
 

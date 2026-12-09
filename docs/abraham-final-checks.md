@@ -53,6 +53,13 @@ argument, but it cannot substitute for unperformed required experiments or human
 activities. No `final`/`report` tag, merge to main, Canvas submission, teammate message,
 independent sign-off or invented label was produced.
 
+## Presentation slot check
+
+The [course project sign-up sheet](https://docs.google.com/spreadsheets/d/19TYahpWJaf0nppsXr-XX7xOV5hYdAu6yhSI4N_JFVyw/edit#gid=0&range=A8:F8) was read on December 9, 2026.
+`Sheet1!A8:F8` names the Data Analyst team and lists **2:21–2:37 pm**, matching the
+handout's sixteen-minute slot. That row has no date or event time zone; these remain
+to be confirmed before deriving exact submission deadlines. The sheet was not edited.
+
 ## Immediate handoff
 
 1. Independently read [the rubric and blank packet](../eval/labels/round3/PACKET.md).
