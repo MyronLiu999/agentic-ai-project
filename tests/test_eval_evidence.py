@@ -100,3 +100,21 @@ class EvidenceTests(unittest.TestCase):
         events=self.evidence(row)['timeline']
         self.assertEqual(events[-2]['note'],'Please revise the recipient first.')
         self.assertEqual(events[-1]['message'],'Service unavailable')
+
+    def test_operator_visible_progress_is_evidence_and_changes_identity(self):
+        from eval.evidence import evidence_digest
+        row=development_record()
+        row['_trace'].append({'run_id':'development','type':'progress','text':'Public status update.'})
+        original=evidence_digest(row)
+        self.assertEqual(self.evidence(row)['timeline'][-1]['text'],'Public status update.')
+        row['_trace'][-1]['text']='Changed public claim.'
+        self.assertNotEqual(evidence_digest(row),original)
+
+    def test_tool_diagnostic_metadata_cannot_leak_historical_grades(self):
+        row=development_record()
+        for key in ['critique','grounded_grade','passed']:
+            row['tool_calls'][0][key]='HIDDEN TOOL DIAGNOSTIC'
+            row['_trace'][3][key]='HIDDEN TOOL DIAGNOSTIC'
+        data=self.evidence(row)
+        self.assertNotIn('HIDDEN TOOL DIAGNOSTIC',json.dumps(data))
+        self.assertEqual(data['timeline'][3]['returned_result'],row['tool_calls'][0]['output'])

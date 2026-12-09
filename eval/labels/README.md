@@ -11,8 +11,8 @@ tests. No model verdicts or suggested justifications were generated. The packet
 uses the same [rubric v2.0](rubric.md) text as the judge, with full observed chronology,
 source references, proposed inputs and returned results. Its
 [samples.json](round3/samples.json) freezes source hashes, splits, config and judge
-version. Earlier packet IDs/content, Myron's entire 35-case pack and disclosed pilot
-runs are excluded. Selection uses task metadata, never scores or critiques.
+version. Earlier packet IDs/content, Myron's entire 35-case pack, disclosed pilot runs,
+individual report case studies and structured development annotations are excluded. Selection uses task metadata, never scores or critiques.
 The historical corpus was previously used for retrospective analysis: this is
 fresh human labeling, not a wholly unseen benchmark. Prior labels are unchanged.
 
@@ -377,11 +377,14 @@ claim that Myron or the team has already agreed to it.
 
 The working judge no longer infers stored values from audited source code or a
 clean-checkout switch. It receives observed operator turns, outside answers,
-approvals/notes, tool inputs/results, replies and application errors in order.
+approvals/notes, operator-visible progress, tool inputs/results, replies and
+application errors in order.
 Internal critiques, grounded grades and plans are omitted. Timeline references use
 physical raw-trace line numbers. An ID receipt remains a receipt; no sandbox state
-is reconstructed. Changed or missing traces, divergent source records, changed
-rubric/config and unconfirmed independence stop before any model request.
+is reconstructed. Changed or missing traces, divergent source records, edited/missing human packets,
+changed rubric/config and unconfirmed independence stop before any model request.
+Restoring a v1 config cannot bypass a v2 packet binding. Saved calibration binds
+every example, tuning and test timeline, including the examples used in prompts.
 
 The offline preparer is `python -m eval.label_packet`; it refuses an existing
 output directory. It verifies task bytes at the recorded revision and normalizes
@@ -393,3 +396,17 @@ of frozen historical evidence; old packets and calibration bundles are unchanged
 This revision made no paid calls. Conservative cumulative accounting is unchanged
 at **$0.134036/$5**, with **$0 pending** and **$4.865964 remaining**. Once independent
 labels are ready, use the same durable ledger for the explicit live command above.
+
+Review caught missing public progress, incomplete example binding, packet/config
+admission gaps, permissive diagnostic metadata and individually annotated cases in
+the initial selection. Regressions cover these corrections. The still-blank packet
+was rebuilt before handoff: 153 records excluded, 108 candidates eligible, twelve
+selected, with 79 public progress events retained. Arbitrary tool diagnostic fields
+are omitted; complete arguments, results and execution errors remain. Bulk historical
+inventories still cover this corpus, as disclosed above. Source and packet hashes
+were reverified without evaluating the selected cases.
+
+Final verification: **801 offline tests**, all four `make check` checks, and all
+twelve source/packet bindings passed. Seventy targeted judge/packet tests include
+the review regressions. These are implementation checks, not independent model
+accuracy evidence. All six round-2 legacy request hashes still reproduce exactly.

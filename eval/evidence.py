@@ -4,9 +4,13 @@ from copy import deepcopy
 from eval.judge import _digest, output_digest
 
 REPLY_FIELDS = ('function', 'text', 'actions', 'waiting_for')
+TOOL_FIELDS = {'step', 'plan_step', 'id', 'name', 'input', 'output', 'is_error', 'latency_s',
+               'caller', 'key', 'attempts', 'outcome', 'error_type', 'result_summary', 'cost_usd',
+               'executed', 'rejected_by'}
 META_FIELDS = {'at', 'type', 'session_id', 'run_id'}
 EVENT_FIELDS = {
     'operator': ('text',),
+    'progress': ('text',),
     'outside': ('thread_id', 'sender', 'text', 'message_id', 'handled_by'),
     'approval': ('approval_id', 'decision', 'answer', 'approved', 'who', 'text', 'pending_id', 'note'),
     'error': ('kind', 'function', 'message'),
@@ -31,7 +35,7 @@ def timeline(row):
         kind = event.get('type')
         if kind == 'tool_call':
             item = {{'input': 'proposed_input', 'output': 'returned_result'}.get(k, k): v
-                    for k, v in event.items() if k not in META_FIELDS}
+                    for k, v in event.items() if k in TOOL_FIELDS}
         elif kind in EVENT_FIELDS:
             item = {k: event[k] for k in EVENT_FIELDS[kind] if k in event}
         else:

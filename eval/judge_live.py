@@ -185,6 +185,11 @@ def load_packet(packet, root=ROOT):
         raise ValueError('label packet needs nonempty sample mappings and a labels array')
     frozen = metadata.get('judge_config') or {}
     version = frozen.get('evidence_version', 1) if isinstance(frozen, dict) else 1
+    if version == 2:
+        human_packet = packet / 'PACKET.md'
+        if (not human_packet.is_file()
+                or hashlib.sha256(human_packet.read_bytes()).hexdigest() != metadata.get('packet_sha256')):
+            raise ValueError('human labeling packet is missing or changed')
     records, tasks, hashes = [], {}, {}
     for sample in samples:
         path = (root / sample['record']).resolve()
@@ -219,6 +224,7 @@ def load_packet(packet, root=ROOT):
     if version == 2:
         if metadata.get('judge_config_sha256') != _digest(frozen):
             raise ValueError('frozen judge configuration differs from its packet hash')
+        result['evidence_version'] = version
         result.update({k: metadata.get(k) for k in ('judge_config_sha256', 'judge_version_at_selection',
                                                   'rubric_version', 'rubric_confirmed_by')})
         validate_independence(frozen, result)
@@ -237,7 +243,7 @@ def main(argv=None):
         calibration = load_packet(args.packet, root=ROOT)
         manifest = load_manifest(ROOT / 'eval/golden/v1/manifest.yaml')
         config = load_config(ROOT)
-        if config.get('evidence_version', 1) == 2 and (
+        if (config.get('evidence_version', 1) == 2 or calibration.get('evidence_version') == 2) and (
                 calibration.get('judge_config_sha256') != _digest(config)
                 or calibration.get('judge_version_at_selection') != judge_version(config, manifest)):
             raise ValueError('packet judge/rubric/manifest changed; prepare a compatible independent packet')

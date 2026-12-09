@@ -40,7 +40,8 @@ class PacketBindingTests(unittest.TestCase):
             labels.append({'run_id':rid,'split':split,'label':label,'label_source':'human',
                            'labeler':'fixture','model_assisted':False,'reason':'Synthetic independent fixture.',
                            'output_sha256':output_digest(row)})
-        self.metadata={'samples':samples,'judge_config':self.config,'judge_config_sha256':_digest(self.config),
+        (self.packet/'PACKET.md').write_text('Synthetic independent packet fixture.\n')
+        self.metadata={'packet_sha256':hashlib.sha256((self.packet/'PACKET.md').read_bytes()).hexdigest(), 'samples':samples,'judge_config':self.config,'judge_config_sha256':_digest(self.config),
                        'judge_version_at_selection':judge_version(self.config,self.manifest),
                        'rubric_version':'2.0','rubric_confirmed_by':['fixture']}
         (self.packet/'labels.json').write_text(json.dumps(labels));self.save_metadata()
@@ -86,3 +87,24 @@ class PacketBindingTests(unittest.TestCase):
         result=load_packet(self.packet,self.root)
         self.assertEqual(len(result['records']),4)
         self.assertNotIn('rubric_confirmed_by',result)
+
+    def test_downgraded_working_config_cannot_bypass_v2_packet_binding(self):
+        from eval.judge_live import main
+        for version in [1, None]:
+            changed=copy.deepcopy(self.config)
+            if version is None:changed.pop('evidence_version')
+            else:changed['evidence_version']=version
+            with self.subTest(version=version), \
+                    mock.patch('eval.judge_live.ROOT',self.root), \
+                    mock.patch('eval.judge_live.load_manifest',return_value=self.manifest), \
+                    mock.patch('eval.judge_live.load_config',return_value=changed), \
+                    mock.patch('eval.judge_live.Budget',side_effect=AssertionError('budget reached')), \
+                    contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(main(['--packet',str(self.packet)]),2)
+
+    def test_changed_or_missing_human_packet_is_rejected(self):
+        from eval.judge_live import load_packet
+        path=self.packet/'PACKET.md';path.write_text('Changed human evidence')
+        with self.assertRaises(ValueError):load_packet(self.packet,self.root)
+        path.unlink()
+        with self.assertRaises(ValueError):load_packet(self.packet,self.root)

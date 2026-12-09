@@ -152,6 +152,10 @@ def run_judge(records, manifest, config, calibration, *, complete, root=ROOT, al
     evidence_version = config.get('evidence_version', 1)
     if evidence_version not in (1, 2):
         raise ValueError('unsupported judge evidence version')
+    if not synthetic and (evidence_version == 2 or calibration.get('evidence_version') == 2):
+        if (evidence_version != 2 or calibration.get('judge_config_sha256') != _digest(config)
+                or calibration.get('judge_version_at_selection') != version):
+            raise ValueError('live v2 judging requires the frozen packet configuration/version')
     if evidence_version == 2:
         rubric = (Path(root)/'eval/labels/rubric.md').read_bytes()
         if (config.get('rubric_file') != 'eval/labels/rubric.md'
@@ -223,6 +227,12 @@ def run_judge(records, manifest, config, calibration, *, complete, root=ROOT, al
         return judge_evidence(row, tasks[row['task']], context[row['task']], version=evidence_version)
 
     prepared = {r['run_id']: evidence(r) for r in all_records}
+    if evidence_version == 2:
+        from eval.evidence import evidence_digest
+        identities = {r['run_id']: evidence_digest(r) for r in samples}
+        if 'verdicts' in calibration and calibration.get('evidence_sha256') != identities:
+            raise ValueError('saved calibration evidence changed, including examples or tuning')
+        calibration['evidence_sha256'] = identities
     indexed = {r['run_id']: r for r in samples}
     examples = [{'evidence': prepared[label['run_id']], 'label': label['label'],
                  'reason': label['reason']} for label in splits['examples']]

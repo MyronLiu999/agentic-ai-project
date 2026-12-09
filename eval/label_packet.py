@@ -72,6 +72,21 @@ def exclusions(root, records):
     for path in sorted((root/'eval/labels').glob('labels-*.json')):
         files.append(str(path.relative_to(root)))
         for label in json.loads(path.read_text()): ids.add(label['run_id'])
+    # Exclude individual case studies/development annotations by identity alone.
+    # Bulk retrospective inventories cover the whole corpus; disclose that limit.
+    for relative in ['docs/final-failure-analysis.md', 'docs/milestones/M2.md',
+                     'experiments/evidence/semantic_annotations.json',
+                     'eval/labels/evidence-development.json', 'eval/labels/checkout-development.json']:
+        path = root/relative
+        if not path.exists(): continue
+        content = path.read_text(encoding='utf-8')
+        if relative == 'docs/final-failure-analysis.md':
+            marker = '## Representative cases'
+            content = content.split(marker,1)[1].split('\n## ',1)[0] if marker in content else ''
+        files.append(relative)
+        import re
+        ids.update(r['run_id'] for r in records
+                   if re.search(r'(?<![\w-])'+re.escape(r['run_id'])+r'(?![\w-])', content))
     for row in records:
         if row['run_id'] in ids or row.get('arm','').startswith(('a4-pilot', 'dev-')):
             ids.add(row['run_id']); hashes.add(output_digest(row)); contents.add(content_digest(row))
@@ -136,6 +151,7 @@ def prepare(out, *, root=ROOT, seed=20261209):
         except (OSError, ValueError, KeyError, subprocess.CalledProcessError):
             rejected['unverifiable_source'] += 1; continue
         groups[row['task']].append(loaded)
+    candidate_count = sum(len(rows) for rows in groups.values())
     rng = random.Random(seed)
     tasks = sorted(groups); rng.shuffle(tasks)
     for task in tasks: rng.shuffle(groups[task])
@@ -161,7 +177,7 @@ def prepare(out, *, root=ROOT, seed=20261209):
                 'prepared_date':datetime.now(ZoneInfo('America/Chicago')).date().isoformat(),
                 'selection_seed':seed,'split_counts':dict(Counter(SPLITS)),
                 'selection_method':'Seeded task round-robin over sorted verified historical records; no scores, labels or critiques used. Exclude earlier IDs and output/content hashes; deduplicate chosen content.',
-                'excluded_identity_files':excluded_files,'exclusions':dict(rejected),
+                'eligible_candidate_count':candidate_count,'excluded_identity_files':excluded_files,'exclusions':dict(rejected),
                 'limitations':['Previously analyzed historical corpus and familiar task types; not a wholly unseen benchmark.',
                                'No known class balance. No model verdicts, independent labels or recovered sandbox snapshots.'],
                 'judge_config':config,'judge_config_sha256':_digest(config),'judge_version_at_selection':version,
@@ -170,9 +186,9 @@ def prepare(out, *, root=ROOT, seed=20261209):
     out.parent.mkdir(parents=True,exist_ok=True)
     temp = Path(tempfile.mkdtemp(prefix='.a5-packet-',dir=out.parent))
     try:
-        (temp/'PACKET.md').write_text(packet)
-        (temp/'labels.json').write_text(labels_text)
-        (temp/'samples.json').write_text(json.dumps(metadata,indent=2)+'\n')
+        (temp/'PACKET.md').write_bytes(packet.encode('utf-8'))
+        (temp/'labels.json').write_bytes(labels_text.encode('utf-8'))
+        (temp/'samples.json').write_bytes((json.dumps(metadata,indent=2)+'\n').encode('utf-8'))
         if out.exists(): raise FileExistsError('packet appeared during preparation')
         temp.rename(out)
     finally:

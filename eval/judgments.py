@@ -14,6 +14,9 @@ def evaluate_bundle(bundle, manifest, records, entries):
     validate_independence(bundle['config'], calibration)
     if bundle['config'].get('evidence_version', 1) == 2:
         from eval.evidence import check_references, evidence_digest
+        identities = {r['run_id']: evidence_digest(r) for r in calibration['records']}
+        if calibration.get('evidence_sha256') != identities:
+            raise ValueError('saved calibration chronology changed, including examples or tuning')
         source = {r['run_id']: r for r in [*calibration['records'], *records]}
         for verdict in [*calibration['verdicts'], *bundle['verdicts']]:
             record = source.get(verdict.get('run_id'))
@@ -61,6 +64,8 @@ def evaluate_bundle(bundle, manifest, records, entries):
                            for r in calibration["records"]), key=lambda r: r["run_id"]),
         "labels": sorted(calibration["labels"], key=lambda r: r["run_id"]),
         "verdicts": sorted(calibration["verdicts"], key=lambda r: r["run_id"])}
+    if bundle['config'].get('evidence_version', 1) == 2:
+        calibration_identity['evidence_sha256'] = calibration['evidence_sha256']
     return {"judge_version": version, "bundle_sha256": _digest(bundle), "validation": validation,
             "calibration_sha256": _digest(calibration_identity),
             "verdicts": verdicts, "evaluation_cost_usd": cost, "evaluation_tokens": tokens,

@@ -58,11 +58,13 @@ overlap earlier packets (including a round 2 example). The
 [compatibility audit](../eval/labels/myron-handoff-audit.md) identifies each overlap.
 The [round-3 packet](../eval/labels/round3/PACKET.md) is now prepared: twelve blank
 cases, fixed 2/2/8 splits, full chronology and no suggested verdicts. It excludes all
-earlier packets, duplicate content and disclosed pilot runs. It is fresh human
+earlier packets, duplicate content, disclosed pilot runs and individual report or
+development case studies. It is fresh human
 labeling from the previously analyzed corpus, not a wholly unseen benchmark.
 The [shared rubric v2.0](../eval/labels/rubric.md) is embedded identically in the
 packet and judge. No stored values are inferred from code or switches. Version 2
-checks source references and binds timeline/config/rubric bytes before inference.
+checks source references and binds timeline/config/rubric and human-packet bytes
+before inference, including public progress and every calibration example.
 Reference validity alone does not prove a sound explanation.
 
 Next: acknowledge the rubric and record independent decisions with reasons and
@@ -109,7 +111,9 @@ make check
 ```
 
 `validate --require-complete` deliberately fails for the 12 absent launch variants.
-The full code verification passed **767 tests** and all four structural checks.
+The earlier pilot code verification passed **767 tests** and all four structural checks.
+The December 9 A5 revision passed **801 offline tests**, all four structural checks,
+and source/packet hash verification after the review fixes. No new live calls were made.
 The paid pilot then completed 15 runs without uncertain charges. A fresh tracked-tree
 archive of the measured commit passed `make setup` and served `/`, `/console`,
 `/queue`, `/threads`, `/approvals` and `/traces` with HTTP 200 using a scripted

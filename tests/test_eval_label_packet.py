@@ -111,3 +111,14 @@ class LabelPacketTests(unittest.TestCase):
             loaded,sample,_=read_source(path,self.root)
         self.assertEqual(sample['task_file'],'tasks/dev-1.yaml')
         self.assertEqual(path.read_bytes(),before)
+
+    def test_individually_discussed_report_and_annotation_cases_are_excluded(self):
+        (self.root/'docs/milestones').mkdir(parents=True)
+        (self.root/'experiments/evidence').mkdir(parents=True)
+        (self.root/'docs/final-failure-analysis.md').write_text(
+            '# Audit\n## Representative cases\nCase run-01\n## Per-run evidence\nBulk run-04\n')
+        (self.root/'experiments/evidence/semantic_annotations.json').write_text(json.dumps([{'run_id':'run-02'}]))
+        (self.root/'docs/milestones/M2.md').write_text('Discussed case run-03')
+        metadata=self.prepare()
+        self.assertFalse({'run-00','run-01','run-02','run-03'} & {s['run_id'] for s in metadata['samples']})
+        self.assertIn('run-04',{s['run_id'] for s in metadata['samples']})

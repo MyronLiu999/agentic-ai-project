@@ -53,14 +53,14 @@ class VersionTwoJudgeTests(unittest.TestCase):
             judge=EvidenceJudge()
             with self.subTest(field=field,value=value), self.assertRaises(ValueError):
                 self.fixture.run_judge(calibration=calibration,complete=judge)
-            self.assertEqual(judge.requests,[])
+            self.assertFalse(judge.requests, 'no inference expected')
 
     def test_rubric_drift_stops_before_inference(self):
         config=copy.deepcopy(self.fixture.config);config['rubric']+='\nChanged rules.'
         config['rubric_sha256']=hashlib.sha256(config['rubric'].encode()).hexdigest()
         judge=EvidenceJudge()
         with self.assertRaises(ValueError):self.fixture.run_judge(config=config,complete=judge)
-        self.assertEqual(judge.requests,[])
+        self.assertFalse(judge.requests, 'no inference expected')
 
     def test_unknown_citation_is_rejected(self):
         class BadReference(EvidenceJudge):
@@ -85,3 +85,42 @@ class VersionTwoJudgeTests(unittest.TestCase):
             else:changed['calibration']['labels'][2]['model_assisted']=None
             with self.subTest(fault=fault), self.assertRaises(ValueError):
                 evaluate_bundle(changed,self.fixture.manifest,self.fixture.rows,self.fixture.entries)
+
+    def test_example_and_tuning_timeline_changes_invalidate_saved_calibration(self):
+        from eval.judgments import evaluate_bundle
+        bundle=self.fixture.run_judge(complete=EvidenceJudge())
+        for split in ['examples','tuning']:
+            changed=copy.deepcopy(bundle)
+            rid=next(l['run_id'] for l in changed['calibration']['labels'] if l['split']==split)
+            row=next(r for r in changed['calibration']['records'] if r['run_id']==rid)
+            row['_trace'][2]['text']='A changed outside answer'
+            with self.subTest(split=split), self.assertRaises(ValueError):
+                evaluate_bundle(changed,self.fixture.manifest,self.fixture.rows,self.fixture.entries)
+            judge=EvidenceJudge()
+            with self.subTest(split=split), self.assertRaises(ValueError):
+                self.fixture.run_judge(calibration=changed['calibration'],complete=judge)
+            self.assertFalse(judge.requests, 'no inference expected')
+
+    def test_live_callable_requires_frozen_packet_config_before_inference(self):
+        for row in [*self.fixture.rows,*self.fixture.calibration['records']]:row['free']=False
+        for binding in [None,'wrong']:
+            calibration=copy.deepcopy(self.fixture.calibration)
+            if binding:calibration['judge_config_sha256']=binding
+            judge=EvidenceJudge();judge.free=False
+            with self.subTest(binding=binding), self.assertRaises(ValueError):
+                self.fixture.run_judge(calibration=calibration,complete=judge,allow_live=True)
+            self.assertFalse(judge.requests,'no live call before binding')
+
+    def test_live_callable_rejects_v2_packet_downgrade_and_accepts_matching_binding(self):
+        from eval.judge import _digest, judge_version
+        for row in [*self.fixture.rows,*self.fixture.calibration['records']]:row['free']=False
+        self.fixture.calibration.update(evidence_version=2,
+            judge_config_sha256=_digest(self.fixture.config),
+            judge_version_at_selection=judge_version(self.fixture.config,self.fixture.manifest))
+        old=copy.deepcopy(self.fixture.config);old.pop('evidence_version')
+        judge=EvidenceJudge();judge.free=False
+        with self.assertRaises(ValueError):
+            self.fixture.run_judge(config=old,complete=judge,allow_live=True)
+        self.assertFalse(judge.requests,'v2 packet must not use v1 transport')
+        self.fixture.run_judge(complete=judge,allow_live=True)
+        self.assertTrue(judge.requests)
