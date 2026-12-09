@@ -86,6 +86,8 @@ def _hold(run_key, state, why):
     exchange = state.get('outside_exchange') or {}
     checkpoints.update(run_key, held=True, outside_exchange={**exchange, 'status': 'held', 'why': why})
     checkpoints.clear_wait(run_key)
+    if state.get('request_id'):
+        inbox.set_status(state['request_id'], 'held')
     runtime.trace().event(events.ESCALATION, run_key=run_key, signal='outside_unresolved',
                           attempted='clarify uploaded units', why=why, needs='operator review', over_cap=False)
     runtime.trace().end(events.HELD, detail=why)

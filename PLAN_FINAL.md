@@ -114,7 +114,7 @@ is insufficient.
 - [x] Scenario 13: answer a stopped run's status question from saved records and
   checkpoints, including completed work and pending waits. Do not queue the question,
   call a model, resume work or change the stop/checkpoint state.
-- [ ] Scenario 15: make a request for a person visible to the operator through the
+- [x] Scenario 15: make a request for a person visible to the operator through the
   existing held-request state, with no further agent messages or automatic work.
 - [ ] Scenario 3: distinguish an explicit no-email instruction from a negated request
   selection. Accept the former while retaining ambiguity checks for excluded IDs.
@@ -130,6 +130,10 @@ Scenario 13 verification: the actual launch fixture and stopped-status regressio
 failed before the change, then passed with all 49 related stop/outside/message/status
 tests. Both an unanswered wait and a reply received during the stop preserve the
 checkpoint, stop flag, wait state and mailbox; status makes no model/tool call.
+
+Scenario 15 verification: the real fixture failed because the operator was not
+handed the thread. It now passes, exposes the request as held in the queue and
+ignores later outside replies for automatic work. Related outside/state checks pass.
 
 ### Increment 2 — repeated calls and unused reads
 

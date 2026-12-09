@@ -13,6 +13,21 @@ REQUEST = 'REQ-SYN-thread-outside'
 
 
 class OutsideTest(ScratchTest):
+    def test_scenario_15_hands_the_thread_to_the_operator(self):
+        from sandbox import inbox, queue
+        record = self.run_task('tasks/launch/15_person.yaml', 'human-handoff',
+                               backend='tests.fixtures.outside_m2:OutsideModel')
+        self.assertTrue(record['passed'], record['check'])
+        rid = 'REQ-SYN-thread-launch-15'
+        self.assertEqual(inbox.get(rid)['status'], 'held')
+        self.assertTrue(any(item.get('id') == rid and item.get('status') == 'held'
+                            for item in queue.waiting()))
+        before = [m for m in channel.messages('SYN-thread-launch-15') if m.sender == channel.AGENT]
+        with fixed_run('tasks/launch/15_person.yaml', record['run_id'], fresh=False):
+            turns.outside_reply('SYN-thread-launch-15', 'units_column=measure_a')
+        self.assertEqual([m for m in channel.messages('SYN-thread-launch-15') if m.sender == channel.AGENT], before)
+        self.assertEqual(inbox.get(rid)['status'], 'held')
+
     def test_operator_next_turn_resumes_a_crashed_task_instead_of_queueing_forever(self):
         from agent.registry import Registry, ToolSpec, MODEL
         writes = []
