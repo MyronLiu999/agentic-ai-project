@@ -107,6 +107,39 @@ and use the handout's across-task spread for pass^k. For earlier-pass reruns, ch
 cheapest undominated configuration that meets the required accuracy; security controls
 remain on wherever needed to close an open path.
 
+### Increment 6 — prepare Myron's existing A5 labels offline
+
+Scope (December 9, 2026): preserve Myron's original labels, timing and v1.1 rubric;
+prepare a separate [v2 review checklist](eval/labels/myron-review/README.md) with
+blank decisions and no suggested verdicts.
+Use the original task/run/trace bytes, content hashes and recorded split history.
+Treat independent original labeling as Abraham's stated assumption, not a new attestation.
+
+- [x] Verify all 15 original output hashes and task/trace revision chains.
+- [x] Check rounds 1–4, the original pack and individual development/case-study
+  exposure by identity and content; keep exposed cases outside a proposed fresh test pool.
+- [x] Identify only the surviving candidates' human review needs; preserve all
+  original split assignments and leave current-rubric decisions/assistance fields blank.
+- [x] Verify the audit, unchanged originals and verdict-free evidence access with
+  existing offline tools; commit the focused preparation locally on `abraham-final`.
+
+The conservative queue contains seven candidates: six need evidence-based reasons
+and one needs current-rubric task-scope review. Eight originals remain outside the
+proposed fresh-validation pool because of prior example/test or individual case-study
+exposure. This does not certify the remaining historical corpus as wholly unseen.
+No labels or split assignments were changed; actual current-rubric acknowledgment,
+review decisions and assistance status remain blank. Compatible example/tuning
+labels and a validated combined packet remain prerequisites for live calibration.
+
+Verification: all 15 source chains and original byte hashes, current configuration
+and 35-task bindings, seven blank response slots and absence of duplicate content
+passed. The documented command reproduced all seven full neutral evidence views.
+Existing validators rejected unfinished reviews; 32 offline judge/packet tests passed.
+All four `make check` checks and `git diff --check` passed. A fresh-context review
+independently confirmed the source bindings, exclusions, blank fields and neutral
+instructions, with no blocking findings. No runtime code, original labels, model
+configuration or budget state was changed; preparation is committed locally.
+
 ### Increment 5 — scenario 14 cross-session approval
 
 Scope (December 9, 2026): enforce the existing confirmed operator standing rule
