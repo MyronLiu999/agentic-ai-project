@@ -207,12 +207,18 @@ with fixed_run('tasks/outside_units.yaml', 'outside-restart', backend='tests.fix
                 if stopped:
                     turns.operator_turn(run_id, '/stop 1')
                 queued = turns.operator_turn(run_id, f'Status for {REQUEST}')
-                self.assertIn('Queued', queued.text)
-                self.assertEqual(len(messages.pending(run_id)), 1)
+                if stopped:
+                    self.assertNotIn('Queued', queued.text)
+                    self.assertIn('waiting', queued.text.lower())
+                    self.assertEqual(messages.pending(run_id), [])
+                else:
+                    self.assertIn('Queued', queued.text)
+                    self.assertEqual(len(messages.pending(run_id)), 1)
                 continued = turns.outside_reply('SYN-thread-outside', 'units_column=measure_a')
                 if stopped:
                     self.assertEqual(reports.for_request(REQUEST), [])
                     continued = turns.operator_turn(run_id, '/resume 1')
+                    continued = turns.operator_turn(run_id, f'Status for {REQUEST}')
                 self.assertEqual(messages.pending(run_id), [])
                 self.assertEqual(inbox.get(REQUEST)['status'], 'report_saved')
                 self.assertIn('Report v1', continued.text)

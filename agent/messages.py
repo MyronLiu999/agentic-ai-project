@@ -75,6 +75,10 @@ def intercept(session_id: str, text: str) -> Reply | None:
     if not live:
         return None
     way = classify(session, text)
+    if way == "queue":
+        status = _stopped_status(session, text, live)
+        if status is not None:
+            return status
     trace = runtime.trace(session)
     if way == "reject":
         trace.event(events.MIDTASK, way=way, confirmed=False)
@@ -105,6 +109,44 @@ def intercept(session_id: str, text: str) -> Reply | None:
                      "An in-flight call may still finish. Earlier effects remain; choose /rollback "
                      f"{row['run_no']} to undo reversible ones.\n" + ("\n".join(effects) or "No completed effects recorded."))
     return Reply("Queued until the current task ends. Use /add or /replace to change that task explicitly.")
+
+
+def _stopped_status(session, text, live):
+    """Read the stopped work without ending/resuming it or consuming its mailbox."""
+    from agent import domain_workflows, router
+    from policy import flags
+    from sandbox import inbox
+    stopped = {key: checkpoints.load(key) or {} for key in live if flags.is_stopped(key)}
+    if not stopped or not router.status_requested(text):
+        return None
+    try:
+        route = router.route_operator_message(session, text)
+    except router.RoutingError as exc:
+        return Reply(str(exc))
+    ids = route.request_ids or tuple(dict.fromkeys(
+        rid for state in stopped.values()
+        for rid in ([state['request_id']] if state.get('request_id') else state.get('request_ids', []))))
+    lines = []
+    for rid in ids:
+        request = inbox.get(rid)
+        if request:
+            lines.extend(domain_workflows._request_lines(request)[0])
+    for key, state in stopped.items():
+        scope = [state['request_id']] if state.get('request_id') else state.get('request_ids', [])
+        if not set(scope).intersection(ids):
+            continue
+        done = [c['tool'] for c in state.get('completed_calls', []) if c.get('result', {}).get('ok')]
+        lines.append(f"{key}: completed recorded effects: {', '.join(done) or 'none'}. "
+                     "Unfinished work remains stopped; /resume is required to continue.")
+        wait = state.get('waiting_for') or state.get('stopped_wait') or {}
+        if state.get('outside_reply'):
+            lines.append("Outside reply received; processing it is pending operator resume.")
+        elif wait:
+            lines.append(f"Still pending: waiting for {wait['kind']} on {wait['ref']}.")
+        if state.get('withdrawn_approvals'):
+            lines.append("Withdrawn approvals must be requested again on resume.")
+    lines.append("Only recorded work is shown; an in-flight call may still finish.")
+    return Reply('\n'.join(lines), ['read stopped-work records; continued no work'])
 
 
 def consume(run_key: str) -> list[str]:

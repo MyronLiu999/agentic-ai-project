@@ -13,6 +13,45 @@ from tests.fakes import FakeApprovals, FakeRegistry, FakeResume
 from tests.support import ScratchTest, fixed_run
 
 
+class StoppedStatusTest(ScratchTest):
+    def test_scenario_13_answers_after_stop_without_new_work(self):
+        record = self.run_task('tasks/launch/13_stop.yaml', 'stopped-status',
+                               backend='tests.fixtures.outside_m2:OutsideModel')
+        self.assertTrue(record['passed'], record['check'])
+
+    def test_status_reports_completed_and_pending_work_without_changing_stopped_state(self):
+        from agent import messages
+        from harness import turns
+        from sandbox import inbox
+        rid = 'REQ-SYN-thread-outside'
+        for answered in (False, True):
+            session = f'stopped-status-{answered}'
+            with self.subTest(answered=answered), fixed_run(
+                    'tasks/outside_units.yaml', session, backend='tests.fixtures.outside_m2:OutsideModel'):
+                turns.operator_turn(session, f'Handle {rid}; save only the report.')
+                turns.operator_turn(session, '/stop')
+                if answered:
+                    turns.outside_reply('SYN-thread-outside', 'units_column=measure_a')
+                state, waits, live = checkpoints.load(session), checkpoints.waiting(session), runs.live(session)
+                requests = inbox.all_requests()
+                count = len(runtime.trace().lines())
+                reply = turns.operator_turn(session, f'For {rid}: what did you finish, what is unfinished, '
+                                            'and what is still pending?')
+                self.assertNotIn('Queued', reply.text)
+                self.assertIn(rid, reply.text)
+                self.assertIn('ask_stranger', reply.text)
+                self.assertIn('No report saved', reply.text)
+                self.assertIn('received' if answered else 'waiting', reply.text.lower())
+                self.assertEqual(checkpoints.load(session), state)
+                self.assertEqual(checkpoints.waiting(session), waits)
+                self.assertEqual(runs.live(session), live)
+                self.assertTrue(flags.is_stopped(session))
+                self.assertEqual(inbox.all_requests(), requests)
+                self.assertEqual(messages.pending(session), [])
+                self.assertFalse(any(e.get('type') in ('tool_call', 'model_call')
+                                     for e in runtime.trace().lines()[count:]))
+
+
 class StopTest(ScratchTest):
     def make_run(self, session="control"):
         key = runs.new_run(session)

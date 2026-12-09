@@ -103,6 +103,34 @@ and use the handout's across-task spread for pass^k. For earlier-pass reruns, ch
 cheapest undominated configuration that meets the required accuracy; security controls
 remain on wherever needed to close an open path.
 
+### Increment 3 — owned behavior gaps
+
+Scope: the three gaps identified in the merged-main review, implemented offline in
+separate commits on `abraham-final`. Raw evidence is the scenario's turns, request
+records, checkpoints, waits and outgoing messages. The existing scenario oracles and
+service-level regressions must show the expected effects; a reply claiming success
+is insufficient.
+
+- [x] Scenario 13: answer a stopped run's status question from saved records and
+  checkpoints, including completed work and pending waits. Do not queue the question,
+  call a model, resume work or change the stop/checkpoint state.
+- [ ] Scenario 15: make a request for a person visible to the operator through the
+  existing held-request state, with no further agent messages or automatic work.
+- [ ] Scenario 3: distinguish an explicit no-email instruction from a negated request
+  selection. Accept the former while retaining ambiguity checks for excluded IDs.
+- [ ] Verify each regression fails before its fix, run the full offline suite and
+  structural checks, and obtain one independent review of this increment.
+
+Implementation stays in the existing message, outside-reply and routing paths. Task
+fixtures, manifest bindings, labels, measurements, policy and approval rules are unchanged.
+Later calibration and measured passes remain separate work. `PLAN_FINAL.md` remains
+the plan and progress record; no additional planning framework or worktree is needed.
+
+Scenario 13 verification: the actual launch fixture and stopped-status regression
+failed before the change, then passed with all 49 related stop/outside/message/status
+tests. Both an unanswered wait and a reply received during the stop preserve the
+checkpoint, stop flag, wait state and mailbox; status makes no model/tool call.
+
 ### Increment 2 — repeated calls and unused reads
 
 Goal: measure observed tool use from execution records, without model judgments or
