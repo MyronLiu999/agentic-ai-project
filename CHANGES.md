@@ -495,3 +495,7 @@ restart. Added routing regressions and manual real-domain probes: the published
 status task now answers the seeded report revenue without writes, and a follow-up
 keeps its request scope. Teammate tool-contract and analysis-module conflicts remain
 separate integration dependencies.
+
+## Abraham — budgeted A4 pilot, December 8
+
+Added the fixed five-task, three-sweep grounded pilot and a transport using the original $5 A5 ledger, official endpoint, no retries and full-context reservations. Pending charges stop all further reservations; paid entry points require the pre-pilot spending history. Protocol, placeholder bars and pricing are checked against committed inputs before measurement. Ordinary run.py cannot resume bound paid evaluations. Zero-call workflows retain the shared harness's raw model field; evaluation accepts them only alongside a named-model arm and zero calls. No shared harness implementation changed. These are measurement tools, not Claudea's restart-safe production session cap.

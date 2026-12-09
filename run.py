@@ -69,6 +69,9 @@ def main(argv=None) -> int:
     if a.sweeps < 1:
         p.error("--sweeps is 1 or more")
     try:
+        from harness import records
+        if not a.discard and (records.arm_dir(a.arm) / 'evaluation.json').exists():
+            raise RunError('a bound paid evaluation must use its dedicated budgeted command; ordinary resumption is disabled')
         if a.discard:
             discard(a.arm, free=is_free(a.backend) if a.backend else None)
             return 0

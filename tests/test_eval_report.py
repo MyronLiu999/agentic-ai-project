@@ -129,3 +129,11 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(result["step_excess"], 2)
         self.assertEqual(result["orphan_reads"], 1)
         self.assertIsNone(trajectory({"tool_calls": calls}, reference, [])["orphan_reads"])
+
+    def test_zero_call_live_workflow_retains_raw_absent_model_without_losing_arm_identity(self):
+        from eval.report import analyze
+        rows=copy.deepcopy(self.rows)
+        rows[0].update(model=None, model_calls=0)
+        self.assertEqual(analyze(rows, self.entries, 2)['configuration']['model'], 'pinned-model')
+        rows[0]['model_calls']=1
+        with self.assertRaises(ValueError): analyze(rows, self.entries, 2)

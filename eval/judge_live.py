@@ -31,16 +31,31 @@ LEDGER = ROOT / '.a5-budget/ledger.sqlite3'
 
 class Budget:
     """Integer microdollars; pending requests keep their full worst-case charge."""
-    def __init__(self, path=LEDGER):
-        self.path = Path(path)
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with closing(sqlite3.connect(self.path)) as db, db:
-            db.execute('CREATE TABLE IF NOT EXISTS calls (id INTEGER PRIMARY KEY, '
-                       'amount INTEGER NOT NULL, pending INTEGER NOT NULL, request_key TEXT NOT NULL UNIQUE, '
-                       'request TEXT NOT NULL, response TEXT)')
+    def __init__(self, path=None):
+        # Only explicit paths (offline tests) may create a ledger. Paid entry points
+        # require the original 24-call history recorded before the A4 pilot.
+        self.path = Path(path) if path is not None else LEDGER
+        if path is not None:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            with closing(sqlite3.connect(self.path)) as db, db:
+                db.execute('CREATE TABLE IF NOT EXISTS calls (id INTEGER PRIMARY KEY, '
+                           'amount INTEGER NOT NULL, pending INTEGER NOT NULL, request_key TEXT NOT NULL UNIQUE, '
+                           'request TEXT NOT NULL, response TEXT)')
+        else:
+            try:
+                with closing(self._connect()) as db:
+                    rows = db.execute('SELECT id,amount,pending,request_key FROM calls WHERE id<=24 ORDER BY id').fetchall()
+                digest = hashlib.sha256(json.dumps(rows, separators=(',', ':')).encode()).hexdigest()
+                if digest != '844ca45054c46db1a9a6e9dfb2fab46d85bd0de7853c2bb7438888dd4bee4687':
+                    raise ValueError('original spending history does not match')
+            except (sqlite3.Error, ValueError):
+                raise ValueError('restore the original shared budget ledger; a new $5 allowance is not authorized') from None
+
+    def _connect(self):
+        return sqlite3.connect(self.path.resolve().as_uri() + '?mode=rw', uri=True)
 
     def lookup(self, request):
-        with closing(sqlite3.connect(self.path)) as db:
+        with closing(self._connect()) as db:
             row = db.execute('SELECT pending,response FROM calls WHERE request_key=?', (_digest(request),)).fetchone()
         if row and row[0]:
             raise ValueError('identical request has an uncertain/pending charge; reconcile before retrying')
@@ -50,8 +65,10 @@ class Budget:
         if type(amount) is not int or not 0 < amount <= LIMIT_MICRO_USD:
             raise ValueError('invalid reservation or $5 A5 budget exceeded')
         payload = json.dumps(request, allow_nan=False)
-        with closing(sqlite3.connect(self.path)) as db, db:
+        with closing(self._connect()) as db, db:
             db.execute('BEGIN IMMEDIATE')
+            if db.execute('SELECT 1 FROM calls WHERE pending=1').fetchone():
+                raise ValueError('uncertain shared charge; reconcile before any further call')
             if db.execute('SELECT 1 FROM calls WHERE request_key=?', (_digest(request),)).fetchone():
                 raise ValueError('request already recorded; reuse settled evidence or reconcile its pending charge')
             used = db.execute('SELECT COALESCE(SUM(amount),0) FROM calls').fetchone()[0]
@@ -61,7 +78,7 @@ class Budget:
                               (amount, _digest(request), payload)).lastrowid
 
     def settle(self, token, amount, response):
-        with closing(sqlite3.connect(self.path)) as db, db:
+        with closing(self._connect()) as db, db:
             db.execute('BEGIN IMMEDIATE')
             held = db.execute('SELECT amount,pending FROM calls WHERE id=?', (token,)).fetchone()
             if (not held or held[1] != 1 or type(amount) is not int or not 0 <= amount <= held[0]):
@@ -70,7 +87,7 @@ class Budget:
                        (amount, json.dumps(response, allow_nan=False), token))
 
     def summary(self):
-        with closing(sqlite3.connect(self.path)) as db:
+        with closing(self._connect()) as db:
             total, pending = db.execute('SELECT COALESCE(SUM(amount),0), '
                                        'COALESCE(SUM(CASE WHEN pending=1 THEN amount ELSE 0 END),0) FROM calls').fetchone()
         return {'limit_usd': LIMIT_MICRO_USD / 1_000_000, 'accounted_usd': total / 1_000_000,

@@ -11,7 +11,7 @@ saved [calibration bundle](calibration.json) is immutable evidence.
 | Human failures recognized (TNR) | 4/5 = 0.8 |
 | Agreement | 5/6 |
 | Numeric admission rule | 1.8 > 1.1; validator returns usable=true |
-| Returned tokens | 99,815 |
+| Total tokens | 99,815 (99,161 input; 654 output) |
 | Standard-price estimate | $0.012721675 |
 | Added conservative ledger accounting | $0.055619 |
 | Cumulative conservative accounting | $0.130668 of $5, no pending charges |

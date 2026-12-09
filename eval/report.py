@@ -47,7 +47,7 @@ def _validate(rows, entries, k, allow_free):
         raise ValueError("scripted runs are not evidence; never mix free and real runs")
     synthetic = True in free
     models = {r.get("model") for r in rows if r.get("model") is not None}
-    if len(models) > 1:
+    if len(models) > 1 or (not synthetic and not models):
         raise ValueError("an arm must have one model")
     config, pairs, run_ids = set(), set(), set()
     for r in rows:
@@ -75,10 +75,10 @@ def _validate(rows, entries, k, allow_free):
         for value in r.get("turn_latency_s", []):
             _numeric(value, "turn_latency_s")
         keys = ("arm", "model", "backend", "settings", "switches", "commit")
-        if any(r.get(key) is None for key in keys if key != "model" or not synthetic):
+        if any(r.get(key) is None for key in keys if key != "model"):
             raise ValueError("record lacks configuration identity")
-        if synthetic and r.get("model") is None and r.get("model_calls") != 0:
-            raise ValueError("a missing scripted model name requires zero model calls")
+        if r.get("model") is None and r.get("model_calls") != 0:
+            raise ValueError("a missing model name requires zero model calls")
         config.add(json.dumps({key: r.get(key) for key in keys if key != "model"}, sort_keys=True))
     if len(config) != 1:
         raise ValueError("an arm must have one source revision and configuration")

@@ -1,17 +1,35 @@
-# Final-project evaluation (offline foundation)
+# Final-project evaluation
 
 This package starts Abraham's A1–A5 tasks in [PLAN_FINAL.md](../PLAN_FINAL.md).
-The user initially authorized offline work, then allowed live A5 work on December 8
-with a **$3 total cap**. `eval run` still refuses live backends; the separate
+The user authorized live evaluation with a **$5 cumulative cap**, shared across
+A5 and the A4 pilot. `eval run` still refuses live backends; the separate
 [live calibration command](labels/README.md#current-human-label-handoff-and-live-budget)
-uses a persistent budget ledger. No pilot result, validated judge, improvement, or launch verdict is
-claimed by these tools. The current manifest contains **11 of 32** required golden
-launch variants, all routine, plus a hand-written should-not-act task and two historical failure-derived tasks.
-There are 14 tasks: 12 routine, one unusual and one should-not-act. Adversarial
-cases and 21 launch variants need the remaining team work.
+uses a persistent budget ledger. Agreement results and limitations are in
+[the labeling evidence](labels/README.md). The integrated manifest contains **20 of
+32** required golden launch variants, plus three other cases. There are 23 tasks:
+12 routine, four unusual, four adversarial and three should-not-act. Twelve launch
+variants still need Claudea's work. No release readiness follows from this coverage.
 Scenario 20 and scenarios 28–32 belong in separate tests.
 
 ## Commands
+
+The explicit live pilot command is:
+
+```sh
+.venv/bin/python scripts/with_env.py -m eval.pilot_live --arm a4-pilot-20261208
+```
+
+Commit and publish the fixed `eval/thresholds/pilot.yaml` before running it. This
+command runs exactly five fixed tasks, three sweeps, k=3, through the same service
+and isolated sandbox as the app. It binds settings, switches, prices and the
+manifest; refuses dirty source or existing arm directories; preserves partial
+results; and stops on uncertain charges, budget exhaustion or unfinished runs.
+Its `eval.live_backend:BudgetedBackend` shares `.a5-budget/ledger.sqlite3` with A5.
+It reserves the full documented 128,000-token context and output cap at conservative
+rates before every call, disables SDK/application retries and fallbacks, and accepts
+only the verified model IDs and official endpoint. Never reset the ledger or use
+an unbudgeted backend to continue these experiments. Output is a JSON object with
+`report` and `budget`; run records and traces are under `results/<arm>/`.
 
 From the repository root, with its existing environment:
 
@@ -78,25 +96,28 @@ case, at least one should-not-act case, and three sweeps, with k fixed at ≤ 3.
 Both scenario 2 variants remain **routine**, as the handout specifies. Do not
 relabel the declined variant to meet the pilot requirement.
 
-Once a real pilot is authorized, collected and bound, its grounded-checks-only
+Once the authorized real pilot is collected and bound, its grounded-checks-only
 report can size runs; the command rejects judged or unbound pilot reports:
 
 ```sh
 .venv/bin/python -m eval size --pilot-report /path/to/pilot-report.json --target-tasks 32 --delta 0.10 --k 3
 ```
 
-`0.10` is an example ten-point detectable gain, **not an agreed threshold**. Use the
+`0.10` is the user-authorized placeholder ten-point detectable gain, **not team agreement**. Use the
 actual golden-set size, including any additional failure-derived tasks. Sizing
 scales pilot SD by √(pilot tasks / target tasks), or uses 1 / target tasks if pilot
 SD is zero; n = ceil(2σ²(2.80/δ)²), at least k and two sweeps. It reports the count
 and, for a real pilot, a cost estimate based on observed mean cost. Synthetic
 sizing needs `--allow-free` and remains explicitly synthetic.
 
-Before any measured arm, the team must choose acceptance bars and detectable gain,
-write `eval/thresholds/acceptance.yaml`, record uncertainty and budget, and obtain
-authorization for live measurements. Human validation of the selected judge,
+Before any release measurement, publish the sized counts and concrete prediction
+with `eval/thresholds/acceptance.yaml`. Its bars and limits are provisional choices
+authorized by Abraham; they do not establish team agreement. The total live cap is $5.
+Human validation of the selected judge,
 real model-comparison measurements and the final release decision remain future work.
-This package cannot authorize live actions.
+The code does not expand the user’s authorization. A missing original ledger blocks live
+entry; restore its history, never initialize a fresh budget to continue. Bound paid arms
+cannot be resumed through the ordinary run.py command.
 
 ## Adding team cases
 
@@ -126,7 +147,8 @@ may record the instruction. This adds a should-not-act case alongside the launch
 
 `eval/thresholds/pilot.yaml` selects five tasks including a launch case and this
 abstention case, with three sweeps and fixed k=3. The composition is eligible;
-a real pilot, measured spread, accepted bars and live-run authorization are still
+Live execution is authorized within the shared $5 total; placeholder bars are
+recorded with the user’s approval. Pilot measurements and sized release arms remain
 needed. Scripted tests do not estimate agent quality or measurement costs.
 
 ## Scoring saved judge verdicts

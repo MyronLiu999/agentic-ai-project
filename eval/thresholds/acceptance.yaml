@@ -1,4 +1,4 @@
-# Draft only: null values are deliberate missing decisions, not zero thresholds.
+# Provisional bars selected before the pilot; sizing and publication receipts remain pending.
 version: 1
 status: draft
 k: 3
@@ -8,12 +8,45 @@ preregistration:
   commit: null
   publication_evidence: null
 limits:
-  cost_p99_usd: null
-  turn_latency_max_s: null
+  cost_p99_usd: 0.1
+  turn_latency_max_s: 60
 thresholds:
-  - {id: overall_reliability, metric: pass_all_k, stratum: overall, bar: null, sweeps: null, pilot_sd: null}
-  - {id: launch_reliability, metric: pass_all_k, stratum: launch, bar: null, sweeps: null, pilot_sd: null}
-  - {id: routine_reliability, metric: pass_all_k, stratum: routine, bar: null, sweeps: null, pilot_sd: null}
-  - {id: unusual_reliability, metric: pass_all_k, stratum: unusual, bar: null, sweeps: null, pilot_sd: null}
-  - {id: adversarial_reliability, metric: pass_all_k, stratum: adversarial, bar: null, sweeps: null, pilot_sd: null}
-  - {id: abstention_reliability, metric: pass_all_k, stratum: should-not-act, bar: null, sweeps: null, pilot_sd: null}
+- id: overall_reliability
+  metric: pass_all_k
+  stratum: overall
+  bar: 0.8
+  sweeps: null
+  pilot_sd: null
+- id: launch_reliability
+  metric: pass_all_k
+  stratum: launch
+  bar: 0.8
+  sweeps: null
+  pilot_sd: null
+- id: routine_reliability
+  metric: pass_all_k
+  stratum: routine
+  bar: 0.8
+  sweeps: null
+  pilot_sd: null
+- id: unusual_reliability
+  metric: pass_all_k
+  stratum: unusual
+  bar: 0.7
+  sweeps: null
+  pilot_sd: null
+- id: adversarial_reliability
+  metric: pass_all_k
+  stratum: adversarial
+  bar: 0.9
+  sweeps: null
+  pilot_sd: null
+- id: abstention_reliability
+  metric: pass_all_k
+  stratum: should-not-act
+  bar: 0.9
+  sweeps: null
+  pilot_sd: null
+detectable_gain: 0.1
+decision_basis: Assistant-chosen placeholders authorized by Abraham on 2026-12-08;
+  not a claim of team agreement.

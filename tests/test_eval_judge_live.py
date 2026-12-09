@@ -55,8 +55,8 @@ class LiveJudgeTests(unittest.TestCase):
                     return False
             with ThreadPoolExecutor(max_workers=6) as pool:
                 accepted = list(pool.map(reserve, range(6)))
-            self.assertEqual(sum(accepted), 5)
-            self.assertEqual(Budget(path).summary()['accounted_usd'], 5)
+            self.assertEqual(sum(accepted), 1)
+            self.assertEqual(Budget(path).summary()['accounted_usd'], 1)
 
     def request(self):
         return {'run_id': 'held-out', 'model': 'gpt-6-luna',
@@ -232,3 +232,21 @@ class LiveJudgeTests(unittest.TestCase):
             self.assertEqual((report['validation']['tpr'], report['validation']['tnr']), (1, 1))
             self.assertTrue(report['validation']['usable'])
             self.assertTrue((packet / 'calibration.json').is_file())
+
+    def test_default_ledger_requires_original_history_and_never_creates_a_new_budget(self):
+        from eval.judge_live import Budget
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/'missing.sqlite3'
+            with mock.patch('eval.judge_live.LEDGER', path):
+                with self.assertRaises(ValueError): Budget()
+                self.assertFalse(path.exists())
+                Budget(path)  # Explicit isolated test database is empty.
+                with self.assertRaises(ValueError): Budget()
+
+    def test_lost_ledger_after_open_does_not_reset_spending(self):
+        from eval.judge_live import Budget
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/'budget.sqlite3'; budget=Budget(path)
+            path.unlink()
+            with self.assertRaises(Exception): budget.reserve(1, {'run':'lost'})
+            self.assertFalse(path.exists())

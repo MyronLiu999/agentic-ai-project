@@ -48,8 +48,8 @@ class EvaluationCommandTests(ScratchTest):
         with contextlib.redirect_stdout(out):
             self.assertEqual(main(["validate"]), 0)
         data = json.loads(out.getvalue())
-        self.assertEqual(data["present_launch_tasks"], 11)
-        self.assertEqual(len(data["missing"]), 21)
+        self.assertEqual(data["present_launch_tasks"], 20)
+        self.assertEqual(len(data["missing"]), 12)
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(main(["validate", "--require-complete"]), 2)
 
