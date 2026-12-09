@@ -43,9 +43,37 @@ class PilotLiveTests(ScratchTest):
             run.assert_not_called()
         self.assertEqual(saved.read_text(), '{"earlier":true}')
 
+    def test_a_protocol_pinned_to_another_manifest_stops_before_any_run(self):
+        from eval.pilot_live import main
+        import yaml
+        from harness import ROOT
+        frozen = yaml.safe_load((ROOT/'eval/thresholds/pilot.yaml').read_text())
+        other = dict(frozen, manifest_sha256='0'*64)
+        real_load = yaml.safe_load
+        with mock.patch('eval.pilot_live.records.source', return_value={'commit': 'a'*40, 'dirty': False}), \
+                mock.patch('eval.pilot_live.yaml.safe_load',
+                           side_effect=lambda text, *a, **k: other if text == (ROOT/'eval/thresholds/pilot.yaml').read_text()
+                           else real_load(text, *a, **k)), \
+                mock.patch('eval.pilot_live.runner.run_one') as run, contextlib.redirect_stderr(io.StringIO()):
+            self.assertEqual(main(['--arm', 'pinned-pilot']), 2)
+            run.assert_not_called()
+        self.assertFalse((self.tmp/'results'/'pinned-pilot').exists())
+
     def test_first_uncertain_call_stops_sweeps_and_restores_state_path(self):
         from eval.pilot_live import main
-        import os
+        import hashlib, os, yaml
+        from harness import ROOT
+        from eval.manifest import load_manifest
+        # The committed protocol pins the manifest and config of the pilot's build. This test is about stopping on an
+        # uncertain call, so give it a protocol pinned to the tree it runs on (the pinning gate: test_a_protocol_pinned_to_another_manifest_stops_before_any_run).
+        frozen = yaml.safe_load((ROOT/'eval/thresholds/pilot.yaml').read_text())
+        here = dict(frozen, manifest_sha256=load_manifest(ROOT/'eval/golden/v1/manifest.yaml', ROOT)['sha256'],
+                    configuration_sha256={f: hashlib.sha256((ROOT/f).read_bytes()).hexdigest()
+                                          for f in ('settings.yaml', 'switches.yaml', 'pricing.yaml')})
+        real_load = yaml.safe_load
+        mock.patch('eval.pilot_live.yaml.safe_load',
+                   side_effect=lambda text, *a, **k: here if text == (ROOT/'eval/thresholds/pilot.yaml').read_text()
+                   else real_load(text, *a, **k)).start()
         budget=Budget(self.tmp/'budget.sqlite3'); original=os.environ[STATE_ENV]
         def uncertain(*args, **kwargs):
             budget.reserve(100, {'lost': True})

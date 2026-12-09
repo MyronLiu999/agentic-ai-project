@@ -370,7 +370,9 @@ class ManifestFragmentTests(ScratchTest):
         mine = yaml.safe_load((ROOT / "eval/golden/v1/claudea-entries.yaml").read_text(encoding="utf-8"))["tasks"]
         with tempfile.TemporaryDirectory() as folder:
             combined = Path(folder) / "manifest.yaml"
-            combined.write_text(yaml.safe_dump({**base, "tasks": base["tasks"] + myron + mine}), encoding="utf-8")
+            have = {e["id"] for e in base["tasks"]}           # the manifest may already carry either fragment
+            extra = [e for e in myron + mine if e["id"] not in have]
+            combined.write_text(yaml.safe_dump({**base, "tasks": base["tasks"] + extra}), encoding="utf-8")
             loaded = manifest.load_manifest(combined, ROOT)
         cover = manifest.coverage(loaded["tasks"])
         for key in ("12:after", "12:before", "12:refused", "13:default", "14:compacted", "14:later_session",

@@ -48,10 +48,28 @@ class EvaluationCommandTests(ScratchTest):
         with contextlib.redirect_stdout(out):
             self.assertEqual(main(["validate"]), 0)
         data = json.loads(out.getvalue())
-        self.assertEqual(data["present_launch_tasks"], 20)
-        self.assertEqual(len(data["missing"]), 12)
+        self.assertEqual(data["present_launch_tasks"], 32)        # all three members' variants are in the manifest
+        self.assertEqual(data["missing"], [])
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-            self.assertEqual(main(["validate", "--require-complete"]), 2)
+            self.assertEqual(main(["validate", "--require-complete"]), 0)
+        # A manifest without one member's variants still names them as missing and fails --require-complete.
+        import tempfile, yaml
+        from pathlib import Path
+        from harness import ROOT
+        full = yaml.safe_load((ROOT / "eval/golden/v1/manifest.yaml").read_text(encoding="utf-8"))
+        part = {**full, "tasks": [t for t in full["tasks"] if t.get("owner") != "Claudea"]}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "manifest.yaml"
+            path.write_text(yaml.safe_dump(part), encoding="utf-8")
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                self.assertEqual(main(["validate", "--manifest", str(path), "--root", str(ROOT)]), 0)
+            data = json.loads(out.getvalue())
+            self.assertEqual(data["present_launch_tasks"], 20)
+            self.assertEqual(len(data["missing"]), 12)
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(main(["validate", "--manifest", str(path), "--root", str(ROOT),
+                                       "--require-complete"]), 2)
 
     def test_scripted_sweep_uses_existing_runner_and_binds_manifest(self):
         from eval.__main__ import main

@@ -61,7 +61,7 @@ class ManifestFragmentTest(ScratchTest):
         for key in ("10:default", "11:none", "11:multiple", "22:default", "23:default", "24:default",
                     "25:default", "26:default", "27:default"):
             self.assertNotIn(key, missing)
-        self.assertEqual(cover["present_launch_tasks"], 20)
+        self.assertEqual(cover["present_launch_tasks"], 32)    # with abraham's and claudea's variants
         self.assertGreater(cover["strata"]["adversarial"], 0)
         self.assertGreater(cover["strata"]["should-not-act"], 0)
         self.assertGreater(cover["strata"]["unusual"], 0)

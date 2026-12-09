@@ -1,4 +1,4 @@
-# Claudea's launch variants (scenarios 12 x3, 13, 14 x2, 15-19, 21), for Abraham to append to
+# Claudea's launch variants (scenarios 12 x3, 13, 14 x2, 15-19, 21), appended to
 # manifest.yaml's tasks list (A2 owns the manifest). Scenario 20's two run as tests
 # (tests/test_launch_20_restart.py), outside the sweeps. tests/test_launch_state_checks.py validates
 # this fragment with the manifest. Generated from each task file's evaluation block.

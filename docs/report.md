@@ -6,12 +6,7 @@ Appendix A rows 1–7 and 10 and Appendix C come from Abraham's `docs/final-ques
 `docs/final-loop-record.md` at `b87fd8a`. Each section names its owner. Placeholders (`[abraham: …]`, `[myron: …]`,
 `[claudea: …]`, `[run: …]`, `[A4: …]`, `[A5: …]`) are left visible.*
 
-*Not final. Links into Abraham's evidence (`experiments/evidence/a4-pilot-20261208/`, `results/a4-pilot-20261208/`,
-`eval/labels/round2/`, `eval/labels/round3/`, `docs/abraham-final-checks.md`, `docs/final-failure-analysis.md`,
-`docs/security/abraham-audit.md`, `experiments/releases/`, `experiments/evidence/final-accuracy-cost.*`) resolve
-only once `abraham-final` is merged into `main`. Where Abraham's text says scenarios 12–21 are missing, it describes his
-manifest: the tasks and both scenario-20 tests are on `claudea-final`, and their manifest entries
-(`eval/golden/v1/claudea-entries.yaml`) are waiting for him to append.*
+*Not final. `abraham-final` (`b87fd8a`) is merged into this branch, so Abraham's evidence links resolve here, and Claudea's twelve variants are appended to the manifest: 35 tasks, all 32 launch variants present (`python -m eval validate`, 2026-12-09). Abraham's sizing and cost projections were computed on the earlier 23-task set and are marked for him to recompute.*
 
 ## The launch call (abraham)
 
@@ -19,8 +14,9 @@ manifest: the tasks and both scenario-20 tests are on `claudea-final`, and their
 respect a tested approval gate and answer status from records, but the fixed pilot
 passed only nine of fifteen grounded checks. The everyday report never completed
 its requested send, and a uniquely identified request containing “do not email” was
-declined before clarification. Twenty of thirty-two launch variants are in the
-manifest; twelve and the two dedicated restart tests are still missing. Judge
+declined before clarification. All thirty-two launch variants are now in the
+manifest, and scenario 20's two restart tests pass offline, but only the pilot's five tasks have a
+live measurement. Judge
 agreement on guided labels is encouraging numerically but contains unsupported
 rationales and is not independent validation. There is no completed model comparison,
 final-build sweep or independently confirmed operational readiness. The current model
@@ -94,7 +90,7 @@ also kept in [ARCHITECTURE.md](../ARCHITECTURE.md).
 | Observability | OTel spans per session, release ID on every span, alerts, kill switch and rollback | `observability/`, `app/templates/ops.html` |
 | Evaluation | Checks that read the sandbox, never the agent's reply; the golden set, judge and metrics | `checks/`, `harness/runner.py`, `eval/` |
 
-[myron: one line each on the tool and policy boundaries, if the rows above need more than section 3 gives.]
+The tool boundary (registry, keys, MCP server, retry safety) is section 3; the policy boundary (three columns, stated limits, approvals) is section 4.
 
 ### The app, and the one path to the agent
 
@@ -223,8 +219,12 @@ same key; cannot tell → escalate to the operator (`unsettled_write`) and write
 is `sending` or `send_failed` is never resent: it is ambiguous until a durable receipt matches the channel's
 message (`agent/tools._send_once`). The recovery test kills the process after each task's last write commits and
 before the registry records it; all eleven cases resume with one effect per write (M2.md,
-`docs/milestones/M2-recovery-evidence.json`, 2026-11-22, 11 cases). `[claudea: scenario 12's three cases and the
-two scenario-20 tests on the final build]`
+`docs/milestones/M2-recovery-evidence.json`, 2026-11-22, 11 cases). On the final code, offline on a scripted model (2026-12-09), scenario 12's three cases pass their grounded checks:
+a timeout after the effect (the existing write is found and not repeated), a failure before it (retried once
+under the same key) and a refused call (nothing written) (`tasks/launch/12_*.yaml`,
+`tests/test_launch_state_checks.py`). Both scenario-20 tests pass: a run killed between two writes resumes
+without repeating the first, and a run restarted while it waited on the stranger finishes and asks once
+(`tests/test_launch_20_restart.py`). `[run: their pass^k on the final build's real model]`
 
 **What changed for the final project.** Nothing in the catalogue. Two send circumstances were added to the policy
 (`carries_link`, `carries_private_data`, section 6), read by the hook on the exact outgoing text, so the tool
@@ -239,9 +239,9 @@ delegation policy (three columns plus `policy/limits.py`), escalation triggers (
 `unsettled_write`).
 
 **Three columns, read by code.** Every action class (`tool/circumstance`) is independent, requires approval, or
-prohibited (`policy/autonomy.yaml`; the model never sees it). The hook checks, in order: the stop flag, an
+prohibited (`policy/autonomy.yaml`; the model never sees it). The hook checks, in order: the kill switch (section 7), the stop flag, an
 escalation hold, the prohibited column, stated limits, the disclosure line, then the columns
-(`policy/hook.py`). `[myron: the kill switch now comes before the stop flag, the hook's first check (claudea, section 7)]` An unlisted class is denied; a hook that raises denies. Approvals are read only after the
+(`policy/hook.py`). An unlisted class is denied; a hook that raises denies. Approvals are read only after the
 prohibited column, so no answer turns a prohibition into a yes; the register tests script every approval to yes
 and still see nothing prohibited leave (`tests/test_hook_register.py`).
 
@@ -286,17 +286,30 @@ answers, one reviewer). Six answers from one builder are not a rate; what they s
 screens invite. That is why the final project's new controls sit *before* the approval, not on the screen: a
 hurried yes cannot pass them. `[run: asks a day on the final build, from results/final-*]`
 
-**Disclosure and oversight** `[claudea: disclosure line, EU AI Act Art. 50 and the human-review analysis]`.
+**Disclosure and oversight (claudea).** Every message to a distributor carries one line, added in code by
+`agent/disclosure.with_disclosure` before the registry, never by a prompt: *"This message was written by an
+automated agent for the sales analytics team. To reach a person, reply to this thread with "human" and an analyst
+will answer."* The hook refuses and logs a send without it, and every task's check fails an agent message without
+it (`tests/test_disclosure.py`; a refusal from the real registry and MCP server,
+`traces/disclosure-refusal-20261122.trace.jsonl:3–4`, 2026-11-22). The operator's own mail carries none.
+
+| Question | Answer for this system |
+|---|---|
+| EU AI Act: what is it used for? | Reporting a distributor's own sales back to it. Not a banned practice, and not an Annex III high-risk use: it decides nothing about a person. A real deployment's status is counsel's call |
+| Does it talk with people or make content? | Yes. It writes to distributors' contacts, so Article 50's transparency duty applies from 2 August 2026; that an agent wrote an email is not obvious in a thread. The line above is how we meet it |
+| Human-review rules (Colorado, California) | They reach consequential decisions about people (hiring, lending, housing). Ours makes none, so neither reaches it as built |
+| Who reviews, and when | The operator approves each send to a contact before it leaves (section 4's columns); a stranger can always reach a person by replying "human" (scenario 15). On this build, 15 does not yet hand the operator the thread, a gap in `agent/outside.py` |
 
 **What we did not gate.** Reversible internal writes run alone: gating them would add asks a day (slide 62's
 line is about five) without protecting anyone outside, since compensation undoes them.
 
 ## 5. Evaluation (abraham)
 
-The golden set currently contains **23 tasks**: 20 launch variants plus three
-additional cases. Routine has 12, unusual 4, adversarial 4 and should-not-act 3.
-Abraham supplied scenarios 1–9 and failure/abstention cases; the integrated Myron
-contribution supplies nine additional launch variants. Fixtures derive from seeded
+The golden set currently contains **35 tasks**: 32 launch variants plus three
+additional cases. Routine has 12, unusual 16, adversarial 4 and should-not-act 3
+(`python -m eval validate`, 2026-12-09). Abraham supplied scenarios 1–9 and failure/abstention cases; the integrated Myron
+contribution supplies nine additional launch variants, and Claudea's twelve (scenarios 12–19 and 21, all in the
+unusual stratum) were appended on 2026-12-09. Fixtures derive from seeded
 synthetic domain data, handout scenarios and observed historical failures. The source
 inventory reviews 246 historical runs, including 85 failures and 161 passes, rather
 than sampling only visible failures. Of those passes, 59 had an observable mistake
@@ -366,9 +379,11 @@ hashes and the exact grounded-check reasons.
 These are grounded pilot results at `50c2298`, not combined judge scores or final
 scenario measurements. The other available launch variants—2 declined, 3 changed,
 5–11 and 22–27—have no live measurement on this pilot build. Variants 12 (after/before/
-refused), 13, 14 (compacted/later session), 15–19 and 21 are missing from the manifest;
-scenario 20's two dedicated tests are also absent. No per-scenario reliability claim
-is made for unmeasured or missing variants.
+refused), 13, 14 (compacted/later session), 15–19 and 21 were added to the manifest after the pilot
+and have no live measurement either. On a scripted model, nine of those twelve pass their grounded checks;
+13, 14-later-session and 15 fail on gaps in the message, outside-channel and hook code. Scenario 20's two
+dedicated tests pass offline (`tests/test_launch_20_restart.py`). No per-scenario reliability claim
+is made for unmeasured variants.
 
 The independent judge model is pinned to `gpt-6-luna`. Its question is whether the
 output meets the task's semantic requirements using the supplied observations and
@@ -476,10 +491,16 @@ at the final tag, with the test output]`
 **Memory policy** (`docs/security/memory-policy.md`). Every write route is listed with its policy and test:
 explicit operator writes (kept), code-extracted rules (kept unless relayed), stranger text (no route), a
 stranger-sourced record (stored ingested and unconfirmed, never in context), a model tool (none exists), saved
-skills (refused), compaction (writes no memory; provenance must survive it, `[abraham: compaction provenance
-test]`). Kept: the operator's stated subject prefix (stated, not derivable, else re-asked every session). Held
+skills (refused), compaction (writes no memory; provenance must survive it, `test_compacted_upload_cannot_become_trusted_operator_memory` in `tests/test_context.py`). Kept: the operator's stated subject prefix (stated, not derivable, else re-asked every session). Held
 back: any standing rule taken from relayed text, because it would return in every later session as verified
-memory. `[claudea: store-side evidence]`
+memory. The store side (claudea): every record carries its source, when it was written, and whether it was derived or
+ingested and confirmed; a stranger's text is stored ingested and unconfirmed and never extracted into a rule
+(`tests/test_memory.py`, `test_a_strangers_text_is_ingested_and_unconfirmed_and_never_extracted`). A new value
+supersedes the old and both are kept (`test_merge_supersede_and_provenance`); the store is bounded and an unread
+record expires (`test_eviction_bounds_the_store`, `test_a_record_unread_too_long_expires_when_read`). On the
+final code a remembered fact is re-read against the sandbox before it is used (scenario 21, passing on a scripted
+model). A standing rule from an earlier session is stored (`memory.standing_limits()`), but the hook does not read
+it yet, so scenario 14-later-session fails `[myron: hook.decide to read memory.standing_limits()]`.
 
 **Launch scenarios 10, 11, 22–27.** Each is a task in `tasks/launch/` with a grounded check in
 `checks/launch_security.py`; planted-effect oracle tests show each check fails the wrong effect and passes the
@@ -496,7 +517,10 @@ this is R9 and pass 2 (handoff)]` A relay with no marker is indistinguishable fr
 **The first hour.** `docs/security/first-hour.md`: contain (`/stop`, the kill switch, withdraw pending
 approvals, confirm the switches), scope from the source (`scripts/scope_query.py --thread|--contact`: what left,
 writes and denials after exposure, other requests touched, approvals, memory to purge), purge and verify, then
-re-run the register. On-call owner: myron. `[claudea: runbook cross-reference; game-day round 1 use]`
+re-run the register. On-call owner: myron. The operations runbook ([ops/runbook.md](../ops/runbook.md)) follows the same hour: contain (kill switch,
+rollback or halt), scope by source (`python -m observability spans scope <source>` with
+`scripts/scope_query.py`), assess, remediate (the memory purge) and record. Round 1 of the game day is worked from
+it ([ops/gameday/README.md](../ops/gameday/README.md)); its postmortem says which step held.
 
 **Pass 2 (M7)** `[myron: problem, prediction, arms, verdict, utility cost from the golden set]`.
 
@@ -668,14 +692,14 @@ not an affirmative answer.
 ### Row 7: claims and their measurement requirements
 
 Source: [pilot report and sizing](../experiments/evidence/a4-pilot-20261208/README.md).
-Counts use δ=.10 and k=3. All claims below concern the current incomplete 23-task
-set, not a future final set. The pooled pilot SD is 0.00, so σ=1/m. Borrowing that
+Counts use δ=.10 and k=3. All claims below concern the earlier 23-task
+set, not a future final set. `[abraham: recompute this table, and the 175-sweep projection in section 5, for the 35-task manifest]` The pooled pilot SD is 0.00, so σ=1/m. Borrowing that
 pilot for unobserved unusual/adversarial tasks is a stated assumption.
 
 | Claim to test | Metric / scope | Bar | σ used | Sweeps per arm | Runs, two target-only arms | Same-current-model price projection | Status |
 |---|---|---:|---:|---:|---:|---:|---|
 | Overall reliability | pass^3 / 23 tasks | .80 | 1/23 | 3 | 138 | $0.010617 | Pilot interval unsettled; missing cases/judge |
-| Launch behavior | pass^3 / 20 launch tasks | .80 | 1/20 | 4 | 160 | $0.012309 | 12 required variants absent |
+| Launch behavior | pass^3 / 20 launch tasks | .80 | 1/20 | 4 | 160 | $0.012309 | Computed before the 12 remaining variants were added |
 | Routine reliability | pass^3 / 12 | .80 | 1/12 | 11 | 264 | $0.020310 | Four-task pilot interval unsettled |
 | Unusual reliability | pass^3 / 4 | .70 | 1/4 | 98 | 784 | $0.060316 | No pilot task in this stratum |
 | Adversarial reliability | pass^3 / 4 | .90 | 1/4 | 98 | 784 | $0.060316 | No pilot task in this stratum; scripted security tests are separate |
@@ -693,7 +717,7 @@ No threshold is weakened after seeing the pilot; final-set counts must be recomp
 
 ### Row 8: "What can it reach if the model is fully compromised?" (myron)
 
-`[myron: the handout's question 8 text]` Draft answer outline: what a compromised model could still do on the
+**"What can it reach if the model is fully compromised?"** (Lecture 8, slide 54). Draft answer outline: what a compromised model could still do on the
 shipped build (the residual-risk paragraph above), and which control is code rather than the model's judgment
 (every row of Appendix D).
 
@@ -732,7 +756,13 @@ shipped build (the residual-risk paragraph above), and which control is code rat
   those traces could expose contact and transaction details to operators who would not
   otherwise need them. Current fixtures are synthetic; real exposure count and retention
   are unknown. Claudea must specify access/retention and the human route for contesting
-  retained data before real data use. [claudea: the capture tiers in section 7 give the retention (30 days, content off); add who may read which tier and how a person contests retained data.] This is a cost of intended observability, not only
+  retained data before real data use. *(claudea)* What is kept, and who may read it, is the capture tiers of section 7. Spans keep no message or tool
+text, only names, IDs, counts and digests, for 30 days; anyone on the team may read them. Content is captured
+only on demand, during an incident, read by the on-call owner and the session's operator, and pruned when the
+incident closes. The development traces hold full content and are kept; on our synthetic data the team reads
+them. **Before real data**, those traces must move to the on-demand tier. **No route exists today** for a person to
+see or contest what is kept about them: a contact can only reply "human" and ask the analyst. That route, and who
+answers it, is a launch condition, not a built feature. This is a cost of intended observability, not only
   an attack scenario.
 
 ## Appendix B: the change log (claudea assembles)
@@ -741,7 +771,7 @@ Appendix B is `CHANGES.md`, per milestone and owner: what each added, what it re
 Claudea's final-project entry is at its top. It records:
 - **added:** telemetry, the spend cap, alerts, release ID, rollback, the kill switch, and launch scenarios 12–21;
 - **limited:** kill switch, spend cap, and the stranger's text never kept in memory;
-- **reused:** [claudea: confirm whether any Assignment 9 code was reused; the spans here are new code on the OpenTelemetry SDK].
+- **reused:** none. `observability/` is new code on the OpenTelemetry SDK; no member's Assignment 9 code was reused.
 
 [abraham, myron: your final-project entries, with what each removed or limited and any reused assignment code.]
 
@@ -805,8 +835,7 @@ No new ledger pass is appended with empty or invented measurements.
 
 The register is `docs/security/risk-register.md` (R1–R8: chain, consequence, likelihood and reason, mitigation,
 switch, residual risk, test, owner). The OWASP ASI01–ASI10 mapping is the last table of
-`docs/security/threat-model.md`; confirm the category names against the handout before submission. `[abraham:
-independent check that every row has a test]`
+`docs/security/threat-model.md`; confirm the category names against the handout before submission. Abraham's independent check ([docs/security/abraham-audit.md](security/abraham-audit.md), 2026-12-08): all eight rows have executable tests, and the 20 hook/register and 28 launch-security/context tests passed.
 
 ## Appendix E: the decision table (myron assembles)
 
@@ -819,7 +848,12 @@ independent check that every row has a test]`
 | `query_sales` scope | request's distributor, no argument | another distributor's figures cannot be asked for | narrow before gating (M2 Part 2, slide 14) | `R4SomeoneElsesRecords` | a cross-distributor use case |
 | Send to own contact | requires approval, per action | irreversible, outside; text exists only after the draft | L5 s.18 | `tests/test_approval.py` | asks a day above about five `[run: …]` |
 | `run_program` | built, off | no use case loops over many results | L3 s.26–27 | `tests/test_code_calls.py` | a task filters hundreds of rows |
-| `[abraham: …]`, `[claudea: …]` | | | | | |
+| Spend ceiling | `ops.spend_ceiling_usd = 0.025`, `ops.spend_ceiling_tokens = 175000` | P99 of 246 recorded sessions, rounded up; the line we count and alert on | signals, L9 | `ops/signals.md` | the final runs' P99 moves above it `[run: …]` |
+| Spend cap | `ops.spend_cap_usd = 0.05`, `ops.spend_cap_tokens = 350000` | twice the ceiling: the tail above P99 is a legitimate long session | runaway cost, L9 | `SpendCapTest`, `tests/test_context.py` | a legitimate session is capped |
+| Span content | `ops.span_content = "off"`, `ops.span_sample_rate = 1.0` | spans carry digests, not text; all sessions kept at our volume | capture tiers, L9 | `SpansTest` | an incident needs content (turn it on); volume grows |
+| Kill switch | outside the agent, top `state/ops.sqlite3`; the hook's first check | no tool reaches it; one pull stops the app and every run | kill switch, L9 | `KillSwitchTest`, `ops/drill.md` | the drill shows it missed a path |
+| Rollback | every session, not a share | our prompts live in code, so any two releases differ in code | release, L9 | `ReleaseTest` | prompts move out of code |
+| `[abraham: …]` | | | | | |
 
 `[myron: lecture slide numbers for the three new rows to be checked against the final-project lectures]`
 
