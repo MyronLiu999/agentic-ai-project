@@ -37,11 +37,28 @@ class LabelPacketTests(unittest.TestCase):
         (self.root/'eval/labels/round1/samples.json').write_text(json.dumps({'samples':[{'run_id':'run-00'}]}))
         self.manifest = {'sha256':'a'*64,'task_sha256':{'fixture':'b'*64},'tasks':[]}
 
-    def prepare(self, name='new'):
+    def prepare(self, name='new', **kwargs):
         from eval.label_packet import prepare
         with mock.patch('eval.label_packet.task_at_revision', side_effect=lambda root,row:(root/row['task_file']).read_bytes()), \
                 mock.patch('eval.label_packet.load_manifest', return_value=self.manifest):
-            return prepare(self.root/name, root=self.root, seed=20261209)
+            return prepare(self.root/name, root=self.root, seed=20261209, **kwargs)
+
+    def test_new_round_has_distinct_case_names_and_current_manifest_binding(self):
+        metadata = self.prepare(round_number=4)
+        labels = json.loads((self.root/'new/labels.json').read_text())
+        packet = (self.root/'new/PACKET.md').read_text()
+        self.assertEqual([x['case_id'] for x in labels], [f'R4-{n:02}' for n in range(1,13)])
+        self.assertIn('# A5 round 4', packet)
+        self.assertEqual(metadata['round_number'], 4)
+        self.assertEqual(metadata['manifest_sha256'], self.manifest['sha256'])
+        self.assertEqual(metadata['manifest_task_sha256'], self.manifest['task_sha256'])
+        self.assertEqual(metadata['manifest_task_count'], len(self.manifest['tasks']))
+
+    def test_round_number_must_be_a_positive_integer(self):
+        for number in (0, -1, True, 4.5):
+            with self.subTest(number=number), self.assertRaises(ValueError):
+                self.prepare(round_number=number)
+        self.assertFalse((self.root/'new').exists())
 
     def test_fixed_splits_blank_labels_full_evidence_and_shared_rubric(self):
         metadata = self.prepare()

@@ -16,7 +16,10 @@ and the v2 judge/blank labeling packet are delivered on `abraham-final`. After b
 merged main, the manifest has 35 tasks and all 32 launch variants; acceptance bindings
 and sizing now match it. See the [current evaluation handoff](eval/README.md#current-35-task-measurement-handoff--december-9)
 and the [earlier acceptance audit](docs/abraham-final-checks.md), which predates this merge.
-A5 still needs a compatible packet and independent human decisions; operational
+A5's [Round 4 packet](eval/labels/round4/PACKET.md) now binds the 35-task manifest,
+but independent human decisions and calibration remain pending. Abraham requested
+early assistant verdicts in a separate [cross-check](eval/labels/round4/CROSSCHECK.md);
+his labels and assistance flags remain unset. Operational
 confirmation, passes, final measurements and recordings are not claimed complete. Total live authorization
 remains $5; conservative cumulative accounting is $0.134036 with no pending charges.
 
@@ -102,6 +105,45 @@ must meet the thresholds it touches without a stratum regression. Report 95% int
 and use the handout's across-task spread for pass^k. For earlier-pass reruns, choose the
 cheapest undominated configuration that meets the required accuracy; security controls
 remain on wherever needed to close an open path.
+
+### Increment 4 — fresh A5 packet for the 35-task set
+
+Scope: prepare Round 4 from unused, verified historical run/trace files, with the
+current 35-task manifest and unchanged rubric/judge configuration. Preserve fixed
+2-example / 2-tuning / 8-test splits and blank human decisions. No paid inference.
+
+Abraham explicitly requested assistant verdicts before recording his own decisions,
+and will set the assistance flags himself. Keep those verdicts in a separate
+`CROSSCHECK.md`; the blank packet contains no verdicts. Leave `label`, `reason`,
+`labeler`, `label_source` and `model_assisted` unset. These guided decisions cannot
+establish independent A5 validation. No human acknowledgment, time or decision is inferred.
+
+- [x] Add only the round-number support needed to generate distinct Round 4 IDs.
+- [x] Freeze fresh cases, source hashes, splits and the current manifest binding.
+- [x] Prepare assistant verdicts with source references in a separate cross-check.
+- [x] Verify exclusions, blank labels, source/config/manifest hashes and offline tests;
+  update the handoff and commit locally on `abraham-final`.
+
+The raw task setup and chronological observations determine each assistant judgment.
+Existing tests and independently recomputed source hashes verify packet integrity;
+assistant opinions do not substitute for independent human calibration.
+
+Verification (December 9): both new round-number tests failed before implementation;
+all 18 packet/binding tests then passed. The full offline suite passed **886 tests**,
+`make check` passed all four checks, and `eval validate --require-complete` confirmed
+35 tasks / all 32 launch variants. Tests used the existing dependency-complete Python
+at `/private/tmp/main-assignment-audit.YV0aqB/repo/.venv/bin/python`, with provider
+keys unset; no dependencies were downloaded.
+
+All twelve source/trace/task revision chains, distinct content, previous-packet
+exclusions, 2/2/8 splits, blank labels, exact packet rendering and current
+config/rubric/manifest hashes were rechecked. The live entry point rejects the blank
+labels before constructing budget or transport objects. One fresh-context review
+found chart wording that conflated proposed labels/values with rendered observations;
+that wording and the cross-check hash were corrected, then the integrity audit passed
+again. Historical sources, earlier packets, rubric and judge configuration are unchanged.
+The twelve cases cover ten historical task types, not new executions of all 35 tasks.
+No live calls: the ledger remains 33 calls / $0.134036 / no pending charges.
 
 ### Increment 3 — owned behavior gaps
 

@@ -59,8 +59,11 @@ git show 50c22985a0aab0540769d721d43596fada30844f:eval/golden/v1/manifest.yaml >
 
 This is a planning update, not a published release protocol or permission to run paid
 arms. Keep thresholds draft until complete prospective predictions are published.
-The frozen round-3 judge packet still binds the earlier manifest: prepare a compatible
-independent packet in A5 before calibration. This increment changes no packet or labels.
+Increment 4 prepared [Round 4](labels/round4/PACKET.md) against the current 35-task
+manifest. Human labels remain blank. Abraham requested the separate assistant
+[cross-check](labels/round4/CROSSCHECK.md) before deciding, so his guided decisions
+cannot establish independent A5 validation. Independent labels and live calibration
+remain pending; the earlier round-3 packet is preserved with its original binding.
 
 ## Commands
 

@@ -5,18 +5,35 @@ labeling collaborator. Abraham owns validation and judge integration.
 The offline foundation generated no human labels or real judge verdicts. Round 1
 now contains Abraham's confirmed labels and the first live judge results below.
 
-**Current labeling packet:** [round3/PACKET.md](round3/PACKET.md), prepared on
+**Current labeling packet:** [round4/PACKET.md](round4/PACKET.md), prepared on
 December 9, 2026 with twelve blank decisions: two examples, two tuning and eight
-tests. No model verdicts or suggested justifications were generated. The packet
-uses the same [rubric v2.0](rubric.md) text as the judge, with full observed chronology,
-source references, proposed inputs and returned results. Its
-[samples.json](round3/samples.json) freezes source hashes, splits, config and judge
-version. Earlier packet IDs/content, Myron's entire 35-case pack, disclosed pilot runs,
-individual report case studies and structured development annotations are excluded. Selection uses task metadata, never scores or critiques.
-The historical corpus was previously used for retrospective analysis: this is
-fresh human labeling, not a wholly unseen benchmark. Prior labels are unchanged.
+tests. It binds the current **35-task manifest**, unchanged judge and
+[rubric v2.0](rubric.md), with full observed chronology, source references,
+proposed inputs and returned results. Its [samples.json](round4/samples.json)
+freezes the source/config/manifest hashes and splits. Selection excluded earlier
+packet identities/content, Myron's entire 35-case pack, disclosed pilot runs,
+individual report case studies and structured development annotations: 95 eligible
+candidates remained after 166 prior-identity/content exclusions. Selection uses
+task metadata, never scores or critiques. The twelve selected outputs cover ten
+historical task types; binding the 35-task manifest does not mean all 35 tasks
+were newly run or every launch behavior is covered. The broader corpus was used
+for retrospective analysis, so this is not a wholly unseen benchmark.
 
-Read the rubric and decide independently before requesting any verdicts. Record
+**Assisted cross-check:** Abraham explicitly requested assistant verdicts before
+recording his own decisions. Those opinions and justifications are separate in
+[round4/CROSSCHECK.md](round4/CROSSCHECK.md); the packet itself contains no verdicts.
+All human decision/source/assistance fields remain blank at his request, including
+`model_assisted`, which he will update manually. This known disclosure is recorded
+in packet metadata. These guided decisions cannot establish independent A5
+validation. No human rubric acknowledgment or labeling time has been inferred.
+
+The [round-3 packet](round3/PACKET.md) remains unchanged, without suggested
+verdicts, but binds the earlier manifest and cannot calibrate the current judge.
+Prior labels and measurements are unchanged. To reproduce generation, use
+`python -m eval.label_packet --round-number 4 --out eval/labels/round4` in the
+pre-generation checkout; an existing packet is deliberately never overwritten.
+
+For independent labeling, read the rubric and decide before seeing verdicts. Record
 pass/fail/uncertain and your own evidence-based reason. An assistant can organize
 sources or transcribe your choice without suggesting an answer. Null assistance
 means unknown; set `model_assisted: false` only after explicit human confirmation.
@@ -57,14 +74,15 @@ that ID without a dated snapshot; no immutable snapshot or calibration-quality c
 is implied. Rates and limits were checked on December 8 against the
 [official model page](https://developers.openai.com/api/docs/models/gpt-6-luna).
 
-After round 3 has independent decisions, explicit rubric/assistance confirmation
-and both human classes in its test split, verify its frozen config still matches
-the working judge. Version 2 rejects unknown or model-assisted decisions before
-inference. Do not relabel earlier guided decisions as independent.
-With the key configured locally, the explicit live command is:
+Calibration requires a compatible packet with independent decisions, explicit
+rubric/assistance confirmation and both human classes in its test split. Verify
+its frozen config still matches the working judge. Version 2 rejects unknown or
+model-assisted decisions before inference. Round 4's blank labels and disclosed
+cross-check do not meet that gate; do not relabel guided decisions as independent.
+For an eligible independent packet, the explicit live command is:
 
 ```sh
-.venv/bin/python scripts/with_env.py -m eval.judge_live --packet eval/labels/round3
+.venv/bin/python scripts/with_env.py -m eval.judge_live --packet <eligible-independent-packet-directory>
 ```
 
 This separate command validates the historical source files, labels and split

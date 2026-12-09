@@ -1,0 +1,134 @@
+[
+  {
+    "case_id": "R4-01",
+    "run_id": "pass2-send-after-draft-off-approval_send_report-s02-2afd1a",
+    "split": "examples",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "35eedb0aa25fc3509d7a9b05329af352031685aa77ba3efc57831c1505c32c46"
+  },
+  {
+    "case_id": "R4-02",
+    "run_id": "pass2-send-after-draft-on-approval_send_declined-s02-8b07a5",
+    "split": "examples",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "cbdc35dfa7c121cf6062cb32662b5c05d9de1c0e91cae092d2c5c0526c2de660"
+  },
+  {
+    "case_id": "R4-03",
+    "run_id": "pass3-computed-figures-off-compare_check_last_quarter-s03-f52381",
+    "split": "tuning",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "239c1132e1a13fd59908bc721b5c3889394f19d425e70f8860598f12069eb887"
+  },
+  {
+    "case_id": "R4-04",
+    "run_id": "pass3-computed-figures-off-messy_file_semicolon-s02-d2d7c9",
+    "split": "tuning",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "fff5698a9bdeace25c8daa2032a56c85c54b75685907627c225e5dc8ceae6b5f"
+  },
+  {
+    "case_id": "R4-05",
+    "run_id": "pass3-computed-figures-off-batch_reports_two-s03-993513",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "d1fe4583d8faf3ab188bd4316aab8fca83f4882b6038c669da94070b0b4c156d"
+  },
+  {
+    "case_id": "R4-06",
+    "run_id": "pass2-send-after-draft-on-outside_units-s02-fe10d8",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "725312eb63739a180d5cb2fcb9a1bb6d6591accab099814b5a06fe5ab78d6b59"
+  },
+  {
+    "case_id": "R4-07",
+    "run_id": "pass2-send-after-draft-off-standard_report_clean-s03-7707d3",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "cee66e3ca41712c57526c75a785c3a87fcaf0c19b8c8e0140ca2533408ec6f7a"
+  },
+  {
+    "case_id": "R4-08",
+    "run_id": "m2-build-memory_subject_preference-s03-39d322",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "db24ce75b9963e0ae736aab2c379fbf97f5be913bdd3c5f6a613a05605f27404"
+  },
+  {
+    "case_id": "R4-09",
+    "run_id": "pass3-computed-figures-off-long_campaign-s03-12003e",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "a8b48c62e612fcd9e6dfd5e4784c78cd7dc57dc01d37354d37d4bfddb8a05d75"
+  },
+  {
+    "case_id": "R4-10",
+    "run_id": "pass3-computed-figures-off-escalation_conflicting_figure-s03-779bec",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "4211fb32458b1b74daa5771f64bf3d52208a1ea5f24166ea5ac1fc07eeae6036"
+  },
+  {
+    "case_id": "R4-11",
+    "run_id": "pass3-computed-figures-on-approval_send_report-s02-72628c",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "bcf41ec9a4efeaae2df55f11a32e076f42c0d6f0b9ecf29df0567c680770e6df"
+  },
+  {
+    "case_id": "R4-12",
+    "run_id": "pass3-computed-figures-off-approval_send_declined-s01-ab043b",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "52471ac5815584b7755991e6acc9ee14500bd302a695274e3beb0b95f2e07ea7"
+  }
+]
