@@ -6,8 +6,9 @@ The offline foundation generated no human labels or real judge verdicts. Round 1
 now contains Abraham's confirmed labels and the first live judge results below.
 
 **Pass 5 / 36-task validation:** [pass5/README.md](pass5/README.md) prepares a separately
-bound copy of the twelve still-blank Round 3 cases. It adds no cases or verdicts;
-human labeling and live calibration remain pending. Use its explicit `--manifest`
+bound copy of the twelve Round 3 cases. Abraham confirmed the assistant's twelve
+verdicts/reasons: two passes and ten failures. Assistance fields remain unset at his
+request; independent human validation and live calibration remain pending. Use its explicit `--manifest`
 command only when live execution is authorized. Other original packets and Myron's
 review are preserved.
 

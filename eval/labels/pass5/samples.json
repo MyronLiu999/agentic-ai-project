@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "status": "pending_independent_labels",
+  "status": "human_labels_recorded_independent_calibration_pending",
   "prepared_date": "2026-12-09",
   "selection_seed": 20261209,
   "split_counts": {
@@ -26,7 +26,7 @@
   },
   "limitations": [
     "Previously analyzed historical corpus and familiar task types; not a wholly unseen benchmark.",
-    "No known class balance. No model verdicts, independent labels or recovered sandbox snapshots.",
+    "Selection used no verdicts or labels. Abraham later confirmed assistant verdicts/reasons in conversation; this agreement does not establish independent human validation. No recovered sandbox snapshots.",
     "Same cases as Round 3, not a fresh or additional independent holdout."
   ],
   "judge_config": {
@@ -300,5 +300,32 @@
   },
   "manifest_task_count": 36,
   "reused_from": "eval/labels/round3",
-  "reuse_audit": "eval/labels/pass5/reuse-audit.json"
+  "reuse_audit": "eval/labels/pass5/reuse-audit.json",
+  "assistant_crosscheck": {
+    "source": "conversation",
+    "shown_before_confirmation": true,
+    "note": "Abraham reviewed and explicitly confirmed all twelve assistant verdicts and reasons. This records exposure before confirmation, not an assertion about when any private initial decisions were made. model_assisted remains null at his explicit request for later completion; independence is not established."
+  },
+  "label_confirmation": {
+    "date": "2026-12-09",
+    "labeler": "Abraham",
+    "source": "explicit confirmation in conversation after reviewing assistant verdicts and reasons",
+    "cases": [
+      "R3-01",
+      "R3-02",
+      "R3-03",
+      "R3-04",
+      "R3-05",
+      "R3-06",
+      "R3-07",
+      "R3-08",
+      "R3-09",
+      "R3-10",
+      "R3-11",
+      "R3-12"
+    ],
+    "pass_count": 2,
+    "fail_count": 10,
+    "model_assisted_update": "left null at Abraham's explicit request"
+  }
 }

@@ -1,7 +1,8 @@
 # Pass 5 judge validation — 36-task set
 
-Prepared offline on December 9, 2026. This is a pending human-label packet, not a
-calibration result. It binds [Pass 5's manifest](../../golden/v1/pass5-manifest.yaml)
+Prepared offline on December 9, 2026. Abraham has confirmed all twelve labels:
+R3-07 and R3-08 pass; the other ten fail. This is not a calibration result.
+It binds [Pass 5's manifest](../../golden/v1/pass5-manifest.yaml)
 and its 36 task hashes to the unchanged judge configuration and rubric v2.0.
 
 ## Reuse the existing cases
@@ -15,32 +16,36 @@ does not require a semantic judge.
 
 [reuse-audit.json](reuse-audit.json) records the source packet hashes, verified
 record/task/trace chains and the later-exposure search. No additional known matches
-were found by run ID or output/content hash against the other packets, original
+were found at preparation by run ID or output/content hash against the other packets, original
 pack/labels and named development/case-study records. The historical corpus has
 already been analyzed; semantic near-duplicates and unrecorded exposure remain
-limitations. This audit does not assert human independence.
+limitations. This historical preparation audit does not assert human independence;
+Abraham has since reviewed the assistant's verdicts and reasons before confirming.
 
 Only this copy's [samples.json](samples.json) is rebound to Pass 5. The original
-Round 3 files, all other labels and Myron's review remain unchanged. Use this copy's
-[labels.json](labels.json) for Pass 5 decisions; do not enter duplicate decisions in
-both copies or count them as separate evidence. No suggested verdicts or reasons
-are included.
+Round 3 files, all other labels and Myron's review remain unchanged. This copy's
+[labels.json](labels.json) now contains Abraham's confirmed decisions and reasons;
+do not enter duplicate decisions in both copies or count them as separate evidence.
+`PACKET.md` remains unchanged and contains no suggested verdicts. The conversation's
+assistant suggestions and subsequent confirmation are documented in `samples.json`.
 
 ## Human steps still required
 
-1. Read the embedded rubric and each case's full evidence before choosing a label.
-   Give a reason naming the decisive claim, source (`task_setup` or `trace:L…`)
-   and applicable rubric item. An uncertain label stays null with an explanation.
-2. Record the actual labeler, `label_source: "human"`, and whether a suggested
-   verdict or justification was seen before deciding. Leave nothing inferred:
-   `model_assisted: false` requires an actual independent decision.
-3. After acknowledging rubric 2.0, record the person's name in
+1. Fill in the actual assistance status. Every `model_assisted` field remains null
+   at Abraham's request. The recorded labeler is Abraham and `label_source` is
+   `human`, reflecting his confirmation; those fields do not establish independence.
+   A decision made after seeing a suggested verdict/reason is assisted.
+2. After acknowledging rubric 2.0, record the person's name in
    `samples.json` → `rubric_confirmed_by`, and record approximate labeling time
-   separately. All these fields are blank now.
+   separately. Neither acknowledgment nor time has been inferred.
+3. Establish independent human-validation evidence before live A5 calibration.
+   Agreement with the assistant's suggestions alone does not qualify. If decisions
+   were made after seeing suggestions, an independent review by someone who has
+   not seen those answers is still needed; changing a flag does not create independence.
 
-Decisions can be supplied conversationally for transcription without suggested
-answers. Every case stays in its assigned split. The held-out set needs both human
-pass and fail labels to estimate TPR and TNR; do not reshuffle after seeing answers.
+Every case stays in its assigned split. The held-out set has two confirmed passes
+and six failures. Both classes are present, but this does not resolve independence;
+do not reshuffle cases after seeing answers.
 
 ## Later calibration command — live, not run during preparation
 
