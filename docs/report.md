@@ -499,8 +499,14 @@ ingested and confirmed; a stranger's text is stored ingested and unconfirmed and
 supersedes the old and both are kept (`test_merge_supersede_and_provenance`); the store is bounded and an unread
 record expires (`test_eviction_bounds_the_store`, `test_a_record_unread_too_long_expires_when_read`). On the
 final code a remembered fact is re-read against the sandbox before it is used (scenario 21, passing on a scripted
-model). A standing rule from an earlier session is stored (`memory.standing_limits()`), but the hook does not read
-it yet, so scenario 14-later-session fails `[myron: hook.decide to read memory.standing_limits()]`.
+model). A standing rule from an earlier session is stored (`memory.standing_limits()`) and, since `b0a42db`, read
+by the hook: `policy/hook.decide` checks `stated_limits(session_id)`, this session's rules (`policy/rules.py`)
+followed by the confirmed standing rules kept from earlier sessions, both parsed by code in `policy/limits.py`.
+A memory rule can only add a deny or an ask: a prohibited class stays denied, only the operator's own confirmed
+rules count (a stranger's or an unconfirmed record changes nothing), `memory.standing_rules = "off"` turns the
+route off, and an unreadable store denies the call. Scenario 14-later-session passes its check on a scripted
+model, and fails when the hook's memory read is patched out (`tests/test_standing_limits.py`, 10 tests, all
+passing in the full offline suite on 2026-12-09, one run, at `b0a42db`; not live-model evidence).
 
 **Launch scenarios 10, 11, 22–27.** Each is a task in `tasks/launch/` with a grounded check in
 `checks/launch_security.py`; planted-effect oracle tests show each check fails the wrong effect and passes the

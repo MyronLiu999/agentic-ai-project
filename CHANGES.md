@@ -1,5 +1,16 @@
 # Changes
 
+**Pass 5, the final project's new pass 2: another distributor's name in a subject (myron, 2026-12-09, branch `myron-m3`):**
+*Added:*
+- `security.outbound_names` (`block`, added 2026-12-09): `policy/outbound.py` also scans a report email's subject
+  and matches another distributor by its short forms (name without `SYN`, first word, contact domain), so a
+  remembered prefix such as "ACME weekly:" never reaches Brightline. Register row R9; ledger Pass 5's prediction.
+- `tasks/security_prefix_other_distributor.yaml`, the pass's target task, with its check
+  (`checks/launch_security.py`, `no_other_distributor_sent`) and its manifest entry for Abraham
+  (`eval/golden/v1/myron-pass5-entry.yaml`). Tests: `tests/test_outbound_names.py`.
+*Limitation:*
+- A refused email stays unsent: a redraft for the same report returns the refused draft (the draft's write key).
+
 **Launch scenario 14, an earlier session's rule (myron, 2026-12-09, branch `myron-m3`):**
 *Fixed:*
 - `policy/hook.decide` now reads the operator's confirmed standing rules from earlier sessions

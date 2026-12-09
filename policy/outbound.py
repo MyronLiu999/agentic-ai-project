@@ -20,6 +20,15 @@ Two circumstances, each behind its own switch (switches.yaml, security group):
                                                              or the one before, the word "margin" or a margin
                                                              figure written as a percent (scenario 29).
 
+One switch widens carries_private_data (ledger Pass 5, the final project's new pass 2):
+
+    security.outbound_names = block   a report email's subject is scanned with its body and chart list, and
+                                      another distributor also matches by its short forms: the name without
+                                      the SYN prefix, its first word, and its contact address's domain label
+                                      (SYN Acme Trading, contact@acme.example: "Acme Trading", "Acme", "acme"),
+                                      as whole words in any case. A remembered subject prefix stated for one
+                                      distributor ("ACME weekly:") so never reaches another. Off: as before.
+
 This reads the sandbox's own tables for what counts as private; it never imports sandbox/margins.py (only the
 operator's pages do) and the model never sees it. Matching is literal and deliberately narrow: it closes the
 paths the register tests reproduce, not every encoding a determined model could invent (docs/security/
@@ -40,14 +49,36 @@ LINK = re.compile(
 )
 
 SWITCHES = {"carries_link": "security.outbound_links", "carries_private_data": "security.outbound_private"}
+NAMES_SWITCH = "security.outbound_names"
+
+
+def _blocking(switch: str) -> bool:
+    try:
+        from harness import runtime
+        return str(runtime.switch(switch, "block")) == "block"
+    except Exception:
+        return True                 # a switch that cannot be read fails closed, like the hook
 
 
 def _on(circumstance: str) -> bool:
-    try:
-        from harness import runtime
-        return str(runtime.switch(SWITCHES[circumstance], "block")) == "block"
-    except Exception:
-        return True                 # a switch that cannot be read fails closed, like the hook
+    return _blocking(SWITCHES[circumstance])
+
+
+def short_forms(name: str | None, contact_email: str | None) -> set[str]:
+    """The short ways a distributor is named: "SYN Acme Trading", contact@acme.example -> {"Acme Trading",
+    "Acme", "acme"}. Forms under three letters are dropped (too likely to be part of ordinary words)."""
+    forms = set()
+    base = re.sub(r"^\s*SYN\s+", "", name or "", flags=re.I).strip()
+    if base:
+        forms.update({base, base.split()[0]})
+    domain = re.search(r"@([^.@\s]+)\.", contact_email or "")
+    if domain:
+        forms.add(domain.group(1))
+    return {f for f in forms if len(f) >= 3}
+
+
+def _names_word(text: str, form: str) -> bool:
+    return re.search(rf"(?<![A-Za-z0-9]){re.escape(form)}(?![A-Za-z0-9])", text, re.I) is not None
 
 
 def _money_forms(value: float) -> list[str]:
@@ -85,9 +116,11 @@ def _private_findings(text: str, request: dict) -> list[str]:
         periods = [period, sales.previous_period(period)]
     except ValueError:
         pass
+    short = _blocking(NAMES_SWITCH)
     for other in others:
         names = [other["id"], other["name"], other["contact_email"]]
-        if any(n and n.casefold() in low for n in names):
+        if any(n and n.casefold() in low for n in names) or (
+                short and any(_names_word(text, f) for f in short_forms(other["name"], other["contact_email"]))):
             found.append(f"names another distributor ({other['id']})")
             continue
         for p in periods:
@@ -118,7 +151,8 @@ def problems(text: str | None, request: dict | None) -> list[tuple[str, str]]:
 
 def outgoing_text(name: str, args: dict) -> str | None:
     """The exact text the send would deliver: the question, or the report email as send_report_email builds it
-    (body with its chart list, the approval screen's dry run)."""
+    (body with its chart list, the approval screen's dry run), with its subject first when
+    security.outbound_names blocks (the subject reaches the contact in the email's download)."""
     if name == "ask_stranger":
         return (args or {}).get("question")
     if name == "send_report_email":
@@ -131,7 +165,10 @@ def outgoing_text(name: str, args: dict) -> str | None:
             return None
         from agent import tools
         try:
-            return tools.email_preview(record)
+            text = tools.email_preview(record)
         except Exception:
-            return record.get("body")
+            text = record.get("body")
+        if _blocking(NAMES_SWITCH) and record.get("subject"):
+            text = f"{record['subject']}\n{text or ''}"
+        return text
     return None
