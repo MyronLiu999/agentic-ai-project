@@ -47,6 +47,8 @@ def reset() -> None:
     state_store.reset()
     from sandbox import memory                     # the memory store: reset with the sandbox (make serve keeps it)
     memory.reset()
+    from sandbox import faults                     # a test task's planted faults (launch scenarios 12 and 19)
+    faults.reset()
 
 
 def _base_data() -> None:
@@ -112,6 +114,9 @@ def seed(task: dict | None) -> None:
         _ingest(item)
     for record in (task or {}).get("memory") or []:
         _remember(record)
+    if (task or {}).get("faults"):
+        from sandbox import faults
+        faults.install(task["faults"])
     if (task or {}).get("evaluation", {}).get("provenance") == "launch":
         from sandbox.evaluation import snapshot
         snapshot()

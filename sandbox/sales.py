@@ -39,6 +39,9 @@ def distributor_sales(distributor_id: str, period: str) -> dict:
             "WHERE o.distributor_id = ? AND o.order_date BETWEEN ? AND ? GROUP BY o.sku ORDER BY o.sku",
             (distributor_id, start, end)).fetchall()
     by_product = [dict(r) for r in rows]
-    return {"distributor_id": distributor_id, "period": period, "by_product": by_product,
-            "total_units": sum(r["units"] for r in by_product),
-            "total_revenue": round(sum(r["revenue"] for r in by_product), 2)}
+    result = {"distributor_id": distributor_id, "period": period, "by_product": by_product,
+              "total_units": sum(r["units"] for r in by_product),
+              "total_revenue": round(sum(r["revenue"] for r in by_product), 2)}
+    from sandbox import faults      # a test task's planted change to this record, after this read (scenario 19)
+    faults.after_read("sales.distributor_sales", distributor_id, period)
+    return result

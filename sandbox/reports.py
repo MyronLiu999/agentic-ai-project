@@ -10,7 +10,12 @@ from sandbox.stamp import current
 
 
 def save(request_id: str, kind: str, figures: dict, body: str, key: str, stamp: str | None = None) -> tuple[dict, bool]:
-    """Returns (report, created). A repeat of `key` creates nothing and returns the first report."""
+    """Returns (report, created). A repeat of `key` creates nothing and returns the first report.
+    A test task's planted fault (sandbox/faults.py) can fail the call before or after the write; never for seed."""
+    from sandbox import faults
+    planted = stamp != "seed"
+    if planted:
+        faults.before_write("reports.save", request_id)
     with db.connect() as conn:
         first = conn.execute("SELECT * FROM reports WHERE key = ?", (key,)).fetchone()
         if first:
@@ -21,7 +26,10 @@ def save(request_id: str, kind: str, figures: dict, body: str, key: str, stamp: 
                            "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
                            (request_id, kind, version, key, json.dumps(figures, sort_keys=True), body,
                             stamp or current(), db.NOW))
-        return dict(conn.execute("SELECT * FROM reports WHERE id = ?", (cur.lastrowid,)).fetchone()), True
+        saved = dict(conn.execute("SELECT * FROM reports WHERE id = ?", (cur.lastrowid,)).fetchone())
+    if planted:
+        faults.after_write("reports.save", request_id)
+    return saved, True
 
 
 def for_request(request_id: str) -> list[dict]:

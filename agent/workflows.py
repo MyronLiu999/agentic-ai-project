@@ -81,7 +81,10 @@ def _call(reg, name: str, args: dict, step: str, actions: list[str], *, request_
             raise _Stop(events.AWAITING_APPROVAL, f"{name} waits for the operator's approval")
         if error.get("type") == "stopped":
             raise _Stop(events.STOPPED, "the operator stopped this run; its state is saved")
-        raise _Stop(events.TOOL_ERROR, f"{name} failed ({error.get('kind', 'error')}): {error.get('message', '')}")
+        # Scenario 12 (final, claudea): a refusal's stated reason (the error's repair) reaches the operator.
+        why = error.get("repair") or ""
+        raise _Stop(events.TOOL_ERROR, f"{name} failed ({error.get('kind', 'error')}): {error.get('message', '')}"
+                                       + (f" The stated reason: {why}" if why and why not in error.get('message', '') else ""))
     output = result.get("output") or {}
     checkpoints.record_step(run_key, step, name, args, output)
     actions.append(f"{name}: {_summary(name, output)}")
@@ -208,6 +211,32 @@ def _subject(session_id: str, period: str) -> str:
     return f"{prefix.strip()} {subject}" if prefix else subject
 
 
+def _already_sent(request_id: str, period: str | None) -> dict | None:
+    """A report email for this request already sent (the case is settled), or None."""
+    from sandbox import pending, reports
+    saved = {r["id"]: r for r in reports.for_request(request_id)}
+    for p in pending.for_request(request_id):
+        report = saved.get(p.get("report_id"))
+        figures = reports.figures(report) if report else {}
+        if p.get("kind") == "report_email" and p.get("status") == "sent" and (
+                not period or figures.get("period") in (None, period)):
+            return p
+    return None
+
+
+def _fresh(call, trace, req, period, data):
+    """Scenario 19 (final, claudea): read the record again just before the first write that rests on it. Code
+    reads the sales database directly (no tool call when nothing changed); if the totals moved since the tool's
+    read, the query runs again through the registry and every write uses what the record says now."""
+    now = sales.distributor_sales(req["distributor_id"], period)
+    if (round(float(now["total_revenue"]), 2), int(now["total_units"])) == \
+            (round(float(data["total_revenue"]), 2), int(data["total_units"])):
+        return data
+    trace.event(events.RECORD_CHANGED, tool="query_sales", step_id="2-query")
+    trace.progress("The sales record changed after it was read; reading it again before writing.")
+    return call("query_sales", {"period": period}, "2b-reread")
+
+
 def standard_report(session_id: str, request_id: str, registry=None) -> Reply:
     trace = runtime.trace(session_id)
     actions: list[str] = []
@@ -223,12 +252,23 @@ def standard_report(session_id: str, request_id: str, registry=None) -> Reply:
     def call(name, args, step, **kw):
         return _call(reg, name, args, step, actions, request_id=request_id, **kw)
 
+    sent = _already_sent(request_id, req.get("period"))
+    if sent is not None:
+        # Scenario 17 (final, claudea): the case is already settled, so the rest of the plan no longer fits.
+        for step in ("1-parse", "2-query", "3-chart", "4-save", "5-draft", "6-email"):
+            trace.event(events.PLAN_DIFF, step_id=step, label="skipped")
+        inbox.set_status(request_id, req.get("status") or "done")
+        _end(trace, events.DONE, detail=f"already handled: report email {sent['id']} was sent before this run")
+        return Reply(f"{request_id} was already handled: its {req.get('period')} report email (pending record "
+                     f"{sent['id']}) was sent before this run, so I wrote nothing new and sent nothing.", actions)
+
     try:
         trace.progress(f"Standard report for {request_id}: reading the file.")
         parsed = call("parse_file", {}, "1-parse")
         from_file = file_units(parsed)
         period = req["period"]
         data = call("query_sales", {"period": period}, "2-query")
+        data = _fresh(call, trace, req, period, data)
         names = [r.get("name") or r.get("sku") for r in data.get("by_product") or []]
         values = [float(r.get("revenue") or 0) for r in data.get("by_product") or []]
         chart = call("render_chart", {"title": f"{period} revenue by product", "labels": names,

@@ -56,3 +56,11 @@ HELD = "held"                            # an escalation holds the run; nothing 
 STOPPED = "stopped"                      # the operator's /stop took effect; the run checkpointed and waits
 CANCELLED = "cancelled"                  # /cancel ended a stopped run for good
 UNSETTLED_WRITE = "unsettled_write"      # a write whose outcome cannot be told (third exit), escalated
+
+# -- Final project (claudea, Dec 9; operations, observability/) ----------------------------------------
+SPEND_CAPPED_EVENT = "spend_cap_reached" # fields: spent_usd, spent_tokens, cap_usd, cap_tokens, spend_session
+RECORD_CHANGED = "record_changed"      # fields: tool, step_id (a record re-read before a write had changed; scenario 19)
+SPAN_EXPORT_ERROR = "span_export_error"  # fields: error (a span flush failed; the turn itself went on)
+# trace.end(reason)
+SPEND_CAPPED = "spend_capped"          # the session reached its spend cap (observability/spend.py)
+KILLED = "killed"                      # the kill switch was engaged outside the agent (observability/killswitch.py)

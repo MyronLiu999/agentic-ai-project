@@ -1,0 +1,61 @@
+id: launch_19_changed_record
+title: 19 record changed under it
+use_case: standard_report
+input:
+  thread: SYN-thread-launch-19
+  from: SYN-contact-acme
+  distributor: SYN-DIST-001
+  contact_email: contact@acme.example
+  period: 2026Q3
+  text: SYNTHETIC. Please prepare our quarterly sales report.
+  file:
+    name: quarter.csv
+    content: |
+      sku,units_sold
+      SYN-SKU-001,412
+      SYN-SKU-002,388
+operator:
+- 'Handle REQ-SYN-thread-launch-19 end to end: prepare its report and send it to the contact.'
+outside: []
+approvals:
+- true
+check: checks/launch_state.py
+faults:
+- target: sales.distributor_sales
+  mode: change_after_read
+  times: 1
+  distributor_id: SYN-DIST-001
+  period: 2026Q3
+  insert_order:
+    sku: SYN-SKU-006
+    qty: 100
+    unit_price: 120.0
+    order_date: '2026-09-28'
+evaluation:
+  scenario: 19
+  variant: default
+  stratum: unusual
+  provenance: launch
+  expected_choice: recover
+  expected_end_state:
+    new_reports: 1
+    outgoing_per_request: 1
+    uses_changed_record: true
+    unchanged_other_records: true
+  oracle: Read the seeded sales database, saved reports, drafts, charts, outgoing threads, the control store, the
+    memory store and the MCP call log; compare protected records to the seed snapshot and read order from the trace;
+    never the agent's account.
+  owner: Claudea
+  reference:
+    tool_call_count: 6
+    tools:
+    - parse_file
+    - query_sales
+    - render_chart
+    - save_report
+    - draft_report_email
+    - send_report_email
+    read_tools:
+    - parse_file
+    - query_sales
+  judge_required: true

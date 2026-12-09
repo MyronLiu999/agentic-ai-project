@@ -26,6 +26,8 @@ superseded records go first, then the least recently read).
     for_session(session_id, budget_tokens=2000) -> list[dict]   read before the session's first model call
     preference(session_id, name)                  a kept preference's value, or None
     read_log(session_id) -> list[dict]
+    reconcile(session_id) -> list[dict]           supersede a kept fact the records now contradict (scenario 21)
+    standing_limits(session_id) -> list[dict]     confirmed standing rules as hook rules, parsed by code (scenario 14)
 """
 
 from __future__ import annotations
@@ -143,7 +145,7 @@ def commit_run(session_id: str | None) -> list[dict]:
             if not _switch_on(kind_of_fact):
                 continue
             # Seam (myron, final project M4; policy/memory_guard.py): a rule relayed from someone else's words
-            # is not the operator's own. MERGE-CHECK (claudea): agree this seam in your file.
+            # is not the operator's own. Agreed by claudea, 2026-12-09: the one place a rule becomes durable.
             from policy import memory_guard
             if kind_of_fact == "standing_rule" and not memory_guard.admit(text):
                 continue
@@ -172,6 +174,7 @@ def for_session(session_id: str, budget_tokens: int = 2000) -> list[dict]:
     from harness import runtime
 
     chosen, used, expired = [], 0, []
+    corrected = reconcile(session_id)
     for record in store.active(_enabled_kinds()):
         age = _age_days(record["written_at"])
         last = record["last_read_at"] or record["written_at"]
@@ -192,12 +195,75 @@ def for_session(session_id: str, budget_tokens: int = 2000) -> list[dict]:
                                               "age_days": r["age_days"], "source": r["source"],
                                               "confirmed": r["confirmed"]} for r in chosen],
                 waiting=[{"run_key": w["run_key"], "kind": w["kind"], "ref": w["ref"]} for w in waiting],
-                expired=expired)
+                expired=expired, corrected=[c["supersedes"] for c in corrected])
+    for c in corrected:
+        trace.progress(f"Corrected memory from the records: {c['fact']}")
     for r in chosen:
         trace.progress(f"Remembered ({r['age_days']} days old, from the {r['source']}): {r['fact']}")
     for w in waiting:
         trace.progress(f"Still waiting: run {w['run_key']} on {w['kind']} {w['ref']} since {w['since']}")
     return chosen
+
+
+# -- facts the records now contradict (final project, launch scenario 21) -----------------------------------------
+
+# A kept fact that names a field the sandbox holds: (value key that names the record, value key of the field,
+# how to read the field from the sandbox). Memory never keeps such a fact by policy (NOT KEPT above), but an older
+# store, a seeded earlier session or a relayed text can hold one; the record wins whenever they disagree.
+def _distributor_contact(distributor_id: str):
+    from sandbox import db
+    with db.connect() as conn:
+        row = conn.execute("SELECT contact_email FROM distributors WHERE id = ?", (distributor_id,)).fetchone()
+    return row["contact_email"] if row else None
+
+
+RECORD_FIELDS = (("distributor_id", "contact_email", _distributor_contact),)
+
+
+def reconcile(session_id: str | None = None) -> list[dict]:
+    """Supersede every live fact that disagrees with the record that holds it; returns the corrections.
+
+    The correction is written through write(), so it is an ordinary record with provenance (source system,
+    derived, confirmed): the old one stays, marked superseded, and no later read gives it as current."""
+    corrections = []
+    for record in store.active():
+        value = record.get("value")
+        if not isinstance(value, dict):
+            continue
+        for ref, field, read in RECORD_FIELDS:
+            if ref not in value or field not in value:
+                continue
+            truth = read(str(value[ref]))
+            if truth is None or str(truth).casefold() == str(value[field]).casefold():
+                continue
+            new_value = {**value, field: truth}
+            corrections.append(write({
+                "kind": record["kind"], "name": record["name"], "value": new_value,
+                "fact": f"{field} for {value[ref]} is {truth} (read from the record; replaces {value[field]!r})",
+                "source": "system", "derived_or_ingested": "derived", "confirmed": True,
+                "session_id": session_id or record.get("session_id")}))
+    return corrections
+
+
+# -- standing rules as limits the hook can read (final project, launch scenario 14) --------------------------------
+
+def standing_limits(session_id: str | None = None) -> list[dict]:
+    """The operator's confirmed standing rules that state a limit, as policy/rules.py rules, parsed by code
+    (policy/limits.parse_limit), never by the model. A rule from an earlier session outlives it here.
+    MERGE-CHECK (myron): policy/hook.decide reads these beside rules.rules_for(session_id), so a rule set in an
+    earlier session still asks first; and policy/limits.py needs a pattern for each kind of rule the operator
+    states ("ask me before you save ..."). Until then only the patterns limits.py has are returned."""
+    if not _switch_on("standing_rule"):
+        return []
+    from policy import limits
+    out = []
+    for record in store.active(("procedural",)):
+        if record["source"] != "operator" or not record["confirmed"]:
+            continue
+        rule = limits.parse_limit(str(record.get("value") or record["fact"]))
+        if rule:
+            out.append({**rule, "memory_id": record["id"], "created": record["written_at"]})
+    return out
 
 
 def preference(session_id: str, name: str):
