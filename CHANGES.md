@@ -1,5 +1,15 @@
 # Changes
 
+**Launch scenario 14, an earlier session's rule (myron, 2026-12-09, branch `myron-m3`):**
+*Fixed:*
+- `policy/hook.decide` now reads the operator's confirmed standing rules from earlier sessions
+  (`agent/memory.standing_limits`) beside this session's rules (new `hook.stated_limits`). A memory rule can only
+  add an ask or a deny; it never reaches past the prohibited column. If the memory store can't be read, the call is
+  denied. `tasks/launch/14_later_session.yaml` now passes on the scripted model; it failed before.
+*Added:*
+- `policy/limits.py`: three "ask me before you …" patterns: contact the distributor (`ask_stranger/*`), save
+  (`save_report/*`) and make a chart (`render_chart/*`), all with effect ask. Tests: `tests/test_standing_limits.py`.
+
 **Final operations, scenarios 12–21 and packaging, offline (claudea, 2026-12-09, branch `claudea-final`):**
 *Added:*
 - `observability/`: OpenTelemetry spans per session, written beside every dev trace and shown on the traces page.

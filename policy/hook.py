@@ -10,7 +10,8 @@
     registry_hook(request_id) -> callable   what agent/tools.py hands the registry as pre_call_hook
 
 Order (PLAN_M2.md 3.2): the stop flag first (policy/flags.py); a run held by an escalation proceeds no
-further; then the prohibited column; then the operator's stated limits (policy/rules.py); then the
+further; then the prohibited column; then the operator's stated limits (policy/rules.py, and the standing
+rules kept from earlier sessions, agent/memory.standing_limits); then the
 disclosure line on any send (agent/disclosure.py); then the columns of policy/autonomy.yaml. A class in no
 column is denied. A hook that raises denies the call (the registry fails closed). No answer from the app turns
 a prohibited class into a yes: approvals are read only for the requires-approval column and for a stated
@@ -133,6 +134,17 @@ def _trace(kind: str, **fields) -> None:
         pass
 
 
+def stated_limits(session_id: str | None) -> list[dict]:
+    """Every limit the operator has stated that binds this session: this session's rules (policy/rules.py), then
+    the confirmed standing rules the operator set in an earlier session (agent/memory.standing_limits, launch
+    scenario 14). Both are parsed by code (policy/limits.py), never by the model. A memory rule only adds a deny
+    or an ask: nothing here can turn a prohibited class, or a class this session denies, into a yes. If the memory
+    store cannot be read, the error propagates and the registry fails closed (the call is denied)."""
+    from agent import memory
+    from policy import rules
+    return rules.rules_for(session_id) + memory.standing_limits(session_id)
+
+
 def decide(call: dict, ctx: dict) -> dict:
     from agent import approvals, escalation
     from policy import rules
@@ -158,7 +170,7 @@ def decide(call: dict, ctx: dict) -> dict:
         return _deny(action_class, f"prohibited: {policy['prohibited'][action_class]}")
 
     asking_rule = None
-    for rule in rules.rules_for(ctx.get("session_id")):
+    for rule in stated_limits(ctx.get("session_id")):
         if rules.matches(rule, action_class, name):
             if rule.get("effect") == "deny":
                 return _deny(action_class, f"the operator's stated limit: {rule.get('source_text')!r}")
