@@ -1,9 +1,11 @@
 # Launch evidence — no-go assessment
 
-As of December 8, 2026, **no-go: launch is not demonstrated**. The fixed pilot
+As of December 9, 2026, **no-go: launch is not demonstrated**. The fixed pilot
 passed 9/15 grounded checks; two tasks failed in all three sweeps. This is an
 assessment of available evidence, not a final-build measurement or production approval.
-The current model and shipped switches remain unchanged.
+The current model and shipped switches remain unchanged. The
+[final-check audit](abraham-final-checks.md) distinguishes verified Abraham deliverables
+from human/team dependencies; this remains a provisional launch assessment.
 
 | Requirement | Available evidence | Gap / condition to reopen | Owner from plan |
 |---|---|---|---|
@@ -11,12 +13,12 @@ The current model and shipped switches remain unchanged.
 | Evaluation computations | Tested combinatorial scores, intervals, sizing, saved-judge scoring and local gate | Final frozen-set inputs and complete telemetry | Abraham / Claudea |
 | Pilot | Five tasks × three sweeps, k=3, clean source `50c2298`; 9/15 grounded passes | This is sizing evidence, not final acceptance | Abraham |
 | Acceptance thresholds | User-authorized placeholders and measured zero-SD fallback counts in acceptance.yaml | Team confirmation and final-set sizing/publication; current pilot reliability intervals are unsettled | Abraham / team |
-| Semantic judge | Round 2 TPR 1/1, TNR 4/5, six test cases with saved evidence and rationale audit | Guided labels, rationale errors, different Myron rubric and content overlaps; independent validation missing | Myron / Abraham |
+| Semantic judge | Historical round 2 TPR 1/1, TNR 4/5; shared rubric v2 and source-bound chronological runner; twelve blank round-3 cases | No independent v2 validation; human labels/rubric acknowledgment and semantic-defect coverage required | Myron / Abraham |
 | Model comparison | Verified candidate/prices and explicit budget projection | Balanced comparison projects $5.470601 Standard before judging, above $4.865964 remaining; no two release arms | Abraham |
-| Security | Published Myron controls integrated; 20 security tests and full 767-test suite pass; every R1–R8 row mapped in independent audit | Finite channels only; final utility comparison and audit limitations remain | Myron |
+| Security | Published Myron controls integrated; 20 security tests and full 801-test suite pass; every R1–R8 row mapped in independent audit | Finite channels only; final utility comparison and audit limitations remain | Myron |
 | Operations | Stop/checkpoints and request/turn records exist | Release IDs, dollar session cap, composite alerts, outside-team rollback/kill verifier, runbook and readiness confirmation not supplied | Claudea |
 | Improvements/final runs | Three historical passes preserved; plot and first-failure evidence assembled | Two new measured passes, consequential earlier reruns, game days and final sweeps | Pass owners / Abraham |
-| Submission | Abraham report contribution, question grid and loop-record assembly | Current measured-code startup passed in a fresh archive; team report, uncut video, chapter index, final-build recheck and submission remain | All / Claudea |
+| Submission | Abraham report contribution, question grid and loop-record assembly | Current executable startup checked in an isolated checkout; team report, uncut video, chapter index, final-build recheck and submission remain | All / Claudea |
 
 The [pilot report](../experiments/evidence/a4-pilot-20261208/README.md) records
 pass^3=.60 with task-based 95% interval .119900–1.080100. Routine/launch=.50,

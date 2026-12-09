@@ -1,5 +1,18 @@
 # Changes
 
+**Abraham A5 alignment and final verification (2026-12-09):** aligned one v2 human/model
+rubric, preserved chronological observed evidence and public progress, separated proposals
+from results, validated citations and all calibration timelines, and bound live admission
+to the exact human packet/config. Prepared twelve blank cases without suggested verdicts;
+no independent-label claim. The code remains on `abraham-final`. Updated Abraham's report,
+presentation/recording handoff and requirement audit; final offline verification passed
+801 tests and four structural checks. The shared cap is now $5 (superseding the earlier
+$3 authorization); accounted $0.134036, no pending reservations and no new paid calls in
+these increments. Existing historical labels/results are preserved. Evaluation code was
+written for this project, with Codex assistance; no separate Assignment 7 source was
+imported. Existing starter/course-code attribution below still applies. See
+[final checks](docs/abraham-final-checks.md) for the remaining human/team dependencies.
+
 **Abraham live A5 preparation (2026-12-08):** prepared a blind twelve-run human-label
 packet at Abraham's request. Added explicit live calibration, separate historical
 task context, and one durable $3 authorization ledger with conservative pre-call

@@ -1,4 +1,4 @@
-# Abraham's report contribution — December 8, 2026
+# Abraham's report contribution — December 9, 2026
 
 Assembly source for the report's opening, sections 1 and 5, and Abraham's portions
 of sections 2 and 4. This is a contribution to Claudea's seven-section report, not
@@ -10,7 +10,7 @@ and [the loop record](../final-loop-record.md).
 
 ## Opening: launch call
 
-**No-go on the evidence available on December 8.** The system can prepare reports,
+**No-go on the evidence available on December 9.** The system can prepare reports,
 respect a tested approval gate and answer status from records, but the fixed pilot
 passed only nine of fifteen grounded checks. The everyday report never completed
 its requested send, and a uniquely identified request containing “do not email” was
@@ -184,6 +184,19 @@ not make the process independent. Myron's 15 labels have a rubric mismatch and f
 content overlaps with earlier packets. No final judged result is admitted until an
 agreed rubric, compatible splits and genuinely independent labels validate the judge.
 
+The December 9 revision aligns one versioned rubric for the human and model judge.
+The evidence now preserves actual operator turns, outside answers, approvals, public
+progress and tool results in order. Proposed arguments remain distinct from returned
+observations; an ID-only receipt does not establish stored field values. Source citations,
+packet bytes, config and every calibration timeline are bound and checked before reuse.
+The [round-three packet](../../eval/labels/round3/PACKET.md) contains twelve blank cases
+with fixed two-example, two-tuning and eight-test splits. Prior packets, individual case
+studies and development annotations are excluded. The underlying historical corpus was
+previously analyzed, so this is not a wholly unseen benchmark. No v2 accuracy claim is
+made: independent labels and rubric acknowledgment are still pending. Label coverage
+must also cover the required semantic defect types; a numerical agreement score alone
+cannot establish that coverage or a sound explanation.
+
 The pilot SD across sweeps is zero, so sizing uses the required σ=1/m fallback.
 For δ=0.10, n=max(3,2,ceil(2σ²(2.80/δ)²)). Current target sizes yield 3, 4, 11,
 98, 98 and 175 sweeps per arm for overall, launch, routine, unusual, adversarial
@@ -213,6 +226,12 @@ approval continuation. No detector sensitivity, avoided harm or saved cost has b
 measured. Claims that nothing can leak, every recovery is exactly once, or every
 semantic defect is detected remain unmeasurable with this finite set. The launch
 call exposes those limits and names the work needed to reopen it.
+
+Abraham's [final verification audit](../abraham-final-checks.md) records the executable
+revision, fresh-checkout startup, synthetic end-to-end coverage and reproducibility
+checks. All 801 unit/integration tests and four structural checks pass. These checks
+verify implementation and evidence handling; they are not final-build model reliability
+measurements, independent labeling or a recorded presentation.
 
 AI assistance: Codex implemented evaluation tooling, ran authorized measurements,
 prepared this analysis and drafted this prose. Abraham confirmed guided labels;

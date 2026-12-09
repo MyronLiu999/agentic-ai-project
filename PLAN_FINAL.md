@@ -10,13 +10,14 @@ are this team's proposed plan. Nothing below asserts that the final-project work
 built or tested. The split follows the existing responsibilities in `PLAN_M2.md`: Abraham
 owns orchestration, Myron tools and policy, and Claudea state, recovery and the application.
 
-**Abraham's implementation status (December 8):** the offline evaluator includes
-saved-judge scoring, saved-arm comparison and 14 golden tasks; scenarios 1–9 have
-11 variants, and all 246 retained historical runs have retrospective review notes. See [the handoff](docs/abraham-final-handoff.md) for
-completed infrastructure, validation and remaining evidence. Live A5 work is now
-authorized up to $5 total. The first live calibration matched all eight held-out
-labels; model-assisted labeling and a judge rationale error keep this preliminary.
-See [the calibration result](eval/labels/README.md#round-1-live-result-december-8-2026).
+**Abraham's implementation status (December 9):** evaluation tooling, the grounded
+pilot, all 11 owned launch variants, the historical evidence review, report contributions
+and the v2 judge/blank labeling packet are delivered on `abraham-final`. The integrated
+manifest has 23 tasks and 20/32 launch variants. See the
+[final checks and acceptance audit](docs/abraham-final-checks.md) for requirement-by-requirement
+status. A5 still needs independent human decisions; remaining team scenarios, operations,
+passes, final measurements and recordings are not claimed complete. Total live authorization
+remains $5; conservative cumulative accounting is $0.134036 with no pending charges.
 
 The handout header shows December 10, 2026. Its submission instructions separately require
 the `final` build and scenario video **the day before presentations**, and the `report` tag
@@ -98,7 +99,7 @@ and use the handout's across-task spread for pass^k. For earlier-pass reruns, ch
 cheapest undominated configuration that meets the required accuracy; security controls
 remain on wherever needed to close an open path.
 
-### Abraham progress — December 8, 2026
+### Abraham progress — December 9, 2026
 
 - A4's fixed real pilot is complete: five tasks, three sweeps, k=3, nine of fifteen
   grounded passes. [Pilot, costs, sizing and failures](experiments/evidence/a4-pilot-20261208/README.md).
@@ -125,6 +126,9 @@ remain on wherever needed to close an open path.
   validation, the owners' two measured passes/reruns, real game days, operations
   confirmation, final sweeps and recordings. The
   [handoff](docs/abraham-final-handoff.md) identifies remaining work and scenario files.
+- Final checks are recorded [here](docs/abraham-final-checks.md). The owned report
+  text and [presentation/recording handoff](docs/abraham-final-handoff.md#abrahams-presentation-and-recording-notes)
+  are prepared; no rehearsal, final video, teammate consent or independent sign-off is invented.
 - Conservative cumulative live accounting is $0.134036/$5, with no pending charges.
   Stay on `abraham-final`; preserve the original shared spending ledger.
 
