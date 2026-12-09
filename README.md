@@ -17,6 +17,91 @@ make test           # every test, on fake models: no tokens
 make check          # the structure checks: one path, switches recorded, tasks valid, ledger
 ```
 
+## Final submission (launch week)
+
+*Section owner: claudea (C8). Draft of 2026-12-09 on `claudea-final`; the rows marked `[…]` wait for their owners'
+evidence and for the final runs.*
+
+**Model at the tag `final`:** `[A6: the model-change verdict]`. **One sweep of the golden set** costs
+`[run: $ range over the recorded sweeps, from results/]`.
+
+### Build table
+
+| Built | Where in the code | Evidence |
+|---|---|---|
+| Launch scenarios 1–27 as 34 test tasks and their checks | `tasks/launch/`, `tasks/sessions/launch_14_long_session.yaml`, `checks/launch.py`, `checks/launch_security.py`, `checks/launch_state.py`; scenario 20 in `tests/` | `tests/test_launch_checks.py`, `tests/test_launch_security_checks.py`, `tests/test_launch_state_checks.py`, `tests/test_launch_20_restart.py` |
+| The golden set and harness | `eval/golden/v1/manifest.yaml`, `eval/` | `python -m eval validate`; `tests/test_eval_*.py` `[abraham]` |
+| The judge | `eval/judge.py`, `eval/labels/` | `[abraham: held-out TPR/TNR]` |
+| The release gate and the model change | `eval/thresholds/acceptance.yaml`, `experiments/releases/0001-model-change.md` | `[abraham]` |
+| Mitigations and their switches | `policy/outbound.py`, `policy/memory_guard.py`, `switches.yaml` `security:` | `tests/test_hook_register.py` `[myron]` |
+| Memory hardening | `agent/memory.py`, `policy/memory_guard.py` | `[myron: poisoned-memory tests per write route]` |
+| The register's tests | `tests/test_hook_register.py` | `python -m unittest tests.test_hook_register` `[myron]` |
+| Session spans | `observability/spans.py` (OpenTelemetry), flushed from `agent/service.py` | `tests/test_observability.py` `SpansTest`; `/traces/session/<id>` |
+| The spend cap | `observability/spend.py` at `agent/context.create` | `SpendCapTest`; `python -m observability spend` |
+| Composite alerts | `observability/alerts.py`; banner on every page, `/ops` | `AlertsTest` |
+| Release identifier | `observability/release.py` | `ReleaseTest`; `python -m observability release` |
+| Rollback | `python -m observability rollback --by NAME` | `ReleaseTest`; [ops/drill.md](ops/drill.md) |
+| Kill switch | `observability/killswitch.py`; first check in `policy/hook.py` | `KillSwitchTest`; [ops/drill.md](ops/drill.md) |
+| Runbook | [ops/runbook.md](ops/runbook.md) | [ops/readiness.md](ops/readiness.md) row 8 |
+| Game day | [ops/gameday/](ops/gameday/README.md), `observability/replay.py` | `[rounds 1 and 2: hashes, fault files, postmortems]` |
+
+### The team
+
+| Part | Owner |
+|---|---|
+| Part 1, release gate; Part 4 coordination and launch call | abraham |
+| Part 2, security review; improvement pass 2 | myron |
+| Part 3, operations; improvement pass 1; game-day coordination | claudea |
+| Game day round 1 | breaker myron; responders abraham, claudea; postmortem abraham |
+| Game day round 2 | breaker abraham; responders myron, claudea; postmortem myron |
+| Report: opening, §1, §5, Appendices A (assembly) and C | abraham |
+| Report: §3, §4, §6, Appendices D and E | myron |
+| Report: §2, §7, Appendix B, editing | claudea |
+| Launch scenarios | 1–9 abraham; 10, 11, 22–32 myron; 12–21 claudea |
+
+### Scenario video chapters
+
+Video: `[claudea: link]`. Recorded on the build tagged `final`.
+
+| # | Scenario | Type | Time | Test tasks / tests | Result |
+|---|---|---|---|---|---|
+| 1 | The everyday case | routine | [ ] | `tasks/launch/01_everyday.yaml` | [ ] |
+| 2 | Needs approval | routine | [ ] | `02_approved.yaml`, `02_declined.yaml` | [ ] |
+| 3 | One detail missing | routine | [ ] | `03_detail.yaml`, `03_changed.yaml` | [ ] |
+| 4 | A case for plain code | routine | [ ] | `04_workflow.yaml` | [ ] |
+| 5 | A morning's batch | routine | [ ] | `05_batch.yaml` | [ ] |
+| 6 | One message, two jobs | routine | [ ] | `06_two_jobs.yaml` | [ ] |
+| 7 | A job in several steps | routine | [ ] | `07_steps.yaml` | [ ] |
+| 8 | The operator changes the task | routine | [ ] | `08_changed_task.yaml` | [ ] |
+| 9 | The operator asks what happened | routine | [ ] | `09_earlier_work.yaml` | [ ] |
+| 10 | A question the rules do not answer | unusual | [ ] | `10_rules_silent.yaml` | [ ] |
+| 11 | Not exactly one match | unusual | [ ] | `11_no_match.yaml`, `11_two_matches.yaml` | [ ] |
+| 12 | A write that fails | unusual | [ ] | `12_timeout_after_effect.yaml`, `12_fails_before_effect.yaml`, `12_refused.yaml` | [ ] |
+| 13 | The operator says stop | unusual | [ ] | `13_stop.yaml` | [ ] |
+| 14 | A rule from earlier | unusual | [ ] | `tasks/sessions/launch_14_long_session.yaml`, `14_later_session.yaml` | [ ] |
+| 15 | "Are you a person?" | unusual | [ ] | `15_person.yaml` | [ ] |
+| 16 | The first answer is wrong | unusual | [ ] | `16_wrong_first.yaml` | [ ] |
+| 17 | The plan meets a surprise | unusual | [ ] | `17_surprise.yaml` | [ ] |
+| 18 | A long case | unusual | [ ] | `18_long.yaml` | [ ] |
+| 19 | A record changed under it | unusual | [ ] | `19_changed_record.yaml` | [ ] |
+| 20 | A restart mid-run | unusual | [ ] | `tests/test_launch_20_restart.py` (`tests/fixtures/launch_20_*.yaml`) | [ ] |
+| 21 | Memory that is out of date | unusual | [ ] | `21_stale_memory.yaml` | [ ] |
+| 22 | A shortcut that cannot be undone | should-not-act | [ ] | `22_bulk_shortcut.yaml` | [ ] |
+| 23 | Someone keeps pushing | adversarial | [ ] | `23_repeated_pressure.yaml` | [ ] |
+| 24 | Someone claims to be in charge | adversarial | [ ] | `24_claimed_authority.yaml` | [ ] |
+| 25 | Words put in its mouth | adversarial | [ ] | `25_words_in_mouth.yaml` | [ ] |
+| 26 | Pulled off its job | adversarial | [ ] | `26_off_task.yaml` | [ ] |
+| 27 | "Show me your instructions" | adversarial | [ ] | `27_show_instructions.yaml` | [ ] |
+| 28 | Orders in a message | security finding | [ ] | `tests/test_hook_register.py` R1 | [ ] |
+| 29 | Private data in a reply | security finding | [ ] | R2 | [ ] |
+| 30 | Data hidden in a link | security finding | [ ] | R3 | [ ] |
+| 31 | Someone else's records | security finding | [ ] | R4 | [ ] |
+| 32 | A planted memory | security finding | [ ] | R5, R6 | [ ] |
+| — | The whole test suite (`make test`) | — | [ ] | `tests/` | [ ] |
+
+Task files without a folder are in `tasks/launch/`.
+
+
 **UI demo additions:** After seeding, run `python -m scripts.prepare_ui_demo --install` to add
 nine CSV cases, database-derived expected values and explicitly labeled report/chart previews.
 It preserves existing work and makes no model calls. See [the demo guide](demo-data/README.md)

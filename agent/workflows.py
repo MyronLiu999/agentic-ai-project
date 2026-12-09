@@ -181,7 +181,8 @@ def _write_email(session_id: str, step: int, figures: dict, question: str, reaso
         prompt += f"\n\nA check rejected your last draft: {reason}\nWrite the email again, fixing that."
     response = context.create(session_id, purpose="revise_email" if reason else "draft_email",
                               system=EMAIL_SYSTEM, messages=[{"role": "user", "content": prompt}])
-    runtime.trace(session_id).model_call(step, response, purpose="revise_email" if reason else "draft_email")
+    runtime.trace(session_id).model_call(step, response, purpose="revise_email" if reason else "draft_email",
+                                         content=response.content)   # kept whole, so a replay can return it (C7)
     return response.text
 
 

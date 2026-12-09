@@ -1,5 +1,45 @@
 # Changes
 
+**Final operations, scenarios 12–21 and packaging, offline (claudea, 2026-12-09, branch `claudea-final`):**
+*Added:*
+- `observability/`: OpenTelemetry spans per session, written beside every dev trace and shown on the traces page.
+  They use the GenAI conventions, keep content off by default, and carry the release ID on every span.
+- One durable spend cap per session, counted at `agent/context.create`. The ceiling is our P99 ($0.025 over 246
+  recorded sessions); the cap is twice that (`ops.*` switches). A tripped cap ends the run `spend_capped`.
+- Five composite alerts, shown as a banner on every page and on a new `/ops` page.
+- A release identifier over every release-affecting file, with snapshots and rollback.
+- A kill switch outside the agent, checked first in the hook and before each model call; a run it stops ends `killed`.
+- Replay of a recorded session from its model and tool results, reporting the first step that differs.
+- The operator CLI, `python -m observability`.
+- `ops/`: telemetry tiers, signals, release, a drill rehearsal (the drill itself is not yet run), the runbook (no
+  on-call owner has agreed yet), the readiness rows (all failing until someone else confirms them) and the
+  game-day kit.
+- Launch scenarios 12–21: twelve golden tasks with grounded checks and planted-effect oracle tests; scenario 20's
+  two restart tests in `tests/`; fault injection by `seed(task)` (`sandbox/faults.py`); manifest entries in
+  `eval/golden/v1/claudea-entries.yaml`.
+- The README's final-submission tables.
+
+*Changed:*
+- `agent/workflows.py`: a refusal's stated reason reaches the operator (scenario 12); a settled case skips the old
+  plan (17); the record is re-read before the first write (19); a killed run ends `killed`; the email call's model
+  reply is kept whole for replay.
+- `agent/memory.py`: `reconcile()` supersedes a remembered fact the records contradict (21).
+- `sandbox/control.reset` now also empties the queue's approvals and holds (myron's MERGE-CHECK).
+- Myron's `commit_run` seam is agreed.
+
+*Seams in other owners' files, for their agreement:*
+- `agent/context.create` (abraham): the cap and the kill switch;
+- `policy/hook.decide` (myron): the kill switch first;
+- `agent/service.py` (abraham): the span flush and the stop text;
+- `agent/events.py`: new names.
+
+*Limited:*
+- Three scenarios still fail on the scripted model, each for a gap in another owner's file: 13, 14-later-session
+  and 15, listed in `docs/claudea-final-handoff.md`. Nine of the twelve pass.
+- No paid runs.
+- Reused code: none from Assignments 7–9. The span exporter is new; the OpenTelemetry SDK is a dependency
+  (`requirements.txt`).
+
 **Final security review, offline (Myron, 2026-12-07, branch `myron-m3`):** a scripted fully compromised model
 reproduces scenarios 28–32 through the real registry and hook (scenario 30 also through the service, loop,
 critique and approval flow), every approval scripted yes. Two paths were open: private data and links in the
