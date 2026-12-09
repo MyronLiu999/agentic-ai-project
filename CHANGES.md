@@ -10,15 +10,21 @@
 - A release identifier over every release-affecting file, with snapshots and rollback.
 - A kill switch outside the agent, checked first in the hook and before each model call; a run it stops ends `killed`.
 - Replay of a recorded session from its model and tool results, reporting the first step that differs.
+- New pass 1 (ledger Pass 4), off until its verdict: `workflow.send_when_asked` adds a fixed send step to the standard
+  report workflow when the operator's own turn names the request and asks for a send, behind the same approval
+  (`tests/test_pass1_send_when_asked.py`). Its prediction is in `experiments/LEDGER.md`; the arms have not run.
 - The operator CLI, `python -m observability`.
 - `ops/`: telemetry tiers, signals, release, a drill rehearsal (the drill itself is not yet run), the runbook (no
   on-call owner has agreed yet), the readiness rows (all failing until someone else confirms them) and the
   game-day kit.
 - Launch scenarios 12–21: twelve golden tasks with grounded checks and planted-effect oracle tests; scenario 20's
-  two restart tests in `tests/`; fault injection by `seed(task)` (`sandbox/faults.py`); manifest entries in
-  `eval/golden/v1/claudea-entries.yaml`.
+  two restart tests in `tests/`; fault injection by `seed(task)` (`sandbox/faults.py`); their entries appended to
+  `eval/golden/v1/manifest.yaml` (35 tasks, all 32 launch variants) from `eval/golden/v1/claudea-entries.yaml`.
 - The README's final-submission tables.
 
+*Fixed:*
+- The standard workflow's email drafts now carry the disclosure line from code (`agent/tools.py`'s MERGE-CHECK for
+  workflows). Without it the hook refused any send of a workflow draft.
 *Changed:*
 - `agent/workflows.py`: a refusal's stated reason reaches the operator (scenario 12); a settled case skips the old
   plan (17); the record is re-read before the first write (19); a killed run ends `killed`; the email call's model
