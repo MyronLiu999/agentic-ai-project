@@ -107,6 +107,45 @@ and use the handout's across-task spread for pass^k. For earlier-pass reruns, ch
 cheapest undominated configuration that meets the required accuracy; security controls
 remain on wherever needed to close an open path.
 
+### Increment 9 — Pass 4/5 runner preparation offline
+
+Scope (December 9, 2026): execute the existing switch protocols through the shared
+budgeted backend, with a read-only plan as the default command. Keep all predictions,
+datasets, defaults, labels and thresholds unchanged. No paid runs or push.
+
+- Ruling: read `sizing-36.json`'s existing `planned_passes`, then check the manifest
+  and threshold hashes — no second protocol or configurable experiment framework.
+- Ruling: alternate whole off/on sweeps, saving both bindings before any calls.
+  Resume only a verified completed prefix; preserve an interrupted attempt for
+  review instead of retrying it. Pass 5 requires completed Pass 4 arms.
+- Ruling: freeze the source/configuration and raw protocol inputs, reuse the original
+  $5 ledger and transport, and serialize this runner with a shared local lock.
+  Follow `eval.gate`'s existing external-publication convention: check committed
+  protocol/input bytes, but do not require publishing the implementation commit
+  or claim that offline checks establish prior publication.
+- Review rulings: keep each attempt's sandbox for the required send/approval
+  analysis; bind the runtime's optional spans sidecar; recognize `spend_capped`
+  and `killed`; reject spending below the documented snapshot and rollback of
+  checkpointed settled history. These protect collection and the existing cap.
+- [x] Test offline planning, sweep order, binding, continuation and refusal paths.
+- [x] Implement the narrow runner and document prerequisites/recovery.
+- [x] Run focused/full checks and fresh-context review; commit locally on
+  `abraham-final`. Keep incomplete A5 validation and measured results explicit.
+
+Prepared [the runner](eval/pass_live.py) and [execution/recovery instructions](eval/README.md#pass-45-runner--offline-preparation).
+Nineteen new tests cover both full schedules with fake runs, actual-harness record/
+trace/spans compatibility, isolated retained sandbox state, safe continuation,
+budget exhaustion/rollback and refusal paths. Initial missing-runner tests failed;
+the real-harness sidecar and review regressions reproduced the gaps before fixes.
+All 934 tests and four structural checks then passed with provider credentials unset.
+The full suite emitted a ResourceWarning from the existing app trace reader
+(`app/main.py:263`); no unrelated app changes were made. Whitespace checks passed.
+The five focused-review findings are addressed; publication remains external evidence
+under the existing gate convention. Protocols, datasets, labels, pricing and switch
+defaults are unchanged. No measurement directories or paid calls were created;
+the original ledger still has 33 calls, $0.134036 accounted and no pending charges.
+Independent A5 validation, future paid measurements and verdict analysis remain pending.
+
 ### Increment 8 — Pass 5 judge-validation preparation offline
 
 Scope (December 9, 2026): allow the calibration command to select the 36-task

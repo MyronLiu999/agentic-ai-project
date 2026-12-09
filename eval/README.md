@@ -116,19 +116,18 @@ done
 ```
 
 Use the matching path for each `-on` report too; attach validated judgment bundles
-for semantic scores. `run.py` alone does **not** write `evaluation.json`: before
-future live execution, the runner must save the matching `_binding(manifest,
-manifest["tasks"], 3, synthetic=False)` receipt as the existing pilot runner does.
+for semantic scores. `run.py` alone does **not** write `evaluation.json`. The
+Pass 4/5 runner below saves both arms' matching `_binding(manifest,
+manifest["tasks"], 3, synthetic=False)` receipts before any calls.
 Never attach a receipt retrospectively to unbound historical runs. A report rejects
 the other dataset's receipt, even for the same selected task.
 
 `eval gate` is specifically a **model-change** gate and rejects differing switches;
 it cannot decide either improvement pass. Use the bound per-arm reports and saved
 sandbox/trace effects to evaluate the ledger's target, guard, utility, token/latency
-and stratum-difference rules. A switch-aware comparison runner is not added here.
-This increment prepares inputs only: publish the reconciled protocol/bindings before
-measurement, complete independent A5 validation, and use a budget-enforced runner
-sharing the existing ledger before any paid arms. A completed 35-task A5 packet
+and stratum-difference rules. The runner collects records; it does not decide either
+pass's verdict. Publish the reconciled protocol/bindings before measurement and
+complete independent A5 validation before relying on semantic scores. A completed 35-task A5 packet
 cannot validate Pass 5's semantic scores: calibration binds the whole manifest.
 Pass 5 needs independent validation bound to its 36-task manifest; the live
 calibration CLI now accepts an explicit `--manifest` while preserving its 35-task
@@ -138,6 +137,64 @@ confirmed two passes and ten failures after reviewing assistant suggestions, wit
 assistance fields left unset. Independent validation and live calibration remain pending.
 Thresholds remain draft and no
 measured arm directories or verdicts are created by this setup.
+
+### Pass 4/5 runner — offline preparation
+
+`eval.pass_live` reads the existing `planned_passes` in `thresholds/sizing-36.json`.
+These commands only validate the dataset/threshold bindings and print the plan;
+they do not open the budget, create results or contact a provider:
+
+```sh
+.venv/bin/python -m eval.pass_live --pass pass4
+.venv/bin/python -m eval.pass_live --pass pass5
+```
+
+Future **paid** commands, after publication and checking current prices, are:
+
+```sh
+.venv/bin/python scripts/with_env.py -m eval.pass_live --pass pass4 --execute
+.venv/bin/python scripts/with_env.py -m eval.pass_live --pass pass5 --execute
+```
+
+Execution requires a clean commit and identical committed protocol/input bytes,
+including the ledger text excluded from ordinary dirty-code checks. A local
+commit is sufficient for the implementation. As in `eval.gate`, prior publication
+of predictions/bindings is external evidence: this offline-prepared runner does
+not fetch or certify publication. The same source, settings, prices and other switches
+stay fixed within each pass. Pass 5 may use a later clean build after Pass 4's verdict
+is recorded, but requires Pass 4's complete, verified 770-run prefix first. It never
+changes the default switches or invents a verdict.
+
+Each pass runs off sweep 1, on sweep 1, off sweep 2, on sweep 2, through sweep 11,
+one task at a time. Both arm bindings are written first. A `results/passN-runner.json`
+receipt freezes the inputs and records an ordered prefix with record/trace hashes.
+Existing per-run observability spans are preserved and hashed too.
+The existing `BudgetedBackend` and original `.a5-budget/ledger.sqlite3` enforce the
+**cumulative $5 cap**, including earlier judging and pilot calls. There is no retry,
+fallback, extra allowance or automatic judging. Ordinary grounded failures remain
+measurement data; unfinished/capped runs, the kill switch and uncertain charges stop
+execution. The ledger must include at least the documented $0.134036 already spent;
+receipts checkpoint settled history so restoring an older backup cannot silently
+reopen spending headroom on continuation or when moving to Pass 5.
+
+Repeat the same command to continue a verified prefix after a stop **between** runs.
+An active attempt, altered/missing evidence, orphan trace, changed configuration or
+pending charge requires review; the runner does not discard or repeat it. A crash
+after saving a run but before checkpointing also needs review. Preserve all artifacts
+and reconcile the provider's actual usage with the budget before deciding on recovery.
+Do not remove a budget hold, edit a receipt or delete partial arms merely to restart.
+
+The shared `.a5-budget/pass-runner.lock` prevents simultaneous Pass 4/5 commands.
+A hard kill can leave the lock: confirm no runner is active and inspect the saved
+attempt and budget before removing that stale **lock directory only**. Do not run
+other measured commands concurrently; the lock covers this runner, not every CLI.
+Each attempt retains its sandbox under `state/evaluation/<arm>/attempt-NNNN/`,
+linked from the runner receipt, leaving app state alone. Later tasks never reset
+earlier sent mail or approvals. Keep these local, ignored directories until the
+required sandbox facts have been analyzed and exported into the pass evidence.
+Completed arms use the existing report commands above; judge validation, semantic
+scoring and the ledger's decision analysis remain separate. Eleven sweeps still
+leave the adversarial and should-not-act thresholds unsettled.
 
 ## Commands
 
