@@ -107,6 +107,42 @@ and use the handout's across-task spread for pass^k. For earlier-pass reruns, ch
 cheapest undominated configuration that meets the required accuracy; security controls
 remain on wherever needed to close an open path.
 
+### Increment 8 — Pass 5 judge-validation preparation offline
+
+Scope (December 9, 2026): allow the calibration command to select the 36-task
+Pass 5 manifest and prepare matching pending human-validation inputs. Keep the
+35-task default, judge/rubric, historical evidence and budget enforcement unchanged.
+
+- Ruling: reuse the existing blank Round 3 cases in a separate Pass 5 packet,
+  preserving their case IDs, evidence and fixed 2/2/8 splits. All 12 source chains
+  verify, the rubric/configuration is unchanged, and an identity/content exposure
+  audit must pass before copying. Selecting another batch would add unnecessary
+  human work. This is the same historical evidence, not a new independent holdout.
+- [x] Add regression tests for explicit manifest selection, matching admission,
+  wrong-manifest rejection before budget/transport, and unchanged default behavior.
+  Add only `--manifest` to `eval.judge_live`; reuse its existing binding checks.
+- [x] Prepare `eval/labels/pass5/` with blank labels, the unchanged human packet,
+  36-task hashes/judge version and an audit of reuse. Preserve every original byte;
+  do not infer reviewer identity, rubric acknowledgment, independence or timing.
+- [x] Run offline binding/source checks, targeted tests, the full suite and a focused
+  review; document the remaining human steps and future explicit live command, then
+  commit locally on `abraham-final`. No paid calls, verdicts, new cases or push.
+
+Prepared [Pass 5's labeling handoff](eval/labels/pass5/README.md). Runtime code changes
+only add explicit manifest selection; all previous admission/budget checks remain.
+The new CLI regressions first failed on the unsupported option, then passed for
+matching 36-task admission, both wrong-manifest directions and the 35-task default.
+All 36 targeted tests, 915 full-suite tests, four structural checks and whitespace/
+handoff-link checks passed. The actual blank packet stops before budget or transport;
+all original tracked packets, source records, rubric/config and dataset files remain
+unchanged. The reuse audit covers 11 exposure sources and 261 saved records, with
+12 verified source chains and no additional known identity/content matches.
+Fresh-context review independently reproduced the bindings, reuse and source checks
+and found no issues. Human decisions/independence, new-holdout validity and live
+effectiveness remain outside this preparation; the copy is explicitly the same
+Round 3 evidence. No calibration result is claimed or saved. Spending remains
+$0.134036/$5 with zero pending charges; this increment made no paid calls.
+
 ### Increment 7 — Pass 5 evaluation setup offline
 
 Scope (December 9, 2026): integrate Myron's security target and reconcile the two

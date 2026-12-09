@@ -5,7 +5,13 @@ labeling collaborator. Abraham owns validation and judge integration.
 The offline foundation generated no human labels or real judge verdicts. Round 1
 now contains Abraham's confirmed labels and the first live judge results below.
 
-**Current labeling packet:** [round4/PACKET.md](round4/PACKET.md), prepared on
+**Pass 5 / 36-task validation:** [pass5/README.md](pass5/README.md) prepares a separately
+bound copy of the twelve still-blank Round 3 cases. It adds no cases or verdicts;
+human labeling and live calibration remain pending. Use its explicit `--manifest`
+command only when live execution is authorized. Other original packets and Myron's
+review are preserved.
+
+**35-task Round 4 packet:** [round4/PACKET.md](round4/PACKET.md), prepared on
 December 9, 2026 with twelve cases: two examples, two tuning and eight
 tests. Abraham has now confirmed all twelve decisions: two passes and ten failures,
 including two passes and six failures in the test split. It binds the current **35-task manifest**, unchanged judge and

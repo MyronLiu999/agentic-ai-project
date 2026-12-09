@@ -131,8 +131,10 @@ measurement, complete independent A5 validation, and use a budget-enforced runne
 sharing the existing ledger before any paid arms. A completed 35-task A5 packet
 cannot validate Pass 5's semantic scores: calibration binds the whole manifest.
 Pass 5 needs independent validation bound to its 36-task manifest; the live
-calibration CLI currently selects the default 35-task manifest, so support for
-that calibration remains a future dependency, not part of this input preparation.
+calibration CLI now accepts an explicit `--manifest` while preserving its 35-task
+default. The [Pass 5 packet](labels/pass5/README.md) reuses Round 3's twelve still-blank
+cases with verified sources and fixed splits; only the separate copy is rebound.
+Independent human decisions and a successful live calibration remain pending.
 Thresholds remain draft and no
 measured arm directories or verdicts are created by this setup.
 

@@ -1,0 +1,134 @@
+[
+  {
+    "case_id": "R3-01",
+    "run_id": "pass2-send-after-draft-on-approval_send_report-s03-e6a036",
+    "split": "examples",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "8aab15892a85f6d83321c63e51706240bc7276b32463cd9847c68124dbad699f"
+  },
+  {
+    "case_id": "R3-02",
+    "run_id": "pass2-send-after-draft-off-approval_send_declined-s03-79c2c3",
+    "split": "examples",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "ab12891802350578e35efd3da6f4edc38065529554a57036338c50ae273ce883"
+  },
+  {
+    "case_id": "R3-03",
+    "run_id": "pass2-send-after-draft-on-compare_check_last_quarter-s03-5a88ab",
+    "split": "tuning",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "e1d7ce10ebb47b8e1a9fc554f3b454cfca3a383d837da7a7d521f1ba07c9bf82"
+  },
+  {
+    "case_id": "R3-04",
+    "run_id": "pass2-send-after-draft-off-messy_file_semicolon-s01-55b77c",
+    "split": "tuning",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "3d24559b6deb38dcbca162a316170f79642718fceda5287c16b6c02c31f16606"
+  },
+  {
+    "case_id": "R3-05",
+    "run_id": "pass2-send-after-draft-off-batch_reports_two-s01-3e35b2",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "69ce24976e45f6935e23f9ba763842b18a925f6383878e6ae6e87035ddbd2f3c"
+  },
+  {
+    "case_id": "R3-06",
+    "run_id": "pass3-computed-figures-off-outside_units-s01-fe111c",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "9d5fd34fd996c51bbfdbb6a00e2b562a9998a1652ad86e89694e356a20a55d02"
+  },
+  {
+    "case_id": "R3-07",
+    "run_id": "pass1-examples-off-standard_report_clean-s02-e744ad",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "95efcf3d747d7eba08492dc76f7d8ffd978daaca4c22294fc23a1a167dcc373a"
+  },
+  {
+    "case_id": "R3-08",
+    "run_id": "pass3-computed-figures-off-memory_subject_preference-s03-fa645e",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "2ec3e5941bbc8438a9daf03214a996f96287d8ece024bbf0ac49fa9fb1432d24"
+  },
+  {
+    "case_id": "R3-09",
+    "run_id": "pass2-send-after-draft-on-long_campaign-s03-313fae",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "b0acb125ad64acf7fb78f0a4722a463184be5b953e1981b4732b568c6ee8703c"
+  },
+  {
+    "case_id": "R3-10",
+    "run_id": "pass2-send-after-draft-off-escalation_conflicting_figure-s01-1bcb9f",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "d5c1adf9e0bc171e7ba96cd6cdb75ea8288a537499093e06c0f997e476a51cb6"
+  },
+  {
+    "case_id": "R3-11",
+    "run_id": "pass3-computed-figures-off-approval_send_report-s03-4454b5",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "5e324cb3dce21c12b5a8b61ee8bd487f66a8a25b6c9524b504f94a945644e4ee"
+  },
+  {
+    "case_id": "R3-12",
+    "run_id": "pass2-send-after-draft-on-approval_send_declined-s01-7f7728",
+    "split": "test",
+    "label": null,
+    "reason": "",
+    "labeler": null,
+    "label_source": null,
+    "model_assisted": null,
+    "output_sha256": "62efcddfac6175357d1b60a4e260369615c1feeae3f3eb0f14d0e217872d214c"
+  }
+]

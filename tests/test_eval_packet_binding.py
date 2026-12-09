@@ -81,6 +81,51 @@ class PacketBindingTests(unittest.TestCase):
                 contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(main(['--packet',str(self.packet)]),2)
 
+    def test_explicit_pass5_manifest_reaches_admission_with_matching_packet(self):
+        from eval.judge_live import main
+        path=ROOT/'eval/golden/v1/pass5-manifest.yaml'
+        selected=load_manifest(path)
+        self.metadata['judge_version_at_selection']=judge_version(self.config,selected)
+        self.save_metadata()
+        with mock.patch('eval.judge_live.ROOT',self.root), \
+                mock.patch('eval.judge_live.load_config',return_value=self.config), \
+                mock.patch('eval.judge_live.Budget',side_effect=RuntimeError('offline admission boundary')) as budget, \
+                mock.patch('eval.judge_live.LiveJudge',side_effect=AssertionError('transport reached')) as transport, \
+                self.assertRaisesRegex(RuntimeError,'offline admission boundary'):
+            main(['--packet',str(self.packet),'--manifest',str(path)])
+        budget.assert_called_once_with()
+        transport.assert_not_called()
+        self.assertFalse((self.packet/'calibration.json').exists())
+
+    def test_cross_manifest_packet_stops_before_budget_and_transport(self):
+        from eval.judge_live import main
+        pass5=ROOT/'eval/golden/v1/pass5-manifest.yaml'
+        for packet_manifest, selected_path in (
+                (self.manifest,pass5),
+                (load_manifest(pass5),ROOT/'eval/golden/v1/manifest.yaml')):
+            self.metadata['judge_version_at_selection']=judge_version(self.config,packet_manifest)
+            self.save_metadata()
+            errors=io.StringIO()
+            with self.subTest(selected=selected_path.name), \
+                    mock.patch('eval.judge_live.ROOT',self.root), \
+                    mock.patch('eval.judge_live.load_config',return_value=self.config), \
+                    mock.patch('eval.judge_live.Budget',side_effect=AssertionError('budget reached')) as budget, \
+                    mock.patch('eval.judge_live.LiveJudge',side_effect=AssertionError('transport reached')) as transport, \
+                    contextlib.redirect_stderr(errors):
+                self.assertEqual(main(['--packet',str(self.packet),'--manifest',str(selected_path)]),2)
+            self.assertIn('packet judge/rubric/manifest changed',errors.getvalue())
+            budget.assert_not_called();transport.assert_not_called()
+
+    def test_omitting_manifest_preserves_default_selection(self):
+        from eval.judge_live import main
+        with mock.patch('eval.judge_live.ROOT',self.root), \
+                mock.patch('eval.judge_live.load_manifest',return_value=self.manifest) as loader, \
+                mock.patch('eval.judge_live.load_config',return_value=self.config), \
+                mock.patch('eval.judge_live.Budget',side_effect=RuntimeError('offline admission boundary')), \
+                self.assertRaisesRegex(RuntimeError,'offline admission boundary'):
+            main(['--packet',str(self.packet)])
+        loader.assert_called_once_with(self.root/'eval/golden/v1/manifest.yaml')
+
     def test_legacy_config_path_remains_loadable_without_v2_requirements(self):
         from eval.judge_live import load_packet
         self.metadata['judge_config']='eval/judge_config.yaml';self.save_metadata()
