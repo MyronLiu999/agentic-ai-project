@@ -17,8 +17,9 @@ The status_question and out_of_scope workflows are in agent/domain_workflows.py.
 from __future__ import annotations
 
 import json
+import re
 
-from agent import checkpoints, context, critique, escalation, events, exits, runs
+from agent import checkpoints, context, critique, disclosure, escalation, events, exits, runs
 from agent.registry import CODE
 from harness import runtime
 from harness.turns import Reply
@@ -127,7 +128,7 @@ def resume(run_key: str, state: dict, event: dict) -> Reply:
     if state.get("workflow") == "out_of_scope":
         return domain_workflows.out_of_scope(session_id, request_id)
     if state.get("workflow") == "standard_report":
-        return standard_report(session_id, request_id)
+        return standard_report(session_id, request_id, event=event)
     raise ValueError(f"{run_key}: no workflow named {state.get('workflow')!r} to resume")
 
 
@@ -214,6 +215,35 @@ def _subject(session_id: str, period: str) -> str:
     return f"{prefix.strip()} {subject}" if prefix else subject
 
 
+_NO_SEND = re.compile(r"\b(?:do\s*not|don'?t|never|not|without|no)\s+(?:\w+\s+){0,2}send(?:ing)?\b"
+                      r"|\bsend\s+nothing\b"
+                      r"|\b(?:i|we)(?:'ll|\s+will|\s+can|\s+shall)?\s+send\b|\bsend\s+it\s+(?:myself|ourselves)\b", re.I)
+
+
+def asks_to_send(text: str) -> bool:
+    """New pass 1 (workflow.send_when_asked, claudea): does the operator's own turn ask for the report to be sent?
+    Read by code, never by the model, from the trusted console only. A turn that says not to send, or states a
+    limit that denies sends (policy/limits.py), does not ask; a limit that only asks first still sends through
+    the approval the send always needs."""
+    if not text or not re.search(r"\bsend\b", text, re.I) or _NO_SEND.search(text):
+        return False
+    from policy import limits
+    rule = limits.parse_limit(text)
+    return not (rule and rule.get("effect") == "deny")
+
+
+def _operator_text(session_id: str, run_key: str | None) -> str:
+    """The operator's turn this run serves: the checkpoint's copy on a resume, else the session's latest
+    operator line (the harness writes it before the run starts)."""
+    state = checkpoints.load(run_key) if run_key else None
+    if state and state.get("operator_text") is not None and runs.resuming() == run_key:
+        return str(state["operator_text"])
+    for line in reversed(runtime.trace(session_id).lines()):
+        if line.get("type") == "operator":
+            return str(line.get("text") or "")
+    return ""
+
+
 def _already_sent(request_id: str, period: str | None) -> dict | None:
     """A report email for this request already sent (the case is settled), or None."""
     from sandbox import pending, reports
@@ -240,7 +270,7 @@ def _fresh(call, trace, req, period, data):
     return call("query_sales", {"period": period}, "2b-reread")
 
 
-def standard_report(session_id: str, request_id: str, registry=None) -> Reply:
+def standard_report(session_id: str, request_id: str, registry=None, event: dict | None = None) -> Reply:
     trace = runtime.trace(session_id)
     actions: list[str] = []
     req = inbox.get(request_id)
@@ -249,11 +279,22 @@ def standard_report(session_id: str, request_id: str, registry=None) -> Reply:
         return Reply(f"There is no request {request_id}.")
     reg = _registry(request_id, registry)
     run_key = runs.current_key()
+    operator_text = _operator_text(session_id, run_key)
     checkpoints.start(run_key, path="workflow", workflow="standard_report", use_case="standard_report",
-                      request_id=request_id)
+                      request_id=request_id, operator_text=operator_text)
+    # New pass 1 (claudea): send the drafted email as a fixed last step when the operator asked for a send.
+    # Only for a request the operator named in that same turn: a send is never inferred for one the router chose.
+    send = (runtime.switch("workflow.send_when_asked") == "on" and asks_to_send(operator_text)
+            and request_id.casefold() in operator_text.casefold())
 
     def call(name, args, step, **kw):
         return _call(reg, name, args, step, actions, request_id=request_id, **kw)
+
+    if event and event.get("kind") == "approval" and not event.get("approved"):
+        actions.append("send_report_email: the operator rejected it; nothing was sent")
+        _end(trace, events.DECLINED, detail="The operator rejected the pending send.")
+        return Reply(f"{request_id}: you rejected the send. The saved report and its email draft stay as they "
+                     f"were; nothing was sent.", actions)
 
     sent = _already_sent(request_id, req.get("period"))
     if sent is not None:
@@ -283,9 +324,21 @@ def standard_report(session_id: str, request_id: str, registry=None) -> Reply:
         saved = call("save_report", {"kind": "standard", "figures": figures,
                                      "body": report_body(dist, data, from_file)}, "4-save")
 
+        def sent_reply(pending, note=""):
+            out = call("send_report_email", {"pending_id": pending.get("pending_id")}, "7-send")
+            inbox.set_status(request_id, "done")
+            _end(trace, events.DONE)
+            return Reply(f"Saved report {saved.get('report_id')} for {request_id} ({period}: revenue "
+                         f"{data['total_revenue']:,.2f}, {data['total_units']} units) and sent its email to "
+                         f"{out.get('recipient') or req['contact_email']} (pending record {pending.get('pending_id')}, "
+                         f"after your approval){note}.", actions)
+
         resumed = _saved_email(run_key)
         if resumed is not None:      # the draft passed the critique before the crash: reuse it, no model calls
+            resumed = {**resumed, "body": disclosure.with_disclosure(resumed.get("body"))}
             pending = call("draft_report_email", resumed, "6-email", args_from_model=True)
+            if send:
+                return sent_reply(pending, note="; the draft came back from its checkpoint")
             inbox.set_status(request_id, "report_drafted")
             _end(trace, events.DONE)
             return Reply(f"Saved report {saved.get('report_id')} for {request_id} and drafted the email to "
@@ -309,10 +362,22 @@ def standard_report(session_id: str, request_id: str, registry=None) -> Reply:
             return Reply(f"Saved report {saved.get('report_id')} for {request_id}, but held the email: "
                          f"{result.reason}. Nothing is waiting to be sent.", actions)
         final = result.draft
+        # The draft is what a send sends, so it carries the disclosure line from code (agent/tools.py's MERGE-CHECK
+        # for workflows; the hook refuses a send whose draft lacks it).
         pending = call("draft_report_email", {"recipient": final["recipient"], "subject": final["subject"],
-                                              "body": final["body"], "report_id": saved.get("report_id")},
+                                              "body": disclosure.with_disclosure(final["body"]),
+                                              "report_id": saved.get("report_id")},
                        "6-email", args_from_model=True)
+        if send:
+            return sent_reply(pending)
     except _Stop as stop:
+        if stop.reason == events.AWAITING_APPROVAL:
+            # The send is gated: the report and its draft are recorded, and the run waits, live, for the answer.
+            actions.append(f"waiting: {stop.text}")
+            inbox.set_status(request_id, "report_drafted")
+            _end(trace, stop.reason, detail=stop.text)
+            return Reply(f"{request_id}: saved the report and drafted its email; sending it waits for your "
+                         f"approval on the approvals page.", actions)
         actions.append(f"stopped: {stop.text}")
         if stop.reason == events.TOOL_ERROR and run_key:
             undone = _compensate_completed(reg, run_key, ["3-chart", "4-save"])
