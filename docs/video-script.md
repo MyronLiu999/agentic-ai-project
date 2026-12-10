@@ -17,7 +17,7 @@ One command runs your whole section. It stops before each step and waits for Ent
 |---|---|---|
 | ⏎ **show the test task** | prints `$ cat tasks/launch/….yaml` and the task | — |
 | ⏎ **run it** | prints the command and runs the take on the real model, in full, nothing cut. Then the **RESULT**: Check PASS/FAIL, the reason, and the run ID | **Run traces** page for this run: the green/red check box, then every step |
-| ⏎ next app page | the page's name and link | **Request** page (`/requests/REQ-…`): file, thread, reports, chart, pending records |
+| ⏎ next app page | the step's name | **Request** page (`/requests/REQ-…`): file, thread, reports, chart, pending records |
 | ⏎ next app page | | **Threads** page for the request's thread: what went out and what came back |
 | ⏎ next app page | | **Queue** |
 | ⏎ next app page | | **Approvals** |
@@ -58,11 +58,13 @@ git status --short                   # nothing, or only traces/ and results/
 ```
 
 1. Make the terminal font big (⌘+ two or three times). Put the terminal on the **left half** of the screen.
-2. You don't need to open the browser yourself. When the runner starts, it opens **one Chrome window on the right
-   half of the screen** (Safari if there's no Chrome; pick with `--browser chrome|brave|safari`). It loads every
-   take's real app pages into that same window, then hands the focus back to the terminal, so Enter keeps working.
-   Scroll the page with the mouse or trackpad over it, without clicking into it. The first time, macOS may ask
-   whether your terminal app may control Chrome: click **OK**.
+2. You don't need to open or click anything in the browser. When the runner starts, it opens **its own Chrome
+   window on the right half of the screen**. After each take, **the script clicks through the real app in that
+   window for you**: it opens the app, clicks **Run traces**, then this run, scrolls to **Step by step**, clicks
+   **Requests** and the request, scrolls to **Reports**, clicks **Threads** and the thread, then **Queue** and
+   **Approvals**. Each Enter does the next click, and each link is highlighted in orange just before it's clicked.
+   Focus stays in the terminal. To show a page as it is without clicking, use `--browser chrome` (loads each page
+   directly) or `--browser none`.
 3. Rehearse once for free (fake model, nothing counts):
    `python -m scripts.record_video --person <you> --only 1 --practice` (use `--only 15` for myron).
 4. Start the screen recording, then run your section:

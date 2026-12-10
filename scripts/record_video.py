@@ -143,8 +143,11 @@ class Browser:
     Elsewhere, or with --browser default, it falls back to the system's default browser."""
 
     def __init__(self, choice: str):
+        from scripts.app_driver import find_chrome
+        self.driver = None
         if choice == "auto":
-            choice = next((k for k in ("chrome", "safari") if Path(f"/Applications/{APPS[k]}.app").exists()), "default")
+            choice = "drive" if find_chrome() else next(
+                (k for k in ("chrome", "safari") if Path(f"/Applications/{APPS[k]}.app").exists()), "default")
         if sys.platform != "darwin" and choice in APPS:
             choice = "default"
         self.choice, self.window = choice, None
@@ -176,6 +179,20 @@ class Browser:
         self.window = _osascript(script)
 
     def start(self) -> None:
+        if self.choice == "drive":
+            from scripts.app_driver import AppDriver, find_chrome, screen_right_half
+            position, size = screen_right_half()
+            self.driver = AppDriver(find_chrome(), recording._jobs_dir() / "chrome-profile", position=position, size=size)
+            try:
+                self.driver.start()
+                self.driver.message("<h2>Scenario video</h2><p>After each take, this window opens the app and "
+                                    "clicks through its pages.</p><p>Go back to the terminal and press Enter.</p>")
+                say(f"{DIM}Opened a Chrome window on the right half; the script will click through the app in it.{RESET}")
+            except Exception as exc:
+                say(f"{RED}Could not start Chrome for the app tour ({exc}); opening page links instead.{RESET}")
+                self.driver, self.choice = None, "default"
+            self._refocus()
+            return
         if self.choice not in APPS:
             return
         try:
@@ -186,8 +203,16 @@ class Browser:
             self.choice = "default"
         self._refocus()
 
+    def stop(self) -> None:
+        if self.driver:
+            self.driver.stop()
+            self.driver = None
+
     def show(self, url: str) -> None:
         if self.choice == "none":
+            return
+        if self.driver:
+            self.driver.goto(url)
             return
         if self.choice == "default":
             webbrowser.open(url)
@@ -240,6 +265,9 @@ class Viewer:
     def message(self, text: str) -> None:
         """A plain note in the browser window, for chapters that run in the terminal only."""
         self.stop()
+        if self.browser.driver:
+            self.browser.driver.message(text)
+            return
         self.browser.show("data:text/html,<body style='font:20px -apple-system;padding:40px;color:%23444'>"
                           + quote(text) + "</body>")
 
@@ -259,6 +287,61 @@ def app_pages(entry: dict, result: dict, practice: bool) -> list[tuple[str, str]
     pages += [(f"Threads: {t}", f"/threads?thread={quote(t)}") for t in threads]
     pages += [("Queue", "/queue"), ("Approvals", "/approvals")]
     return pages
+
+
+def take_server(result: dict, practice: bool) -> list[str]:
+    """The take's own serve command, but reading a copy of only this take's records: the app's alerts
+    banner reads every span under results/ on every page, which takes minutes with the whole results/."""
+    folder = Path(result["record_path"]).parent
+    root = recording._jobs_dir() / "viewer-results"
+    shutil.rmtree(root, ignore_errors=True)
+    shutil.copytree(folder, (root / records.FREE / folder.name) if practice else (root / folder.name))
+    argv = shlex.split(result["serve_command"])
+    argv = [f"PROJECT_RESULTS_DIR={root}" if a.startswith("PROJECT_RESULTS_DIR=") else a for a in argv]
+    if "--port" in argv:
+        argv[argv.index("--port") + 1] = str(PORT)
+    return argv
+
+
+def app_tour(entry: dict, result: dict, practice: bool) -> list[tuple[str, list[tuple]]]:
+    """What the script does in the app after a take, one step per Enter: each step is a list of
+    ("click", "nav"|"href", value, fallback path), ("scroll", heading) or ("open", path)."""
+    import yaml
+    from sandbox.inbox import request_id
+    task = yaml.safe_load((ROOT / entry["file"]).read_text())
+    threads = [i["thread"] for i in (task.get("inputs") or [task["input"]])]
+    run = f"/traces/run/{'_free/' if practice else ''}{result['arm']}/{result['run_id']}"
+    steps = [("Open the app", [("open", "/")]),
+             ("Run traces → this run: the check", [("click", "nav", "Run traces", "/traces"), ("click", "href", run, run)]),
+             ("The trace, step by step", [("scroll", "Step by step")])]
+    for t in threads:
+        rid = request_id(t)
+        steps += [(f"Requests → {rid}", [("click", "nav", "Requests", "/"), ("click", "href", f"/requests/{rid}", f"/requests/{rid}")]),
+                  ("The request: reports, charts, pending records", [("scroll", "Reports")])]
+    for t in threads:
+        steps.append((f"Threads → {t}", [("click", "nav", "Threads", "/threads"),
+                                         ("click", "href", f"/threads?thread={quote(t)}", f"/threads?thread={quote(t)}")]))
+    steps += [("Queue", [("click", "nav", "Queue", "/queue")]), ("Approvals", [("click", "nav", "Approvals", "/approvals")])]
+    return steps
+
+
+def do_step(browser: "Browser", ops: list[tuple]) -> None:
+    base = f"http://127.0.0.1:{PORT}"
+    if browser.driver:
+        for op in ops:
+            try:
+                if op[0] == "open":
+                    browser.driver.goto(base + op[1])
+                elif op[0] == "click":
+                    browser.driver.click(op[1], op[2], base + op[3])
+                else:
+                    browser.driver.scroll_to(op[1])
+            except Exception as exc:
+                say(f"{RED}The browser step failed: {exc}{RESET}")
+        return
+    urls = [op[-1] for op in ops if op[0] in ("open", "click")]
+    if urls:
+        browser.show(base + urls[-1])
 
 
 # -- one step ----------------------------------------------------------------------------------------
@@ -292,14 +375,15 @@ def record_take(step: dict, practice: bool, viewer: Viewer, ledger: Path) -> Non
         say(f" Saved in: {os.path.relpath(result['record_path'], ROOT)}")
         if result.get("source_changed"):
             say(f" {RED}The code changed during the take: record it again.{RESET}")
-        viewer.start(shlex.split(result["serve_command"]))
+        viewer.start(take_server(result, practice))
         say(f"{DIM}The take's own app (its saved sandbox) is now on port {PORT}, in the browser window. Look only:"
             f" don't click Send, Approve or Discard there.{RESET}")
-        pages = app_pages(entry, result, practice)
-        for i, (label, path) in enumerate(pages):
-            viewer.open(label, path)
-            nxt = pages[i + 1][0] if i + 1 < len(pages) else None
-            if nxt and pause(f"show the next app page: {nxt}", "s") == "s":
+        steps = app_tour(entry, result, practice)
+        for i, (label, ops) in enumerate(steps):
+            say(f"{CYAN}→ In the app: {BOLD}{label}{RESET}")
+            do_step(viewer.browser, ops)
+            nxt = steps[i + 1][0] if i + 1 < len(steps) else None
+            if nxt and pause(f"{nxt}", "s") == "s":
                 break
         judge = "not required"
         if result["judge_required"] and not practice:
@@ -383,8 +467,9 @@ def main(argv=None) -> int:
     parser.add_argument("--start-at", type=int, default=1, metavar="N")
     parser.add_argument("--only", type=int, action="append", metavar="N")
     parser.add_argument("--practice", action="store_true")
-    parser.add_argument("--browser", choices=["auto", "chrome", "brave", "safari", "default", "none"], default="auto",
-                        help="which browser shows the chapter pages (auto: Chrome, else Safari)")
+    parser.add_argument("--browser", choices=["auto", "drive", "chrome", "brave", "safari", "default", "none"], default="auto",
+                        help="auto/drive: the script opens Chrome and clicks through the app itself; "
+                             "chrome/brave/safari/default: only load each page")
     parser.add_argument("--no-browser", action="store_true", help="same as --browser none")
     args = parser.parse_args(argv)
     steps = plan(args.person, args.start_at, args.only)
@@ -413,6 +498,7 @@ def main(argv=None) -> int:
         say(f"\nStopped. Resume with --start-at <chapter>. Results so far: {os.path.relpath(ledger, ROOT)}")
     finally:
         viewer.stop()
+        browser.stop()
     return 0
 
 
