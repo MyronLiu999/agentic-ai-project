@@ -20,3 +20,17 @@ python scripts/with_env.py -m eval.judge_live \
 
 The command writes `calibration.json` only after validation succeeds. Keep the raw
 result, including any disagreement; do not edit test labels to match the judge.
+
+## Measured validation, December 10
+
+The fixed eight test decisions yielded 7/8 agreement: one of two human passes and
+all six human failures, TPR 0.50 and TNR 1.00. Their sum, 1.50, meets the numerical
+admission threshold. The disagreement is the remembered-subject case: the judge
+interprets the final query figures alongside a save receipt as an unsupported claim
+about stored report content. Neither its answer nor the human decision was changed.
+The eight calls used 211,059 tokens and cost $0.029999025 at recorded Standard rates.
+
+Measured mode reuses this committed `calibration.json` and reconstructs its request
+hashes before making calls for new records. A valid completed response is immutable.
+Malformed or failed attempts retain their raw response and any known usage for an
+explicit retry; an interrupted call without a durable receipt retains its lock.

@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 import os
+import re
 from pathlib import Path
 import sys
 import time
@@ -11,7 +12,7 @@ import time
 import yaml
 
 from eval.judge import _digest, judge_version, validate, validate_labels, validate_independence
-from eval.judge_runner import CalibrationFailure, load_json, run_judge, save_bundle
+from eval.judge_runner import CalibrationFailure, load_json, parse_response, run_judge, save_bundle
 from eval.manifest import load_manifest
 from harness import ROOT
 from harness.client import ModelResponse, Usage
@@ -59,6 +60,7 @@ class LiveJudge:
             lock.mkdir()
         except FileExistsError:
             raise ValueError(f'judge request {key} is active or interrupted; inspect its lock before continuing') from None
+        dispatched, durable = False, False
         try:
             if path.exists():
                 saved = load_json(path)
@@ -68,29 +70,37 @@ class LiveJudge:
                     if saved['status'] != 'complete':
                         raise ValueError(f'judge request {key} failed; review it before using --retry-request {key}')
                     return self._decode(saved['data'], saved['latency_s'], saved['standard_cost_usd'])
+                if saved['status'] == 'complete':
+                    raise ValueError('valid completed judge decisions are immutable; use the frozen response')
                 archive = self.cache / 'attempts'
                 archive.mkdir(exist_ok=True)
                 path.replace(archive / f'{key}-{time.time_ns()}.json')
                 self.retry_requests.remove(key)
             send = self._transport()
-            start, data = time.monotonic(), None
+            start, data, response = time.monotonic(), None, None
             try:
                 extra = {'response_format': request['response_format']} if 'response_format' in request else {}
+                dispatched = True
                 data = send(model=MODEL, messages=[{'role': 'system', 'content': request['system']},
                                                   *request['messages']], **SETTINGS, **extra)
                 response = self._decode(data, time.monotonic() - start)
+                parse_response(response, request, set(re.findall(r'^FAIL ([a-z][a-z0-9_]*):', request['system'], re.M)))
                 saved = {'status': 'complete', 'request': request, 'data': data,
                          'latency_s': response.latency_s, 'standard_cost_usd': response.cost_usd,
                          'pricing_read': self.price.read}
             except Exception as exc:
                 # Keep unknown usage and raw responses; never expose provider/key error text.
                 save_bundle({'status': 'failed', 'request': request, 'data': data,
-                             'error_type': type(exc).__name__, 'latency_s': time.monotonic() - start}, path)
+                             'error_type': type(exc).__name__, 'latency_s': time.monotonic() - start,
+                             'standard_cost_usd': response.cost_usd if response is not None else None}, path)
+                durable = True
                 raise ValueError(f'live judge stopped ({type(exc).__name__}); review request {key} before retrying') from None
             save_bundle(saved, path)
+            durable = True
             return response
         finally:
-            lock.rmdir()
+            if not dispatched or durable:
+                lock.rmdir()
 
     def _decode(self, data, latency, saved_cost=None):
         if data.get('model') != MODEL or data.get('service_tier', 'default') != 'default':
@@ -200,6 +210,19 @@ def load_packet(packet, root=ROOT):
     return result
 
 
+def load_frozen_calibration(packet, calibration, config, manifest):
+    """Reuse the published baseline; run_judge rechecks every request and decision."""
+    bundle = load_json(Path(packet) / 'calibration.json')
+    saved = bundle.get('calibration', {})
+    if (bundle.get('synthetic') is not False or bundle.get('config') != config
+            or bundle.get('judge_version') != judge_version(config, manifest)
+            or bundle.get('verdicts') != []
+            or any(saved.get(key) != value for key, value in calibration.items())
+            or not isinstance(saved.get('verdicts'), list)):
+        raise ValueError('frozen calibration differs from its packet, configuration or source evidence')
+    return saved
+
+
 def load_config(root=ROOT):
     return yaml.safe_load((Path(root) / 'eval/judge_config.yaml').read_text())
 
@@ -258,12 +281,14 @@ def main(argv=None):
             if args.out is None:
                 raise ValueError('measured judging requires --out; never replace calibration.json')
             rows = measurement_rows(args.folder, args.record, manifest, args.out)
+            calibration = load_frozen_calibration(args.packet, calibration, config, manifest)
         elif args.out is not None:
             raise ValueError('--out is only for measured judging')
         target = args.out if rows else args.packet / 'calibration.json'
         if target.exists():
             raise ValueError('calibration.json already exists; do not overwrite calibrated evidence')
-        bundle = run_judge(rows, manifest, config, calibration, complete=LiveJudge(retry_requests=args.retry_request), allow_live=True)
+        bundle = run_judge(rows, manifest, config, calibration, complete=LiveJudge(retry_requests=args.retry_request), allow_live=True,
+                           allow_saved_calibration=bool(rows))
         save_bundle(bundle, target)
         validation = validate(bundle['calibration']['labels'], bundle['calibration']['verdicts'],
                               bundle['judge_version'], records=bundle['calibration']['records'])

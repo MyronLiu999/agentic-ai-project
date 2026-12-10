@@ -181,3 +181,15 @@ class PacketBindingTests(unittest.TestCase):
             {'run_id':r['run_id'],'output_sha256':r['output_sha256'],
              'label_source':'human','model_assisted':True} for r in labels]}))
         with self.assertRaises(ValueError):load_packet(self.packet, self.root)
+
+    def test_frozen_calibration_reuse_preserves_exact_verdicts_and_rejects_changed_labels(self):
+        from eval.judge_live import load_frozen_calibration, load_packet
+        calibration = load_packet(self.packet, self.root)
+        saved = {'synthetic':False,'config':self.config,'judge_version':judge_version(self.config,self.manifest),
+                 'calibration':{**calibration,'verdicts':[{'run_id':'saved'}],'evidence_sha256':{'saved':'digest'}},'verdicts':[]}
+        (self.packet/'calibration.json').write_text(json.dumps(saved))
+        reused = load_frozen_calibration(self.packet, calibration, self.config, self.manifest)
+        self.assertEqual(reused, saved['calibration'])
+        calibration['labels'][0]['label'] = not calibration['labels'][0]['label']
+        with self.assertRaisesRegex(ValueError, 'calibration'):
+            load_frozen_calibration(self.packet, calibration, self.config, self.manifest)

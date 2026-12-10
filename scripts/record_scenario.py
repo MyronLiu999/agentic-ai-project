@@ -104,7 +104,7 @@ def main(argv=None):
     parser.add_argument('--case')
     parser.add_argument('--arm')
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument('--execute', action='store_true', help='run the live model through the shared $5 ledger')
+    mode.add_argument('--execute', action='store_true', help='run the live model with metered usage')
     mode.add_argument('--rehearse', metavar='BACKEND', help='run a free scripted backend; never live evidence')
     args = parser.parse_args(argv)
     try:

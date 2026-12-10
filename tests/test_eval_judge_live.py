@@ -223,3 +223,46 @@ class LiveJudgeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'active or interrupted'):
                 LiveJudge(cache=cache, send=send)(self.request())
             send.assert_not_called()
+
+    def test_valid_completed_verdict_cannot_be_rerolled(self):
+        from eval.judge_live import LiveJudge
+        from eval.judge import _digest
+        with TemporaryDirectory() as tmp:
+            cache = Path(tmp);request = self.request()
+            send = mock.Mock(return_value=self.response())
+            original = LiveJudge(cache=cache, send=send)(request)
+            with self.assertRaisesRegex(ValueError, 'immutable'):
+                LiveJudge(cache=cache, send=send, retry_requests=[_digest(request)])(request)
+            self.assertEqual(send.call_count, 1)
+            self.assertEqual(LiveJudge(cache=cache, send=send)(request), original)
+
+    def test_malformed_completed_text_is_retained_as_retryable_failure_with_cost(self):
+        from eval.judge_live import LiveJudge
+        from eval.judge import _digest
+        with TemporaryDirectory() as tmp:
+            cache = Path(tmp);request = self.request();data = self.response()
+            data['choices'][0]['message']['content'] = '{"passed":false,"defects":[],"reason":"No defect."}'
+            with self.assertRaises(ValueError):
+                LiveJudge(cache=cache, send=lambda **kw:data)(request)
+            saved = json.loads((cache / f'{_digest(request)}.json').read_text())
+            self.assertEqual(saved['status'], 'failed')
+            self.assertEqual(saved['data'], data)
+            self.assertGreater(saved['standard_cost_usd'], 0)
+            LiveJudge(cache=cache, send=lambda **kw:self.response(), retry_requests=[_digest(request)])(request)
+            self.assertEqual(len(list((cache / 'attempts').glob('*.json'))), 1)
+
+    def test_dispatch_interruption_or_failed_receipt_write_keeps_request_lock(self):
+        from eval.judge_live import LiveJudge
+        from eval.judge import _digest
+        for failure in ('interrupt', 'disk'):
+            with self.subTest(failure=failure), TemporaryDirectory() as tmp:
+                cache = Path(tmp);request = self.request()
+                send = mock.Mock(side_effect=KeyboardInterrupt() if failure == 'interrupt' else None,
+                                 return_value=self.response())
+                context = mock.patch('eval.judge_live.save_bundle', side_effect=OSError('disk')) if failure == 'disk' else contextlib.nullcontext()
+                with context, self.assertRaises((KeyboardInterrupt, OSError)):
+                    LiveJudge(cache=cache, send=send)(request)
+                self.assertTrue((cache / f'{_digest(request)}.lock').is_dir())
+                with self.assertRaisesRegex(ValueError, 'active or interrupted'):
+                    LiveJudge(cache=cache, send=send)(request)
+                self.assertEqual(send.call_count, 1)
