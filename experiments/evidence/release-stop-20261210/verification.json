@@ -1,0 +1,49 @@
+{
+  "verified_utc": "2026-12-10T16:33:20.453121+00:00",
+  "paid_calls": 0,
+  "process_check": {
+    "pids": [
+      7297,
+      7298,
+      95691,
+      95692
+    ],
+    "present": []
+  },
+  "saved_result_files_sha256_verified": 9946,
+  "current_results_byte_identical_to_original_checkout": true,
+  "excluded_original_file_hashes_verified": true,
+  "current_state_archive_original_files_verified": 46085,
+  "manifest_validation": {
+    "tasks": 36,
+    "launch_variants": 32,
+    "missing": []
+  },
+  "harness_structure_checks": {
+    "passed": 4,
+    "run_records_checked": 4907,
+    "switches_per_record": 47,
+    "tasks": 49,
+    "ledger_entries": 5,
+    "note": "Existing checker excludes discarded collections; excluded records were counted and hashed separately."
+  },
+  "original_published_protocols_unchanged": true,
+  "settings_equal_to_current_measured_commit": "1d45682c898dba102e97ea6c7f06559129f1fec0",
+  "labels_and_judge_configuration_unchanged": true,
+  "new_report_links_resolve": true,
+  "unit_or_live_test_reruns": 0,
+  "new_model_comparison_judgment_bundles_or_cache_entries_found": 0,
+  "source_docs_and_non_log_evidence_diff_check_passed": true,
+  "raw_log_whitespace_preserved": {
+    "file": "experiments/evidence/release-stop-20261210/current-runner.log",
+    "lines": [
+      451,
+      466
+    ],
+    "reason": "Original traceback blank lines contain spaces; retain exact raw log bytes."
+  },
+  "runner_log_sha256": {
+    "experiments/evidence/release-stop-20261210/current-runner.log": "fe256c79f1763423098da10bb9288d5c85e3f25028f76e1b2702ed6c26469a03",
+    "experiments/evidence/release-stop-20261210/candidate-runner.log": "137273a2a56355437a5514985231e4ba2baf847921fd345d19cfeca5cc8bbb70"
+  }
+}

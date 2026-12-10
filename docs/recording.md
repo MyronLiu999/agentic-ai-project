@@ -3,6 +3,11 @@
 This is the operating guide for the final project's 32 scenario chapters and the last full-suite chapter.
 It does not replace the report or claim that the model, judge, or improvement passes have been accepted.
 
+**December 10 stop decision:** Abraham stopped both comparison runners early and
+prohibited new paid calls. The commands below remain reference instructions; do not
+execute live takes or judging under this stop. Saved evidence can be viewed offline.
+See the [partial comparison and unresolved criteria](../experiments/releases/0004-user-stop.md).
+
 December 10 release preparation: the team budget ledger is removed. Live takes need
 only the configured API key and a clean committed build. The session spend cap stays
 in place. The release judge uses `eval/labels/release` and its frozen calibration:

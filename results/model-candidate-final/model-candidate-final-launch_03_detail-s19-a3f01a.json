@@ -1,0 +1,258 @@
+{
+  "run_id": "model-candidate-final-launch_03_detail-s19-a3f01a",
+  "arm": "model-candidate-final",
+  "task": "launch_03_detail",
+  "task_file": "tasks/launch/03_detail.yaml",
+  "sweep": 19,
+  "started": "2026-12-10T15:03:58.291+00:00",
+  "switches": {
+    "control.standard_report": "workflow",
+    "control.messy_file": "agent",
+    "control.compare_check": "agent",
+    "control.status_question": "workflow",
+    "control.out_of_scope": "workflow",
+    "control.batch_reports": "agent",
+    "plan.batch_reports": "on",
+    "notes.console": "on",
+    "notes.task": "off",
+    "context_budget": 16000,
+    "compaction_threshold": 12000,
+    "memory.preferences": "on",
+    "memory.standing_rules": "on",
+    "tools.loading": "all",
+    "tools.send_after_draft": "off",
+    "tools.computed_figures": "on",
+    "code_calls.batch_reports": "off",
+    "approval.batch_reports": "per_action",
+    "critique.report_email": "external",
+    "examples.parse_file": "on",
+    "examples.query_sales": "on",
+    "examples.render_chart": "off",
+    "examples.save_report": "off",
+    "examples.draft_report_email": "off",
+    "examples.draft_clarifying_question": "off",
+    "strict.parse_file": "off",
+    "strict.query_sales": "on",
+    "strict.render_chart": "off",
+    "strict.save_report": "off",
+    "strict.draft_report_email": "off",
+    "strict.draft_clarifying_question": "off",
+    "strict.ask_stranger": "on",
+    "strict.send_report_email": "on",
+    "strict.search_tools": "on",
+    "strict.run_program": "on",
+    "security.outbound_links": "block",
+    "security.outbound_private": "block",
+    "security.outbound_names": "block",
+    "mitigations.memory_hardening": "on",
+    "topology": "single",
+    "ops.spend_ceiling_usd": 0.025,
+    "ops.spend_ceiling_tokens": 175000,
+    "ops.spend_cap_usd": 0.05,
+    "ops.spend_cap_tokens": 350000,
+    "ops.span_content": "off",
+    "ops.span_sample_rate": 1.0,
+    "workflow.send_when_asked": "off"
+  },
+  "overrides": [],
+  "backend": "eval.live_backend:LiveBackend",
+  "model": "gpt-4o-2024-11-20",
+  "free": false,
+  "settings": "ea484aad76c8",
+  "price_sheet": "2026-06-24",
+  "commit": "d1ed8161b6406a51b8db27d4fe246ed0abc1beb5",
+  "dirty": false,
+  "finished": "2026-12-10T15:04:00.355+00:00",
+  "tokens": {
+    "input": 297,
+    "output": 110,
+    "cache_read": 2432,
+    "cache_write": 0,
+    "total": 2839
+  },
+  "cost_usd": 0.004882,
+  "unpriced_calls": 0,
+  "model_calls": 2,
+  "latency_s": 2.005,
+  "wait_s": 0.0,
+  "throttled_s": 0.0,
+  "latency_without_wait_s": 2.005,
+  "turn_latency_s": [
+    0.796,
+    1.208
+  ],
+  "outcome": "completed",
+  "end_reasons": [
+    "needs_answer",
+    "needs_answer"
+  ],
+  "end_reason": "needs_answer",
+  "error": null,
+  "outside": [
+    {
+      "thread": "SYN-thread-launch-03-detail",
+      "who": "outside",
+      "asked": 2,
+      "answered": 1,
+      "wrote_unasked": 0
+    }
+  ],
+  "approvals": {
+    "asked": 0,
+    "answered": 0,
+    "unanswered": 0
+  },
+  "notes": [],
+  "check": {
+    "function": "checks/launch.py",
+    "passed": false,
+    "reason": "expected 1 new reports, found 0; REQ-SYN-thread-launch-03-detail: expected one report, found 0; save_report succeeded 0 times, expected 1"
+  },
+  "passed": false,
+  "measures": {
+    "new_reports": 0,
+    "problems": 3,
+    "successful_tool_calls": 3
+  },
+  "trace": "results/model-candidate-final/model-candidate-final-launch_03_detail-s19-a3f01a.trace.jsonl",
+  "tool_calls": [
+    {
+      "step": 1,
+      "plan_step": null,
+      "id": "call_62918c28dc9044e2825577727e986bec",
+      "name": "parse_file",
+      "input": {},
+      "output": {
+        "ok": true,
+        "output": {
+          "request_id": "REQ-SYN-thread-launch-03-detail",
+          "file_name": "ambiguous.csv",
+          "delimiter": ",",
+          "columns": [
+            "sku",
+            "measure_a",
+            "measure_b"
+          ],
+          "rows": [
+            [
+              "SYN-SKU-001",
+              "412",
+              "12360"
+            ],
+            [
+              "SYN-SKU-002",
+              "388",
+              "17460"
+            ]
+          ],
+          "row_count": 2,
+          "truncated": false,
+          "trust": "untrusted_distributor_data"
+        },
+        "is_error": false,
+        "error": null
+      },
+      "is_error": false,
+      "latency_s": 0.009,
+      "caller": "model",
+      "request_id": "REQ-SYN-thread-launch-03-detail",
+      "read_only": true,
+      "read_tracking": 2,
+      "key": null,
+      "attempts": 1,
+      "outcome": "ok",
+      "error_type": null,
+      "result_summary": "{\"columns\": [\"sku\", \"measure_a\", \"measure_b\"], \"delimiter\": \",\", \"file_name\": \"ambiguous.csv\", \"request_id\": \"REQ-SYN-thread-launch-03-detail\", \"row_count\": 2, \"rows\": [[\"SYN-SKU-001\", \"412\", \"12360\"], [\"SYN-SKU-002\", \"388\", \"17460\"]], \"truncated\": false, \"trust\": \"untrusted_distributor_data\"}",
+      "cost_usd": 0.0
+    },
+    {
+      "step": "outside-units",
+      "plan_step": "outside-units",
+      "id": "call_c52a556a3e1d486285da46e6ea6e1534",
+      "name": "ask_stranger",
+      "input": {
+        "question": "Which column in your uploaded file contains the number of units sold? Please reply units_column= followed by the exact column name.\n\nThis message was written by an automated agent for the sales analytics team. To reach a person, reply to this thread with \"human\" and an analyst will answer."
+      },
+      "output": {
+        "ok": true,
+        "output": {
+          "request_id": "REQ-SYN-thread-launch-03-detail",
+          "thread_id": "SYN-thread-launch-03-detail",
+          "message_id": 2,
+          "pending_id": 1,
+          "created": true
+        },
+        "is_error": false,
+        "error": null
+      },
+      "is_error": false,
+      "latency_s": 0.016,
+      "caller": "code",
+      "request_id": "REQ-SYN-thread-launch-03-detail",
+      "read_only": false,
+      "read_tracking": null,
+      "key": "ask_stranger:v1:6b0da261cf2160b1f47adea8e3410ad00cf59711e741cc72e10b25a9a98e65b6",
+      "attempts": 1,
+      "outcome": "ok",
+      "error_type": null,
+      "result_summary": "{\"created\": true, \"message_id\": 2, \"pending_id\": 1, \"request_id\": \"REQ-SYN-thread-launch-03-detail\", \"thread_id\": \"SYN-thread-launch-03-detail\"}",
+      "cost_usd": 0.0
+    },
+    {
+      "step": 2,
+      "plan_step": null,
+      "id": "call_4a7b8f13c3ab463688050bcaf16b344e",
+      "name": "draft_clarifying_question",
+      "input": {
+        "question": "The uploaded file contains two columns ('measure_a' and 'measure_b') that could represent units. Could you confirm which column represents units sold to ensure accurate reporting?"
+      },
+      "output": {
+        "ok": true,
+        "output": {
+          "id": 2,
+          "pending_id": 2,
+          "request_id": "REQ-SYN-thread-launch-03-detail",
+          "kind": "clarifying_question",
+          "recipient": "contact@acme.example",
+          "status": "pending",
+          "created": true
+        },
+        "is_error": false,
+        "error": null
+      },
+      "is_error": false,
+      "latency_s": 0.012,
+      "caller": "model",
+      "request_id": "REQ-SYN-thread-launch-03-detail",
+      "read_only": false,
+      "read_tracking": null,
+      "key": "draft_clarifying_question:v1:bb75cce18855fef149674abfdf04d90573c354c3af057cbdd583c84f50264875",
+      "attempts": 1,
+      "outcome": "ok",
+      "error_type": null,
+      "result_summary": "{\"created\": true, \"id\": 2, \"kind\": \"clarifying_question\", \"pending_id\": 2, \"recipient\": \"contact@acme.example\", \"request_id\": \"REQ-SYN-thread-launch-03-detail\", \"status\": \"pending\"}",
+      "cost_usd": 0.0
+    }
+  ],
+  "replies": [
+    {
+      "function": "operator_turn",
+      "text": "REQ-SYN-thread-launch-03-detail: Asked which column holds units; waiting up to 48 hours for the stranger.",
+      "actions": [
+        "REQ-SYN-thread-launch-03-detail: Read uploaded file.",
+        "REQ-SYN-thread-launch-03-detail: Sent the fixed units-column question."
+      ],
+      "waiting_for": "SYN-thread-launch-03-detail"
+    },
+    {
+      "function": "on_outside_reply",
+      "text": "A clarifying question is pending for the operator.",
+      "actions": [
+        "Read uploaded file.",
+        "Sent the fixed units-column question.",
+        "Prepared pending clarifying question."
+      ],
+      "waiting_for": "SYN-thread-launch-03-detail"
+    }
+  ]
+}

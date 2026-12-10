@@ -30,15 +30,19 @@ development check, not new human validation or a replacement for measured scores
 Approval-held clarification cases still need semantic review. The saved evidence
 retains one rejected malformed response and its explicit retry.
 
-The `final` tag is reserved for the selected build after the remaining measurements;
-`report` is due after the presentation. No remote publication has been performed in
-this cleanup. Your AI disclosure sections remain for you to finish.
+The `final` tag is not created; `report` is due after the presentation. The protocols
+were published to main before collection (receipt at `959e812`). Abraham then chose
+to stop both comparison runners early and prohibited new paid calls. The original
+175-sweep design remains visible, with 22 complete current-model sweeps and 63 complete
+candidate sweeps plus saved partial sweeps. See the [stop report](../experiments/releases/0004-user-stop.md).
+Unresolved release criteria **cannot be settled at this budget**. Subsequent results
+and documentation have not been pushed. Your AI disclosure sections remain for you to finish.
 
 Before the final hand-in:
 
-- Publish the prepared measurement protocols before collecting their arms. The
-  model comparison, consequential earlier-pass rerun and final sweeps are not
-  replaced by the recording rehearsal.
+- Keep the published protocols and partial comparison visible. The unjudged model
+  comparison, unstarted consequential earlier-pass rerun and final sweeps are not
+  replaced by the recording rehearsal. No new paid calls are authorized.
 - Perform both actual game days and the independently witnessed rollback/kill
   drill. Fill `ops/readiness.md` with real confirmations.
 - Record all 32 ordered scenario chapters and the final full-suite chapter. Keep

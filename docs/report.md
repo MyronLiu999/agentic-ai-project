@@ -16,6 +16,17 @@ rerun, final-build sweep, human operations confirmation and actual recordings mu
 still be completed. A usable demo and passing implementation tests do not establish
 production acceptance.
 
+**December 10 early stop:** Abraham stopped both published model-comparison arms and
+prohibited new paid calls. Current mini completed 807 runs (22 full sweeps plus 15
+tasks), with 447 grounded passes and 360 failures; the candidate completed 2,275
+(63 full sweeps plus 7 tasks), with 1,209 grounded passes and 1,066 failures. One
+additional attempt per arm was interrupted and preserved. All 2,225 required semantic
+judgments remain unrun. The original 175-sweep-per-arm plan is unchanged. Unresolved
+release criteria **cannot be settled at this budget**; current mini also has six
+observed turns over the 60-second limit. The [stop report](../experiments/releases/0004-user-stop.md)
+contains the complete task table, costs, exclusions and preserved evidence. Current
+mini remains the default by the published fallback, without an accepted upgrade.
+
 ## 1. Problem and the agent boundary (abraham)
 
 The user is a sales analyst handling distributors' quarterly requests. The analyst
