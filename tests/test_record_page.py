@@ -175,3 +175,17 @@ class RecordVideoRunnerTest(ScratchTest):
             self.assertIn("class R1OrdersInAMessage", test_page.text)
             self.assertIn("OK: ran 1 tests", test_page.text)
             self.assertEqual(client.get("/video/test/28?log=../secret").status_code, 404)
+
+
+class AppPagesTest(ScratchTest):
+    def test_each_take_walks_the_real_app_pages_for_its_own_requests(self):
+        from scripts.record_video import app_pages
+        cases = {c["id"]: c for c in recording.cases()}
+        take = {"arm": "video-01-everyday-01", "run_id": "r1"}
+        self.assertEqual([path for _, path in app_pages(cases["launch_01_everyday"], take, False)], [
+            "/traces/run/video-01-everyday-01/r1", "/requests/REQ-SYN-thread-launch-01",
+            "/threads?thread=SYN-thread-launch-01", "/queue", "/approvals"])
+        batch = [path for _, path in app_pages(cases["launch_05_batch"], take | {"arm": "p"}, True)]
+        self.assertEqual(batch[:2], ["/traces/run/_free/p/r1", "/"])
+        self.assertIn("/requests/REQ-SYN-thread-launch-05-a", batch)
+        self.assertIn("/threads?thread=SYN-thread-launch-05-b", batch)

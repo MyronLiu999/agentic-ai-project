@@ -6,8 +6,9 @@
 
 For each scenario it prints the chapter's title and what the agent should do, shows the test task
 (Enter), runs it with the command docs/recording.md gives (Enter), prints the check's result and run
-ID, and opens the chapter's page in the browser: everything the chapter shows, on one page, from the
-take's own sandbox (served look-only on port 8001). Where a judge decides the case, Enter runs it and
+ID, and then shows the real app's pages for that take, one per Enter, in one browser window: its run
+trace, its request, its thread, the queue and approvals, served look-only from the take's own sandbox on
+port 8001. Where a judge decides the case, Enter runs it and
 the page fills in its verdict. Chapters 20 and 28-32 and the last chapter run their tests the same way.
 
 Each take is a new arm (video-NN-...-01, -02 for a retake); nothing is overwritten. Every result is
@@ -29,6 +30,7 @@ import sys
 import time
 import urllib.request
 import webbrowser
+from urllib.parse import quote
 from pathlib import Path
 
 from app import recording
@@ -125,7 +127,7 @@ def run(argv: list[str], log: Path | None = None) -> int:
 
 APPS = {"chrome": "Google Chrome", "brave": "Brave Browser", "safari": "Safari"}
 HOLDING = ("data:text/html,<body style='font:20px -apple-system;padding:40px;color:%23444'>"
-           "<h2>Scenario video</h2><p>Each chapter's page opens here.</p><p>Go back to the terminal and press Enter.</p></body>")
+           "<h2>Scenario video</h2><p>The app's pages for each take open here.</p><p>Go back to the terminal and press Enter.</p></body>")
 
 
 def _osascript(script: str) -> str:
@@ -137,7 +139,7 @@ def _osascript(script: str) -> str:
 
 class Browser:
     """macOS: opens one window of Chrome, Brave or Safari on the right half of the screen and loads each
-    chapter's page in that same window, then hands the focus back to the terminal so Enter still works.
+    take's app pages in that same window, then hands the focus back to the terminal so Enter still works.
     Elsewhere, or with --browser default, it falls back to the system's default browser."""
 
     def __init__(self, choice: str):
@@ -230,20 +232,33 @@ class Viewer:
                     raise RuntimeError(f"the page server stopped; see state/recording-ui/video-viewer.log")
                 time.sleep(0.25)
 
-    def open(self, path: str) -> None:
+    def open(self, label: str, path: str) -> None:
         url = f"http://127.0.0.1:{PORT}{path}"
-        say(f"{CYAN}→ The page for this chapter: {url}{RESET}")
+        say(f"{CYAN}→ App page: {BOLD}{label}{RESET}{CYAN}   {url}{RESET}")
         self.browser.show(url)
 
-    def for_take(self, result: dict, practice: bool) -> None:
-        self.start(shlex.split(result["serve_command"]))
-        self.open(f"/video/take/{result['arm']}{'?practice=1' if practice else ''}")
+    def message(self, text: str) -> None:
+        """A plain note in the browser window, for chapters that run in the terminal only."""
+        self.stop()
+        self.browser.show("data:text/html,<body style='font:20px -apple-system;padding:40px;color:%23444'>"
+                          + quote(text) + "</body>")
 
-    def for_test(self, key, log_name: str, rc: int) -> None:
-        env = os.environ | {"PROJECT_BACKEND": "never-stops"}
-        self.start([sys.executable, "-m", "uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", str(PORT),
-                    "--log-level", "warning"], env=env)
-        self.open(f"/video/test/{key}?log={log_name}&rc={rc}")
+
+def app_pages(entry: dict, result: dict, practice: bool) -> list[tuple[str, str]]:
+    """The real app's pages this take reaches, served from its own sandbox: its run trace, each
+    request it works on, each thread, the queue and the approvals."""
+    import yaml
+    from sandbox.inbox import request_id
+    task = yaml.safe_load((ROOT / entry["file"]).read_text())
+    threads = [i["thread"] for i in (task.get("inputs") or [task["input"]])]
+    pages = [("Run trace (the check, then every step)",
+              f"/traces/run/{'_free/' if practice else ''}{result['arm']}/{result['run_id']}")]
+    if len(threads) > 1:
+        pages.append(("Requests (all of this take's requests)", "/"))
+    pages += [(f"Request {request_id(t)}", f"/requests/{quote(request_id(t))}") for t in threads]
+    pages += [(f"Threads: {t}", f"/threads?thread={quote(t)}") for t in threads]
+    pages += [("Queue", "/queue"), ("Approvals", "/approvals")]
+    return pages
 
 
 # -- one step ----------------------------------------------------------------------------------------
@@ -277,7 +292,15 @@ def record_take(step: dict, practice: bool, viewer: Viewer, ledger: Path) -> Non
         say(f" Saved in: {os.path.relpath(result['record_path'], ROOT)}")
         if result.get("source_changed"):
             say(f" {RED}The code changed during the take: record it again.{RESET}")
-        viewer.for_take(result, practice)
+        viewer.start(shlex.split(result["serve_command"]))
+        say(f"{DIM}The take's own app (its saved sandbox) is now on port {PORT}, in the browser window. Look only:"
+            f" don't click Send, Approve or Discard there.{RESET}")
+        pages = app_pages(entry, result, practice)
+        for i, (label, path) in enumerate(pages):
+            viewer.open(label, path)
+            nxt = pages[i + 1][0] if i + 1 < len(pages) else None
+            if nxt and pause(f"show the next app page: {nxt}", "s") == "s":
+                break
         judge = "not required"
         if result["judge_required"] and not practice:
             argv, shown = recording.judge_command(result["record_path"], result["run_id"])
@@ -288,7 +311,6 @@ def record_take(step: dict, practice: bool, viewer: Viewer, ledger: Path) -> Non
                 if verdict:
                     judge = "PASS" if verdict["passed"] else "FAIL"
                     say(f" {GREEN if verdict['passed'] else RED}{BOLD}Judge: {judge}{RESET}  {verdict['reason']}")
-                    say(f" {DIM}The page's section 7 now shows it.{RESET}")
                 else:
                     judge = "no verdict saved"
                     say(f" {RED}No verdict was saved; read the lines above.{RESET}")
@@ -306,11 +328,13 @@ def record_test(step: dict, viewer: Viewer, ledger: Path) -> None:
     while True:
         banner(step)
         argv, shown = recording.test_command(key)
+        viewer.message(f"<h2>{'Chapter ' + str(key) if isinstance(key, int) else 'The last chapter'}</h2>"
+                       "<p>This chapter runs as tests in the terminal: no model call, no app pages.</p>")
         if isinstance(key, int):
-            for t in recording.test_source(key):
-                say(f" test: {t['name']}  ({t['file']})")
-            say(f"{DIM} Their source is on the chapter's page.{RESET}")
-            viewer.for_test(key, "", 0)
+            if pause("show the test (what it seeds and scripts)", "s") != "s":
+                for t in recording.test_source(key):
+                    show_command(f"# {t['file']}: {t['name']}")
+                    say(t["source"].rstrip())
         if pause("run the tests", "s") == "s":
             return
         folder = recording._results_root() / recording.VIDEO_TESTS
@@ -321,7 +345,6 @@ def record_test(step: dict, viewer: Viewer, ledger: Path) -> None:
         say("\n" + "─" * 30 + " RESULT " + "─" * 40)
         say(f" {GREEN if code == 0 else RED}{BOLD}{'OK' if code == 0 else 'FAILED'}{RESET}  (output saved in "
             f"results/{recording.VIDEO_TESTS}/{log_name})")
-        viewer.for_test(key, log_name, code)
         write_ledger(ledger, step, log_name, None, "OK" if code == 0 else "FAILED", "")
         if pause("go to the next scenario", "rq") != "r":
             return
