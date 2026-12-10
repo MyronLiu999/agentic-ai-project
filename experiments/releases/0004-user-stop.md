@@ -18,8 +18,8 @@ The [published model protocol](0001-model-change.md) and
 36 tasks = 6,300 runs per model**, 12,600 comparison runs in total, with k=3. The
 [publishing receipt](../evidence/release-publication-20261210.json) predates collection.
 No count, threshold, prediction, failed result or human label was rewritten.
-The 11-sweep computed-figures off/on rerun and separate 175-sweep final arm have not
-started. They are not implied by these partial model-comparison runs.
+The separate 175-sweep final arm has not started. (The 11-sweep computed-figures off/on rerun ran
+later the same day as Pass 6; see [0002](0002-computed-figures-rerun.md).) The final arm is not implied by these partial model-comparison runs.
 
 ## Saved comparison evidence
 
@@ -151,7 +151,7 @@ or control bounds. Full cost totals and P99 are not inferred from those subtotal
 | Current maximum-turn latency ≤60 seconds | Observed failure: six saved turns exceed 60 seconds; the maximum is 66.433 seconds. |
 | Candidate maximum-turn latency ≤60 seconds across the declared arm | **cannot be settled at this budget** — saved completed runs have no violation (maximum 33.171 seconds), but the full arm and one interrupted attempt are incomplete. |
 | Complete P99 agent cost ≤$0.10/run | **cannot be settled at this budget** — incomplete sample and unknown full usage; observed subtotals are not complete cost quantiles. |
-| Computed-figures consequential-pass rerun | **cannot be settled at this budget** — the declared off/on arms were not started. |
+| Computed-figures consequential-pass rerun | **Run later on December 10** (Pass 6, [0002-computed-figures-rerun.md](0002-computed-figures-rerun.md)): 396 runs per arm. Pass 3's verdict (`on`) survives on grounded checks; the judged half is still pending. |
 | Separate final 175-sweep measurement | **cannot be settled at this budget** — not started; comparison runs are not relabeled as final-build evidence. |
 
 The frozen judge's earlier 7/8 calibration result (TPR .50, TNR 1.00) remains available,

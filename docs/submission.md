@@ -1,8 +1,11 @@
 # Final submission preparation
 
-Updated December 10, 2026. Ab's preparation from `ab-final-submission` is merged
-locally into `main`, alongside the browser scenario form and recovery updates.
-Nothing was pushed by this merge. Use [recording.md](recording.md) for the scenario
+Updated December 10, 2026, evening. Ab's preparation from `ab-final-submission` is merged
+into `main` and pushed, with the browser scenario form. The recovery updates from `5f0966b2`
+were reverted in `41ba689a` (see "Local merge verification" below): `main` then ran 980 tests OK and
+all four structure checks pass. Pass 6 (the Pass 3 re-run) is merged and written up in
+[0002](../experiments/releases/0002-computed-figures-rerun.md). The remaining work and its owners are in
+README's "The team". Use [recording.md](recording.md) for the scenario
 commands and code walkthrough.
 [launch.md](launch.md) separates a usable demonstration from a production no-go.
 

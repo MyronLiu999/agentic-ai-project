@@ -78,9 +78,14 @@ def main():
                      score_basis='grounded_checks_only', arms=[dict(label=side, **summarize_report(
                          ROOT / f'experiments/evidence/release-stop-20261210/{side}-grounded-full-sweeps.json',
                          'grounded_checks_only')) for side in ('current', 'candidate')]))
+    # Pass 6 re-ran Pass 3 at the sized counts; its 286 semantic decisions per arm are not judged yet.
+    data.append(dict(title='Pass 6 (Pass 3 re-run) · 36 tasks · 11 sweeps', score_basis='grounded_checks_only',
+                     arms=[dict(label=side, **summarize_report(
+                         ROOT / f'experiments/evidence/pass6-final/{side}.json', 'grounded_checks_only'))
+                           for side in ('off', 'on')]))
     out = ROOT / 'experiments/evidence'
     (out/'final-accuracy-cost.json').write_text(json.dumps(data, indent=2)+'\n')
-    fig, axes = plt.subplots(4, 2, figsize=(12, 15), constrained_layout=True)
+    fig, axes = plt.subplots(5, 2, figsize=(12, 18.5), constrained_layout=True)
     for ax, panel in zip(axes.flat, data):
         incomplete = any(row.get('cost_basis') == 'observed_subtotal' for row in panel['arms'])
         for index, row in enumerate(panel['arms']):
@@ -96,10 +101,11 @@ def main():
         ax.set_ylim(-.4, 1.4); ax.grid(alpha=.2); ax.legend()
         ax.xaxis.set_major_locator(MaxNLocator(4))
         ax.xaxis.set_major_formatter(FormatStrFormatter('%.6f'))
-    axes.flat[-1].axis('off')
+    for ax in list(axes.flat)[len(data):]:
+        ax.axis('off')
     axes.flat[-1].text(0, .8, 'Task sets and score bases differ between panels.\n'
                      'Passes 4/5 retain their original frozen judge.\n'
-                     'The stopped comparison has no semantic judgments.\n'
+                     'The stopped comparison and Pass 6 have no semantic judgments.\n'
                      'Incomplete cost is an observed subtotal, not a full mean.\n'
                      'No final-build acceptance or model upgrade is established.',
                      va='top', fontsize=11, linespacing=1.8)
