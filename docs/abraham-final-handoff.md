@@ -1,8 +1,9 @@
 # Ab's current submission handoff — December 10, 2026
 
 Work was prepared on **ab-final-submission**, based on main `a84620b`, and is now
-merged locally into **main** alongside the browser scenario form and recovery updates
-from `5f0966b2`. No push, `final` tag or `report` tag was performed. The existing
+merged locally into **main** alongside the browser scenario form. The recovery updates
+from `5f0966b2` were reverted on December 10 because they broke 24 tests (see
+[submission status](submission.md#local-merge-verification)). No push, `final` tag or `report` tag was performed. The existing
 scenario runner remains available. Agree the integrated build before recording.
 
 ## Completed offline in this branch

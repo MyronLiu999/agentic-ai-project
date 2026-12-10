@@ -9,14 +9,12 @@ import unittest
 from unittest import mock
 
 from agent import critique, domain_workflows, events, workflows
-from harness import runtime
 from harness.client import Usage
 from harness.scripted import estimate_tokens
 from harness.trace import read_trace
 from sandbox import charts, files, inbox, pending, reports, sales
 from sandbox.stamp import current
 from tests.fakes import FakeRegistry
-from tests.fixtures.agent_loop_fakes import tool
 from tests.support import ScratchTest, check_run, fixed_run
 
 CLEAN = "tasks/standard_report_clean.yaml"
@@ -222,21 +220,11 @@ class StandardReportWorkflowTest(ScratchTest):
         self.assertEqual(len(emails), 1)            # the switch's other arm: no outside check
         self.assertEqual(events_of(info, events.CRITIQUE), [])
 
-    def test_an_unknown_layout_hands_off_without_guessing(self):
-        with fixed_run(MESSY, "wf-messy", backend="tests.fixtures.agent_loop_fakes:SequenceModel") as info:
-            rid = rid_of(MESSY)
-            reg = sandbox_registry(rid)
-            runtime.client().backend.responses = [
-                ([tool("draft_clarifying_question", {"question": "Which column contains units sold?"})],
-                 "tool_use", Usage(10, 5))]
-            reply = workflows.standard_report("wf-messy", rid, registry=reg)
-            self.assertEqual(reply.waiting_for, inbox.get(rid)["thread_id"])
-            self.assertEqual(inbox.get(rid)["status"], "awaiting_answer")
-            self.assertEqual(reports.for_request(rid), [])
-            self.assertEqual(charts.for_request(rid), [])
-            self.assertEqual(len(pending.for_request(rid)), 1)
-        self.assertEqual([e["terminal_reason"] for e in events_of(info, "end")], [events.NEEDS_ANSWER])
-        self.assertEqual([c["name"] for c in reg.calls], ["parse_file", "draft_clarifying_question"])
+    def test_an_unknown_layout_ends_the_run_without_guessing(self):
+        reply, reg, emails, status, ends, info = self._run("RightWriter", "wf-messy", task=MESSY)
+        self.assertEqual(ends, [events.UNKNOWN_LAYOUT])
+        self.assertEqual([c["name"] for c in reg.calls], ["parse_file"])
+        self.assertIn("messy-file path", reply.text)
 
     def test_a_failed_tool_ends_the_run_with_tool_error(self):
         with fixed_run(CLEAN, "wf-fail", backend="tests.test_workflows:RightWriter", overrides=ON) as info:

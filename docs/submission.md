@@ -16,17 +16,20 @@ seven sections and Appendices A–E. AI disclosure content is left for the team.
 Use [Ab's handoff](abraham-final-handoff.md) for the 26 safe preview commands,
 completion ownership and final assembly checklist. The dependency lock and Python
 3.11 requirement prevent the package drift seen in the excluded comparison.
-The integrated build includes the browser scenario form and recovery updates from
-`5f0966b2`. Agree the build to record; integration does not complete the outstanding
-measurements or shared human work, and no final-build freeze is claimed.
+The integrated build includes the browser scenario form. The recovery and report-source
+updates from `5f0966b2` were reverted on December 10 (see below). Agree the build to record;
+integration does not complete the outstanding measurements or shared human work, and no
+final-build freeze is claimed.
 
 ## Local merge verification
 
-The combined build ran **987 offline tests: 21 failures and 3 errors**. All reported
-failures and errors were reproduced by running the same 20 test methods on the
-pre-merge main revision `5f0966b2`; they are not introduced by Ab's merge. All four
-structure checks pass. The existing failures still need investigation before the
-combined build can be described as fully passing. No paid calls were made.
+The combined build ran **987 offline tests: 21 failures and 3 errors**, all introduced by
+`5f0966b2` (its parent `9a15fd62` passes the same test modules). That commit replaced every
+saved report and email body with code-written text whenever `tools.computed_figures` is on,
+dropping the stranger's clarified answer (scenarios 14 and 20, outside units), operator
+corrections and the link the R3 register test needs. **December 10, evening:** `5f0966b2` was
+reverted on main; `make test` then ran **980 tests, OK**, and all four structure checks pass.
+Pass 6 was measured on `3ed3fad8`, which predates `5f0966b2`.
 
 ## Verification of Ab's preparation
 

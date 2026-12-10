@@ -5,8 +5,9 @@
 A clean, known-layout file (a header with a SKU column and a units column, comma-separated) to the
 standard quarterly report: parse, query, chart, save, draft the covering email (one model call: the
 words around figures code computed), the critique (agent/critique.py), and the pending email. Six steps,
-always in this order: gate 1 fails for this use case, so no model picks a step. A file whose layout or
-units cannot be read hands the same run to the agent path (messy_file) before any report writes.
+always in this order: gate 1 fails for this use case, so no model picks a step. A file that is not the
+known layout ends the run with `unknown_layout`, for the router to send to the agent path (messy_file),
+rather than a guess.
 
 Every tool call goes through the registry (it validates, keys and records each call); a failed call ends
 the run with `tool_error`. The distributor is never an argument: tools.build(request_id) binds it.
@@ -44,10 +45,6 @@ class _Stop(Exception):
     def __init__(self, reason: str, text: str):
         super().__init__(text)
         self.reason, self.text = reason, text
-
-
-class _InvalidUnits(_Stop):
-    """Known unit columns contain values that need the distributor's clarification."""
 
 
 def _registry(request_id: str, registry):
@@ -164,7 +161,7 @@ def file_units(parsed: dict) -> dict[str, int]:
         try:
             out[str(row[sku]).strip()] = out.get(str(row[sku]).strip(), 0) + int(str(row[units]).strip())
         except (IndexError, ValueError):
-            raise _InvalidUnits(events.UNKNOWN_LAYOUT, f"row {row} has no whole number of units")
+            raise _Stop(events.UNKNOWN_LAYOUT, f"row {row} has no whole number of units")
     return out
 
 
@@ -378,10 +375,6 @@ def standard_report(session_id: str, request_id: str, registry=None, event: dict
         if send:
             return sent_reply(pending)
     except _Stop as stop:
-        if stop.reason == events.UNKNOWN_LAYOUT:
-            from agent.service import recover_standard_report
-            return recover_standard_report(session_id, request_id, operator_text, stop.text, actions,
-                                           registry=reg, clarify_units=isinstance(stop, _InvalidUnits))
         if stop.reason == events.AWAITING_APPROVAL:
             # The send is gated: the report and its draft are recorded, and the run waits, live, for the answer.
             actions.append(f"waiting: {stop.text}")
@@ -394,6 +387,8 @@ def standard_report(session_id: str, request_id: str, registry=None, event: dict
             undone = _compensate_completed(reg, run_key, ["3-chart", "4-save"])
             actions += [f"compensated {line}" for line in undone]
         _end(trace, stop.reason, detail=stop.text)
+        if stop.reason == events.UNKNOWN_LAYOUT:
+            return Reply(f"{request_id}: {stop.text}. It needs the messy-file path, not the standard report.", actions)
         return Reply(f"{request_id}: stopped, {stop.text}. Nothing more was written.", actions)
 
     inbox.set_status(request_id, "report_drafted")

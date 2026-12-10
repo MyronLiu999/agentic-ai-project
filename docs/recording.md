@@ -4,8 +4,9 @@ This is the operating guide for the final project's 32 scenario chapters and the
 It does not replace the report or claim that the model, judge, or improvement passes have been accepted.
 
 **December 10 stop decision:** Abraham stopped both comparison runners early and
-prohibited new paid calls. The commands below remain reference instructions; do not
-execute live takes or judging under this stop. Saved evidence can be viewed offline.
+prohibited new paid calls. **Lifted on the evening of December 10** for the scenario
+video: live takes and their judging may run with the commands below. The comparison
+runners stay stopped. Saved evidence can still be viewed offline.
 See the [partial comparison and unresolved criteria](../experiments/releases/0004-user-stop.md).
 
 December 10 release preparation: the team budget ledger is removed. Live takes need

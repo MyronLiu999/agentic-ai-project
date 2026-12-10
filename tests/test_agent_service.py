@@ -1,14 +1,11 @@
 """Public-turn integration, with only unfinished domain components substituted."""
 
-import json
 from unittest import mock
 
-import channel
-from agent import checkpoints, domain_workflows, loop, runs, service, workflows
+from agent import domain_workflows, loop, service, workflows
 from harness import runtime, turns
-from harness.client import Usage
 from harness.turns import Reply
-from sandbox import charts, files, inbox, pending, reports
+from sandbox import inbox, pending, reports
 from tests.fixtures.agent_loop_fakes import SandboxRegistry, tool
 from tests.support import ScratchTest, fixed_run
 
@@ -76,85 +73,6 @@ class AgentServiceTest(ScratchTest):
                 reply = turns.operator_turn("operator", "Handle the new request.")
             run.assert_called_once_with("operator", "REQ-SYN-thread-1001")
             self.assertEqual(reply.text, "Workflow result")
-
-    def test_invalid_units_always_request_approval_for_a_model_written_question(self):
-        rid = "REQ-SYN-thread-1001"
-        instruction = f"Handle {rid}."
-        question = "Please provide the missing or invalid units for SYN-SKU-001."
-        for number, units in enumerate(("unknown", "", "1.5")):
-            run_id = f"invalid-units-{number}"
-            with self.subTest(units=units), fixed_run("tasks/standard_report_clean.yaml", run_id, backend=MODEL):
-                files.save_upload(rid, inbox.get(rid)["file_name"],
-                                  f"sku,units_sold,region\nSYN-SKU-001,{units},North\n")
-                runtime.client().backend.responses = [
-                    ([{"type": "text", "text": question}], "end_turn", Usage(10, 5))]
-                reply = turns.operator_turn("operator", instruction)
-                self.assertIsNone(reply.waiting_for)
-                self.assertEqual(reports.for_request(rid), [])
-                self.assertEqual(charts.for_request(rid), [])
-                self.assertEqual(pending.for_request(rid), [])
-                self.assertEqual([m for m in channel.messages("SYN-thread-1001") if m.sender == channel.AGENT], [])
-                self.assertEqual(runs.live(run_id), [run_id])
-                state = checkpoints.load(run_id)
-                self.assertEqual(state["path"], "agent")
-                self.assertEqual(state["waiting_for"]["kind"], "approval")
-                self.assertEqual(state["pending_calls"][0]["name"], "ask_stranger")
-                self.assertEqual(state["pending_calls"][0]["input"]["question"], question)
-                prompt = json.loads(runtime.client().backend.requests[0]["messages"][0]["content"])
-                self.assertEqual(prompt["operator_instruction"], instruction)
-                self.assertIn("no whole number of units", prompt["outside_request"]["file_validation_error"])
-                self.assertFalse(runtime.client().backend.requests[0]["tools"])
-                trace = runtime.trace().lines()
-                self.assertEqual([e["path"] for e in trace if e["type"] == "route"], ["workflow", "agent"])
-                self.assertEqual([e["terminal_reason"] for e in trace if e["type"] == "end"], ["awaiting_approval"])
-
-    def test_recovered_agent_can_wait_for_approval_and_resume_the_same_run(self):
-        rid, run_id = "REQ-SYN-thread-1001", "invalid-units-approval"
-        with fixed_run("tasks/standard_report_clean.yaml", run_id, backend=MODEL):
-            files.save_upload(rid, inbox.get(rid)["file_name"],
-                              "sku,units_sold,region\nSYN-SKU-001,unknown,North\n")
-            runtime.client().backend.responses = [
-                ([{"type": "text", "text": "How many units of SYN-SKU-001 were sold?"}],
-                 "end_turn", Usage(10, 5))]
-            turns.operator_turn("operator", f"Handle {rid}.")
-            self.assertEqual(runs.live(run_id), [run_id])
-            state = checkpoints.load(run_id)
-            self.assertEqual(state["path"], "agent")
-            self.assertEqual(state["waiting_for"]["kind"], "approval")
-            approval_id = state["waiting_for"]["ref"]
-        with fixed_run("tasks/standard_report_clean.yaml", run_id, backend=MODEL, fresh=False):
-            reply = turns.decide_approval(approval_id, True)
-            self.assertEqual(reply.waiting_for, "SYN-thread-1001")
-            self.assertEqual(runs.live(run_id), [run_id])
-            self.assertEqual(checkpoints.load(run_id)["waiting_for"]["kind"], "outside")
-            self.assertEqual(runtime.client().calls, 0)
-            self.assertEqual(reports.for_request(rid), [])
-            self.assertEqual(charts.for_request(rid), [])
-            answer = "SYN-SKU-001 sold 180 units in Q3."
-            runtime.client().backend.responses = [
-                ([tool("query_sales", {"period": "2026Q3"}, "after-answer")], "tool_use", Usage(10, 5))]
-            turns.outside_reply("SYN-thread-1001", answer)
-            state = checkpoints.load(run_id)
-            self.assertEqual(state["outside_exchange"]["status"], "answered")
-            self.assertIsNone(state["waiting_for"])
-            self.assertEqual(len([m for m in channel.messages("SYN-thread-1001") if m.sender == channel.AGENT]), 1)
-            request = runtime.client().backend.requests[0]
-            self.assertTrue(request["tools"])
-            self.assertIn(answer, json.dumps(request["messages"]))
-            self.assertEqual(runtime.client().calls, 2)
-            self.assertTrue(any(e.get("name") == "query_sales" for e in runtime.trace().lines()))
-
-    def test_invalid_units_question_cannot_bypass_approval_with_a_model_tool_choice(self):
-        rid = "REQ-SYN-thread-1001"
-        with fixed_run("tasks/standard_report_clean.yaml", "invalid-units-tool-choice", backend=MODEL):
-            files.save_upload(rid, inbox.get(rid)["file_name"],
-                              "sku,units_sold,region\nSYN-SKU-001,unknown,North\n")
-            runtime.client().backend.responses = [
-                ([tool("draft_clarifying_question", {"question": "How many units?"})], "tool_use", Usage(10, 5))]
-            turns.operator_turn("operator", f"Handle {rid}.")
-            self.assertEqual(pending.for_request(rid), [])
-            self.assertEqual([m for m in channel.messages("SYN-thread-1001") if m.sender == channel.AGENT], [])
-            self.assertEqual([e["name"] for e in runtime.trace().lines() if e["type"] == "tool_call"], ["parse_file"])
 
     def test_compare_and_messy_cases_use_the_agent_path(self):
         for number, text in enumerate(("Handle the new request.", "Compare our sales against last quarter.")):

@@ -57,7 +57,7 @@ class ComputedFiguresTest(ScratchTest):
         self.assertTrue(result["ok"], result)
         now = sales.distributor_sales(DIST, "2026Q3")
         self.assertEqual(stored, [{"period": "2026Q3", "total_revenue": now["total_revenue"],
-                                   "total_units": now["total_units"], "file_total_units": 140}])
+                                   "total_units": now["total_units"]}])
 
     def test_on_keeps_the_key_so_a_retry_is_the_same_effect(self):
         from agent import tools

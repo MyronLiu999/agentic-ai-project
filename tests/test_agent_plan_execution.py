@@ -174,18 +174,14 @@ class AgentPlanExecutionTest(ScratchTest):
             self.assertEqual(len(pending.all_pending()), 1)
 
     def test_checkpoint_replan_preserves_completed_writes_and_counts_repeats(self):
-        from agent import reporting
         with fixed_run(TASK, "preserve", backend=MODEL, overrides=["critique.report_email=off"]):
             other, raw = self.batch()
-            bodies = {rid: disclosure.with_disclosure(reporting.email_body(inbox.get(rid),
-                      sales.distributor_sales(inbox.get(rid)["distributor_id"], "2026Q3")))
-                      for rid in (RID, other)}
             raw["steps"][3]["expect"]["value"] = 10**12
             revised = deepcopy(raw)
             revised["steps"][3]["expect"]["value"] = 0
             # The first email has already been amended and written. Replanning
             # must preserve that completed prefix, including its disclosure.
-            revised["steps"][2]["args"]["body"] = bodies[RID]
+            revised["steps"][2]["args"]["body"] = f"Report ready.\n\n{disclosure.LINE}"
             self.script(raw, revised)
             self.run_plan((RID, other))
             self.assertEqual(self.reason(), "done")
@@ -193,7 +189,7 @@ class AgentPlanExecutionTest(ScratchTest):
             self.assertEqual(len(pending.for_request(RID)), 1)
             self.assertEqual(len(pending.for_request(other)), 1)
             for drafted in pending.all_pending():
-                self.assertEqual(drafted["body"], bodies[drafted["request_id"]])
+                self.assertEqual(drafted["body"], f"Report ready.\n\n{disclosure.LINE}")
                 self.assertEqual(drafted["body"].count(disclosure.LINE), 1)
             self.assertTrue(any(e["type"] == "repeat_call" for e in runtime.trace().lines()))
 
@@ -275,7 +271,6 @@ class AgentPlanExecutionTest(ScratchTest):
             self.assertEqual(pending.all_pending(), [])
 
     def test_critique_amendment_is_recorded_before_executing_changed_arguments(self):
-        from agent import reporting
         with fixed_run(TASK, "planned-revision", backend=MODEL):
             raw = sample_plan()
             raw["steps"][-1]["args"]["recipient"] = "wrong@example.test"
@@ -286,8 +281,7 @@ class AgentPlanExecutionTest(ScratchTest):
                 self.run_plan()
             self.assertEqual(self.reason(), "done")
             self.assertEqual(pending.all_pending()[0]["recipient"], "contact@brightline.example")
-            expected_body = disclosure.with_disclosure(reporting.email_body(
-                inbox.get(RID), reports.figures(reports.latest(RID))))
+            expected_body = f"Checked\n\n{disclosure.LINE}"
             self.assertEqual(len(pending.all_pending()), 1)
             self.assertEqual(pending.all_pending()[0]["body"], expected_body)
             self.assertEqual(pending.all_pending()[0]["body"].count(disclosure.LINE), 1)

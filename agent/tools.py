@@ -153,8 +153,6 @@ def _chart_problems(args: dict) -> list[str]:
 def _render_chart(request_id: str | None, title: str, labels: list[str],
                   values: list[float], key: str) -> dict:
     request = _request(request_id)
-    from agent import reporting
-    title = reporting.chart_title(request, title, labels, values)
     shown = list(zip(labels, values))[:CHART_BAR_CAP]
     # Claudea's domain branch owns a keyed charts store used by the product
     # page.  Use it after that branch is merged; retain the local artifact
@@ -272,21 +270,9 @@ def _computing_figures(remote_fn, request_id: str | None):
     scope has none), after the hook and before the server writes. The key is unchanged: it covers kind and
     figures.period only, and computed_figures keeps both."""
     def fn(**kwargs):
-        from agent import reporting
-        return remote_fn(**reporting.prepare_report(_request(request_id), kwargs))
-    fn.__name__ = getattr(remote_fn, "__name__", "save_report")
-    return fn
-
-
-def _computed_email(remote_fn, request_id: str | None):
-    """Use the saved database figures and the raw CSV for every report email, including program calls."""
-    def fn(**kwargs):
-        from agent import disclosure, reporting
-        request = _request(request_id)
-        figures = reports.figures(_report_for_request(request["id"], kwargs["report_id"]))
-        if all(k in figures for k in ("period", "total_revenue", "total_units")):
-            kwargs["body"] = disclosure.with_disclosure(reporting.email_body(request, figures))
+        kwargs["figures"] = computed_figures(_request(request_id), kwargs["kind"], kwargs["figures"])
         return remote_fn(**kwargs)
+    fn.__name__ = getattr(remote_fn, "__name__", "save_report")
     return fn
 
 
@@ -757,7 +743,6 @@ def build(request_id: str | None = None, use_case: str | None = None) -> Registr
         # Pass 3 (myron): off stores the figures as the caller gave them; on, code computes the database
         # figures first. The definitions the model reads are the same in both settings.
         served = [dataclasses.replace(s, fn=_computing_figures(s.fn, request_id)) if s.name == "save_report"
-                  else dataclasses.replace(s, fn=_computed_email(s.fn, request_id)) if s.name == "draft_report_email"
                   else s for s in served]
     holder: dict = {}
     if code_calls_on(use_case):
