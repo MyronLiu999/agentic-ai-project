@@ -5,8 +5,9 @@ It does not replace the report or claim that the model, judge, or improvement pa
 
 **December 10 stop decision:** Abraham stopped both comparison runners early and
 prohibited new paid calls. **Lifted on the evening of December 10** for the scenario
-video: live takes and their judging may run with the commands below. The comparison
-runners stay stopped. Saved evidence can still be viewed offline.
+video: live takes and their judging may run with the commands below. **Also lifted for the two game-day
+rounds** (Part 3, task 7): responders' console turns and a few `dev-gameday-*` run.py sessions on the real
+model, so the signals have real traffic. The comparison runners stay stopped. Saved evidence can still be viewed offline.
 See the [partial comparison and unresolved criteria](../experiments/releases/0004-user-stop.md).
 
 December 10 release preparation: the team budget ledger is removed. Live takes need
