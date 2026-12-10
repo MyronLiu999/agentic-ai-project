@@ -101,8 +101,8 @@ def fenced(value):
     return f'{fence}json\n{text}\n{fence}\n'
 
 
-def render(samples, evidence, rubric):
-    parts = ['# A5 round 3 — independent labeling packet\n',
+def render(samples, evidence, rubric, round_number=3):
+    parts = [f'# A5 round {round_number} — labeling packet\n',
              'Twelve cases; no model verdicts or historical scores are included. Read this packet without opening earlier labels or retrospective analyses. '
              'These are new outputs for human labeling from a previously analyzed historical corpus, not a wholly unseen benchmark.\n',
              'For each case, choose pass, fail or uncertain and give your own reason with `task_setup` or `trace:L<number>` references. '
@@ -124,7 +124,9 @@ def render(samples, evidence, rubric):
     return '\n'.join(parts)
 
 
-def prepare(out, *, root=ROOT, seed=20261209):
+def prepare(out, *, root=ROOT, seed=20261209, round_number=3):
+    if type(round_number) is not int or round_number < 1:
+        raise ValueError('round number must be a positive integer')
     root, out = Path(root).resolve(), Path(out).resolve()
     if out.exists(): raise FileExistsError('packet already exists; never overwrite human work')
     config = yaml.safe_load((root/'eval/judge_config.yaml').read_text())
@@ -167,13 +169,15 @@ def prepare(out, *, root=ROOT, seed=20261209):
     if len(chosen) != len(SPLITS): raise ValueError('not enough eligible distinct cases for the fixed packet')
     samples, labels, evidence = [], [], []
     for number, ((row,sample,data),split) in enumerate(zip(chosen,SPLITS),1):
-        sample.update(case_id=f'R3-{number:02}', split=split); samples.append(sample); evidence.append(data)
+        sample.update(case_id=f'R{round_number}-{number:02}', split=split); samples.append(sample); evidence.append(data)
         labels.append({'case_id':sample['case_id'],'run_id':row['run_id'],'split':split,'label':None,
                        'reason':'','labeler':None,'label_source':None,'model_assisted':None,
                        'output_sha256':sample['output_sha256']})
-    packet = render(samples, evidence, rubric)
+    packet = render(samples, evidence, rubric, round_number)
     labels_text = json.dumps(labels,indent=2)+'\n'
     metadata = {'version':2,'status':'pending_independent_labels',
+                'round_number':round_number,'manifest_sha256':manifest['sha256'],
+                'manifest_task_sha256':manifest['task_sha256'],'manifest_task_count':len(manifest['tasks']),
                 'prepared_date':datetime.now(ZoneInfo('America/Chicago')).date().isoformat(),
                 'selection_seed':seed,'split_counts':dict(Counter(SPLITS)),
                 'selection_method':'Seeded task round-robin over sorted verified historical records; no scores, labels or critiques used. Exclude earlier IDs and output/content hashes; deduplicate chosen content.',
@@ -198,11 +202,13 @@ def prepare(out, *, root=ROOT, seed=20261209):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--out',type=Path,default=ROOT/'eval/labels/round3')
+    parser.add_argument('--out',type=Path)
+    parser.add_argument('--round-number',type=int,default=3)
     args = parser.parse_args(argv)
     try:
-        metadata = prepare(args.out)
-        print(json.dumps({'packet':str(args.out),'cases':len(metadata['samples']),
+        out = args.out or ROOT/f'eval/labels/round{args.round_number}'
+        metadata = prepare(out, round_number=args.round_number)
+        print(json.dumps({'packet':str(out),'cases':len(metadata['samples']),
                           'split_counts':metadata['split_counts'],'status':metadata['status']}))
         return 0
     except (OSError, ValueError, KeyError) as exc:

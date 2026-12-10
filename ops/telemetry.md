@@ -37,7 +37,8 @@ run, and `app.trace.ref`, which points to the development-trace line the span ca
   trace keeps the messages.
 - The model's hidden reasoning: gpt-4o-mini's API returns none.
 - Value-level dataflow inside a tool's result. We record which sources a run had read before each write, not
-  which field of a result fed which argument (Abraham's orphan count needs the latter).
+  which field of a result fed which argument. Abraham's [observed read-use tracking](../eval/README.md#metrics-and-their-limits)
+  separately records code consumers and admitted model inputs; it does not establish field-level dataflow or hidden model reasoning.
 - The reply and `run_end` lines the harness writes after an entry point returns. They are exported with the next
   flush of that session, or by a backfill, `python -m observability spans export <trace>`. The last turn of a
   run.py run therefore has no reply span until a backfill.

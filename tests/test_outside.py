@@ -13,6 +13,34 @@ REQUEST = 'REQ-SYN-thread-outside'
 
 
 class OutsideTest(ScratchTest):
+    def test_saved_outside_wait_is_also_recorded_in_the_trace(self):
+        with fixed_run(TASK, 'wait-trace'):
+            runs.new_run('wait-trace')
+            checkpoints.update('wait-trace', path='agent', request_id=REQUEST)
+            outside.ask('wait-trace', '', template='units_column')
+            lines = runtime.trace().lines()
+            waits = [e for e in lines if e.get('type') == 'wait']
+            self.assertEqual(len(waits), 1)
+            self.assertEqual((waits[0]['kind'], waits[0]['ref']), ('outside', 'SYN-thread-outside'))
+            self.assertEqual(waits[0]['run_key'], 'wait-trace')
+            ask = next(i for i, e in enumerate(lines) if e.get('type') == 'tool_call' and e.get('name') == 'ask_stranger')
+            self.assertLess(ask, lines.index(waits[0]))
+
+    def test_scenario_15_hands_the_thread_to_the_operator(self):
+        from sandbox import inbox, queue
+        record = self.run_task('tasks/launch/15_person.yaml', 'human-handoff',
+                               backend='tests.fixtures.outside_m2:OutsideModel')
+        self.assertTrue(record['passed'], record['check'])
+        rid = 'REQ-SYN-thread-launch-15'
+        self.assertEqual(inbox.get(rid)['status'], 'held')
+        self.assertTrue(any(item.get('id') == rid and item.get('status') == 'held'
+                            for item in queue.waiting()))
+        before = [m for m in channel.messages('SYN-thread-launch-15') if m.sender == channel.AGENT]
+        with fixed_run('tasks/launch/15_person.yaml', record['run_id'], fresh=False):
+            turns.outside_reply('SYN-thread-launch-15', 'units_column=measure_a')
+        self.assertEqual([m for m in channel.messages('SYN-thread-launch-15') if m.sender == channel.AGENT], before)
+        self.assertEqual(inbox.get(rid)['status'], 'held')
+
     def test_operator_next_turn_resumes_a_crashed_task_instead_of_queueing_forever(self):
         from agent.registry import Registry, ToolSpec, MODEL
         writes = []
@@ -207,12 +235,18 @@ with fixed_run('tasks/outside_units.yaml', 'outside-restart', backend='tests.fix
                 if stopped:
                     turns.operator_turn(run_id, '/stop 1')
                 queued = turns.operator_turn(run_id, f'Status for {REQUEST}')
-                self.assertIn('Queued', queued.text)
-                self.assertEqual(len(messages.pending(run_id)), 1)
+                if stopped:
+                    self.assertNotIn('Queued', queued.text)
+                    self.assertIn('waiting', queued.text.lower())
+                    self.assertEqual(messages.pending(run_id), [])
+                else:
+                    self.assertIn('Queued', queued.text)
+                    self.assertEqual(len(messages.pending(run_id)), 1)
                 continued = turns.outside_reply('SYN-thread-outside', 'units_column=measure_a')
                 if stopped:
                     self.assertEqual(reports.for_request(REQUEST), [])
                     continued = turns.operator_turn(run_id, '/resume 1')
+                    continued = turns.operator_turn(run_id, f'Status for {REQUEST}')
                 self.assertEqual(messages.pending(run_id), [])
                 self.assertEqual(inbox.get(REQUEST)['status'], 'report_saved')
                 self.assertIn('Report v1', continued.text)

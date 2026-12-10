@@ -238,10 +238,11 @@ def load_config(root=ROOT):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--packet', type=Path, default=ROOT / 'eval/labels/round3')
+    parser.add_argument('--manifest', type=Path, default=ROOT / 'eval/golden/v1/manifest.yaml')
     args = parser.parse_args(argv)
     try:
         calibration = load_packet(args.packet, root=ROOT)
-        manifest = load_manifest(ROOT / 'eval/golden/v1/manifest.yaml')
+        manifest = load_manifest(args.manifest)
         config = load_config(ROOT)
         if (config.get('evidence_version', 1) == 2 or calibration.get('evidence_version') == 2) and (
                 calibration.get('judge_config_sha256') != _digest(config)

@@ -58,9 +58,7 @@ def route_operator_message(session_id: str, text: str) -> Route:
     selected = _references(text, records)
     intent, used_model = _intent(session_id, text, records)
     if intent == "status_question":
-        selected = selected or _status_references(text, records)
-        _check_selection(text, selected)
-        _check_status_selection(text, selected)
+        selected = status_requests(text, records)
         return _record(session_id, "status_question", selected, "model" if used_model else "record")
 
     batch = _batch_requested(text)
@@ -120,6 +118,23 @@ def report_follow_up(text: str):
         " ".join(text.split()), re.I)
 
 
+def status_requested(text: str) -> bool:
+    """Recognize ordinary status questions without a model, including while stopped."""
+    question = re.sub(r"^For\s+(?:REQ-[\w-]+|SYN-thread-[\w-]+)\s*:\s*", "", text.strip(), flags=re.I)
+    return bool(report_follow_up(question) or re.search(
+        r"^(please\s+)?(what did you (?:do|finish)\b|what have you done\b|is anything\b.*\b(open|pending)\b|"
+        r"(what('s| is)|show( me)?|give me|check) (the )?(status|progress)\b|status\b)", question, re.I))
+
+
+def status_requests(text: str, records=None) -> list[dict]:
+    """Resolve a status lookup without recording a new task selection."""
+    records = inbox.all_requests() if records is None else records
+    selected = _references(text, records) or _status_references(text, records)
+    _check_selection(text, selected)
+    _check_status_selection(text, selected)
+    return selected
+
+
 def _references(text: str, records: list[dict]) -> list[dict]:
     """Only the operator's exact references can select a request, never a file cell."""
     aliases = {r[key] for r in records for key in ("id", "thread_id")}
@@ -133,6 +148,10 @@ def _references(text: str, records: list[dict]) -> list[dict]:
 
 
 def _check_selection(text: str, selected: list[dict]) -> None:
+    # A complete no-email clause limits the action, not the request selection.
+    # Keep qualified/negated IDs ambiguous and preserve the original execution text.
+    text = re.sub(r"(^|[;.\n])\s*(?:do\s+not|don['’]t|never)\s+email\s*(?=$|[;.!?])",
+                  r"\1", text, flags=re.I)
     if selected and (re.search(r"\b(except|excluding|exclude|either|instead|rather|not|never|skip|ignore|without)\b|"
                               r"\bother than\b|\bdon['’]t\b", text, re.I)
                      or (len(selected) > 1 and re.search(r"\bor\b", text, re.I))):
@@ -180,6 +199,7 @@ def _status_references(text: str, records: list[dict]) -> list[dict]:
         # Only a whole generic follow-up can inherit old scope. A partial or
         # unknown name must not silently answer for the previous distributor.
         generic = (r"(?:please )?(?:"
+                   r"what did you finish,? what is unfinished,? and what is still pending|"
                    r"(?:what did you do|what have you done)(?: so far)?"
                    r"(?:,? and is anything(?: still)? (?:open|pending))?|"
                    r"is anything(?: still)? (?:open|pending)|"
@@ -202,10 +222,7 @@ def _status_references(text: str, records: list[dict]) -> list[dict]:
 def _intent(session_id: str, text: str, records: list[dict]) -> tuple[str, bool]:
     # These patterns cover the console's ordinary commands. Ambiguous language gets
     # one classification call; it cannot grant authority or choose a tool or request.
-    if report_follow_up(text):
-        return "status_question", False
-    if re.search(r"^(please\s+)?(what did you do\b|what have you done\b|is anything\b.*\b(open|pending)\b|"
-                 r"(what('s| is)|show( me)?|give me|check) (the )?(status|progress)\b|status\b)", text, re.I):
+    if status_requested(text):
         return "status_question", False
     if _batch_requested(text) or re.search(r"^(please\s+)?(handle|process|prepare|generate|create|compare|analyse|analyze)\b", text, re.I):
         return "new_task", False

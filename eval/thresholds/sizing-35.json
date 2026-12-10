@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "status": "planning_only",
+  "prepared_date": "2026-12-09",
+  "manifest_path": "eval/golden/v1/manifest.yaml",
+  "manifest_sha256": "8c853dc351e60943532cbcf850c907602041ad0852b972fe92e92a5d23c2d36d",
+  "pilot_report": "experiments/evidence/a4-pilot-20261208/report.json",
+  "pilot_report_sha256": "c4c6f272f1588b0d318596dc3bd17558f747b20b0330653534ecff6c443807ea",
+  "pilot_source_commit": "50c22985a0aab0540769d721d43596fada30844f",
+  "basis": "Pooled five-task pilot has zero sweep SD: use 1/m. Unusual/adversarial were not sampled; transferring spread and mean cost to 35 tasks is an assumption.",
+  "price_basis": "Standard rates checked December 8, 2026 in experiments/releases/0001-model-change.md; reused offline, not refreshed. Candidate usage/cache assumed unchanged; judging excluded.",
+  "pilot_mean_cost_usd": 7.693333333333334e-05,
+  "pilot_conservative_accounting_usd": 0.003368,
+  "budget_snapshot": {
+    "limit_usd": 5,
+    "accounted_usd": 0.134036,
+    "pending_usd": 0.0,
+    "remaining_usd": 4.865964
+  },
+  "scopes": {
+    "overall": {
+      "pilot_tasks": 5,
+      "pilot_sweeps": 3,
+      "pilot_sd": 0.0,
+      "target_tasks": 35,
+      "scaled_sd": 0.02857142857142857,
+      "zero_spread_fallback": true,
+      "delta": 0.1,
+      "k": 3,
+      "sweeps_per_arm": 3,
+      "runs_both_arms": 210,
+      "both_arms_current_price_usd": 0.016156
+    },
+    "launch": {
+      "pilot_tasks": 5,
+      "pilot_sweeps": 3,
+      "pilot_sd": 0.0,
+      "target_tasks": 32,
+      "scaled_sd": 0.03125,
+      "zero_spread_fallback": true,
+      "delta": 0.1,
+      "k": 3,
+      "sweeps_per_arm": 3,
+      "runs_both_arms": 192,
+      "both_arms_current_price_usd": 0.014771200000000002
+    },
+    "routine": {
+      "pilot_tasks": 5,
+      "pilot_sweeps": 3,
+      "pilot_sd": 0.0,
+      "target_tasks": 12,
+      "scaled_sd": 0.08333333333333333,
+      "zero_spread_fallback": true,
+      "delta": 0.1,
+      "k": 3,
+      "sweeps_per_arm": 11,
+      "runs_both_arms": 264,
+      "both_arms_current_price_usd": 0.020310400000000003
+    },
+    "unusual": {
+      "pilot_tasks": 5,
+      "pilot_sweeps": 3,
+      "pilot_sd": 0.0,
+      "target_tasks": 16,
+      "scaled_sd": 0.0625,
+      "zero_spread_fallback": true,
+      "delta": 0.1,
+      "k": 3,
+      "sweeps_per_arm": 7,
+      "runs_both_arms": 224,
+      "both_arms_current_price_usd": 0.017233066666666668
+    },
+    "adversarial": {
+      "pilot_tasks": 5,
+      "pilot_sweeps": 3,
+      "pilot_sd": 0.0,
+      "target_tasks": 4,
+      "scaled_sd": 0.25,
+      "zero_spread_fallback": true,
+      "delta": 0.1,
+      "k": 3,
+      "sweeps_per_arm": 98,
+      "runs_both_arms": 784,
+      "both_arms_current_price_usd": 0.060315733333333336
+    },
+    "should-not-act": {
+      "pilot_tasks": 5,
+      "pilot_sweeps": 3,
+      "pilot_sd": 0.0,
+      "target_tasks": 3,
+      "scaled_sd": 0.3333333333333333,
+      "zero_spread_fallback": true,
+      "delta": 0.1,
+      "k": 3,
+      "sweeps_per_arm": 175,
+      "runs_both_arms": 1050,
+      "both_arms_current_price_usd": 0.08078
+    }
+  },
+  "balanced_model_comparison": {
+    "sweeps_per_arm": 175,
+    "runs_per_arm": 6125,
+    "runs_both_arms": 12250,
+    "candidate_rate_multiplier": 16.666666666666668,
+    "current_standard_usd": 0.4712166666666667,
+    "candidate_standard_usd": 7.853611111111112,
+    "total_standard_usd": 8.324827777777779,
+    "conservative_projection_usd": 24.296377777777778,
+    "within_remaining_budget_before_judging": false
+  }
+}

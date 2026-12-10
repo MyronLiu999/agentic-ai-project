@@ -12,7 +12,7 @@ from dataclasses import asdict, dataclass
 import hashlib
 import json
 
-from agent import bounds, checkpoints, context, critique, disclosure, events, exits, messages as midtask, outside, runs, stop, tools
+from agent import bounds, checkpoints, context, critique, disclosure, events, exits, messages as midtask, outside, read_tracking, runs, stop, tools
 from agent.registry import MODEL
 from harness import runtime
 from harness.client import ToolCall, tool_result
@@ -309,7 +309,7 @@ class _Loop:
                     feedback = dict(result)
                     if executed_input is not None and executed_input != call.input:
                         feedback['executed_input'] = executed_input
-                    self.pending_results.append(tool_result(call, json.dumps(feedback), is_error=result['is_error']))
+                    self.pending_results.append(read_tracking.result_block(call, feedback))
                     self.pending_calls.pop(0)
                     self.prepared = None
                     if result['ok'] and not result['is_error']:
@@ -362,8 +362,11 @@ class _Loop:
             return self.finish(events.CRITIQUE_HELD, f'Email draft held: {exc}')
 
     def reject(self, call, step, message):
+        import uuid
         result = _error(message)
-        self.trace.tool_call(step, call, result, is_error=True, executed=False, rejected_by="loop")
+        self.trace.tool_call(step, {"id": f"call_{uuid.uuid4().hex}", "name": call.name, "input": call.input},
+                             result, is_error=True, executed=False, rejected_by="loop",
+                             request_id=self.request["id"], provider_call_id=call.id)
         return result
 
     def call_tool(self, call, step):
@@ -394,7 +397,8 @@ class _Loop:
             result = code_calls.resume_call(self.run_key, self.prepared['program_call'], self.registry,
                                            request_id=self.request['id'])
         else:
-            result = self.registry.call(call.name, args, MODEL, trace_step=step)
+            with read_tracking.tracking(call.name != 'run_program'):
+                result = self.registry.call(call.name, args, MODEL, trace_step=step)
         if call.name == 'run_program' and result.get('program_call'):
             self.prepared['program_call'] = deepcopy(result['program_call'])
             self.save_state()

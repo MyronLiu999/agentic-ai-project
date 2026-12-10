@@ -4,7 +4,9 @@ scenarios the real service already handles, end to end on a scripted model (not 
 import json
 import tempfile
 import time
+from datetime import datetime, timezone
 from pathlib import Path
+from unittest import mock
 
 import yaml
 
@@ -385,6 +387,14 @@ class ManifestFragmentTests(ScratchTest):
 
 class EndToEndOnScriptedModelTests(ScratchTest):
     """The scenarios the real service already handles, through run_one on a free scripted model."""
+
+    def test_14_later_session_enforces_the_saved_rule(self):
+        # The seeded rule dates from October 4; evaluate it in the scenario's next session,
+        # not after the unrelated 180-day unread-memory expiry as the calendar advances.
+        with mock.patch("agent.memory.datetime", wraps=datetime) as clock:
+            clock.now.return_value = datetime(2026, 10, 5, tzinfo=timezone.utc)
+            record = self.run_task(T["14l"], "e2e-14l", backend="tests.fixtures.outside_m2:OutsideModel")
+        self.assertTrue(record["passed"], record["check"])
 
     def test_scenarios_the_service_handles(self):
         for key, model in (("12a", MILESTONE), ("12b", MILESTONE), ("12r", MILESTONE), (16, MILESTONE),

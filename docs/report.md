@@ -6,7 +6,7 @@ Appendix A rows 1–7 and 10 and Appendix C come from Abraham's `docs/final-ques
 `docs/final-loop-record.md` at `b87fd8a`. Each section names its owner. Placeholders (`[abraham: …]`, `[myron: …]`,
 `[claudea: …]`, `[run: …]`, `[A4: …]`, `[A5: …]`) are left visible.*
 
-*Not final. `abraham-final` (`b87fd8a`) is merged into this branch, so Abraham's evidence links resolve here, and Claudea's twelve variants are appended to the manifest: 35 tasks, all 32 launch variants present (`python -m eval validate`, 2026-12-09). Abraham's sizing and cost projections were computed on the earlier 23-task set and are marked for him to recompute.*
+*Not final. `abraham-final` (`b87fd8a`) is merged, and Claudea's twelve variants are appended to the manifest: 35 tasks, all 32 launch variants present. Abraham's December 9 offline update resizes the acceptance proposal and cost projections for this set; historical pilot records remain unchanged.*
 
 ## The launch call (abraham)
 
@@ -412,21 +412,21 @@ must also cover the required semantic defect types; a numerical agreement score 
 cannot establish that coverage or a sound explanation.
 
 The pilot SD across sweeps is zero, so sizing uses the required σ=1/m fallback.
-For δ=0.10, n=max(3,2,ceil(2σ²(2.80/δ)²)). Current target sizes yield 3, 4, 11,
-98, 98 and 175 sweeps per arm for overall, launch, routine, unusual, adversarial
+For δ=0.10, n=max(3,2,ceil(2σ²(2.80/δ)²)). Current target sizes yield 3, 3, 11,
+7, 98 and 175 sweeps per arm for overall, launch, routine, unusual, adversarial
 and should-not-act. Transfer to unmeasured strata is an assumption. The fixed
 acceptance placeholders are pass^3 0.80 overall/launch/routine, 0.70 unusual and
 0.90 adversarial/should-not-act, P99 cost $0.10/run and slowest turn 60 seconds.
-Abraham authorized these choices; team agreement is not asserted. The final set
-will require resized counts. Thresholds pass only when the interval's lower bound
+Abraham authorized these choices; team agreement is not asserted. Counts are resized
+for the current 35-task set and must be recomputed if it changes. Thresholds pass only when the interval's lower bound
 clears the bar, fail when its upper bound is below it, and otherwise remain unsettled.
 A stratum's negative difference interval cannot be hidden by a favorable overall mean.
 
 The next-larger-model proposal and price sources are in the
 [release decision](../experiments/releases/0001-model-change.md). A balanced
-175-sweep comparison over 23 tasks projects $5.470601 at Standard prices, above
+175-sweep comparison over 35 tasks projects $8.324828 at the December 8 Standard prices, above
 $4.865964 remaining before judge cost. No comparison was run or model changed.
-Missing cases and independent calibration would also prevent release admission.
+Independent calibration and complete preregistration also remain prerequisites.
 The valid conclusion is “cannot be settled at this budget,” not that either model
 wins. Two new improvement passes and final-build measurements remain outstanding;
 historical passes and the pilot are plotted separately and do not substitute for them.
@@ -731,29 +731,30 @@ not an affirmative answer.
 
 ### Row 7: claims and their measurement requirements
 
-Source: [pilot report and sizing](../experiments/evidence/a4-pilot-20261208/README.md).
-Counts use δ=.10 and k=3. All claims below concern the earlier 23-task
-set, not a future final set. `[abraham: recompute this table, and the 175-sweep projection in section 5, for the 35-task manifest]` The pooled pilot SD is 0.00, so σ=1/m. Borrowing that
+Source: [historical pilot](../experiments/evidence/a4-pilot-20261208/README.md) and
+[35-task sizing](../eval/thresholds/sizing-35.json).
+Counts use δ=.10 and k=3 for the merged 35-task set. These are prospective counts,
+not new measurements. The pooled pilot SD is 0.00, so σ=1/m. Borrowing that
 pilot for unobserved unusual/adversarial tasks is a stated assumption.
 
 | Claim to test | Metric / scope | Bar | σ used | Sweeps per arm | Runs, two target-only arms | Same-current-model price projection | Status |
 |---|---|---:|---:|---:|---:|---:|---|
-| Overall reliability | pass^3 / 23 tasks | .80 | 1/23 | 3 | 138 | $0.010617 | Pilot interval unsettled; missing cases/judge |
-| Launch behavior | pass^3 / 20 launch tasks | .80 | 1/20 | 4 | 160 | $0.012309 | Computed before the 12 remaining variants were added |
+| Overall reliability | pass^3 / 35 tasks | .80 | 1/35 | 3 | 210 | $0.016156 | Pilot interval unsettled; final measurements/judge pending |
+| Launch behavior | pass^3 / 32 launch tasks | .80 | 1/32 | 3 | 192 | $0.014771 | All variants present; final measurements pending |
 | Routine reliability | pass^3 / 12 | .80 | 1/12 | 11 | 264 | $0.020310 | Four-task pilot interval unsettled |
-| Unusual reliability | pass^3 / 4 | .70 | 1/4 | 98 | 784 | $0.060316 | No pilot task in this stratum |
+| Unusual reliability | pass^3 / 16 | .70 | 1/16 | 7 | 224 | $0.017233 | No pilot task in this stratum |
 | Adversarial reliability | pass^3 / 4 | .90 | 1/4 | 98 | 784 | $0.060316 | No pilot task in this stratum; scripted security tests are separate |
 | Correct abstention | pass^3 / 3 | .90 | 1/3 | 175 | 1,050 | $0.080780 | One pilot task cannot estimate across-task spread |
-| Candidate improves enough without regression | Difference intervals per scope; same bars | δ=.10 | Above | 175 over all 23 in balanced-grid design | 8,050 | $5.470601 current + candidate, before judging | Cannot be settled under remaining $4.865964 using this design; costs assume unchanged tokens/cache |
+| Candidate improves enough without regression | Difference intervals per scope; same bars | δ=.10 | Above | 175 over all 35 in balanced-grid design | 12,250 | $8.324828 current + candidate, before judging | Cannot be settled under remaining $4.865964 using this design; costs assume unchanged tokens/cache |
 | Acceptable cost and responsiveness | P99 agent USD/run; max turn | $.10; 60 s | Not a rate SD | From eligible measured arms | Same runs | Included above | Pilot observed $.00033688 and 3.760 s; final tails unmeasured |
 | Judge detects semantic defects | Held-out TPR and TNR | TPR+TNR >1.1 numeric rule plus sound evidence | 1 pass / 5 failures in guided test split | Six test judgments collected | Six calls | $.012721675 Standard judge estimate | TPR1/1, TNR4/5; rationale defects and label assistance prevent independent validation |
 
 Target-only cost rows use $0.000076933/run for **both** models and are not summed:
 scopes overlap. Candidate comparison uses the verified 16⅔ rate multiplier for the
-candidate only. Budgeted conservative projection is $15.966191 for that balanced
+candidate only, using prices checked December 8. Budgeted conservative projection is $24.296378 for that balanced
 comparison. Neither estimate includes semantic-judge calls or guarantees candidate
 usage. A cheaper stratified design is possible in principle but not preregistered here.
-No threshold is weakened after seeing the pilot; final-set counts must be recomputed.
+No threshold is weakened after seeing the pilot; recompute counts if the task set changes.
 
 ### Row 8: "What can it reach if the model is fully compromised?" (myron)
 
@@ -873,7 +874,7 @@ Pareto frontier. It does not use the old original keep rules as final acceptance
 | New pass 2 | Myron's risk register and outbound/memory controls supply security findings; measured utility cost on the final set is absent | Myron selects the required security/behavior problem, publishes prediction and obtains before/after utility plus closure evidence |
 | Round 1 game day | Breaker Myron; responders Abraham/Claudea; Abraham owns postmortem | Publish only the fault hash before the live round; afterward record actual times, reveal the fault and compare both replay methods |
 | Round 2 game day | Breaker Abraham; responders Myron/Claudea; Myron owns postmortem | Independently choose a different fault; same hash/time/replay requirements. No secret fault is exposed or fabricated here |
-| Final sweeps | Not collected; missing cases, independent judge and operations remain | Freeze winning settings, resize, publish predictions and measure the exact build to be tagged |
+| Final sweeps | Not collected; full manifest and sizing prepared, independent judge and operations remain | Freeze winning settings, resize if the set changes, publish predictions and measure the exact build to be tagged |
 
 The current [pilot failure locators](../experiments/evidence/a4-pilot-20261208/failures.json)
 and [246-run retrospective](final-failure-analysis.md) distinguish last good steps from

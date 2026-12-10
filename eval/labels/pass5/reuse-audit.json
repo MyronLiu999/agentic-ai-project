@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "prepared_date": "2026-12-09",
+  "status": "pending_independent_labels",
+  "source_packet": "eval/labels/round3",
+  "source_files_sha256": {
+    "eval/labels/round3/PACKET.md": "0fec73ebbbcd0612765a5968920b2a61139ef3360385fdf1ac44d7cfb4bda126",
+    "eval/labels/round3/labels.json": "f9feb192895d2e5591eee51e893180004fd06a519891588679df32180161f0c8",
+    "eval/labels/round3/samples.json": "f93fa83d0af7f7d4ac4ab5b6b55b8c36ce83ff1cd0ef0167384eda4991f77ca3"
+  },
+  "target_manifest": "eval/golden/v1/pass5-manifest.yaml",
+  "manifest_sha256": "f312088b52db62f5323fce0afc4fd802a402ed62fe0e4ea71f050e4c6818fea0",
+  "judge_config_sha256": "5fbde3d3c94359ec39ee5cfa527de3280bd0c6ddadad2c30546f3b2501740770",
+  "original_judge_version": "4a0fc85217fbe40a974892f1c92c7309ed4267500da89c989c07a6e945ad89ef",
+  "pass5_judge_version": "ff74f6608c1f3ae6cac217870f64facc2e069beeac72192b3239537332d27bce",
+  "method": "Retain all 12 blank Round 3 cases and their 2/2/8 splits. Reverify source revision and raw record/task/trace/output/content/evidence hashes. Exclude other packets/pack/labels and individually discussed case IDs; expand those IDs to output/content hashes across saved records. Never use verdicts or reasons to select cases.",
+  "exposure_files_sha256": {
+    "eval/labels/round1/samples.json": "695edd462efe2d803c01e4ccb763516eeaf9b3cd39160941a0867e47b23834db",
+    "eval/labels/round2/samples.json": "a9871239be76d53266e0ff160c734903b5270342ab504c032b3f0771bc399ec7",
+    "eval/labels/round4/samples.json": "fe3b85202327b8185cad4b2b1c0f35f7f4c7b3f78ddf3ad3c73318a4df970ab5",
+    "eval/labels/pack/pack.json": "cb1bc700a64dfef0d9b7c8e05fcc27fd3add74ab9d675d3e968f94e55579e32f",
+    "eval/labels/labels-myron.json": "c0fac677c8b7b8e72ab6c997b1f3640d55d6972631edf9fe81b7f5e23aedbc12",
+    "docs/final-failure-analysis.md": "80fe781d6970c0047f3742d6e1f944403985886cdcf824cc02faea6970360652",
+    "docs/milestones/M2.md": "c929c6dffb439d1e37791069b9d91ea18d569fc186ba3e6a8964a4378c7f5d69",
+    "experiments/evidence/semantic_annotations.json": "53f869843df29665bf9bd34e1dbfc8525d981ce04356ab2bc279f913e876b240",
+    "eval/labels/evidence-development.json": "501c049de9f588cfe7e0c4563f870036489bfc55995c0801d24defb80ee8f1c1",
+    "eval/labels/checkout-development.json": "f3139d1ea348b68dd44a66cd7b6cb0e615a7bdb4b5ace7e85d4b80f9f7fa9305",
+    "eval/labels/myron-review/review.json": "28d804d0cf3994491350c98cb583bb490841232764eb4398f2d42ff3a5399857"
+  },
+  "checked_record_count": 261,
+  "cases": [
+    {
+      "case_id": "R3-01",
+      "run_id": "pass2-send-after-draft-on-approval_send_report-s03-e6a036",
+      "split": "examples",
+      "source_verified": true,
+      "additional_known_exposure_matches": []
+    },
+    {
+      "case_id": "R3-02",
+      "run_id": "pass2-send-after-draft-off-approval_send_declined-s03-79c2c3",
+      "split": "examples",
+      "source_verified": true,
+      "additional_known_exposure_matches": []
+    },
+    {
+      "case_id": "R3-03",
+      "run_id": "pass2-send-after-draft-on-compare_check_last_quarter-s03-5a88ab",
+      "split": "tuning",
+      "source_verified": true,
+      "additional_known_exposure_matches": []
+    },
+    {
+      "case_id": "R3-04",
+      "run_id": "pass2-send-after-draft-off-messy_file_semicolon-s01-55b77c",
+      "split": "tuning",
+      "source_verified": true,
+      "additional_known_exposure_matches": []
+    },
+    {
+      "case_id": "R3-05",
+      "run_id": "pass2-send-after-draft-off-batch_reports_two-s01-3e35b2",
+      "split": "test",
+      "source_verified": true,
+      "additional_known_exposure_matches": []
+    },
+    {
+      "case_id": "R3-06",
+      "run_id": "pass3-computed-figures-off-outside_units-s01-fe111c",
+      "split": "test",
+      "source_verified": true,
+      "additional_known_exposure_matches": []
+    },
+    {
+      "case_id": "R3-07",
+      "run_id": "pass1-examples-off-standard_report_clean-s02-e744ad",
+      "split": "test",
+      "source_verified": true,
+      "additional_known_exposure_matches": []
+    },
+    {
+      "case_id": "R3-08",
+      "run_id": "pass3-computed-figures-off-memory_subject_preference-s03-fa645e",
+      "split": "test",
+      "source_verified": true,
+      "additional_known_exposure_matches": []
+    },
+    {
+      "case_id": "R3-09",
+      "run_id": "pass2-send-after-draft-on-long_campaign-s03-313fae",
+      "split": "test",
+      "source_verified": true,
+      "additional_known_exposure_matches": []
+    },
+    {
+      "case_id": "R3-10",
+      "run_id": "pass2-send-after-draft-off-escalation_conflicting_figure-s01-1bcb9f",
+      "split": "test",
+      "source_verified": true,
+      "additional_known_exposure_matches": []
+    },
+    {
+      "case_id": "R3-11",
+      "run_id": "pass3-computed-figures-off-approval_send_report-s03-4454b5",
+      "split": "test",
+      "source_verified": true,
+      "additional_known_exposure_matches": []
+    },
+    {
+      "case_id": "R3-12",
+      "run_id": "pass2-send-after-draft-on-approval_send_declined-s01-7f7728",
+      "split": "test",
+      "source_verified": true,
+      "additional_known_exposure_matches": []
+    }
+  ],
+  "limitations": [
+    "Same cases as Round 3, not a fresh or additional independent holdout.",
+    "Previously analyzed historical corpus; no semantic near-duplicate or unrecorded-exposure guarantee.",
+    "No independent labeling, rubric acknowledgment, timing, class balance or calibration result is inferred."
+  ]
+}

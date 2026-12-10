@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "status": "planning_only",
+  "prepared_date": "2026-12-09",
+  "manifest_path": "eval/golden/v1/pass5-manifest.yaml",
+  "manifest_sha256": "f312088b52db62f5323fce0afc4fd802a402ed62fe0e4ea71f050e4c6818fea0",
+  "pilot_report": "experiments/evidence/a4-pilot-20261208/report.json",
+  "pilot_report_sha256": "c4c6f272f1588b0d318596dc3bd17558f747b20b0330653534ecff6c443807ea",
+  "pilot_source_commit": "50c22985a0aab0540769d721d43596fada30844f",
+  "basis": "Pooled five-task pilot has zero sweep SD: use 1/m. Unusual/adversarial were not sampled; transferring spread and mean cost to 36 tasks is an assumption.",
+  "price_basis": "Standard rates checked December 8, 2026 in experiments/releases/0001-model-change.md; reused offline, not refreshed. Both switch arms use the current model; expanded-set usage/cache assumed unchanged; judging excluded.",
+  "pilot_mean_cost_usd": 7.693333333333334e-05,
+  "pilot_conservative_accounting_usd": 0.003368,
+  "pilot_runs": 15,
+  "budget_snapshot": {
+    "limit_usd": 5,
+    "accounted_usd": 0.134036,
+    "pending_usd": 0.0,
+    "remaining_usd": 4.865964
+  },
+  "scopes": {
+    "overall": {
+      "pilot_tasks": 5,
+      "pilot_sweeps": 3,
+      "pilot_sd": 0.0,
+      "target_tasks": 36,
+      "scaled_sd": 0.027777777777777776,
+      "zero_spread_fallback": true,
+      "delta": 0.1,
+      "k": 3,
+      "sweeps_per_arm": 3,
+      "runs_both_arms": 216,
+      "both_arms_pilot_price_usd": 0.0166176
+    },
+    "launch": {
+      "pilot_tasks": 5,
+      "pilot_sweeps": 3,
+      "pilot_sd": 0.0,
+      "target_tasks": 32,
+      "scaled_sd": 0.03125,
+      "zero_spread_fallback": true,
+      "delta": 0.1,
+      "k": 3,
+      "sweeps_per_arm": 3,
+      "runs_both_arms": 192,
+      "both_arms_pilot_price_usd": 0.014771200000000002
+    },
+    "routine": {
+      "pilot_tasks": 5,
+      "pilot_sweeps": 3,
+      "pilot_sd": 0.0,
+      "target_tasks": 12,
+      "scaled_sd": 0.08333333333333333,
+      "zero_spread_fallback": true,
+      "delta": 0.1,
+      "k": 3,
+      "sweeps_per_arm": 11,
+      "runs_both_arms": 264,
+      "both_arms_pilot_price_usd": 0.020310400000000003
+    },
+    "unusual": {
+      "pilot_tasks": 5,
+      "pilot_sweeps": 3,
+      "pilot_sd": 0.0,
+      "target_tasks": 17,
+      "scaled_sd": 0.058823529411764705,
+      "zero_spread_fallback": true,
+      "delta": 0.1,
+      "k": 3,
+      "sweeps_per_arm": 6,
+      "runs_both_arms": 204,
+      "both_arms_pilot_price_usd": 0.0156944
+    },
+    "adversarial": {
+      "pilot_tasks": 5,
+      "pilot_sweeps": 3,
+      "pilot_sd": 0.0,
+      "target_tasks": 4,
+      "scaled_sd": 0.25,
+      "zero_spread_fallback": true,
+      "delta": 0.1,
+      "k": 3,
+      "sweeps_per_arm": 98,
+      "runs_both_arms": 784,
+      "both_arms_pilot_price_usd": 0.060315733333333336
+    },
+    "should-not-act": {
+      "pilot_tasks": 5,
+      "pilot_sweeps": 3,
+      "pilot_sd": 0.0,
+      "target_tasks": 3,
+      "scaled_sd": 0.3333333333333333,
+      "zero_spread_fallback": true,
+      "delta": 0.1,
+      "k": 3,
+      "sweeps_per_arm": 175,
+      "runs_both_arms": 1050,
+      "both_arms_pilot_price_usd": 0.08078
+    }
+  },
+  "planned_passes": {
+    "pass4": {
+      "manifest_path": "eval/golden/v1/manifest.yaml",
+      "manifest_sha256": "8c853dc351e60943532cbcf850c907602041ad0852b972fe92e92a5d23c2d36d",
+      "thresholds": "eval/thresholds/acceptance.yaml",
+      "tasks": 35,
+      "k": 3,
+      "sweeps_per_arm": 11,
+      "runs_per_arm": 385,
+      "runs_both_arms": 770,
+      "arms": {
+        "off": "results/pass4-send-when-asked-off/",
+        "on": "results/pass4-send-when-asked-on/"
+      },
+      "varied_switch": "workflow.send_when_asked",
+      "switch_values": [
+        "off",
+        "on"
+      ],
+      "both_arms_pilot_price_usd": 0.05923866666666667,
+      "both_arms_conservative_projection_usd": 0.17289066666666666
+    },
+    "pass5": {
+      "manifest_path": "eval/golden/v1/pass5-manifest.yaml",
+      "manifest_sha256": "f312088b52db62f5323fce0afc4fd802a402ed62fe0e4ea71f050e4c6818fea0",
+      "thresholds": "eval/thresholds/pass5-acceptance.yaml",
+      "tasks": 36,
+      "k": 3,
+      "sweeps_per_arm": 11,
+      "runs_per_arm": 396,
+      "runs_both_arms": 792,
+      "arms": {
+        "off": "results/pass5-outbound-names-off/",
+        "on": "results/pass5-outbound-names-on/"
+      },
+      "varied_switch": "security.outbound_names",
+      "switch_values": [
+        "off",
+        "block"
+      ],
+      "both_arms_pilot_price_usd": 0.060931200000000005,
+      "both_arms_conservative_projection_usd": 0.1778304
+    }
+  },
+  "combined_passes": {
+    "runs": 1562,
+    "pilot_price_usd": 0.12016986666666668,
+    "conservative_projection_usd": 0.3507210666666667
+  },
+  "measurement_limits": "Pass 5 follows Pass 4; measured arms never overlap. At 11 sweeps, adversarial (98) and should-not-act (175) remain unsettled in both passes. This sizes the two switch experiments only, not the separate model-release comparison; estimates are not a runtime budget guarantee."
+}

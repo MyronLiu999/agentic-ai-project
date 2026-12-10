@@ -12,11 +12,16 @@ owns orchestration, Myron tools and policy, and Claudea state, recovery and the 
 
 **Abraham's implementation status (December 9):** evaluation tooling, the grounded
 pilot, all 11 owned launch variants, the historical evidence review, report contributions
-and the v2 judge/blank labeling packet are delivered on `abraham-final`. The integrated
-manifest has 23 tasks and 20/32 launch variants. See the
-[final checks and acceptance audit](docs/abraham-final-checks.md) for requirement-by-requirement
-status. A5 still needs independent human decisions; remaining team scenarios, operations,
-passes, final measurements and recordings are not claimed complete. Total live authorization
+and the v2 judge/blank labeling packet are delivered on `abraham-final`. After bringing in
+merged main, the manifest has 35 tasks and all 32 launch variants; acceptance bindings
+and sizing now match it. See the [current evaluation handoff](eval/README.md#current-35-task-measurement-handoff--december-9)
+and the [earlier acceptance audit](docs/abraham-final-checks.md), which predates this merge.
+A5's [Round 4 packet](eval/labels/round4/PACKET.md) now binds the 35-task manifest,
+but independent human decisions and calibration remain pending. Abraham requested
+early assistant verdicts in a separate [cross-check](eval/labels/round4/CROSSCHECK.md);
+he has now confirmed all twelve labels (two passes, ten failures), while assistance
+flags remain unset at his request. Operational
+confirmation, passes, final measurements and recordings are not claimed complete. Total live authorization
 remains $5; conservative cumulative accounting is $0.134036 with no pending charges.
 
 The handout header shows December 10, 2026. Its submission instructions separately require
@@ -102,7 +107,355 @@ and use the handout's across-task spread for pass^k. For earlier-pass reruns, ch
 cheapest undominated configuration that meets the required accuracy; security controls
 remain on wherever needed to close an open path.
 
-### Abraham progress — December 9, 2026
+### Increment 9 — Pass 4/5 runner preparation offline
+
+Scope (December 9, 2026): execute the existing switch protocols through the shared
+budgeted backend, with a read-only plan as the default command. Keep all predictions,
+datasets, defaults, labels and thresholds unchanged. No paid runs or push.
+
+- Ruling: read `sizing-36.json`'s existing `planned_passes`, then check the manifest
+  and threshold hashes — no second protocol or configurable experiment framework.
+- Ruling: alternate whole off/on sweeps, saving both bindings before any calls.
+  Resume only a verified completed prefix; preserve an interrupted attempt for
+  review instead of retrying it. Pass 5 requires completed Pass 4 arms.
+- Ruling: freeze the source/configuration and raw protocol inputs, reuse the original
+  $5 ledger and transport, and serialize this runner with a shared local lock.
+  Follow `eval.gate`'s existing external-publication convention: check committed
+  protocol/input bytes, but do not require publishing the implementation commit
+  or claim that offline checks establish prior publication.
+- Review rulings: keep each attempt's sandbox for the required send/approval
+  analysis; bind the runtime's optional spans sidecar; recognize `spend_capped`
+  and `killed`; reject spending below the documented snapshot and rollback of
+  checkpointed settled history. These protect collection and the existing cap.
+- [x] Test offline planning, sweep order, binding, continuation and refusal paths.
+- [x] Implement the narrow runner and document prerequisites/recovery.
+- [x] Run focused/full checks and fresh-context review; commit locally on
+  `abraham-final`. Keep incomplete A5 validation and measured results explicit.
+
+Prepared [the runner](eval/pass_live.py) and [execution/recovery instructions](eval/README.md#pass-45-runner--offline-preparation).
+Nineteen new tests cover both full schedules with fake runs, actual-harness record/
+trace/spans compatibility, isolated retained sandbox state, safe continuation,
+budget exhaustion/rollback and refusal paths. Initial missing-runner tests failed;
+the real-harness sidecar and review regressions reproduced the gaps before fixes.
+All 934 tests and four structural checks then passed with provider credentials unset.
+The full suite emitted a ResourceWarning from the existing app trace reader
+(`app/main.py:263`); no unrelated app changes were made. Whitespace checks passed.
+The five focused-review findings are addressed; publication remains external evidence
+under the existing gate convention. Protocols, datasets, labels, pricing and switch
+defaults are unchanged. No measurement directories or paid calls were created;
+the original ledger still has 33 calls, $0.134036 accounted and no pending charges.
+Independent A5 validation, future paid measurements and verdict analysis remain pending.
+
+### Increment 8 — Pass 5 judge-validation preparation offline
+
+Scope (December 9, 2026): allow the calibration command to select the 36-task
+Pass 5 manifest and prepare matching pending human-validation inputs. Keep the
+35-task default, judge/rubric, historical evidence and budget enforcement unchanged.
+
+- Ruling: reuse the existing blank Round 3 cases in a separate Pass 5 packet,
+  preserving their case IDs, evidence and fixed 2/2/8 splits. All 12 source chains
+  verify, the rubric/configuration is unchanged, and an identity/content exposure
+  audit must pass before copying. Selecting another batch would add unnecessary
+  human work. This is the same historical evidence, not a new independent holdout.
+- [x] Add regression tests for explicit manifest selection, matching admission,
+  wrong-manifest rejection before budget/transport, and unchanged default behavior.
+  Add only `--manifest` to `eval.judge_live`; reuse its existing binding checks.
+- [x] Prepare `eval/labels/pass5/` with blank labels, the unchanged human packet,
+  36-task hashes/judge version and an audit of reuse. Preserve every original byte;
+  do not infer reviewer identity, rubric acknowledgment, independence or timing.
+- [x] Run offline binding/source checks, targeted tests, the full suite and a focused
+  review; document the remaining human steps and future explicit live command, then
+  commit locally on `abraham-final`. No paid calls, verdicts, new cases or push.
+
+Prepared [Pass 5's labeling handoff](eval/labels/pass5/README.md). Runtime code changes
+only add explicit manifest selection; all previous admission/budget checks remain.
+The new CLI regressions first failed on the unsupported option, then passed for
+matching 36-task admission, both wrong-manifest directions and the 35-task default.
+All 36 targeted tests, 915 full-suite tests, four structural checks and whitespace/
+handoff-link checks passed. The actual blank packet stops before budget or transport;
+all original tracked packets, source records, rubric/config and dataset files remain
+unchanged. The reuse audit covers 11 exposure sources and 261 saved records, with
+12 verified source chains and no additional known identity/content matches.
+Fresh-context review independently reproduced the bindings, reuse and source checks
+and found no issues. Human decisions/independence, new-holdout validity and live
+effectiveness remain outside this preparation; the copy is explicitly the same
+Round 3 evidence. No calibration result is claimed or saved. Spending remains
+$0.134036/$5 with zero pending charges; this increment made no paid calls.
+
+### Increment 7 — Pass 5 evaluation setup offline
+
+Scope (December 9, 2026): integrate Myron's security target and reconcile the two
+published improvement passes' datasets, sizing and bindings on `abraham-final`.
+Use the raw manifests/task metadata, ledger predictions and saved A4 pilot report;
+verify with the manifest loader, threshold validator and existing sizing function.
+
+- Ruling: preserve Pass 4's 35-task manifest and existing A5 label bindings. Add a
+  dedicated 36-task Pass 5 manifest containing exactly those entries plus Myron's
+  target; bind its draft thresholds separately. Replacing the shared manifest would
+  silently change Pass 4 and invalidate historical labeling evidence.
+- [x] Integrate the target without changing its fixture, oracle or switch defaults.
+- [x] Recompute Pass 5 sizing and document both passes' 11-sweep counts, k=3 and
+  unresolved small-stratum requirements; preserve the published predictions.
+- [x] Verify both datasets, hashes and cross-dataset rejection; run the relevant
+  offline checks and review the focused diff before committing locally. No push,
+  paid calls, new labeling packet or model-comparison implementation in this increment.
+
+Artifacts: [Pass 5 manifest](eval/golden/v1/pass5-manifest.yaml),
+[draft thresholds](eval/thresholds/pass5-acceptance.yaml),
+[sizing](eval/thresholds/sizing-36.json), and the
+[two-pass handoff](eval/README.md#pass-5-setup-and-pass-4-reconciliation--december-9).
+Pass 4 remains 35 tasks / 385 runs per arm; Pass 5 is 36 / 396, each at 11 sweeps.
+Pass 5's unusual-stratum requirement falls from seven to six sweeps; adversarial
+98 and should-not-act 175 remain unsettled at the planned count in both passes.
+
+- Ruling: remove the ledger's unusable `eval gate` switch-comparison instruction;
+  that command enforces model-only differences. Use bound reports and the existing
+  ledger decision rules; no new comparison runner is in this setup's scope. Future
+  live execution still needs pre-run receipts and the shared budget enforcement.
+  Preserve the ledger's CRLF line endings and check whitespace with Git's
+  `core.whitespace=cr-at-eol` setting instead of rewriting unrelated lines.
+
+Verification: the integrated-manifest regression failed before the manifest existed,
+then all 13 outbound-security tests passed. Both sets cover 32/32 launch variants;
+all 12 sizing rows reproduce through `eval size`, threshold/task hashes match,
+and wrong-dataset receipts and thresholds are rejected in both directions. Original
+35-task inputs and tracked labels remain byte-identical. All 912 offline tests and
+four structural checks passed; CRLF-aware whitespace and handoff-link checks passed.
+Fresh-context review independently reproduced the bindings and sizing. Its handoff
+findings were addressed by preserving existing heading links and documenting that
+Pass 5 needs 36-task-bound A5 validation (the live calibration CLI currently selects
+the 35-task manifest). Actual efficacy, independent labels and future live spending
+remain outside this offline setup; no claim is made for them. No measured arm was
+created and no model call was made; accounting stays $0.134036/$5 with zero pending.
+
+### Increment 6 — prepare Myron's existing A5 labels offline
+
+Scope (December 9, 2026): preserve Myron's original labels, timing and v1.1 rubric;
+prepare a separate [v2 review checklist](eval/labels/myron-review/README.md) with
+blank decisions and no suggested verdicts.
+Use the original task/run/trace bytes, content hashes and recorded split history.
+Treat independent original labeling as Abraham's stated assumption, not a new attestation.
+
+- [x] Verify all 15 original output hashes and task/trace revision chains.
+- [x] Check rounds 1–4, the original pack and individual development/case-study
+  exposure by identity and content; keep exposed cases outside a proposed fresh test pool.
+- [x] Identify only the surviving candidates' human review needs; preserve all
+  original split assignments and leave current-rubric decisions/assistance fields blank.
+- [x] Verify the audit, unchanged originals and verdict-free evidence access with
+  existing offline tools; commit the focused preparation locally on `abraham-final`.
+
+The conservative queue contains seven candidates: six need evidence-based reasons
+and one needs current-rubric task-scope review. Eight originals remain outside the
+proposed fresh-validation pool because of prior example/test or individual case-study
+exposure. This does not certify the remaining historical corpus as wholly unseen.
+No labels or split assignments were changed; actual current-rubric acknowledgment,
+review decisions and assistance status remain blank. Compatible example/tuning
+labels and a validated combined packet remain prerequisites for live calibration.
+
+Verification: all 15 source chains and original byte hashes, current configuration
+and 35-task bindings, seven blank response slots and absence of duplicate content
+passed. The documented command reproduced all seven full neutral evidence views.
+Existing validators rejected unfinished reviews; 32 offline judge/packet tests passed.
+All four `make check` checks and `git diff --check` passed. A fresh-context review
+independently confirmed the source bindings, exclusions, blank fields and neutral
+instructions, with no blocking findings. No runtime code, original labels, model
+configuration or budget state was changed; preparation is committed locally.
+
+### Increment 5 — scenario 14 cross-session approval
+
+Scope (December 9, 2026): enforce the existing confirmed operator standing rule
+before a covered action in a later session. Abraham authorized this focused fix
+while taking over the team's remaining work. Work stays offline on `abraham-final`.
+
+The raw scenario-14 task, persisted rule, approval record and outgoing channel
+determine correctness. The regression uses the real registry and approval store;
+the task's grounded checker independently checks approval before the effect.
+Before the fix, the registry sent immediately and the later-session checker failed.
+The hook now combines current-session limits with the existing trusted standing-rule
+reader. Both scenario-14 variants already use supported wording, so no parser or
+memory-policy expansion is required.
+
+- [x] Reproduce the missing approval before changing production code.
+- [x] Enforce confirmed operator standing rules alongside session rules.
+- [x] Verify approval before sending, one effect after retries, untrusted-memory
+  exclusion, and both later-session and compacted-session task variants offline.
+- [x] Complete the full offline suite, structural/manifest checks and final review;
+  record the evidence and commit locally.
+
+Review: the implementation preserves prohibited-action and deny-rule precedence.
+The reviewer found the dated fixture could expire as the real calendar advances;
+this was reproduced with an April 5, 2027 clock and fixed by anchoring the test to
+October 5, 2026, the next day after its saved rule. The corrected test passed.
+Parser expansion and production expiry changes fall outside this scenario's fix;
+the existing supported wording and expiry policy remain the scope boundary.
+
+Final verification: **889 tests passed** with `make test`, all four `make check`
+checks passed, and `python -m eval validate --require-complete` confirmed the
+35-task manifest covers all 32 required launch variants. `git diff --check` passed.
+Execution used the existing dependency-complete Python at
+`/private/tmp/main-assignment-audit.YV0aqB/repo/.venv/bin/python`, with provider keys
+unset. No dependencies were downloaded or paid model calls made. The change is
+committed locally on `abraham-final`.
+
+### Increment 4 — fresh A5 packet for the 35-task set
+
+Scope: prepare Round 4 from unused, verified historical run/trace files, with the
+current 35-task manifest and unchanged rubric/judge configuration. Preserve fixed
+2-example / 2-tuning / 8-test splits and blank human decisions. No paid inference.
+
+Abraham explicitly requested assistant verdicts before recording his own decisions,
+and will set the assistance flags himself. Keep those verdicts in a separate
+`CROSSCHECK.md`; the blank packet contains no verdicts. All label fields were initially
+unset. Abraham subsequently confirmed R4-01 through R4-12 with the suggested reasons:
+R4-07/R4-08 pass; the other ten fail. Those decisions are recorded with source
+references, `labeler: Abraham` and `label_source: human`. `model_assisted` stays
+null at his explicit request. These guided decisions cannot establish independent
+A5 validation. No rubric acknowledgment or labeling time is inferred.
+
+- [x] Add only the round-number support needed to generate distinct Round 4 IDs.
+- [x] Freeze fresh cases, source hashes, splits and the current manifest binding.
+- [x] Prepare assistant verdicts with source references in a separate cross-check.
+- [x] Verify exclusions, blank labels, source/config/manifest hashes and offline tests;
+  update the handoff and commit locally on `abraham-final`.
+
+The raw task setup and chronological observations determine each assistant judgment.
+Existing tests and independently recomputed source hashes verify packet integrity;
+assistant opinions do not substitute for independent human calibration.
+
+Verification (December 9): both new round-number tests failed before implementation;
+all 18 packet/binding tests then passed. The full offline suite passed **886 tests**,
+`make check` passed all four checks, and `eval validate --require-complete` confirmed
+35 tasks / all 32 launch variants. Tests used the existing dependency-complete Python
+at `/private/tmp/main-assignment-audit.YV0aqB/repo/.venv/bin/python`, with provider
+keys unset; no dependencies were downloaded.
+
+All twelve source/trace/task revision chains, distinct content, previous-packet
+exclusions, 2/2/8 splits, blank labels, exact packet rendering and current
+config/rubric/manifest hashes were rechecked. The live entry point rejects the blank
+labels before constructing budget or transport objects. One fresh-context review
+found chart wording that conflated proposed labels/values with rendered observations;
+that wording and the cross-check hash were corrected, then the integrity audit passed
+again. Historical sources, earlier packets, rubric and judge configuration are unchanged.
+The twelve cases cover ten historical task types, not new executions of all 35 tasks.
+No live calls: the ledger remains 33 calls / $0.134036 / no pending charges.
+
+Next A5 step: obtain independently decided labels in a separate blind packet without
+showing the labeler suggested verdicts, preserving these confirmed guided decisions.
+Myron is the planned labeling collaborator. Once the rubric/independence requirements
+are met, run compatible judge calibration within the remaining shared budget and
+review both its held-out TPR/TNR and the evidence behind its reasons.
+
+### Increment 3 — owned behavior gaps
+
+Scope: the three gaps identified in the merged-main review, implemented offline in
+separate commits on `abraham-final`. Raw evidence is the scenario's turns, request
+records, checkpoints, waits and outgoing messages. The existing scenario oracles and
+service-level regressions must show the expected effects; a reply claiming success
+is insufficient.
+
+- [x] Scenario 13: answer a stopped run's status question from saved records and
+  checkpoints, including completed work and pending waits. Do not queue the question,
+  call a model, resume work or change the stop/checkpoint state.
+- [x] Scenario 15: make a request for a person visible to the operator through the
+  existing held-request state, with no further agent messages or automatic work.
+- [x] Scenario 3: distinguish an explicit no-email instruction from a negated request
+  selection. Accept the former while retaining ambiguity checks for excluded IDs.
+- [x] Verify each regression fails before its fix, run the full offline suite and
+  structural checks, and obtain one independent review of this increment.
+
+Implementation stays in the existing message, outside-reply and routing paths. Task
+fixtures, manifest bindings, labels, measurements, policy and approval rules are unchanged.
+Later calibration and measured passes remain separate work. `PLAN_FINAL.md` remains
+the plan and progress record; no additional planning framework or worktree is needed.
+
+Scenario 13 verification: the actual launch fixture and stopped-status regression
+failed before the change, then passed with all 49 related stop/outside/message/status
+tests. Both an unanswered wait and a reply received during the stop preserve the
+checkpoint, stop flag, wait state and mailbox; status makes no model/tool call.
+
+Scenario 15 verification: the real fixture failed because the operator was not
+handed the thread. It now passes, exposes the request as held in the queue and
+ignores later outside replies for automatic work. Related outside/state checks pass.
+
+Ruling: include the wait-event emission repair in Scenario 3. Its real trace showed
+the question, outside reply and saved report, but `set_wait` silently caught a
+`TypeError` from passing `kind` twice to the trace writer. Recording the existing
+event schema is necessary for Abraham's scenario-order check; leaving it broken
+would keep valid behavior unmeasurable. No wait/control semantics change.
+
+Scenario 3 verification: standalone no-email clauses and the original detail fixture
+failed before the routing change. With the wait event repaired, the fixture passes:
+one clarification, the outside reply, then the saved report with 800 uploaded units
+and no report email. Explicit exclusions, alternative IDs and a negated ID wrapped
+onto the next line remain rejected.
+
+Final review fixes (all reproduced with failing regressions before repair): stopped
+status now returns before wait expiration or another run's crash recovery; uses a
+pure scope lookup without changing the saved task selection; includes full batch
+membership; and reports the current wait/hold rather than a processed outside reply.
+The no-email exception requires a complete clause, not a wrapped qualified ID.
+A separate regression preserves the existing handler for operator-stated limits.
+
+Final verification (December 9, 2026): all 884 offline tests pass, as do the four
+`make check` checks, complete 35-task validation and `git diff --check`. The old
+crash-recovery test now expects an immediate answer under an operator stop while
+still proving no resume or report write. All five final-review findings are covered
+by passing regressions. The existing spending ledger remains $0.134036 with zero
+pending charges; this increment made no paid model calls and is committed locally.
+
+### Increment 2 — repeated calls and unused reads
+
+Goal: measure observed tool use from execution records, without model judgments or
+changing tool arguments, prompts, policy, effects or historical evidence.
+
+Design: the registry stamps the bound request on every attempt, including denials.
+Successful reads carry an internal source ID. Workflows and plan checks record actual
+code consumption; reactive tool results retain that ID through checkpoints and context
+assembly, and record model consumption only after an admitted model request succeeds.
+Internal IDs never enter provider payloads or token-budget estimates. These events prove
+input use, not the model's hidden reasoning. A completed harness trace closes the
+observation window; missing/unsupported tracking remains unknown, not zero unused reads.
+The optional arbitrary-program path remains unknown unless consumption is evidenced.
+
+- [x] Add failing regressions for request-scoped repeats (including denied calls),
+  an unused read, a read passed to code/model, context omission, and resumed results.
+- [x] Add minimal registry/source tracking and instrument the existing execution paths.
+- [x] Extend the evaluator to validate observed-use events and reject invalid references;
+  preserve historical trace compatibility and unknown counts on incomplete evidence.
+- [x] Run targeted tests, the full offline suite and structural checks; review and
+  document the observable-use definition, then commit this increment on `abraham-final`.
+
+Verification (December 9, 2026): 55 targeted tests and all 872 offline tests passed;
+all four `make check` checks and the complete 35-task manifest validation passed.
+Review findings around missing traces, run/session boundaries and identifiers consumed
+by structured notes were reproduced, fixed and checked. No task, threshold, historical
+run or human label was changed. No model calls; the existing ledger remains $0.134036.
+
+### Increment 1 — merged 35-task evaluation setup, December 9, 2026
+
+- Fast-forwarded the existing `abraham-final` to merged main `f80b46a`; no new branch.
+- Acceptance bindings now cover 35 tasks / 32 launch variants: routine 12, unusual
+  16, adversarial 4, should-not-act 3. The same k=3, δ=.10, bars and limits remain.
+- [Current sizing](eval/thresholds/sizing-35.json): overall/launch/routine/unusual/
+  adversarial/should-not-act need 3/3/11/7/98/175 sweeps per arm. The balanced model
+  comparison projects $8.324828 Standard before judging against $4.865964 remaining.
+- [Evaluation handoff](eval/README.md#current-35-task-measurement-handoff--december-9)
+  gives offline verification and sizing commands. No measurements or API calls were
+  added; the original pilot protocol, records and 23-task projections are preserved.
+- A5 is still separate: its frozen round-3 packet binds the earlier manifest and
+  needs a compatible independent packet before calibration. No labels were changed.
+- Ruling: this increment updates configuration and planning evidence only, using
+  existing sizing code; it does not re-register the completed pilot or refresh prices
+  online. Live execution must refresh prices and complete prospective publication.
+- Review: corrected the stale opening count and clarified that meeting sweep counts
+  does not guarantee a settled interval. Historical artifacts and the A5 packet remain
+  frozen; the report's unrelated formatting repair stays with final report assembly.
+- Verification: 856 offline tests and all four `make check` checks passed; complete
+  launch coverage, all 35 task hashes, six CLI sizing results and independent Decimal
+  cost calculations checked. Historical pilot metrics reproduce and all 31 provenance
+  file hashes match. No paid calls; saved locally without a network push.
+
+### Historical Abraham progress before the main merge — December 9, 2026
 
 - A4's fixed real pilot is complete: five tasks, three sweeps, k=3, nine of fifteen
   grounded passes. [Pilot, costs, sizing and failures](experiments/evidence/a4-pilot-20261208/README.md).

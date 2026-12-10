@@ -1,6 +1,7 @@
 # Model change — cannot be settled at this budget
 
-December 8, 2026. **No candidate shipped; retain `gpt-4o-mini`.** This is a
+Updated offline December 9, 2026 for the merged 35-task set; pricing was checked
+December 8 and has not been refreshed. **No candidate shipped; retain `gpt-4o-mini`.** This is a
 budget/readiness decision, not a measured claim that the current model beats the
 candidate. No current/candidate release arms were collected. The completed
 [A4 pilot](../evidence/a4-pilot-20261208/README.md) is sizing evidence only.
@@ -26,22 +27,25 @@ was no candidate API call and no model/pricing change committed for a candidate 
 
 ## Counts and feasibility
 
-The manifest has 23 tasks: 20/32 launch variants, routine 12, unusual 4,
+The manifest has 35 tasks: 32/32 launch variants, routine 12, unusual 16,
 adversarial 4, should-not-act 3. The 15-run pilot scores 0.60 in every sweep;
 its SD is zero, so the handout's fallback uses σ=1/m. With δ=0.10 and k=3,
-sized per-target counts are 3 overall, 4 launch, 11 routine, 98 unusual,
+sized per-target counts are 3 overall, 3 launch, 11 routine, 7 unusual,
 98 adversarial and 175 should-not-act sweeps per arm. The unusual/adversarial
 numbers transfer pooled pilot spread to unmeasured strata; they are assumptions.
-See the exact arithmetic in [sizing.json](../evidence/a4-pilot-20261208/sizing.json).
+See the current arithmetic and input hashes in
+[sizing-35.json](../../eval/thresholds/sizing-35.json). The original pilot and its
+23-task projections remain historical evidence, unchanged.
 
-The supported balanced-grid design uses 175 sweeps × 23 tasks = 4,025 runs/arm.
+The supported balanced-grid design uses 175 sweeps × 35 tasks = 6,125 runs/arm.
 At the pilot's observed $0.000076933/run and unchanged token/cache use, it projects
-$0.309657 current + $5.160944 candidate = **$5.470601** in Standard agent cost.
+$0.471217 current + $7.853611 candidate = **$8.324828** in Standard agent cost.
 Only **$4.865964** of the shared $5 remains; judge cost is additional. Conservative
-ledger-based projection is about **$15.966191**. These are cost scenarios, not a
+ledger-based projection is about **$24.296378**. These are cost scenarios, not a
 promise about a candidate's unobserved usage. A separately preregistered stratified
-design could be cheaper. It would still require a compatible analyzer, missing
-launch cases, a validated independent judge, and new sizing when the set changes.
+design could be cheaper. It would still require a compatible analyzer, a validated
+independent judge, and new sizing when the set changes. No live price or availability
+check was made in this offline update; verify both before any future paid arm.
 
 The acceptance placeholders were pushed in `50c2298` before the pilot: pass^3
 0.80 overall/launch/routine, 0.70 unusual, 0.90 adversarial/should-not-act;
@@ -74,8 +78,9 @@ normalization must be explicitly verified before a future model comparison.
 
 ## Conditions to reopen
 
-1. Integrate the twelve missing launch variants and two restart tests; freeze and
-   size the final set. Confirm the placeholder bars or replace them prospectively.
+1. The full launch manifest and two restart tests are integrated; the 35-task sizing
+   is prepared. Freeze the final executable inputs and confirm the placeholder bars
+   or replace them prospectively. Recompute if the task set changes.
 2. Obtain independent labels under one agreed rubric and validate a frozen judge.
    Guided round-two agreement is not that evidence; its rationale audit found errors.
 3. Choose a budget-feasible design or authorize a larger budget, then publish complete

@@ -61,6 +61,9 @@ def operator_turn(session_id: str, text: str) -> Reply:
     if text.strip().startswith('/history'):
         query = text.strip()[len('/history'):].strip()
         return Reply(json.dumps(notes.search(session_id, query, limit=8), ensure_ascii=False))
+    status = messages.stopped_status(session_id, text)
+    if status is not None:
+        return status
     outside.expire(session_id)
     rule = limits.parse_limit(text)
     if rule:
