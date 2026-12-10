@@ -9,7 +9,7 @@
 What the identifier hashes: every file a release can change. That is all of the running code (agent/, policy/,
 sandbox/, app/ with its templates, harness/, channel/, mcp_server/, observability/, run.py), so the prompts and
 tool definitions, which live as text in agent/ modules, are inside it; the policy file policy/autonomy.yaml;
-and the configuration read at start-up: switches.yaml, settings.yaml, pricing.yaml, requirements.txt. It is
+and the configuration read at start-up: switches.yaml, settings.yaml, pricing.yaml, requirements.txt and requirements.lock. It is
 computed from the files on disk, not from git, so an edit that was never committed is a new release.
 Left out: what a release cannot change for a running system (tests/, tasks/, checks/, eval/, scripts/) and
 everything make check counts as non-code (results/, traces/, docs/, ops/, ...).
@@ -31,7 +31,7 @@ from harness import ROOT
 from observability import store
 
 DIRS = ("agent", "policy", "sandbox", "app", "harness", "channel", "mcp_server", "observability")
-FILES = ("run.py", "switches.yaml", "settings.yaml", "pricing.yaml", "requirements.txt")
+FILES = ("run.py", "switches.yaml", "settings.yaml", "pricing.yaml", "requirements.txt", "requirements.lock")
 SUFFIXES = {".py", ".yaml", ".yml", ".html", ".json", ".txt", ".md", ".j2", ".css", ".js"}
 _cache: dict = {}
 

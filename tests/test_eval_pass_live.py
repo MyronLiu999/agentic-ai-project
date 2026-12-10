@@ -22,6 +22,13 @@ class PassLiveTests(ScratchTest):
         for file in ('settings.yaml', 'switches.yaml', 'pricing.yaml', 'experiments/LEDGER.md'):
             (self.root / file).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / file, self.root / file)
+        # This suite exercises the frozen Pass 4/5 protocol, which used the alias.
+        # The recording build now pins a snapshot; don't rewrite that old protocol.
+        import yaml
+        path = self.root / 'settings.yaml'
+        settings = yaml.safe_load(path.read_text())
+        settings['model'] = 'gpt-4o-mini'
+        path.write_text(yaml.safe_dump(settings))
         self.source = {'commit': 'a' * 40, 'dirty': False}
         self.seen = []
 
