@@ -5,9 +5,8 @@
 commands. Kept by myron from 2026-12-10 (final plan, M3). Not yet exercised: game-day round 1 is its first use.
 On Windows, read `.venv/bin/python` as `.venv\Scripts\python.exe` and set `PYTHONUTF8=1`.*
 
-**On-call owner, security incidents: myron**, agreed 2026-12-10. **Operations: claudea, not yet agreed.** The plan
-names claudea for operations; this line changes only when she has said yes in the team chat; record the date here.
-`[claudea: operations on-call agreement and its date]`
+**On-call owner, security incidents: myron**, agreed 2026-12-10. **On-call owner, operations: claudea**, agreed
+2026-12-10 (evening).
 
 **When to open it:**
 - an alert fires (banner on every page, `/ops`);
