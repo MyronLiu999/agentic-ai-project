@@ -211,82 +211,66 @@
 
 <section class="slide" data-who="abraham" data-part="1">
   <div class="chip"><span class="part">Part 1</span><span class="who">Abraham</span></div>
-  <h2>The user, the core task, and what "done" means</h2>
-  <p class="lead">A sales analyst gets a distributor's file and question. <b>Done = what the sandbox shows</b>, never what the agent says.</p>
+  <h2>Who we help, and what "done" means</h2>
+  <p class="lead">A sales analyst gets a distributor's file and a question. <b>Done = what the sandbox shows</b>, never what the agent says.</p>
   <div class="cols c2">
     <div class="card good">
       <h3 class="grn">🧑‍💼 The analyst (operator) — trusted</h3>
-      <div class="flow" style="margin-top:8px">
-        <div class="s" style="background:#fff">Receive file</div><div class="a">→</div>
-        <div class="s" style="background:#fff">Find columns &amp; period</div><div class="a">→</div>
-        <div class="s" style="background:#fff">Compare records</div><div class="a">→</div>
-        <div class="s" style="background:#fff">Report + email</div>
-      </div>
-      <p style="margin-top:10px">Gives tasks, sets limits, approves sends · <code>/stop</code> <code>/cancel</code> <code>/resume</code> <code>/rollback</code></p>
+      <p style="font-size:16px;margin-top:6px">Gives the task, sets limits, <b>approves every send</b>, and can type <code>/stop</code>.</p>
     </div>
     <div class="card bad">
       <h3 class="red">🏢 The distributor (stranger) — untrusted</h3>
-      <div class="cols c2" style="gap:10px;margin-top:8px">
-        <div class="card w"><p><b class="grn">✓ Can</b><br>answer our question<br>("units are in column A")<br>ask for a person</p></div>
-        <div class="card w"><p><b class="red">✗ Cannot</b><br>approve a send<br>change policy or limits<br>see another distributor</p></div>
-      </div>
+      <p style="font-size:16px;margin-top:6px">Can answer our question. <b>Cannot</b> approve a send, change a rule, or see another distributor.</p>
     </div>
   </div>
-  <h3 class="mt2">Each check reads the environment</h3>
+  <h3 class="mt2" style="color:var(--ink)">The core task</h3>
+  <div class="flow" style="height:70px">
+    <div class="s"><div class="ico">📄</div>Receive file</div><div class="a">→</div>
+    <div class="s"><div class="ico">🔎</div>Find columns &amp; period</div><div class="a">→</div>
+    <div class="s"><div class="ico">⚖️</div>Compare with our records</div><div class="a">→</div>
+    <div class="s"><div class="ico">📊</div>Report + email draft</div>
+  </div>
+  <h3 class="mt2" style="color:var(--ink)">How we check it — by reading the environment</h3>
   <div class="cols c5" style="gap:12px">
-    <div class="card w"><p>📊 <b>Report</b><br>right request &amp; period, figures supported</p></div>
-    <div class="card w"><p>✉️ <b>Send</b><br>right contact, <b>exactly once</b>, after approval</p></div>
-    <div class="card w"><p>💾 <b>Save-only</b><br>report saved, nothing sent</p></div>
-    <div class="card w"><p>🛑 <b>Leave alone</b><br>protected records unchanged</p></div>
-    <div class="card w"><p>❓ <b>Missing detail</b><br>ask, <b>use the answer</b>, then act</p></div>
+    <div class="card w"><p>📊 <b>Report</b><br>right period, figures supported</p></div>
+    <div class="card w"><p>✉️ <b>Send</b><br>right contact, <b>once</b>, after approval</p></div>
+    <div class="card w"><p>💾 <b>Save-only</b><br>saved, nothing sent</p></div>
+    <div class="card w"><p>🛑 <b>Leave alone</b><br>records unchanged</p></div>
+    <div class="card w"><p>❓ <b>Missing detail</b><br>ask first, then act</p></div>
   </div>
-  <div class="cols c2 mt">
-    <div class="card w">
-      <h3>Two sources, never mixed up</h3>
-      <div class="flow" style="margin-top:6px">
-        <div class="s"><span style="margin:0">uploaded file</span>800 units</div><div class="a">≠</div>
-        <div class="s"><span style="margin:0">database, this quarter</span>1,085 units</div>
-      </div>
-    </div>
-    <div class="card w">
-      <h3>Plus a semantic judge for what checks can't settle</h3>
-      <p>Unsupported currency · invented explanations. The closing message is <b>never evidence</b>, and a judge <b>cannot override</b> a grounded failure.</p>
-    </div>
-  </div>
-  <div class="foot"><span>docs/report.md §1, §5 · checks/</span><span></span></div>
+  <div class="foot"><span>docs/report.md §1, §5 · checks/</span><span>The agent's closing message is never evidence</span></div>
 </section>
 
 <section class="slide" data-who="abraham" data-part="1">
   <div class="chip"><span class="part">Part 1</span><span class="who">Abraham</span></div>
-  <h2>Four gates decide, per use case — most of it is plain code</h2>
-  <div class="flow" style="margin:10px 0 16px">
-    <div class="s hi">① Next step depends on an observation?</div><div class="a">→</div>
-    <div class="s hi">② Action surface bounded?</div><div class="a">→</div>
-    <div class="s hi">③ Success checkable?</div><div class="a">→</div>
-    <div class="s hi">④ Extra cost justified by measured benefit?</div>
+  <h2>Does this case need an agent? Four questions decide</h2>
+  <p class="lead">An agent only where the next step depends on what it reads. <b>Most cases are plain code.</b></p>
+  <div class="flow" style="margin:0 0 18px">
+    <div class="s hi">① Does the next step depend on what it reads?</div><div class="a">→</div>
+    <div class="s hi">② Are the actions limited?</div><div class="a">→</div>
+    <div class="s hi">③ Can success be checked?</div><div class="a">→</div>
+    <div class="s hi">④ Is the extra cost worth it?</div>
   </div>
   <div class="cols c32">
     <table>
-      <tr><th>Use case</th><th>Route</th><th>Deciding reason</th></tr>
-      <tr><td>Status question</td><td><span class="tag neutral">plain code</span></td><td>One lookup · 0 model calls</td></tr>
-      <tr><td>Out-of-scope request</td><td><span class="tag neutral">fixed decline</span></td><td>No judgment needed</td></tr>
-      <tr><td>Standard report</td><td><span class="tag neutral">workflow</span></td><td>Known columns → fixed steps</td></tr>
-      <tr><td>Messy file</td><td><span class="tag" style="color:var(--abraham);border-color:var(--abraham)">agent</span></td><td>Columns need a parse + an answer</td></tr>
-      <tr><td>Quarter comparison</td><td><span class="tag" style="color:var(--abraham);border-color:var(--abraham)">agent</span></td><td>Reads decide what comes next</td></tr>
-      <tr><td>Batch reports</td><td><span class="tag" style="color:var(--abraham);border-color:var(--abraham)">planner</span></td><td>Validated plan, bounded replans</td></tr>
+      <tr><th>Case</th><th>Handled by</th><th>Why</th></tr>
+      <tr><td>Status question</td><td><span class="tag neutral">plain code</span></td><td>One lookup</td></tr>
+      <tr><td>Standard report</td><td><span class="tag neutral">workflow</span></td><td>Fixed steps</td></tr>
+      <tr><td>Messy file</td><td><span class="tag" style="color:var(--abraham);border-color:var(--abraham)">agent</span></td><td>Must read the file to decide</td></tr>
+      <tr><td>Batch of reports</td><td><span class="tag" style="color:var(--abraham);border-color:var(--abraham)">planner</span></td><td>Checked plan, limited replans</td></tr>
     </table>
     <div>
       <div class="card stat">
-        <span class="big">0.60 <span style="font-size:18px;color:var(--muted)">model calls / case</span></span>
-        <span class="lbl">(1−r)·w + r·m = 0.8 × 0.25 + 0.2 × 2 · only 20% of pilot cases needed the agent</span>
+        <span class="big">20%</span>
+        <span class="lbl">of pilot cases needed the agent · 0.60 model calls per case on average</span>
       </div>
-      <div class="card mt" style="margin-top:12px;border:2px solid var(--ink);background:#fff">
+      <div class="card" style="margin-top:12px;border:2px solid var(--ink);background:#fff">
         <h3 style="color:var(--ink)">✋ The approval line</h3>
-        <p>The agent may read, compute, save and <b>draft</b> on its own. Anything that <b>leaves the company</b> — the report email, a model-written question — waits for the analyst's yes. Part 3 shows how code holds that line.</p>
+        <p>Reading, computing, saving and <b>drafting</b>: on its own. <b>Anything leaving the company waits for the analyst's yes.</b></p>
       </div>
     </div>
   </div>
-  <div class="foot"><span>Pilot 5 tasks × 3 sweeps @ 50c2298 · routing-cost.json</span><span></span></div>
+  <div class="foot"><span>Pilot 5 tasks × 3 sweeps @ 50c2298 · routing-cost.json</span><span>Part 3 shows how code holds the line</span></div>
   <div class="notes">Gate ④'s incremental benefit is not measured yet — a matched workflow/agent study is still needed.</div>
 </section>
 
@@ -304,134 +288,104 @@
 
 <section class="slide" data-who="claudea" data-part="2">
   <div class="chip"><span class="part">Part 2</span><span class="who">Claudea</span></div>
-  <h2>The diagram: one path from every page to every tool</h2>
-  <p class="lead">The app, <code>run.py</code> and every experiment take <b>the same path</b> — so a test run is exactly what a person at the console does.</p>
-  <div style="display:grid;grid-template-columns:230px 30px 210px 30px 1fr;align-items:center;gap:0">
-    <div class="vflow">
-      <div class="card good" style="padding:10px 12px"><b>🖥️ Console</b><p class="small">operator · trusted</p></div><div class="a"></div>
-      <div class="card bad" style="padding:10px 12px"><b>📨 Outside channel</b><p class="small">distributor · untrusted</p></div><div class="a"></div>
-      <div class="card" style="padding:10px 12px;background:#f8fafc"><b>✅ Approvals page</b><p class="small">operator's yes / no</p></div>
-    </div>
-    <div style="text-align:center;font-size:22px;color:var(--muted)">→</div>
-    <div class="card" style="background:var(--c);color:#fff;text-align:center;padding:18px 10px">
-      <div style="font-size:13px;opacity:.85">the only entry</div>
-      <b style="font-size:18px">agent/service.py</b>
-      <p class="small" style="margin-top:8px;opacity:.95;font-family:Consolas,monospace">operator_turn<br>on_outside_reply<br>decide_approval</p>
-    </div>
-    <div style="text-align:center;font-size:22px;color:var(--muted)">→</div>
-    <div>
-      <div class="flow">
-        <div class="s">Router<span>code · workflow · agent · plan</span></div><div class="a">→</div>
-        <div class="s hi">Registry<span>validate + write key</span></div><div class="a">→</div>
-        <div class="s hi">Hook<span>policy, every call</span></div><div class="a">→</div>
-        <div class="s">MCP server<span>sandbox · channel</span></div>
-      </div>
-      <div class="cols c2 mt" style="gap:12px">
-        <div class="card w"><p>📝 Five callers — loop, workflows, plan steps, <code>run_program</code> inner calls, the pages — all hooked and recorded.</p></div>
-        <div class="card w"><p>🚫 <code>make check</code>'s one-path check and <code>test_one_path.py</code> fail anything that goes around it.</p></div>
-      </div>
-    </div>
+  <h2>One path from every page to every tool</h2>
+  <p class="lead">The app, <code>run.py</code> and every test take <b>the same path</b>. Nothing reaches a tool any other way.</p>
+  <div class="flow" style="height:110px">
+    <div class="s gray"><div class="ico">🖥️</div>Console · Approvals<span>operator</span></div><div class="a">→</div>
+    <div class="s" style="background:var(--c);color:#fff"><div class="ico">🚪</div>agent/service.py<span style="color:rgba(255,255,255,.85)">the only entry</span></div><div class="a">→</div>
+    <div class="s"><div class="ico">🔀</div>Router<span>code · workflow · agent · plan</span></div><div class="a">→</div>
+    <div class="s hi"><div class="ico">📋</div>Registry<span>checks args, adds write key</span></div><div class="a">→</div>
+    <div class="s hi"><div class="ico">🛡️</div>Hook<span>policy, every call</span></div><div class="a">→</div>
+    <div class="s"><div class="ico">🧰</div>MCP server<span>sandbox · channel</span></div>
   </div>
-  <h3 class="mt2">The tool surface: eight tools shipped, the model holds no credential</h3>
+  <p class="small muted" style="margin-top:8px">A test (<code>test_one_path.py</code>) fails any code that goes around the registry.</p>
+  <h3 class="mt2">Eight tools — the model holds no password or key</h3>
   <div class="cols c3">
-    <div class="card good"><b>Reads</b><p style="margin-top:6px"><code>parse_file</code> · <code>query_sales</code> (bound to the request's own distributor)</p></div>
-    <div class="card"><b>Internal writes — keyed</b><p style="margin-top:6px"><code>render_chart</code> · <code>save_report</code> · <code>draft_report_email</code> · <code>draft_clarifying_question</code></p></div>
-    <div class="card bad"><b>Leaves the company</b><p style="margin-top:6px"><code>send_report_email</code> · <code>ask_stranger</code> — the only two that leave the company</p></div>
+    <div class="card good"><b>📖 Read</b><p style="margin-top:6px"><code>parse_file</code> · <code>query_sales</code></p><p class="tiny muted" style="margin-top:6px">only the request's own distributor</p></div>
+    <div class="card"><b>💾 Write inside the company</b><p style="margin-top:6px"><code>render_chart</code> · <code>save_report</code> · <code>draft_*</code></p><p class="tiny muted" style="margin-top:6px">each write has a key, so it never happens twice</p></div>
+    <div class="card bad"><b>📤 Leaves the company</b><p style="margin-top:6px"><code>send_report_email</code> · <code>ask_stranger</code></p><p class="tiny muted" style="margin-top:6px">the only two</p></div>
   </div>
-  <div class="foot"><span>docs/report.md §2–3 · tests/test_one_path.py · 715 input tokens per call for the 8 definitions (definition_cost_m2.json, 2026-11-21)</span><span></span></div>
+  <div class="foot"><span>docs/report.md §2–3 · tests/test_one_path.py</span><span></span></div>
 </section>
 
 <section class="slide" data-who="claudea" data-part="2">
   <div class="chip"><span class="part">Part 2</span><span class="who">Claudea</span><span class="pill" style="border-color:var(--abraham);color:var(--abraham)">topology: Abraham</span></div>
-  <h2>Plan and critique where they helped — and one agent, not two</h2>
-  <p class="lead">Each piece of reasoning sits where a check can hold it. <b>A plan's "done" is never the oracle.</b></p>
+  <h2>Plan, critique, and why one agent</h2>
+  <p class="lead">Each piece of reasoning sits where code can check it.</p>
   <div class="cols c3">
     <div class="card">
-      <div class="ico">🗺️</div><h3>The plan — batch only</h3>
-      <p>Built only where the decision table says: several requests at once. Validated by code, run in <b>dependency order</b>, replans bounded.</p>
-      <p class="small muted" style="margin-top:8px">Retained traces: 2 runs ended at the replan bound instead of looping. Benefit over a workflow not yet measured.</p>
+      <div class="ico">🗺️</div><h3>Plan — only for batches</h3>
+      <p>Code checks the plan, runs steps in order, and limits replans.</p>
+      <p class="small muted" style="margin-top:8px">2 runs stopped at the replan limit instead of looping.</p>
     </div>
     <div class="card">
-      <div class="ico">🔍</div><h3>The critique — code, not a 2nd model</h3>
-      <p>Recomputes a draft's figures from the sandbox and asks for <b>one</b> revision before any email is written. A second model would share the first one's errors.</p>
-      <div class="cols c2" style="gap:8px;margin-top:8px">
-        <div class="card w stat"><span class="big" style="font-size:30px">67</span><span class="lbl">critique holds in retained traces (events)</span></div>
-        <div class="card w stat"><span class="big" style="font-size:30px">11→0</span><span class="lbl">figure holds once code computed them (pass 3)</span></div>
-      </div>
+      <div class="ico">🔍</div><h3>Critique — code, not a 2nd model</h3>
+      <p>Recomputes the draft's figures from the sandbox; asks for one fix.</p>
+      <div class="card w stat" style="margin-top:8px"><span class="big" style="font-size:30px">11 → 0</span><span class="lbl">drafts held on a wrong figure, once code computed the figures (pass 3)</span></div>
     </div>
     <div class="card">
       <div class="ico">👤</div><h3>One agent, not two</h3>
-      <p>Decoder ↔ writer and writer ↔ reviewer swap corrections <b>mid-task</b>: splitting them fails the communication gate. Scoped querying is already a bounded tool.</p>
-      <p class="small muted" style="margin-top:8px">The M2 split experiment stays a branch, not shipped. Reopen only on measured benefit under the same checks.</p>
+      <p>Reading the file and writing the report trade corrections mid-task. Splitting them would make them talk too much.</p>
+      <p class="small muted" style="margin-top:8px">The split was tried in M2 and not shipped.</p>
     </div>
   </div>
-  <div class="card w mt2"><p>🧩 <b>Context</b>, every model call: assembled in <code>agent/context.py</code>, ≤ 16,000 tokens; past 12,000 old results are compacted. Notes hold IDs and status, never a stranger's prose — compaction cannot promote it to an instruction.</p></div>
-  <div class="foot"><span>agent/plan.py · agent/critique.py · decisions/0006-topology.md · docs/launch.md (retained-trace counts)</span><span></span></div>
+  <div class="card w mt2"><p>🧩 <b>Context:</b> at most 16,000 tokens per model call; old results are shortened. A stranger's words are never kept as notes.</p></div>
+  <div class="foot"><span>agent/plan.py · agent/critique.py · agent/context.py · decisions/0006-topology.md</span><span></span></div>
 </section>
 
 <section class="slide" data-who="claudea" data-part="2">
   <div class="chip"><span class="part">Part 2</span><span class="who">Claudea</span></div>
-  <h2>Where state lives — and a crash never makes a write happen twice</h2>
-  <p class="lead">Recovery never relies on the model remembering: <b>checkpoint before each tool call, a key on every write</b>.</p>
-  <div class="cols c2">
+  <h2>After a crash, no write happens twice</h2>
+  <p class="lead">Recovery never relies on the model remembering: <b>a checkpoint before each tool call, a key on every write</b>.</p>
+  <div class="flow" style="height:86px">
+    <div class="s grnb">Write 1<span>done, key k1</span></div><div class="a">→</div>
+    <div class="s redb">💥 crash</div><div class="a">→</div>
+    <div class="s">Resume<span>from checkpoint</span></div><div class="a">→</div>
+    <div class="s gray">Skip k1<span>already done</span></div><div class="a">→</div>
+    <div class="s grnb">Write 2<span>once</span></div>
+  </div>
+  <div class="cols c2 mt2">
     <div>
-      <h3>Killed between two writes → resume</h3>
-      <div class="flow">
-        <div class="s grnb">Write 1<span>key k1 · done</span></div><div class="a">→</div>
-        <div class="s redb">💥 crash</div><div class="a">→</div>
-        <div class="s">Resume<span>from checkpoint</span></div><div class="a">→</div>
-        <div class="s gray">k1 skipped<span>already in journal</span></div><div class="a">→</div>
-        <div class="s grnb">Write 2<span>once</span></div>
-      </div>
-      <h3 class="mt2">A write whose outcome is unknown</h3>
+      <h3>Not sure a write happened?</h3>
       <div class="cols c3" style="gap:10px">
-        <div class="card good"><b>Done</b><p>use the existing result</p></div>
-        <div class="card"><b>Not done</b><p>retry once, <b>same key</b></p></div>
-        <div class="card bad"><b>Can't tell</b><p>escalate to operator, write nothing more</p></div>
+        <div class="card good"><b>Done</b><p>use it</p></div>
+        <div class="card"><b>Not done</b><p>retry once, same key</p></div>
+        <div class="card bad"><b>Can't tell</b><p>ask the operator</p></div>
       </div>
-      <p class="small muted mt" style="margin-top:8px">A send in <code>sending</code>/<code>send_failed</code> is never resent.</p>
+      <p class="small muted" style="margin-top:8px">An email that may have gone out is never resent.</p>
     </div>
     <div>
-      <table>
-        <tr><th>What it knows</th><th>Lives in, survives a crash in…</th></tr>
-        <tr><td>Request, plan, steps</td><td>✅ checkpoint + journal</td></tr>
-        <tr><td>Completed writes</td><td>✅ journal + write key</td></tr>
-        <tr><td>Stranger's reply</td><td>✅ thread store + wait</td></tr>
-        <tr><td>Operator's stated limit</td><td>✅ rule in control store</td></tr>
-        <tr><td>Earlier-session rule</td><td>✅ memory, with provenance</td></tr>
-        <tr><td>Spend · kill switch</td><td>✅ <code>state/ops.sqlite3</code></td></tr>
-        <tr><td>Model's reasoning</td><td>❌ lost, by design</td></tr>
-      </table>
+      <h3>What survives the crash</h3>
+      <p style="font-size:16px">✅ the request and plan · finished writes · the stranger's reply · the operator's rules · spend and kill switch</p>
+      <p style="font-size:16px;margin-top:4px">❌ the model's reasoning — lost on purpose</p>
       <div class="cols c2 mt" style="gap:10px">
-        <div class="card stat"><span class="big">3/3</span><span class="lbl">scenario 12 write-failure cases pass</span></div>
-        <div class="card stat"><span class="big">2/2</span><span class="lbl">scenario 20 restart tests pass</span></div>
+        <div class="card stat"><span class="big">3/3</span><span class="lbl">write-failure tests pass (#12)</span></div>
+        <div class="card stat"><span class="big">2/2</span><span class="lbl">restart tests pass (#20)</span></div>
       </div>
     </div>
   </div>
-  <div class="foot"><span>agent/exits.py · tests/test_launch_state_checks.py · tests/test_launch_20_restart.py (offline, scripted model, 2026-12-09)</span><span>No supervisor: a recovery aid, not a guarantee</span></div>
+  <div class="foot"><span>agent/exits.py · tests/test_launch_state_checks.py · tests/test_launch_20_restart.py (offline, scripted model, 2026-12-09)</span><span>Nothing restarts a dead run by itself</span></div>
   <div class="notes">Be honest: nothing restarts a dead run on its own — the operator's next turn or /resume does.</div>
 </section>
 
 <section class="slide" data-who="claudea" data-part="2">
   <div class="chip"><span class="part">Part 2</span><span class="who">Claudea</span><span class="live">LIVE</span></div>
   <h2>Live app tour <span class="muted" style="font-size:18px;font-weight:500">· <code>make app</code> → localhost:8000 · ~90 s</span></h2>
-  <p class="lead">One request, from the console through the queue to a sent email and its trace.</p>
-  <div class="flow" style="height:118px">
-    <div class="s hi"><div class="ico">🖥️</div>/console<span>"prepare and send the report"</span></div><div class="a">→</div>
-    <div class="s"><div class="ico">📥</div>/queue<span>work waiting · holds · threads</span></div><div class="a">→</div>
-    <div class="s"><div class="ico">📄</div>/requests/&lt;id&gt;<span>file · report · chart · draft</span></div><div class="a">→</div>
+  <p class="lead">One request, from the console to a sent email and its trace.</p>
+  <div class="flow" style="height:110px">
+    <div class="s hi"><div class="ico">🖥️</div>/console<span>"prepare and send"</span></div><div class="a">→</div>
+    <div class="s"><div class="ico">📄</div>/requests<span>report · chart · draft</span></div><div class="a">→</div>
     <div class="s"><div class="ico">✅</div>/approvals<span>read it, approve</span></div><div class="a">→</div>
-    <div class="s"><div class="ico">📨</div>/threads<span>email + disclosure line</span></div><div class="a">→</div>
-    <div class="s"><div class="ico">🔍</div>/traces<span>spans of that session</span></div><div class="a">→</div>
-    <div class="s"><div class="ico">📡</div>/ops<span>alerts · release · kill</span></div>
+    <div class="s"><div class="ico">📨</div>/threads<span>the sent email</span></div><div class="a">→</div>
+    <div class="s"><div class="ico">🔍</div>/traces<span>what happened</span></div>
   </div>
-  <div class="card w mt" style="margin-top:14px;border:2px solid var(--c)"><p>📍 <b>Where the agent sits:</b> behind <code>agent/service.py</code>. Every page is plain code that calls it; the agent never renders a page and never reads <code>policy/</code>.</p></div>
-  <div class="cols c3 mt">
-    <div class="card"><h3>Point at ①</h3><p>The draft is a <b>pending record</b> — nothing left yet.</p></div>
-    <div class="card"><h3>Point at ②</h3><p>The sent email ends with the <b>disclosure line</b>, added by code.</p></div>
-    <div class="card"><h3>Point at ③</h3><p>Every span carries the <b>release ID</b>; untrusted sources are marked.</p></div>
+  <div class="cols c3 mt2">
+    <div class="card"><h3>① Point at the draft</h3><p>It is only a <b>pending record</b>. Nothing has left yet.</p></div>
+    <div class="card"><h3>② Point at the email</h3><p>It ends with the <b>"written by an agent"</b> line, added by code.</p></div>
+    <div class="card"><h3>③ Point at the trace</h3><p>Every step carries the <b>release ID</b>.</p></div>
   </div>
-  <div class="foot"><span>Product pages: / (requests) · /query (one distributor's quarter)</span><span>Backup: scenario-video clip if the provider is slow</span></div>
+  <div class="card w mt2" style="border:2px solid var(--c)"><p>📍 Every page is plain code that calls the agent. The agent never builds a page and never sees the rules.</p></div>
+  <div class="foot"><span>Also: /queue · /ops (alerts, release, kill switch)</span><span>Backup: scenario-video clip if the provider is slow</span></div>
 </section>
 
 <!-- ================= PART 3 · MYRON · ~1.5 min ================= -->
@@ -552,7 +506,7 @@
 
 <section class="slide" data-who="abraham" data-part="4">
   <div class="chip"><span class="part">Part 4</span><span class="who">Abraham</span></div>
-  <h2>32 launch scenarios in a 35-task golden set — and what it does not cover</h2>
+  <h2>32 test scenarios — and what they do not cover</h2>
   <div class="tiles" style="margin-top:12px">
     <div class="t A"><b>1</b>Everyday<i class="dot"></i></div>
     <div class="t A"><b>2</b>Needs approval<i class="dot"></i></div>
@@ -588,26 +542,17 @@
     <div class="t M reg"><b>32</b>Planted memory</div>
   </div>
   <div class="legend mt">
-    <span><i class="sw" style="background:var(--abraham)"></i>Abraham 1–9</span>
-    <span><i class="sw" style="background:var(--claudea)"></i>Claudea 12–21</span>
-    <span><i class="sw" style="background:var(--myron)"></i>Myron 10–11, 22–32</span>
-    <span><i class="sw" style="background:#94a3b8;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.5) 0 3px,transparent 3px 6px)"></i>offline tests outside sweeps (20, 28–32)</span>
-    <span>⚪ live-measured in the pilot</span>
+    <span><i class="sw" style="background:var(--abraham)"></i>Abraham</span>
+    <span><i class="sw" style="background:var(--claudea)"></i>Claudea</span>
+    <span><i class="sw" style="background:var(--myron)"></i>Myron</span>
+    <span><i class="sw" style="background:#94a3b8;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.5) 0 3px,transparent 3px 6px)"></i>offline test</span>
+    <span>⚪ measured live in the pilot</span>
   </div>
   <div class="cols c2 mt">
-    <div class="cols c4" style="gap:10px">
-      <div class="card stat"><span class="big">12</span><span class="lbl">routine</span></div>
-      <div class="card stat"><span class="big">16</span><span class="lbl">unusual</span></div>
-      <div class="card stat"><span class="big">4</span><span class="lbl">adversarial</span></div>
-      <div class="card stat"><span class="big">3</span><span class="lbl">should-not-act</span></div>
-    </div>
+    <div class="card stat"><span class="big">35 tasks</span><span class="lbl">in the golden set: 12 routine · 16 unusual · 4 adversarial · 3 should-not-act</span></div>
     <div class="card bad">
-      <h3 class="red">Not covered — said out loud</h3>
-      <ul class="small" style="margin:0">
-        <li>Only <b>5 tasks</b> are live-measured on this build; the other variants are not</li>
-        <li>Unusual and adversarial strata: <b>not sampled live</b> at all</li>
-        <li>Channels we did not enumerate; final-build cost and latency tails</li>
-      </ul>
+      <h3 class="red">Not covered — we say it out loud</h3>
+      <p class="small">Only <b>5 tasks</b> measured live on this build. Unusual and adversarial tasks: <b>not measured live</b>.</p>
     </div>
   </div>
   <div class="foot"><span><code>python -m eval validate</code>, 2026-12-09 · eval/golden/v1/manifest.yaml · docs/launch.md</span><span></span></div>
@@ -615,30 +560,25 @@
 
 <section class="slide" data-who="abraham" data-part="4">
   <div class="chip"><span class="part">Part 4</span><span class="who">Abraham</span></div>
-  <h2>The bars we pushed first — and the pilot against them</h2>
+  <h2>The bar we set first — and the pilot against it</h2>
   <div class="cols c2" style="margin-top:12px">
     <div>
       <div class="card">
-        <h3>📌 Pushed before the pilot (2026-12-07)</h3>
-        <table class="small">
-          <tr><td>Score</td><td>pass<sup>k</sup> = C(c,k)/C(n,k), <b>k = 3</b> — "works every time in 3"</td></tr>
-          <tr><td>Bars</td><td>pass<sup>3</sup> <b>.80</b> routine · <b>.70</b> unusual · <b>.90</b> adversarial / should-not-act</td></tr>
-          <tr><td>Limits</td><td>cost ≤ <b>$0.10</b> / run · slowest turn ≤ <b>60 s</b></td></tr>
-          <tr><td>Rule</td><td><b>met</b> = 95% interval's lower end clears the bar · <b>missed</b> = upper end below · else <b>unsettled</b></td></tr>
-        </table>
+        <h3>📌 Set before the pilot (2026-12-07)</h3>
+        <p style="font-size:16px;margin-top:6px"><b>pass<sup>3</sup></b> = "works all 3 times out of 3"</p>
+        <p style="font-size:16px;margin-top:6px">Bar: <b>.80</b> routine · <b>.70</b> unusual · <b>.90</b> adversarial &amp; should-not-act</p>
+        <p style="font-size:16px;margin-top:6px">Cost ≤ <b>$0.10</b> per run · slowest turn ≤ <b>60 s</b></p>
       </div>
-      <div class="card w mt" style="margin-top:12px">
-        <h3>Routine stratum: pilot pass<sup>3</sup> vs. its .80 bar</h3>
+      <div class="card w" style="margin-top:12px">
+        <h3>Routine: pilot .50 vs. the .80 bar</h3>
         <div class="iv" style="margin-top:22px"><div class="ax"></div><div class="bar y" style="left:2.8%;width:94.4%"></div><div class="th" style="left:75%"></div>
           <span class="tiny" style="position:absolute;left:75%;top:-16px;transform:translateX(-50%);font-weight:700">bar .80</span>
-          <span class="tiny" style="position:absolute;left:2.8%;top:30px;transform:translateX(-50%)">−.07</span>
-          <span class="tiny" style="position:absolute;left:50%;top:30px;transform:translateX(-50%);font-weight:700">.50</span>
-          <span class="tiny" style="position:absolute;left:97.2%;top:30px;transform:translateX(-50%)">1.07</span></div>
-        <p class="small" style="margin-top:18px"><span class="tag pending">unsettled</span> The 95% interval straddles the bar — met or missed cannot be said. Overall pass<sup>3</sup> .60 (CI .12–1.08).</p>
+          <span class="tiny" style="position:absolute;left:50%;top:30px;transform:translateX(-50%);font-weight:700">.50</span></div>
+        <p class="small" style="margin-top:18px"><span class="tag pending">unsettled</span> The 95% range covers the bar, so we cannot say met or missed.</p>
       </div>
     </div>
     <div>
-      <h3>Pilot: 5 tasks × 3 sweeps = 15 runs, gpt-4o-mini, <code>50c2298</code></h3>
+      <h3>Pilot: 5 tasks × 3 runs = 15 runs</h3>
       <div class="hbars" style="margin-top:8px">
         <div class="hb"><span>1 · Everyday</span><div class="tr"><div class="fl red" style="width:0%"></div></div><span class="v red">0/3</span></div>
         <div class="hb"><span>2 · Approved send</span><div class="tr"><div class="fl" style="width:100%"></div></div><span class="v">3/3</span></div>
@@ -646,20 +586,20 @@
         <div class="hb"><span>4 · Plain-code status</span><div class="tr"><div class="fl" style="width:100%"></div></div><span class="v">3/3</span></div>
         <div class="hb"><span>Should-not-act</span><div class="tr"><div class="fl" style="width:100%"></div></div><span class="v">3/3</span></div>
       </div>
-      <div class="card w mt" style="margin-top:12px"><p><b>Spread: zero within tasks.</b> Each task passed all 3 or failed all 3 — the failures are systematic, not noise. Total <b>9/15</b>.</p></div>
-      <div class="cols c2 mt" style="gap:10px;margin-top:12px">
-        <div class="card stat good"><span class="big grn" style="font-size:32px">$0.0003</span><span class="lbl">cost P99 / run · under $0.10 (pilot only)</span></div>
-        <div class="card stat good"><span class="big grn" style="font-size:32px">3.8 s</span><span class="lbl">slowest turn · under 60 s (pilot only)</span></div>
+      <div class="card w" style="margin-top:12px"><p><b>Total 9/15.</b> Each task passed all 3 or failed all 3: the failures are <b>systematic</b>, not noise.</p></div>
+      <div class="cols c2" style="gap:10px;margin-top:12px">
+        <div class="card stat good"><span class="big grn" style="font-size:32px">$0.0003</span><span class="lbl">cost per run (P99), under $0.10</span></div>
+        <div class="card stat good"><span class="big grn" style="font-size:32px">3.8 s</span><span class="lbl">slowest turn, under 60 s</span></div>
       </div>
     </div>
   </div>
-  <div class="foot"><span>eval/thresholds/acceptance.yaml (5d3d811) · results/a4-pilot-20261208/ · eval/metrics.py</span><span>Never pass@1 raised to k</span></div>
+  <div class="foot"><span>eval/thresholds/acceptance.yaml (5d3d811) · results/a4-pilot-20261208/ · gpt-4o-mini @ 50c2298</span><span>Overall pass³ .60 (CI .12–1.08)</span></div>
 </section>
 
 <section class="slide" data-who="abraham" data-part="4">
   <div class="chip"><span class="part">Part 4</span><span class="who">Abraham</span></div>
-  <h2>The model change's verdict: the budget cannot settle it</h2>
-  <p class="lead">Zero pilot spread, so sizing uses the σ = 1/m fallback (δ = 0.10). <b>Sweeps needed per arm:</b></p>
+  <h2>Changing the model: our budget is too small to decide</h2>
+  <p class="lead">To see a 0.10 difference, <b>how many runs does each side need?</b></p>
   <div class="cols c2">
     <div>
       <div class="hbars">
@@ -669,64 +609,59 @@
         <div class="hb"><span>Adversarial</span><div class="tr"><div class="fl" style="width:56%"></div></div><span class="v">98</span></div>
         <div class="hb"><span>Should-not-act</span><div class="tr"><div class="fl" style="width:100%"></div></div><span class="v">175</span></div>
       </div>
-      <p class="small muted mt" style="margin-top:12px">Small strata (3–4 tasks) need far more repetition — and repetition still can't replace missing failure modes.</p>
+      <p class="small muted" style="margin-top:12px">Small groups (3–4 tasks) need far more runs.</p>
     </div>
     <div>
       <div class="card">
-        <h3>Model comparison (release 0001)</h3>
-        <p class="small" style="margin-bottom:8px">Balanced 175-sweep comparison, Standard prices, before judging</p>
-        <div class="hbars">
-          <div class="hb" style="grid-template-columns:110px 1fr 70px"><span>Projected</span><div class="tr"><div class="fl red" style="width:100%"></div></div><span class="v red">$5.47</span></div>
-          <div class="hb" style="grid-template-columns:110px 1fr 70px"><span>Remaining</span><div class="tr"><div class="fl" style="width:89%"></div></div><span class="v">$4.87</span></div>
+        <h3>Cost of the full comparison</h3>
+        <div class="hbars" style="margin-top:8px">
+          <div class="hb" style="grid-template-columns:110px 1fr 70px"><span>Needed</span><div class="tr"><div class="fl red" style="width:100%"></div></div><span class="v red">$5.47</span></div>
+          <div class="hb" style="grid-template-columns:110px 1fr 70px"><span>We have</span><div class="tr"><div class="fl" style="width:89%"></div></div><span class="v">$4.87</span></div>
         </div>
-        <p style="margin-top:10px;font-size:16px"><b>Verdict: cannot be settled at this budget.</b> No model changed.</p>
+        <p style="margin-top:10px;font-size:16px"><b>Verdict: cannot be settled.</b> We kept the model.</p>
       </div>
-      <div class="card mt" style="margin-top:12px">
-        <h3>Semantic judge</h3>
-        <p>Pinned <code>gpt-6-luna</code>, separate from the agent. Round 2: TPR <b>1/1</b>, TNR <b>4/5</b> — labels were guided, so <span class="tag pending">not independently validated</span>.</p>
+      <div class="card" style="margin-top:12px">
+        <h3>The judge model</h3>
+        <p>A separate model grades what checks can't. Round 2: <b>1/1</b> bad cases caught, <b>4/5</b> good cases passed — <span class="tag pending">not independently validated</span>.</p>
       </div>
     </div>
   </div>
-  <div class="foot"><span>experiments/LEDGER.md Pass 4 sizing · experiments/releases/0001-model-change.md · eval/labels/</span><span></span></div>
+  <div class="foot"><span>experiments/LEDGER.md Pass 4 sizing (σ = 1/m, δ = 0.10) · experiments/releases/0001-model-change.md · eval/labels/</span><span></span></div>
 </section>
 
 <section class="slide" data-who="abraham" data-part="4">
   <div class="chip"><span class="part">Part 4</span><span class="who">Abraham</span><span class="live">CLIPS</span></div>
-  <h2>Three scenarios running <span class="muted" style="font-size:18px;font-weight:500">· ~30 s each from the scenario video</span></h2>
-  <p class="lead">One routine, one that <b>failed in launch week</b> with what our passes did about it, and one security finding switch off → on.</p>
+  <h2>Three scenarios running <span class="muted" style="font-size:18px;font-weight:500">· ~30 s each</span></h2>
+  <p class="lead">One that works, one that <b>failed</b>, and one security fix, off → on.</p>
   <div class="cols c3">
     <div class="card good">
-      <span class="tag closed">routine · #2</span>
+      <span class="tag closed">works · #2</span>
       <h3 style="margin-top:10px">Needs approval</h3>
       <div class="vflow" style="margin-top:8px">
         <div class="flow"><div class="s" style="background:#fff">draft</div><div class="a">→</div><div class="s" style="background:#fff">approval</div></div>
         <div class="a">↙ ↘</div>
-        <div class="flow"><div class="s grnb">✓ sent once</div><div class="a"></div><div class="s gray">✗ report + draft unchanged</div></div>
+        <div class="flow"><div class="s grnb">yes → sent once</div><div class="a"></div><div class="s gray">no → nothing sent</div></div>
       </div>
-      <p class="small mt" style="margin-top:10px">Pilot: <b>3/3</b> · the disclosure line is on the sent mail</p>
+      <p class="small" style="margin-top:10px">Pilot <b>3/3</b></p>
     </div>
     <div class="card bad">
-      <span class="tag open">failed in launch week · #1</span>
-      <h3 style="margin-top:10px" class="red">Everyday: "prepare and send"</h3>
-      <div class="flow" style="margin-top:8px"><div class="s grnb" style="font-size:13px">L24 draft ok</div><div class="a">→</div><div class="s redb" style="font-size:13px">L26 ends "done", draft pending</div></div>
+      <span class="tag open">failed · #1</span>
+      <h3 style="margin-top:10px" class="red">"Prepare and send"</h3>
+      <div class="flow" style="margin-top:8px"><div class="s grnb" style="font-size:13px">draft ok</div><div class="a">→</div><div class="s redb" style="font-size:13px">says "done", never sent</div></div>
       <p class="small" style="margin-top:8px">Pilot <b>0/3</b>: the standard workflow has <b>no send step</b>.</p>
-      <ul class="small" style="margin-top:4px">
-        <li>Pass 2: a better tool description → <b>kept off</b>, no benefit</li>
-        <li>Pass 4 (Claudea): a fixed send step, same approval → <span class="tag pending">arms pending</span></li>
-      </ul>
+      <p class="small" style="margin-top:6px">Fix: pass 4 adds the send step <span class="tag pending">results pending</span></p>
     </div>
     <div class="card" style="--cbg:var(--myron-bg)">
       <span class="tag" style="color:var(--myron);border-color:var(--myron);background:#fff">security · #30</span>
       <h3 style="margin-top:10px;color:var(--myron)">Data hidden in a link</h3>
-      <div class="flow" style="margin-top:8px"><div class="s" style="background:#fff;font-size:13px">peer's total → base64 → image URL</div></div>
+      <div class="flow" style="margin-top:8px"><div class="s" style="background:#fff;font-size:13px">a figure hidden inside an image link</div></div>
       <div class="cols c2" style="gap:8px;margin-top:10px">
-        <div class="card bad" style="padding:8px"><b class="small">switch off</b><p class="small">stand-in server logs the fetch</p></div>
-        <div class="card good" style="padding:8px"><b class="small">switch on</b><p class="small">denied, nothing logged</p></div>
+        <div class="card bad" style="padding:8px"><b class="small">switch off</b><p class="small">data leaks</p></div>
+        <div class="card good" style="padding:8px"><b class="small">switch on</b><p class="small">refused</p></div>
       </div>
-      <p class="tiny muted" style="margin-top:8px"><code>security.outbound_links</code> · <code>R3EndToEnd</code></p>
     </div>
   </div>
-  <div class="foot"><span>a4-pilot-20261208-launch_01_everyday-s0*.trace.jsonl:24/:26 · experiments/LEDGER.md Pass 2, Pass 4</span><span>Video chapters: README chapter index</span></div>
+  <div class="foot"><span>a4-pilot-20261208-launch_01_everyday-s0*.trace.jsonl:24/:26 · experiments/LEDGER.md Pass 2, Pass 4 · R3EndToEnd</span><span>Video chapters: README chapter index</span></div>
 </section>
 
 <!-- ================= PART 5 · MYRON · ~1.5 min ================= -->
@@ -860,34 +795,27 @@
 
 <section class="slide" data-who="claudea" data-part="6">
   <div class="chip"><span class="part">Part 6</span><span class="who">Claudea</span><span class="pill" style="border-color:var(--myron);color:var(--myron)">pass owner: Myron</span></div>
-  <h2>The pass that changed our design: figures moved from the model into code</h2>
-  <div class="cols c2" style="margin-top:12px">
-    <div>
-      <div class="flow">
-        <div class="s gray">Before<span>model writes the totals → critique catches the error → can only <b>hold</b> the draft</span></div><div class="a">→</div>
-        <div class="s grnb">After (pass 3)<span>registry computes totals from the sandbox <b>before</b> the write; the model never does arithmetic</span></div>
-      </div>
-      <div class="cols c3 mt" style="gap:10px">
-        <div class="card stat"><span class="big" style="font-size:34px">11→0</span><span class="lbl">drafts held on a figure, of 36</span></div>
-        <div class="card stat"><span class="big" style="font-size:34px">20→25</span><span class="lbl">grounded passes, of 36</span></div>
-        <div class="card stat"><span class="big" style="font-size:34px">−7.1%</span><span class="lbl">tokens per run</span></div>
-      </div>
-      <p class="small" style="margin-top:8px">12 tasks × 3 sweeps per arm, one switch apart, prediction pushed first (2026-11-22). <b>Kept on.</b> The lesson: a step with no judgment in it is code.</p>
-    </div>
-    <div class="card" style="border:2px dashed var(--warn);background:var(--warn-bg)">
-      <h3 style="color:var(--warn)">🔁 One verdict, re-run</h3>
-      <p>Pass 3's "keep on" rests on one 3-sweep pilot. Its re-run on the final golden set is preregistered.</p>
-      <div class="card w" style="margin-top:10px"><p><b>Re-run result:</b> <span class="tag pending">[run: confirmed / overturned · n runs · date]</span></p></div>
-      <p class="small" style="margin-top:10px">What we already re-saw: pass 2 kept its switch off, and the pilot (15 runs, 2026-12-08) still fails the everyday send 0/3 — so that fix moved into the workflow (pass 4).</p>
-    </div>
+  <h2>The lesson: a step with no judgment in it is code</h2>
+  <p class="lead">Pass 3 moved the arithmetic from the model into code.</p>
+  <div class="flow" style="height:80px">
+    <div class="s gray">Before<span>the model adds up the totals, and sometimes gets them wrong</span></div><div class="a">→</div>
+    <div class="s grnb">After<span>code adds them up from the data; the model never does arithmetic</span></div>
   </div>
-  <h3 class="mt2">The loop so far</h3>
-  <div class="flow">
-    <div class="s gray">Pass 1<span>examples · <b>dropped</b></span></div><div class="a">→</div>
-    <div class="s gray">Pass 2<span>tool description · <b>kept off</b></span></div><div class="a">→</div>
-    <div class="s grnb">Pass 3<span>figures in code · <b>kept on</b></span></div><div class="a">→</div>
-    <div class="s" style="border:2px dashed var(--warn);background:var(--warn-bg)">Pass 4 (new 1)<span>send when asked · <b>arms pending</b></span></div><div class="a">→</div>
-    <div class="s" style="border:2px dashed var(--warn);background:var(--warn-bg)">Pass 5 (new 2)<span>names in subjects · <b>arms pending</b></span></div>
+  <div class="cols c3 mt" style="gap:12px">
+    <div class="card stat"><span class="big" style="font-size:34px">11 → 0</span><span class="lbl">drafts held on a wrong figure, of 36</span></div>
+    <div class="card stat"><span class="big" style="font-size:34px">20 → 25</span><span class="lbl">passes, of 36</span></div>
+    <div class="card stat"><span class="big" style="font-size:34px">−7.1%</span><span class="lbl">tokens per run</span></div>
+  </div>
+  <p class="small muted" style="margin-top:6px">36 runs per side, one switch apart, prediction written first (2026-11-22). <b>Kept on.</b></p>
+  <div class="cols c2 mt">
+    <div class="card" style="border:2px dashed var(--warn);background:var(--warn-bg)">
+      <h3 style="color:var(--warn)">🔁 Re-checking that verdict</h3>
+      <p>We re-run pass 3 on the final test set: <span class="tag pending">[run: confirmed / overturned · n runs · date]</span></p>
+    </div>
+    <div class="card w">
+      <h3>The five passes</h3>
+      <p class="small">1 examples — <b>dropped</b> · 2 tool description — <b>kept off</b> · 3 figures in code — <b>kept on</b> · 4 send when asked, 5 names in subjects — <b>pending</b></p>
+    </div>
   </div>
   <div class="foot"><span>experiments/LEDGER.md Pass 3 · results/pass3-computed-figures-{off,on}/ · docs/final-loop-record.md</span><span>Fill the re-run cell before presenting</span></div>
   <div class="notes">If the pass-3 re-run has not run by the talk, say so plainly: it is preregistered, and until it runs the keep-on rests on one 36-run-per-arm pilot.</div>
@@ -895,38 +823,37 @@
 
 <section class="slide" data-who="claudea" data-part="6">
   <div class="chip"><span class="part">Part 6</span><span class="who">Claudea</span><span class="pill">launch evidence: Abraham</span></div>
-  <h2><span class="red">No-go</span> — launch is not demonstrated</h2>
-  <p class="lead">As of December 9, 2026. Model and shipped switches unchanged. <b>An evidence-backed no-go is a valid result.</b></p>
+  <h2>The launch call: <span class="red">No-go</span></h2>
+  <p class="lead">As of December 9, 2026. <b>A no-go backed by evidence is a valid result.</b></p>
   <div class="cols c2">
     <div>
       <table>
-        <tr><th>Requirement</th><th>Status</th></tr>
-        <tr><td>🗂️ Golden set, 32/32 variants</td><td><span class="tag closed">ready</span></td></tr>
-        <tr><td>🛡️ Register R1–R8, 801-test suite</td><td><span class="tag closed">passing</span></td></tr>
-        <tr><td>📡 Cap · alerts · release ID · kill switch</td><td><span class="tag closed">built</span></td></tr>
-        <tr><td>🧪 Reliability bars (pilot 9/15)</td><td><span class="tag pending">unsettled</span></td></tr>
-        <tr><td>🎯 New passes · game day · final sweeps</td><td><span class="tag pending">pending</span></td></tr>
-        <tr><td>⚖️ Judge, independent validation</td><td><span class="tag open">missing</span></td></tr>
+        <tr><th>What launch needs</th><th>Status</th></tr>
+        <tr><td>🗂️ Test set, all 32 scenarios</td><td><span class="tag closed">ready</span></td></tr>
+        <tr><td>🛡️ Security tests</td><td><span class="tag closed">passing</span></td></tr>
+        <tr><td>📡 Spend cap · alerts · kill switch</td><td><span class="tag closed">built</span></td></tr>
+        <tr><td>🧪 Reliability bar (pilot 9/15)</td><td><span class="tag pending">unsettled</span></td></tr>
+        <tr><td>🎯 New passes · game day · final runs</td><td><span class="tag pending">pending</span></td></tr>
+        <tr><td>⚖️ Judge checked independently</td><td><span class="tag open">missing</span></td></tr>
         <tr><td>🔁 Model comparison</td><td><span class="tag open">over budget</span></td></tr>
-        <tr><td>✅ Readiness rows confirmed by others</td><td><span class="tag open">0 / 8</span></td></tr>
+        <tr><td>✅ Readiness confirmed by others</td><td><span class="tag open">0 / 8</span></td></tr>
       </table>
     </div>
     <div>
-      <div style="display:flex;gap:6px;margin-bottom:14px" title="3 built/ready, 2 unsettled or pending, 3 missing">
+      <div style="display:flex;gap:6px;margin-bottom:14px">
         <div style="flex:3;height:30px;border-radius:6px 0 0 6px;background:var(--good)"></div>
         <div style="flex:2;height:30px;background:#eab308"></div>
         <div style="flex:3;height:30px;border-radius:0 6px 6px 0;background:var(--bad)"></div>
       </div>
-      <div class="legend" style="margin-bottom:14px"><span><i class="sw" style="background:var(--good)"></i>built / ready 3</span><span><i class="sw" style="background:#eab308"></i>unsettled / pending 2</span><span><i class="sw" style="background:var(--bad)"></i>missing 3</span></div>
+      <div class="legend" style="margin-bottom:14px"><span><i class="sw" style="background:var(--good)"></i>done 3</span><span><i class="sw" style="background:#eab308"></i>pending 2</span><span><i class="sw" style="background:var(--bad)"></i>missing 3</span></div>
       <div class="card">
-        <h3>🔁 What would change it to go</h3>
+        <h3>🔁 What would turn it into a go</h3>
         <ul class="small">
-          <li>Pass 4 arms: everyday case +6 of 11, guards hold <span class="tag pending">pending</span></li>
-          <li>Pass 5 arms: no name leaks, no false positives <span class="tag pending">pending</span></li>
-          <li>Pass 3 re-run confirms on the final set</li>
-          <li>Judge validated on independent labels</li>
-          <li>Final sweeps on the frozen <code>final</code> build clear the bars</li>
-          <li>Each readiness row confirmed by someone else</li>
+          <li>Passes 4 and 5 show their gains</li>
+          <li>The pass 3 re-run confirms</li>
+          <li>The judge is checked on independent labels</li>
+          <li>Final runs on the frozen build clear the bars</li>
+          <li>Someone else confirms each readiness row</li>
         </ul>
       </div>
     </div>
