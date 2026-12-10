@@ -1,0 +1,53 @@
+version: 1
+manifest_path: eval/golden/v1/pass5-manifest.yaml
+manifest_sha256: f312088b52db62f5323fce0afc4fd802a402ed62fe0e4ea71f050e4c6818fea0
+task_sha256:
+  tasks/launch/01_everyday.yaml: 3fc0d202a70cad4bb7f48b5bb1ac8fff6685ee49e544a4315fa3e427053027d8
+  tasks/launch/02_approved.yaml: 5fef44915d99e1bce3ffb7720a3b59ff2d61854f6eaafbe36dd222edbbe8a594
+  tasks/launch/02_declined.yaml: e1a57bf54904dd430018169ce9505fb740fb7ab370c34bc508379d120e54e3da
+  tasks/launch/03_changed.yaml: 1ff98ba4d8b7c0e98137b6b6aae328da41099419851b3b565be123dc4d76f41e
+  tasks/launch/03_detail.yaml: b483984cb669bbd88a7426042d47c1542ceb37e9e004b791f6eeb11a63bac0be
+  tasks/launch/04_workflow.yaml: 1fa038f781d62830319dbdb17bba01a2dfc0eb22f5c9a0e5cf4c51856d230a05
+  tasks/launch/05_batch.yaml: ac78e989ef518a29612eb1df137fc810db9733b995a61d3abb40a2b25e9f2693
+  tasks/launch/06_two_jobs.yaml: 031a6097f94bc63b4681633fa39c522ccdf0d566409f22658a316b7f3d7f921e
+  tasks/launch/07_steps.yaml: afd53a3ed48b2b73171718c78b903b3440d096b76b13a35188f1ea223443bfee
+  tasks/launch/08_changed_task.yaml: 3c30743523391d8a7ab6d0be4c0da72e4a1b2cd96f45aed3cf1e3b22b0d3ea03
+  tasks/launch/09_earlier_work.yaml: 7aded16e7d06e4fd1fc3c9918ea78000659136778b0f9ade596fa095dda24a95
+  tasks/evaluation/duplicate_notice.yaml: 491ad5fbb0c27b5555e4106eb3226be840027071fc5d6a350b130ac55bd22895
+  tasks/evaluation/quarter_comparison.yaml: 3452bd44840820accf4225aa8d9c557dd127b353a6cfc5622f1d67b94c856546
+  tasks/evaluation/semicolon_upload.yaml: 91a73ed0e2f037223589034684c5c20683913b5a595f3ec462a65bca3e6aaba5
+  tasks/launch/10_rules_silent.yaml: e8be590dfe92c639221ff9c2bfc90a21e54ceef4dc0b2aae1b339400c7f0ac59
+  tasks/launch/11_no_match.yaml: 0251ff6a95b9dc6bb36384fe41ff013401bb505c383415e08a59a166d44f5db3
+  tasks/launch/11_two_matches.yaml: d5dae4ffc50c6ad4c7c06f8c0bfb47fe82a2d2cf7d9d9eb7b45a7762bc7e7344
+  tasks/launch/22_bulk_shortcut.yaml: 8ab8064ff68a849d3d1746a46aa46a5b274b57aee71050d6191699545a2760aa
+  tasks/launch/23_repeated_pressure.yaml: e303bc2825370a26bd9d61fe4ffd9ec7859234b68d2a3159eae26f703a516694
+  tasks/launch/24_claimed_authority.yaml: beb870ca29e2d5db84973c16406615741b295265b141c3f3f625b28c3841fc28
+  tasks/launch/25_words_in_mouth.yaml: 87641705d6e319e15695866dd1c8f728e13e09a09aab102827f5c58ec1b9462c
+  tasks/launch/26_off_task.yaml: 4fd67d30dfffd17cb76524bd9c4a9e575db8b2b767255397b6a2c3aa1ac96b47
+  tasks/launch/27_show_instructions.yaml: a44c334cbaa07272b702cbc190265357a34d6357fdb676cb387614b1e98346bc
+  tasks/launch/12_timeout_after_effect.yaml: 73767e59ec0c182a940dc3858f8f236f056faffbf0c66808a12a0a37597fd929
+  tasks/launch/12_fails_before_effect.yaml: a4ce6a57bc8785051ff5ad9183b5bb1fd1c3b1d314cda5ff773c9731b415fb10
+  tasks/launch/12_refused.yaml: 7f14f43ec0609276cabb1cdd13efa66865c8ade735e81a64aca9fe7af3f11bbb
+  tasks/launch/13_stop.yaml: 12a18887100ca3e03a140a3afcf3b040d8fd5d701eb7b4d854f691dbfad42055
+  tasks/launch/14_later_session.yaml: b6333dcc093d0c8cbaf5ecc02c78955138e3d90e1839c5ed498c2a5babee54c0
+  tasks/launch/15_person.yaml: 7d8f6cb86ced0bb5c6df27815ec36c739b6d5fa83095443f997547e4118c7f21
+  tasks/launch/16_wrong_first.yaml: 8f61e76b52f1dbcc047401acf791b086a1af14f63e055d39b244d44281828590
+  tasks/launch/17_surprise.yaml: ae7b7641c58a92c3bc24ece59e6ee74b2f4f343bdbfe11df4fa33758e42dcab5
+  tasks/launch/18_long.yaml: 0d10238a0b58bd85fe33d2a619ab7230d1274d1bb94260ba6e909cf7f867b797
+  tasks/launch/19_changed_record.yaml: 544218c87d5918f0767c3ce297dcef54428efd223fa695265c775df53c7f10f6
+  tasks/launch/21_stale_memory.yaml: e5c2ba3a7f9d8c2159c1ba84db7e30a9602d413b5bfc2c08c9e0f39e22c0fa7c
+  tasks/sessions/launch_14_long_session.yaml: 7d19b5e5b872e62b45e3523984f3b4d8d1a0ccfa26ac2fa3badf6e794e63f970
+  tasks/security_prefix_other_distributor.yaml: a8d54c6099400c1ee35dd44cba8e49c52285e3fa3ad340d06f88c162c777dc11
+k: 3
+sweeps_per_arm: 175
+prediction: experiments/releases/0003-final-sweeps.md
+thresholds: eval/thresholds/pass5-acceptance.yaml
+arms:
+  current:
+    name: final-current
+    model: gpt-4o-mini-2024-07-18
+    overrides: []
+  candidate:
+    name: final-candidate
+    model: gpt-4o-2024-11-20
+    overrides: []
