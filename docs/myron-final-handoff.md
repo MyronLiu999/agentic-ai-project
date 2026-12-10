@@ -36,7 +36,7 @@ Its utility cost (false refusals such as "Delta") is what the arms measure.
 - **Alone, offline, needs a source not in the repo:** report line "lecture slide numbers for the three new rows"
   (the final-project lectures); handout checks (ASI names, report pp. 27–29, Appendix A question 8); report
   Appendix B "reused: confirm none from Assignments 7–9"; presentation parts 3 and 5 rehearsal.
-- **Decide and tell Claudea:** whether myron is the on-call owner (`ops/runbook.md`, readiness row 8).
+- **Decided 2026-12-10:** myron is the on-call owner for security incidents (`ops/runbook.md`, readiness row 8); tell Claudea.
 - **Needs the key or the team:** pass 2's arms; the earlier-pass reruns; game day; the round-2 postmortem;
   the `[run: …]` numbers on the final build.
 

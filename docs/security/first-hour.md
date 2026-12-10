@@ -59,6 +59,6 @@ reports a message they should not have had; or denials fall to zero while traffi
 
 ## Who
 
-On-call owner for security: **myron** (named in Claudea's runbook only once myron has agreed). The operator who
+On-call owner for security: **myron**, agreed 2026-12-10 and named in Claudea's runbook. The operator who
 approved a send that the incident concerns is asked what the screen showed; the approval log records what it
 showed and how long they looked.

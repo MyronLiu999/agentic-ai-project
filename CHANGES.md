@@ -14,8 +14,9 @@
 *Docs:* risk register and memory policy re-verified against the code (R6 now covers preferences; R9 and the
 `security.outbound_names` cost measured by Pass 5); report sections 3, 4, 6, 7 and Appendices D, E aligned, with
 the live per-scenario results for 10, 11, 22–27; drill rehearsal 2 on Windows and the witness procedure
-(`ops/drill.md`); a confirmation checklist for the readiness rows (`ops/readiness.md`). Not done: the witnessed
-drill, the on-call owner's agreement and the readiness signatures need people.
+(`ops/drill.md`); a confirmation checklist for the readiness rows (`ops/readiness.md`). myron agreed to be the
+security on-call owner (2026-12-10). Not done: the witnessed drill, claudea's operations on-call agreement and the
+readiness signatures need people.
 
 **Windows portability and report placeholders (myron, 2026-12-09, branch `myron-m3`):**
 *Fixed:*

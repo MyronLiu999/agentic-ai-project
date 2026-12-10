@@ -489,7 +489,7 @@ a word for change); pass 2 observed none: zero private-data refusals on the othe
 **The first hour.** `docs/security/first-hour.md`: contain (`/stop`, the kill switch, withdraw pending
 approvals, confirm the switches), scope from the source (`scripts/scope_query.py --thread|--contact`: what left,
 writes and denials after exposure, other requests touched, approvals, memory to purge), purge and verify, then
-re-run the register. On-call owner: myron. The operations runbook ([ops/runbook.md](../ops/runbook.md)) follows the same hour: contain (kill switch,
+re-run the register. On-call owner for security: myron, agreed 2026-12-10. The operations runbook ([ops/runbook.md](../ops/runbook.md)) follows the same hour: contain (kill switch,
 rollback or halt), scope by source (`python -m observability spans scope <source>` with
 `scripts/scope_query.py`), assess, remediate (the memory purge) and record. Round 1 of the game day is worked from
 it ([ops/gameday/README.md](../ops/gameday/README.md)); its postmortem says which step held.
@@ -650,7 +650,7 @@ Both replay methods are ready ([ops/gameday/README.md](../ops/gameday/README.md)
 | 5 | One release identifier | claudea | [teammate] | failing: not confirmed |
 | 6 | Rollback, exercised | claudea | [outside the team] | failing: drill not run |
 | 7 | Kill switch outside the agent | claudea | [outside the team] | failing: drill not run |
-| 8 | Runbook with the purge step, and an on-call owner | claudea, myron | [teammate] | failing: no on-call owner has agreed |
+| 8 | Runbook with the purge step, and an on-call owner | claudea, myron | [teammate] | failing: security on-call myron (agreed 2026-12-10); operations on-call not yet agreed |
 
 The standard is "someone other than its owner confirmed it". Until then, each row reads failing
 ([ops/readiness.md](../ops/readiness.md)); its confirmation checklist lists what each confirmer runs and what was pre-checked on 2026-12-10.

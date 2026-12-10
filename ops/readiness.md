@@ -13,7 +13,7 @@ verifier) checks it and signs.*
 | 5 | A release artifact with one identifier | `observability/release.py`; [release.md](release.md); `ReleaseTest` | claudea | [teammate] | failing: not confirmed |
 | 6 | A rollback path that has been exercised | Rehearsed 2026-12-09 ([drill.md](drill.md)); the drill itself has not run | claudea | [outside the team] | failing: drill not run |
 | 7 | A kill switch outside the agent | `observability/killswitch.py`, hook first; rehearsed ([drill.md](drill.md)) | claudea | [outside the team] | failing: drill not run |
-| 8 | An incident runbook with the purge step, and an on-call owner | [runbook.md](runbook.md), with the memory purge; **no on-call owner has agreed** | claudea, myron | [teammate] | failing: no owner |
+| 8 | An incident runbook with the purge step, and an on-call owner | [runbook.md](runbook.md), with the memory purge; security on-call **myron, agreed 2026-12-10**; operations on-call (claudea) not yet agreed | claudea, myron | [teammate] | failing: operations owner not agreed; not confirmed |
 
 ## Confirmation checklist (prepared 2026-12-10 by myron's session; not a confirmation)
 
@@ -29,4 +29,4 @@ and sets the status. What was pre-checked on `myron-m3` at `91de1d5` is listed s
 | 5 | `python -m unittest tests.test_observability.ReleaseTest`; `python -m observability release` | release IDs printed by the drill rehearsal: `rel-ee5164c62de5`, `rel-a3031470ecac` |
 | 6 | the witnessed drill, step 3 ([drill.md](drill.md)) | rehearsal 2: rolled back in 6.8 s; new spans on the earlier release |
 | 7 | the witnessed drill, step 5 | rehearsal 2: run ended `killed` in 1.19 s; the one tool span refused `killed` |
-| 8 | [runbook.md](runbook.md) on-call line; the purge step `sandbox.memory.delete` | needs the owners' yes in the team chat |
+| 8 | [runbook.md](runbook.md) on-call line; the purge step `sandbox.memory.delete` | myron agreed for security on 2026-12-10; claudea's yes for operations still needed |

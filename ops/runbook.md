@@ -4,9 +4,9 @@
 ([docs/security/first-hour.md](../docs/security/first-hour.md), sections 3–5), rewritten around the operations
 commands. Not yet exercised: game-day round 1 is its first use.*
 
-**On-call owner: nobody has agreed yet.** The plan names myron for security incidents and claudea for operations.
-This line changes only when each has said yes in the team chat; record the date here.
-`[claudea: on-call owner and the date they agreed]`
+**On-call owner, security incidents: myron**, agreed 2026-12-10. **Operations: claudea, not yet agreed.** The plan
+names claudea for operations; this line changes only when she has said yes in the team chat; record the date here.
+`[claudea: operations on-call agreement and its date]`
 
 **When to open it:**
 - an alert fires (banner on every page, `/ops`);
