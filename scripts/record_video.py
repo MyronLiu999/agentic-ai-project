@@ -80,20 +80,60 @@ def pause(prompt: str, choices: str = "") -> str:
     return answer
 
 
-def banner(step: dict) -> None:
+def chapter_title(step: dict) -> tuple[str, str, str, str]:
+    """(title, kind, what the agent should do, part) for a step."""
     if step["chapter"] is None:
         title = "The last chapter: the whole test suite" if step["key"] == "suite" else "The last chapter: structure checks"
-        kind, should = "", "Every test passes." if step["key"] == "suite" else "All four structure checks pass."
-    else:
-        title, kind, should = recording.SCENARIOS[step["chapter"]]
-        title = f"Chapter {step['chapter']}: {title}"
+        return title, "", "Every test passes." if step["key"] == "suite" else "All four structure checks pass.", ""
+    name, kind, should = recording.SCENARIOS[step["chapter"]]
     part = ""
     if step["kind"] == "take" and step["part"][1] > 1:
-        part = f"   (test task {step['part'][0]} of {step['part'][1]}: {step['case']['variant']})"
-    say("\n" + "═" * 78)
-    say(f"{BOLD} {title}{RESET}{'   · ' + kind if kind else ''}{part}")
+        part = f"test task {step['part'][0]} of {step['part'][1]}: {step['case']['variant']}"
+    return f"Chapter {step['chapter']}: {name}", kind, should, part
+
+
+def new_chapter(step: dict) -> bool:
+    return step["kind"] == "test" or step["part"][0] == 1
+
+
+def banner(step: dict) -> None:
+    """The chapter's title block. A new chapter starts on a clean screen, so the chapters are easy to tell
+    apart (and to cut between) in the video; a chapter's second test task keeps the screen."""
+    title, kind, should, part = chapter_title(step)
+    if new_chapter(step):
+        sys.stdout.write("\033[2J\033[H")
+        sys.stdout.flush()
+        say("█" * 78)
+        say(f"{BOLD}{CYAN} {title.upper()}{RESET}{'   · ' + kind if kind else ''}")
+        say("█" * 78)
+    else:
+        say("\n" + "═" * 78)
+        say(f"{BOLD} {title}{RESET}")
+    if part:
+        say(f"{BOLD} {part[0].upper() + part[1:]}{RESET}")
     say(f" What our agent should do: {should}" if step["chapter"] else f" {should}")
     say("═" * 78)
+
+
+def end_of_part(step: dict) -> str:
+    """The line that closes a test task (or the chapter, after its last one), then the Enter to go on."""
+    if step["kind"] == "take" and step["part"][0] < step["part"][1]:
+        return pause(f"go to test task {step['part'][0] + 1} of {step['part'][1]}", "rq")
+    say(f"\n{BOLD}{'■' * 3} End of {chapter_title(step)[0].split(':')[0].lower()} {'■' * 3}{RESET}")
+    return pause("go to the next chapter", "rq")
+
+
+def title_card(step: dict, note: str = "") -> str:
+    """The same title, as a card in the browser window, shown until the take's app pages start."""
+    from html import escape
+    title, kind, should, part = chapter_title(step)
+    head, _, name = title.partition(": ")
+    return (f"<div style='margin-top:12vh'><div style='font-size:22px;letter-spacing:.12em;color:#c45a00;"
+            f"text-transform:uppercase'>{escape(head)}{' · ' + escape(kind) if kind else ''}</div>"
+            f"<h1 style='font-size:44px;margin:.25em 0;color:#222'>{escape(name)}</h1>"
+            + (f"<div style='font-size:22px;color:#555;margin-bottom:1em'>{escape(part)}</div>" if part else "")
+            + f"<p style='font-size:22px'><b>What our agent should do:</b> {escape(should)}</p>"
+            + (f"<p style='color:#888'>{note}</p>" if note else "") + "</div>")
 
 
 def show_command(shown: str) -> None:
@@ -350,6 +390,7 @@ def record_take(step: dict, practice: bool, viewer: Viewer, ledger: Path) -> Non
     entry = step["case"]
     while True:
         banner(step)
+        viewer.message(title_card(step, "The test task and the run are in the terminal; the app's pages follow."))
         pause("show the test task")
         show_command(f"cat {entry['file']}")
         say((ROOT / entry["file"]).read_text().rstrip())
@@ -403,7 +444,7 @@ def record_take(step: dict, practice: bool, viewer: Viewer, ledger: Path) -> Non
         elif result["judge_required"]:
             judge = "not run (practice)"
         write_ledger(ledger, step, arm, result, "PASS" if passed else "FAIL", judge)
-        if pause("go to the next scenario", "rq") != "r":
+        if end_of_part(step) != "r":
             return
 
 
@@ -412,8 +453,7 @@ def record_test(step: dict, viewer: Viewer, ledger: Path) -> None:
     while True:
         banner(step)
         argv, shown = recording.test_command(key)
-        viewer.message(f"<h2>{'Chapter ' + str(key) if isinstance(key, int) else 'The last chapter'}</h2>"
-                       "<p>This chapter runs as tests in the terminal: no model call, no app pages.</p>")
+        viewer.message(title_card(step, "This chapter runs as tests in the terminal: no model call, no app pages."))
         if isinstance(key, int):
             if pause("show the test (what it seeds and scripts)", "s") != "s":
                 for t in recording.test_source(key):
@@ -430,7 +470,7 @@ def record_test(step: dict, viewer: Viewer, ledger: Path) -> None:
         say(f" {GREEN if code == 0 else RED}{BOLD}{'OK' if code == 0 else 'FAILED'}{RESET}  (output saved in "
             f"results/{recording.VIDEO_TESTS}/{log_name})")
         write_ledger(ledger, step, log_name, None, "OK" if code == 0 else "FAILED", "")
-        if pause("go to the next scenario", "rq") != "r":
+        if end_of_part(step) != "r":
             return
 
 

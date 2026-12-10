@@ -104,7 +104,7 @@ recordings or the outside-team drill witness.
 To record, each person runs their half in one terminal and presses Enter per scenario:
 `python scripts/with_env.py -m scripts.record_video --person claudea` (chapters 1–14) or `--person myron`
 (15–32 and `make test`). Each take opens a one-page view of its result in the browser. What to say per scenario
-is in the [video script](docs/video-script.md). The app's **Record** page (`/record`) does the same with buttons.
+is in the [video script](docs/video-script.md), and what to say per chapter is in [video-say.md](docs/video-say.md). The app's **Record** page (`/record`) does the same with buttons.
 Start with the [recording commands and app-evidence guide](docs/recording.md). It covers every variant,
 isolated per-take sandboxes, free rehearsals, metered live runs, and the required restart/security tests.
 
