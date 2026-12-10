@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ chapter.name }} · test{% endblock %}
+{% block content %}
+<style>
+  .vp { max-width: 980px; margin: 0 auto; }
+  .vp section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px;
+                margin: 16px 0; box-shadow: var(--shadow); }
+  .vp section > h2 { margin: 0 0 10px; font-size: 18px; }
+  .vp pre { white-space: pre-wrap; word-break: break-word; font-size: 13px; margin: 0; background: var(--soft);
+            padding: 10px; border-radius: 8px; }
+  .vp .big { font-size: 24px; font-weight: 700; padding: 12px 16px; border-radius: 10px; margin-bottom: 10px; }
+  .vp .big.pass { color: var(--ok); border: 2px solid var(--ok); }
+  .vp .big.fail { color: var(--error); border: 2px solid var(--error); }
+</style>
+<div class="vp">
+  <section>
+    <h1 style="margin:0 0 6px">{% if chapter.number %}Chapter {{ chapter.number }}: {% endif %}{{ chapter.name }}
+      {% if chapter.type %}<span class="badge">{{ chapter.type }}</span>{% endif %}</h1>
+    <p class="muted" style="margin:0"><b>What should happen:</b> {{ chapter.should }}</p>
+  </section>
+  {% for t in tests %}
+  <section>
+    <h2>{{ '1. ' if loop.first }}The test: <code>{{ t.name.split('.')[-1] }}</code> <span class="muted">({{ t.file }})</span></h2>
+    <pre>{{ t.source }}</pre>
+  </section>
+  {% endfor %}
+  <section>
+    <h2>The command and the result</h2>
+    <pre>$ {{ command }}</pre>
+    {% if output %}
+    <div class="big {{ 'pass' if passed else 'fail' }}" style="margin-top:12px">{{ 'OK' if passed else 'FAILED' }}{% if ran %}: ran {{ ran[0] }} tests in {{ ran[1] }} s{% endif %} · exit code {{ rc }}</div>
+    {% endif %}
+  </section>
+  <section>
+    <h2>The output{% if log %} <span class="muted">(saved in <code>{{ log }}</code>)</span>{% endif %}</h2>
+    <pre>{{ output or 'Not run yet.' }}</pre>
+  </section>
+</div>
+{% endblock %}

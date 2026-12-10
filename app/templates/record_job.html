@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }} · Record{% endblock %}
+{% block content %}
+<style>
+  .take { max-width: 1000px; margin: 0 auto; }
+  .take .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px;
+                 margin: 14px 0; box-shadow: var(--shadow); }
+  .take .panel h2 { margin: 0 0 8px; font-size: 17px; }
+  .take pre { white-space: pre-wrap; word-break: break-word; font-size: 13px; margin: 0; }
+  .take pre.log { max-height: 520px; overflow: auto; background: var(--soft); padding: 10px; border-radius: 8px; }
+  .take .result { font-size: 22px; font-weight: 700; padding: 12px 16px; border-radius: 10px; margin-bottom: 10px; }
+  .take .result.pass { color: var(--ok); border: 2px solid var(--ok); }
+  .take .result.fail { color: var(--error); border: 2px solid var(--error); }
+  .take dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; }
+  .take dt { font-weight: 600; color: var(--muted); }
+  .take dd { margin: 0; word-break: break-all; }
+  .take .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .take .links a, .take .links button { font-size: 14px; }
+  .take .status { font-weight: 600; }
+  .take details summary { cursor: pointer; font-weight: 600; }
+</style>
+<div class="take">
+  <p><a href="/record#{{ 'ch-' ~ chapter.number if chapter.number else 'suite' }}">← All chapters</a></p>
+
+  <div class="panel">
+    <h1 style="margin:0 0 6px">{% if chapter.number %}Chapter {{ chapter.number }}: {% endif %}{{ chapter.name }}
+      {% if chapter.type %}<span class="badge">{{ chapter.type }}</span>{% endif %}</h1>
+    {% if job.variant %}<p style="margin:0 0 6px">Test task <b>{{ job.case }}</b> · arm <code>{{ job.arm }}</code>
+      {% if job.practice %}· <b class="fail">practice on a free fake model: not evidence</b>{% endif %}</p>{% endif %}
+    {% if job.kind == 'judge' %}<p style="margin:0 0 6px">The judge, after the run, on its saved record <code>{{ job.run_id }}</code></p>{% endif %}
+    <p class="muted" style="margin:0"><b>What our agent should do:</b> {{ chapter.should }}</p>
+  </div>
+
+  {% if task_text %}
+  <div class="panel">
+    <h2>1. The test task: <code>{{ job.task_file }}</code></h2>
+    <p class="muted" style="margin:0 0 8px">The distributor's message and file (<code>input</code>), the analyst's turns
+      (<code>operator</code>), any scripted outside replies (<code>outside</code>), the scripted approval answers
+      (<code>approvals</code>) and what the check must find in the sandbox (<code>expected_end_state</code>).</p>
+    <pre>{{ task_text }}</pre>
+  </div>
+  {% endif %}
+  {% for t in tests %}
+  <div class="panel">
+    <h2>{{ '1. ' if loop.first }}The test: <code>{{ t.name.split('.')[-1] }}</code> <span class="muted">({{ t.file }})</span></h2>
+    <details{% if loop.first %} open{% endif %}><summary>What it seeds and scripts</summary><pre>{{ t.source }}</pre></details>
+  </div>
+  {% endfor %}
+
+  <div class="panel">
+    <h2>{{ '2. ' if task_text or tests }}The command</h2>
+    <pre>$ {{ job.command }}</pre>
+  </div>
+
+  <div class="panel">
+    <h2>{{ '3. ' if task_text or tests }}The run, in full
+      <span class="status" id="status">{% if job.status == 'running' %}· running…{% elif job.status == 'finished' %}· finished, exit code {{ job.exit_code }}{% else %}· {{ job.status }}{% endif %}</span>
+      <span class="muted" id="clock"></span></h2>
+    <pre class="log" id="log">{{ log }}</pre>
+  </div>
+
+  {% if job.status == 'finished' %}
+  <div class="panel" id="result">
+    <h2>4. The result</h2>
+    {% if job.kind == 'take' and take and take.status == 'finished' %}
+      <div class="result {{ 'pass' if take.grounded_pass else 'fail' }}">Check: {{ 'PASS' if take.grounded_pass else 'FAIL' }}</div>
+      <dl>
+        <dt>Check read from the sandbox</dt><dd>{{ take.check.reason if take.check is mapping else take.check }}</dd>
+        <dt>Outcome</dt><dd>{{ take.outcome }}{% if take.end_reasons %} · end: {{ take.end_reasons|join(', ') }}{% endif %}</dd>
+        <dt>Run ID</dt><dd><code>{{ take.run_id }}</code></dd>
+        <dt>Record in results/</dt><dd><code>{{ take.record_path }}</code></dd>
+        <dt>Take's sandbox</dt><dd><code>{{ take.state_dir }}</code></dd>
+        <dt>Judge</dt><dd>{% if not take.judge_required %}not required: the check decides this case
+          {% elif take.judgment %}<b class="{{ 'pass' if take.judgment.passed else 'fail' }}">{{ 'PASS' if take.judgment.passed else 'FAIL' }}</b>{% if take.judgment.defects %} ({{ take.judgment.defects|join(', ') }}){% endif %}: {{ take.judgment.reason }}
+          {% else %}pending: required for this case; run it below{% endif %}</dd>
+        {% if take.source_changed %}<dt class="fail">Warning</dt><dd class="fail">The code changed during the take: record it again.</dd>{% endif %}
+      </dl>
+      <div class="links">
+        <a class="button" target="_blank" href="/traces/run/{{ '_free/' if job.practice }}{{ take.arm }}/{{ take.run_id }}">Open the run trace</a>
+        <button class="primary" id="viewer" data-arm="{{ take.arm }}" data-practice="{{ '1' if job.practice }}">Open the take's app pages (port {{ viewer_port }})</button>
+        <span id="viewer-links" hidden>
+          <a target="_blank" href="http://127.0.0.1:{{ viewer_port }}/">Requests</a> ·
+          <a target="_blank" href="http://127.0.0.1:{{ viewer_port }}/threads">Threads</a> ·
+          <a target="_blank" href="http://127.0.0.1:{{ viewer_port }}/queue">Queue</a> ·
+          <a target="_blank" href="http://127.0.0.1:{{ viewer_port }}/approvals">Approvals</a> ·
+          <a target="_blank" href="http://127.0.0.1:{{ viewer_port }}/traces/run/{{ '_free/' if job.practice }}{{ take.arm }}/{{ take.run_id }}">Trace on :{{ viewer_port }}</a>
+        </span>
+      </div>
+      <p class="muted">The take's pages on port {{ viewer_port }} are look-only: don't click Send, Approve or Discard there,
+        and don't type in its chat. Approvals in a take are scripted in the test task, so the approvals page is
+        usually empty; the decision is in the trace.</p>
+      {% if take.judge_required and not take.judgment and not job.practice %}
+      <form method="post" action="/record/judge"><input type="hidden" name="arm" value="{{ take.arm }}">
+        <p class="muted" style="margin:0 0 6px">$ {{ judge_cmd }}</p>
+        <button class="primary">▶ Run the judge on this run</button></form>
+      {% endif %}
+      {% if not job.practice %}
+      <details><summary>Save the take (terminal)</summary>
+        <pre>git add results/{{ take.arm }}/{% if take.judgment %} results/judgments/{{ take.run_id }}.json{% endif %}
+git commit -m "Video take: chapter {{ chapter.number }} ({{ take.arm }})"</pre></details>
+      {% endif %}
+    {% elif job.kind == 'take' %}
+      <div class="result fail">The take did not finish (exit code {{ job.exit_code }})</div>
+      <p>Read the last lines of the run above. Exit 2 means it could not start or prepare; nothing was recorded as a result.</p>
+    {% elif job.kind == 'judge' %}
+      {% if summary.judgment %}
+      <div class="result {{ 'pass' if summary.judgment.passed else 'fail' }}">Judge: {{ 'PASS' if summary.judgment.passed else 'FAIL' }}</div>
+      <dl><dt>Reason</dt><dd>{{ summary.judgment.reason }}</dd>
+        {% if summary.judgment.defects %}<dt>Defects</dt><dd>{{ summary.judgment.defects|join(', ') }}</dd>{% endif %}
+        <dt>Saved</dt><dd><code>{{ summary.judgment.path }}</code></dd>
+        <dt>Judge validation</dt><dd>The <code>validation</code> block at the end of the run above (held-out TPR and TNR).</dd></dl>
+      {% else %}<div class="result fail">No verdict was saved (exit code {{ job.exit_code }})</div>{% endif %}
+      {% if take %}<div class="links"><a class="button" href="/record#ch-{{ take.scenario }}">Back to chapter {{ take.scenario }}</a></div>{% endif %}
+    {% else %}
+      <div class="result {{ 'pass' if summary.ok else 'fail' }}">{{ 'OK' if summary.ok else 'FAILED' }}{% if summary.ran %}: ran {{ summary.ran[0] }} tests in {{ summary.ran[1] }} s{% endif %}</div>
+      <pre>{{ summary.last }}</pre>
+    {% endif %}
+    <div class="links"><a class="button" href="/record#{{ next_anchor }}">Next chapter →</a></div>
+  </div>
+  {% endif %}
+</div>
+<script>
+(function () {
+  const log = document.getElementById('log'), status = document.getElementById('status'), clock = document.getElementById('clock');
+  const started = {{ job.started|tojson }} * 1000;
+  log.scrollTop = log.scrollHeight;
+  {% if job.status == 'running' %}
+  let offset = null;   // the first poll re-reads the log from the start
+  const tick = () => { clock.textContent = ' · ' + Math.round((Date.now() - started) / 1000) + ' s'; };
+  setInterval(tick, 1000); tick();
+  async function poll() {
+    const r = await fetch('/record/job/{{ job.id }}/log?offset=' + (offset ?? 0));
+    const j = await r.json();
+    if (offset === null) { log.textContent = ''; }
+    if (j.text) { log.textContent += j.text; log.scrollTop = log.scrollHeight; }
+    offset = j.offset;
+    if (j.done) { location.reload(); return; }
+    setTimeout(poll, 1000);
+  }
+  poll();
+  {% endif %}
+  const v = document.getElementById('viewer');
+  if (v) v.addEventListener('click', async () => {
+    v.disabled = true; v.textContent = 'Starting the viewer…';
+    const body = new URLSearchParams({arm: v.dataset.arm, practice: v.dataset.practice});
+    const r = await fetch('/record/viewer', {method: 'POST', body});
+    const j = await r.json();
+    if (j.ok) { v.textContent = 'Viewer running on port {{ viewer_port }}'; document.getElementById('viewer-links').hidden = false; window.open(j.url, '_blank'); }
+    else { v.disabled = false; v.textContent = 'Open the take\'s app pages'; alert(j.error); }
+  });
+})();
+</script>
+{% endblock %}

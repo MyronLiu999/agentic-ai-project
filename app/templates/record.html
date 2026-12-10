@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Record the scenario video · Sales Analyst{% endblock %}
+{% block content %}
+<style>
+  .rec { max-width: 1000px; margin: 0 auto; }
+  .rec .chapter { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px;
+                  margin: 12px 0; box-shadow: var(--shadow); scroll-margin-top: 70px; }
+  .rec .chapter h2 { margin: 0 0 4px; font-size: 18px; }
+  .rec .should { margin: 0 0 10px; color: var(--muted); }
+  .rec .case { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 8px 0;
+               border-top: 1px solid var(--line); }
+  .rec .case .what { flex: 1; min-width: 260px; }
+  .rec .case code { font-size: 13px; }
+  .rec .case form { margin: 0; }
+  .rec .takes { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+  .rec .pass { color: var(--ok); font-weight: 600; }
+  .rec .fail { color: var(--error); font-weight: 600; }
+  .rec .toc a { margin-right: 6px; font-size: 13px; }
+  .rec pre.cmd { margin: 6px 0 0; font-size: 12px; white-space: pre-wrap; color: var(--muted); }
+</style>
+<div class="rec">
+  <h1>Record the scenario video</h1>
+  <p class="muted">One button per chapter. A take runs its test task once on the configured model, in a sandbox of its
+    own (<code>state/recording/&lt;arm&gt;/</code>), with the same command as <code>docs/recording.md</code>. The next page
+    shows the test task, the command, the whole run as it happens, and then the check's result, the run ID and the
+    trace. Your own sandbox on this server is not touched. A retake gets a new arm; old takes are kept.</p>
+
+  {% if error %}<div class="notice error" role="alert">{{ error }}</div>{% endif %}
+  {% if busy %}<div class="notice"><b>Running now:</b> <a href="/record/job/{{ busy.id }}">{{ busy.title }}</a>. Only one runs at a time.</div>{% endif %}
+  <div class="notice">
+    Build: <code>{{ (source.commit or 'no git')[:10] }}</code>
+    {% if source.dirty %}<b class="fail">· uncommitted code changes: live takes are refused until you commit</b>
+    {% elif source.dirty is none %}<b class="fail">· cannot read git status</b>
+    {% else %}<span class="pass">· clean</span>{% endif %}
+    · API key: {% if key %}<span class="pass">available</span>{% else %}<b class="fail">missing (set OPENAI_API_KEY or create .env)</b>{% endif %}
+    · <b>Live take</b> spends tokens and is evidence. <b>Practice</b> uses a free fake model, to rehearse the clicks; it is never evidence and usually fails its check.
+  </div>
+  <p class="toc">Jump to: {% for c in chapters %}<a href="#ch-{{ c.number }}">{{ c.number }}</a>{% endfor %}<a href="#suite">make test</a></p>
+
+  {% for c in chapters %}
+  <section class="chapter" id="ch-{{ c.number }}">
+    <h2>Chapter {{ c.number }}: {{ c.name }} <span class="badge">{{ c.type }}</span></h2>
+    <p class="should">What our agent should do: {{ c.should }}</p>
+    {% for v in c.cases %}
+    <div class="case">
+      <div class="what">
+        <b>{{ v.variant }}</b> · <code>{{ v.file }}</code>{% if v.judge %} · <span class="badge">judge</span>{% endif %}
+        {% if v.takes %}<div class="takes">
+          {% for t in v.takes %}{% if t.status == 'finished' %}
+          <span class="badge">{{ t.arm }}: <span class="{{ 'pass' if t.grounded_pass else 'fail' }}">{{ 'PASS' if t.grounded_pass else 'FAIL' }}</span>{% if t.judgment %} · judge <span class="{{ 'pass' if t.judgment.passed else 'fail' }}">{{ 'pass' if t.judgment.passed else 'fail' }}</span>{% endif %}
+            · <a href="/traces/run/{{ '_free/' if t.practice }}{{ t.arm }}/{{ t.run_id }}">trace</a></span>
+          {% else %}<span class="badge">{{ t.arm }}: {{ t.status }}</span>{% endif %}{% endfor %}
+        </div>{% endif %}
+      </div>
+      <form method="post" action="/record/take"><input type="hidden" name="case_id" value="{{ v.id }}">
+        <input type="hidden" name="mode" value="practice"><button title="Free fake model; not evidence">Practice</button></form>
+      <form method="post" action="/record/take"><input type="hidden" name="case_id" value="{{ v.id }}">
+        <button class="primary"{% if busy or source.dirty is not false %} disabled{% endif %}
+                title="Runs as {{ v.next_arm }}">▶ Record take {{ v.next_arm }}</button></form>
+    </div>
+    {% endfor %}
+    {% if c.test %}
+    <div class="case">
+      <div class="what"><b>Test</b>, no model call and no key
+        <pre class="cmd">$ {{ c.test.command }}</pre>
+        {% if c.test.runs %}<div class="takes">{% for r in c.test.runs %}
+          <a class="badge" href="/record/job/{{ r.id }}">{{ r.id }}: {% if r.status == 'finished' %}<span class="{{ 'pass' if r.exit_code == 0 else 'fail' }}">{{ 'OK' if r.exit_code == 0 else 'FAILED' }}</span>{% else %}{{ r.status }}{% endif %}</a>
+        {% endfor %}</div>{% endif %}
+      </div>
+      <form method="post" action="/record/test"><input type="hidden" name="chapter" value="{{ c.test.key }}">
+        <button class="primary"{% if busy %} disabled{% endif %}>▶ Run the test</button></form>
+    </div>
+    {% endif %}
+  </section>
+  {% endfor %}
+
+  <section class="chapter" id="suite">
+    <h2>Last chapter: the whole test suite</h2>
+    <p class="should">Every test passes: the harness's tests, the register tests and the poisoned-memory tests. Then the structure checks.</p>
+    {% for item, key in ((suite, 'suite'), (check, 'check')) %}
+    <div class="case">
+      <div class="what"><pre class="cmd">$ {{ item.command }}</pre>
+        {% if item.runs %}<div class="takes">{% for r in item.runs %}
+          <a class="badge" href="/record/job/{{ r.id }}">{{ r.id }}: {% if r.status == 'finished' %}<span class="{{ 'pass' if r.exit_code == 0 else 'fail' }}">{{ 'OK' if r.exit_code == 0 else 'FAILED' }}</span>{% else %}{{ r.status }}{% endif %}</a>
+        {% endfor %}</div>{% endif %}
+      </div>
+      <form method="post" action="/record/test"><input type="hidden" name="chapter" value="{{ key }}">
+        <button class="primary"{% if busy %} disabled{% endif %}>▶ Run {{ item.command }}</button></form>
+    </div>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}
