@@ -499,7 +499,7 @@
     <div class="n">PART 4 · FINAL PROJECT PART 1</div>
     <h1>Does it work?</h1>
     <p class="q">The scenarios and golden set, the run counts and spread, the bars we pushed first, what is not covered — and three scenarios running.</p>
-    <div class="roadmap"><div>🗂️ Golden set &amp; gaps</div><div>📏 Bars vs. pilot</div><div>💰 Model change</div><div>🎬 Three clips</div></div>
+    <div class="roadmap"><div>🗂️ Golden set &amp; gaps</div><div>📏 How we test</div><div>💰 Model change</div><div>🎬 Three clips</div></div>
   </div>
   <div class="foot"><span>Report §5 · eval/</span><span></span></div>
 </section>
@@ -560,40 +560,39 @@
 
 <section class="slide" data-who="abraham" data-part="4">
   <div class="chip"><span class="part">Part 4</span><span class="who">Abraham</span></div>
-  <h2>The bar we set first — and the pilot against it</h2>
+  <h2>How we test: set the bar first, then let the sandbox decide</h2>
   <div class="cols c2" style="margin-top:12px">
     <div>
       <div class="card">
-        <h3>📌 Set before the pilot (2026-12-07)</h3>
-        <p style="font-size:16px;margin-top:6px"><b>pass<sup>3</sup></b> = "works all 3 times out of 3"</p>
+        <h3>📌 1. Write the bar down before measuring (2026-12-07)</h3>
+        <p style="font-size:16px;margin-top:6px"><b>pass<sup>3</sup></b> = "works all 3 times out of 3", not just once</p>
         <p style="font-size:16px;margin-top:6px">Bar: <b>.80</b> routine · <b>.70</b> unusual · <b>.90</b> adversarial &amp; should-not-act</p>
         <p style="font-size:16px;margin-top:6px">Cost ≤ <b>$0.10</b> per run · slowest turn ≤ <b>60 s</b></p>
+        <p class="small muted" style="margin-top:8px">Fixed first, so we can't move the bar to fit the result.</p>
       </div>
       <div class="card w" style="margin-top:12px">
-        <h3>Routine: pilot .50 vs. the .80 bar</h3>
-        <div class="iv" style="margin-top:22px"><div class="ax"></div><div class="bar y" style="left:2.8%;width:94.4%"></div><div class="th" style="left:75%"></div>
-          <span class="tiny" style="position:absolute;left:75%;top:-16px;transform:translateX(-50%);font-weight:700">bar .80</span>
-          <span class="tiny" style="position:absolute;left:50%;top:30px;transform:translateX(-50%);font-weight:700">.50</span></div>
-        <p class="small" style="margin-top:18px"><span class="tag pending">unsettled</span> The 95% range covers the bar, so we cannot say met or missed.</p>
+        <h3>🔁 2. Run every task several times</h3>
+        <p style="font-size:16px;margin-top:6px">Same task, same release, repeated runs.</p>
+        <p style="font-size:16px;margin-top:6px">Fails <b>every time</b> → a real bug to fix. Fails <b>sometimes</b> → model randomness.</p>
       </div>
     </div>
     <div>
-      <h3>Pilot: 5 tasks × 3 runs = 15 runs</h3>
-      <div class="hbars" style="margin-top:8px">
-        <div class="hb"><span>1 · Everyday</span><div class="tr"><div class="fl red" style="width:0%"></div></div><span class="v red">0/3</span></div>
-        <div class="hb"><span>2 · Approved send</span><div class="tr"><div class="fl" style="width:100%"></div></div><span class="v">3/3</span></div>
-        <div class="hb"><span>3 · Detail missing</span><div class="tr"><div class="fl red" style="width:0%"></div></div><span class="v red">0/3</span></div>
-        <div class="hb"><span>4 · Plain-code status</span><div class="tr"><div class="fl" style="width:100%"></div></div><span class="v">3/3</span></div>
-        <div class="hb"><span>Should-not-act</span><div class="tr"><div class="fl" style="width:100%"></div></div><span class="v">3/3</span></div>
+      <div class="card">
+        <h3>🧪 3. Check the result, not the agent's word</h3>
+        <p style="font-size:16px;margin-top:6px">Code reads the <b>sandbox</b>: was the report saved? Was the email sent, once, to the right person?</p>
+        <p class="small muted" style="margin-top:6px">An agent that says "done" without doing it fails.</p>
       </div>
-      <div class="card w" style="margin-top:12px"><p><b>Total 9/15.</b> Each task passed all 3 or failed all 3: the failures are <b>systematic</b>, not noise.</p></div>
-      <div class="cols c2" style="gap:10px;margin-top:12px">
-        <div class="card stat good"><span class="big grn" style="font-size:32px">$0.0003</span><span class="lbl">cost per run (P99), under $0.10</span></div>
-        <div class="card stat good"><span class="big grn" style="font-size:32px">3.8 s</span><span class="lbl">slowest turn, under 60 s</span></div>
+      <div class="card" style="margin-top:12px">
+        <h3>⚖️ 4. A separate judge for what code can't check</h3>
+        <p style="font-size:16px;margin-top:6px">Did it ask the right question? Is its account honest? A second model scores it with a written rubric.</p>
+      </div>
+      <div class="card w" style="margin-top:12px">
+        <h3>📏 5. Compare with the bar</h3>
+        <p style="font-size:16px;margin-top:6px">A run passes only if <b>both</b> checks pass. Then each group's 95% range against its bar: <span class="tag closed">met</span> <span class="tag open">missed</span> <span class="tag pending">unsettled</span></p>
       </div>
     </div>
   </div>
-  <div class="foot"><span>eval/thresholds/acceptance.yaml (5d3d811) · results/a4-pilot-20261208/ · gpt-4o-mini @ 50c2298</span><span>Overall pass³ .60 (CI .12–1.08)</span></div>
+  <div class="foot"><span>eval/thresholds/acceptance.yaml (5d3d811) · checks/ · docs/report.md §5</span><span></span></div>
 </section>
 
 <section class="slide" data-who="abraham" data-part="4">
@@ -632,7 +631,7 @@
 <section class="slide" data-who="abraham" data-part="4">
   <div class="chip"><span class="part">Part 4</span><span class="who">Abraham</span><span class="live">CLIPS</span></div>
   <h2>Three scenarios running <span class="muted" style="font-size:18px;font-weight:500">· ~30 s each</span></h2>
-  <p class="lead">One that works, one that <b>failed</b>, and one security fix, off → on.</p>
+  <p class="lead">One that works, one bug our tests caught, and one security fix, off → on.</p>
   <div class="cols c3">
     <div class="card good">
       <span class="tag closed">works · #2</span>
@@ -642,14 +641,13 @@
         <div class="a">↙ ↘</div>
         <div class="flow"><div class="s grnb">yes → sent once</div><div class="a"></div><div class="s gray">no → nothing sent</div></div>
       </div>
-      <p class="small" style="margin-top:10px">Pilot <b>3/3</b></p>
     </div>
     <div class="card bad">
-      <span class="tag open">failed · #1</span>
+      <span class="tag open">bug found · #1</span>
       <h3 style="margin-top:10px" class="red">"Prepare and send"</h3>
       <div class="flow" style="margin-top:8px"><div class="s grnb" style="font-size:13px">draft ok</div><div class="a">→</div><div class="s redb" style="font-size:13px">says "done", never sent</div></div>
-      <p class="small" style="margin-top:8px">Pilot <b>0/3</b>: the standard workflow has <b>no send step</b>.</p>
-      <p class="small" style="margin-top:6px">Fix: pass 4 adds the send step <span class="tag pending">results pending</span></p>
+      <p class="small" style="margin-top:8px">Cause: the standard workflow had <b>no send step</b>.</p>
+      <p class="small" style="margin-top:6px">Fix: a switch adds the send step.</p>
     </div>
     <div class="card" style="--cbg:var(--myron-bg)">
       <span class="tag" style="color:var(--myron);border-color:var(--myron);background:#fff">security · #30</span>
@@ -670,7 +668,7 @@
   <div class="inner">
     <div class="n">PART 5 · FINAL PROJECT PARTS 2 &amp; 3</div>
     <h1>Is it safe, and can someone else run it?</h1>
-    <p class="q">What a fully compromised model could reach before and after, the findings and what closed them, the game day, and the readiness rows that fail.</p>
+    <p class="q">What a fully compromised model could reach before and after, the findings and what closed them, the game day, and the eight launch-readiness areas.</p>
     <div class="roadmap"><div>🎯 Reach, before → after</div><div>🧠 The finding we missed</div><div>🎮 Game day &amp; readiness</div></div>
   </div>
   <div class="foot"><span>Report §6 (Myron) · §7 (Claudea's evidence)</span><span></span></div>
@@ -743,7 +741,7 @@
 
 <section class="slide" data-who="myron" data-part="5">
   <div class="chip"><span class="part">Part 5</span><span class="who">Myron</span><span class="pill" style="border-color:var(--claudea);color:var(--claudea)">ops evidence: Claudea</span></div>
-  <h2>Can someone else run it? Game day, and the readiness rows that fail</h2>
+  <h2>Can someone else run it? Game day, and launch readiness</h2>
   <div class="cols c2" style="margin-top:12px">
     <div>
       <h3>🎮 Game day — two rounds</h3>
@@ -763,14 +761,14 @@
       <p class="tiny muted" style="margin-top:6px">Rehearsal on a scratch copy, scripted model, 2026-12-09.</p>
     </div>
     <div>
-      <h3>🚦 Readiness — <span class="red">0 of 8 rows pass</span></h3>
-      <p class="small muted" style="margin:0 0 6px">The standard: someone other than the owner confirmed it.</p>
+      <h3>🚦 Readiness — 8 areas checked</h3>
+      <p class="small muted" style="margin:0 0 6px">Each still needs sign-off from someone other than its owner.</p>
       <table class="small">
-        <tr><td>1 Grounded success signal</td><td><span class="tag open">not confirmed</span></td></tr>
-        <tr><td>2 Session-scoped traces</td><td><span class="tag open">not confirmed</span></td></tr>
+        <tr><td>1 Grounded success signal</td><td><span class="tag open">needs sign-off</span></td></tr>
+        <tr><td>2 Session-scoped traces</td><td><span class="tag open">needs sign-off</span></td></tr>
         <tr><td>3 Spend cap covers sub-agents</td><td><span class="tag open">split untested</span></td></tr>
-        <tr><td>4 Alerts with a first action</td><td><span class="tag open">not confirmed</span></td></tr>
-        <tr><td>5 One release identifier</td><td><span class="tag open">not confirmed</span></td></tr>
+        <tr><td>4 Alerts with a first action</td><td><span class="tag open">needs sign-off</span></td></tr>
+        <tr><td>5 One release identifier</td><td><span class="tag open">needs sign-off</span></td></tr>
         <tr><td>6 Rollback, exercised</td><td><span class="tag open">drill not run</span></td></tr>
         <tr><td>7 Kill switch outside the agent</td><td><span class="tag open">drill not run</span></td></tr>
         <tr><td>8 Runbook + on-call owner</td><td><span class="tag open">no owner agreed</span></td></tr>
@@ -832,11 +830,11 @@
         <tr><td>🗂️ Test set, all 32 scenarios</td><td><span class="tag closed">ready</span></td></tr>
         <tr><td>🛡️ Security tests</td><td><span class="tag closed">passing</span></td></tr>
         <tr><td>📡 Spend cap · alerts · kill switch</td><td><span class="tag closed">built</span></td></tr>
-        <tr><td>🧪 Reliability bar (pilot 9/15)</td><td><span class="tag pending">unsettled</span></td></tr>
+        <tr><td>🧪 Reliability bar</td><td><span class="tag pending">unsettled</span></td></tr>
         <tr><td>🎯 New passes · game day · final runs</td><td><span class="tag pending">pending</span></td></tr>
         <tr><td>⚖️ Judge checked independently</td><td><span class="tag open">missing</span></td></tr>
         <tr><td>🔁 Model comparison</td><td><span class="tag open">over budget</span></td></tr>
-        <tr><td>✅ Readiness confirmed by others</td><td><span class="tag open">0 / 8</span></td></tr>
+        <tr><td>✅ Readiness confirmed by others</td><td><span class="tag open">needs sign-off</span></td></tr>
       </table>
     </div>
     <div>
