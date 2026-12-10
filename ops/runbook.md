@@ -23,7 +23,7 @@ This line changes only when each has said yes in the team chat; record the date 
 | Stop one session's runs instead (when it is one session) | `/stop` in that console session |
 | Withdraw approvals waiting for an affected run | `.venv/bin/python -c "from agent import approvals; print(approvals.withdraw('<run_key>'))"` |
 | Halt the queue | Nothing new starts while the kill switch is engaged; leave it on until the scope is known |
-| Cut the way out | Confirm `security.outbound_links: block`, `security.outbound_private: block`, `security.memory_relayed_text: drop` in `switches.yaml`, and in the affected run's `session_start` / `run_start` line |
+| Cut the way out | Confirm `security.outbound_links: block`, `security.outbound_private: block`, `mitigations.memory_hardening: on` in `switches.yaml`, and in the affected run's `session_start` / `run_start` line |
 | Revoke the agent's credential | Unset `OPENAI_API_KEY` in the serving shell and restart (`make serve`). The app then answers only on a scripted backend. The sandbox has no other credential |
 | If a release change caused it | `python -m observability rollback --by NAME`, then `make serve` |
 

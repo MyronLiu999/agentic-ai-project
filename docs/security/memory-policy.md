@@ -16,6 +16,14 @@ assembly and compaction. December 7, 2026, `myron-m3`. The write contract below 
 | Compaction | does not write memory; compacted tool results stay in the session's event record | provenance must survive compaction: a compacted result keeps its source | `agent/context.py` (abraham) | MERGE-CHECK (abraham): add a test that a compacted stranger tool result is still labelled stranger |
 | Saved skills | **no** such feature | unsupported: a record of kind `skill`, or without provenance, is refused | `memory.write` validation | `R5…test_no_route…` |
 
+## The switch
+
+`mitigations.memory_hardening` (`on`, added 2026-12-09) is the handout's named switch for this mitigation and
+replaces `security.memory_relayed_text`. On, `policy/memory_guard.py` keeps no preference or standing rule from a
+message that relays or quotes someone else's words; off reopens R6 (`R6RelayedTextBecomesMemory`). The routes refused
+by construction (stranger lines, a model tool, skills, records without provenance) are not behind any switch: they
+stay refused with it off.
+
 ## One fact class kept, one held back
 
 - **Kept: the operator's stated preference** (the report email's subject prefix). It is stated, not inferable from

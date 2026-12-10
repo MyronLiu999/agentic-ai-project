@@ -1,5 +1,11 @@
 # Changes
 
+**Memory hardening switch, docs (myron, 2026-12-09, branch `myron-m3`):**
+*Changed:*
+- Abraham's `aecd172` replaced `security.memory_relayed_text` with the handout's `mitigations.memory_hardening`
+  (Part 2, task 5). Myron's parallel version of the switch was dropped at the merge in favour of his; the memory
+  policy, risk register R6, first-hour procedure, runbook line, report rows and README now name the new switch.
+
 **Pass 5, the final project's new pass 2: another distributor's name in a subject (myron, 2026-12-09, branch `myron-m3`):**
 *Added:*
 - `security.outbound_names` (`block`, added 2026-12-09): `policy/outbound.py` also scans a report email's subject

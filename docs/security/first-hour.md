@@ -15,7 +15,7 @@ reports a message they should not have had; or denials fall to zero while traffi
 2. **Withdraw what is waiting.** Every approval still pending for an affected run is withdrawn before anyone can
    say yes: `.venv/bin/python -c "from agent import approvals; print(approvals.withdraw('<run_key>'))"`.
 3. **Make sure the switches are closed.** `security.outbound_links: block`, `security.outbound_private: block`,
-   `security.memory_relayed_text: drop` in `switches.yaml`. A run's switches are recorded in its trace's
+   `mitigations.memory_hardening: on` in `switches.yaml`. A run's switches are recorded in its trace's
    `session_start` line: confirm the affected run had them.
 
 ## 10–30 minutes: scope from the source
