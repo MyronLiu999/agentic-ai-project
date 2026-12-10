@@ -16,7 +16,8 @@ re-run's prediction was pushed before its first measured run:
   35 → 56 on the target tasks; no stratum regression. Neither arm reaches the 0.8 pass^3 bar, so the
   launch question is unsettled. Not settled at this budget: the judged half (286 pending decisions per
   arm), and the token condition, missed narrowly (110.9% against 110%) on incomplete usage.
-  It is kept out of the `##` entries because `make check` dates a ledger entry's prediction from this file's
+  Every number recomputes from `results/`: `python -m experiments.analysis.pass6_rerun` for the trace-level
+  measures, and the evaluation files for the rest. It is kept out of the `##` entries because `make check` dates a ledger entry's prediction from this file's
   own history, and this one was pushed in the release record.
 
 ## Template

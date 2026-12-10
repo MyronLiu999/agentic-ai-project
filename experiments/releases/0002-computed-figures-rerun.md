@@ -14,6 +14,11 @@
 - **Decision:** Plot both measured configurations on combined pass^3 against mean agent cost and compare with the earlier pilot verdict. Prefer the cheapest undominated configuration whose lower accuracy bound clears the relevant published bar and has no demonstrated stratum regression. If neither is established as feasible, report no-go/unsettled and retain the prior `on` setting rather than claiming a newly proved winner. A new measured dominance/feasibility result can overturn the pilot; a missing cost or wide interval cannot establish that result.
 - **Results (read 2026-12-10 from `experiments/evidence/pass6-final/{off,on}.json`, `results/pass6-current-computed-{off,on}/` and their traces):** Completed 2026-12-10 on clean commit `3ed3fad8` with the current model `gpt-4o-mini-2024-07-18` (the comparison kept it), arms `current_off` / `current_on`: 36 tasks x 11 sweeps, 396 runs per arm, 792 in total. **Score basis: grounded checks only.** Each arm has 286 semantic decisions that have **not been judged yet**, so every combined grounded-and-judged figure below is still pending.
 
+  **Recompute:** pass rates, intervals, strata, cost and latency come from the two evaluation files above
+  (`python -m eval report results/<arm> --manifest eval/golden/v1/pass5-manifest.yaml --k 3`). The figures-field
+  holds, critique revise rounds and mean tokens per run come from the run records and traces:
+  `python -m experiments.analysis.pass6_rerun`.
+
   | Measure | off | on | Prediction | Result |
   |---|---|---|---|---|
   | Runs held on a figures field (critique `held` reason naming a figure) | 40 / 396 | 0 / 396 | on at least 33 fewer, and at most 11 | **met** (40 fewer; 0) |
