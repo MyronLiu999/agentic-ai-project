@@ -29,20 +29,26 @@ class BudgetedBackend:
     free = False
     # Verified December 8 against the official model page in pricing.yaml.
     context = 128_000
-    served_models = {'gpt-4o-mini', 'gpt-4o-mini-2024-07-18'}
+    models = {'gpt-4o-mini': {'gpt-4o-mini', 'gpt-4o-mini-2024-07-18'},
+              'gpt-4o-mini-2024-07-18': {'gpt-4o-mini-2024-07-18'},
+              'gpt-4o-2024-11-20': {'gpt-4o-2024-11-20'}}
+    served_models = set().union(*models.values())
 
     def __init__(self, settings, *, budget=None, send=None):
-        if (settings.provider != 'openai-compatible' or settings.model != 'gpt-4o-mini'
+        if (settings.provider != 'openai-compatible' or settings.model not in self.models
                 or settings.base_url not in (None, 'https://api.openai.com/v1')
                 or settings.api_key_env not in (None, 'OPENAI_API_KEY')
                 or settings.fallbacks is not None or settings.effort is not None
                 or type(settings.max_tokens) is not int or not 1 <= settings.max_tokens <= 16_384):
-            raise ValueError('live evaluation requires the verified gpt-4o-mini settings without fallbacks')
+            raise ValueError('live evaluation requires verified GPT-4o settings without fallbacks')
+        self.served_models = self.models[settings.model]
         self.admission = _admission.get() if budget is None else None
         if budget is None and self.admission is None:
             raise ValueError('use the committed pilot command for paid evaluation')
         price_path = self.admission[2] if self.admission else None
-        price = PriceSheet(price_path).models[settings.model]
+        price = PriceSheet(price_path).find(settings.model)
+        if price is None:
+            raise ValueError('live evaluation needs a verified price row')
         rates = [price.input, price.output, price.cache_read, price.cache_write_5m, price.cache_write_1h]
         if any(not math.isfinite(v) or v <= 0 for v in rates) or not price.source or not price.read:
             raise ValueError('live evaluation needs verified positive prices')
@@ -88,7 +94,7 @@ class BudgetedBackend:
         try:
             token = self.budget.reserve(self.charge(self.context, self.settings.max_tokens), request)
         except ValueError:
-            raise BudgetExceeded('shared $5 budget cannot reserve this evaluation call') from None
+            raise BudgetExceeded('shared evaluation budget cannot reserve this call') from None
         try:
             data = send(**params)
             if data.get('model') not in self.served_models or data.get('service_tier', 'default') != 'default':

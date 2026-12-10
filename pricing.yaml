@@ -47,3 +47,4 @@ models:
   # multipliers and reserves the highest advertised tier/regional rates before calls.
   gpt-6-luna: {input: 0.10, output: 0.50, cache_read: 0.01, cache_write_5m: 0.125, cache_write_1h: 0.125, source: "https://developers.openai.com/api/docs/models/gpt-6-luna", read: 2026-12-08}
   gpt-4o-mini: {input: 0.15, output: 0.60, cache_read: 0.075, source: "https://developers.openai.com/api/docs/models/gpt-4o-mini", read: 2026-12-08}
+  gpt-4o-2024-11-20: {input: 2.50, output: 10.00, cache_read: 1.25, source: "https://developers.openai.com/api/docs/models/gpt-4o", read: 2026-12-09}

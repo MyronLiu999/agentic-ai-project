@@ -37,6 +37,8 @@ def load_plan(name, root=ROOT):
     protocol = sizing['planned_passes'][name]
     manifest = load_manifest(root / protocol['manifest_path'], root)
     threshold = yaml.safe_load((root / protocol['thresholds']).read_text())
+    if load_settings(root / 'settings.yaml').model != 'gpt-4o-mini':
+        raise ValueError('the published Pass 4/5 protocol requires gpt-4o-mini')
     count, sweeps = len(manifest['tasks']), protocol['sweeps_per_arm']
     if (protocol['manifest_sha256'] != manifest['sha256'] or protocol['tasks'] != count
             or protocol['k'] != 3 or sweeps != 11 or protocol['runs_per_arm'] != count * sweeps
@@ -84,7 +86,7 @@ def committed_inputs(root, commit, inputs):
 
 def _schedule(plan):
     return [(side, sweep, task) for sweep in range(1, plan['protocol']['sweeps_per_arm'] + 1)
-            for side in ('off', 'on') for task in plan['tasks']]
+            for side in plan['arms'] for task in plan['tasks']]
 
 
 def _budget_state(budget, previous=None, minimum=0):
@@ -138,14 +140,18 @@ def _check_record(root, receipt, position, run_id):
     folder = root / 'results' / arm['name']
     path, trace = folder / f'{run_id}.json', folder / f'{run_id}.trace.jsonl'
     row = json.loads(path.read_text())
+    reviewed = receipt.get('retained_failures', {}).get(run_id)
+    if reviewed and (reviewed.get('record_sha256') != _sha(path) or not reviewed.get('reason')
+                     or row.get('passed') is not False):
+        raise ValueError('a reviewed failure must retain its exact failed record and review reason')
     expected = dict(run_id=run_id, arm=arm['name'], task=task['id'], task_file=task['file'], sweep=sweep,
                     backend=BACKEND, free=False, settings=plan['settings'], switches=arm['switches'],
                     overrides=arm['overrides'], **receipt['source'])
     if (any(row.get(key) != value for key, value in expected.items())
             or row.get('outcome') != 'completed' or not row.get('finished')
-            or STOP_REASONS.intersection(row.get('end_reasons', [])) or row.get('unpriced_calls') != 0
+            or (STOP_REASONS.intersection(row.get('end_reasons', [])) and not reviewed) or row.get('unpriced_calls') != 0
             or type(row.get('passed')) is not bool or row.get('check', {}).get('passed') is not row['passed']
-            or (row.get('model') not in BudgetedBackend.served_models
+            or (row.get('model') not in BudgetedBackend.models[plan.get('requested_model', 'gpt-4o-mini')]
                 and not (row.get('model') is None and row.get('model_calls') == 0))):
         raise ValueError('unfinished/capped run or mismatched record; preserve it for review, never retry automatically')
     lines = [json.loads(line) for line in trace.read_text().splitlines() if line.strip()]
@@ -168,7 +174,7 @@ def _verify_progress(root, receipt):
     schedule = _schedule(plan)
     if not isinstance(completed, list) or len(completed) > len(schedule):
         raise ValueError('invalid completed prefix')
-    expected = {side: {'evaluation.json'} for side in ('off', 'on')}
+    expected = {side: {'evaluation.json'} for side in plan['arms']}
     for position, saved in enumerate(completed):
         if _check_record(root, receipt, position, saved['run_id']) != saved:
             raise ValueError('saved record or trace changed; preserve evidence for review')
@@ -198,9 +204,13 @@ def _pass4_complete(root, budget):
         raise ValueError('Pass 4 must finish both arms before Pass 5 starts')
 
 
-def run_pass(name, root=ROOT):
+def run_pass(name, root=ROOT, *, retain_failed_run=None, review_reason=None):
+    return run_plan(load_plan(name, root), root, retain_failed_run=retain_failed_run, review_reason=review_reason)
+
+
+def run_plan(plan, root=ROOT, *, retain_failed_run=None, review_reason=None):
     root = Path(root)
-    plan = load_plan(name, root)
+    name = plan['pass']
     source = records.source(root)
     if not source.get('commit') or source.get('dirty') is not False:
         raise ValueError('live measurement requires a clean committed build')
@@ -218,8 +228,30 @@ def run_pass(name, root=ROOT):
             if receipt.get('plan') != plan or receipt.get('source') != source:
                 raise ValueError('saved pass has different inputs or source; preserve it')
             _budget_state(budget, receipt['budget_checkpoint'], plan['budget_floor_usd'])
+            if retain_failed_run:
+                if not receipt.get('active') or not isinstance(review_reason, str) or not review_reason.strip():
+                    raise ValueError('retaining an interrupted failure needs an active attempt and an explicit review reason')
+                position = len(receipt['completed'])
+                side, sweep, entry = _schedule(plan)[position]
+                arm = plan['arms'][side]['name']
+                if receipt['active'] != {'arm': arm, 'sweep': sweep, 'task': entry['id']}:
+                    raise ValueError('active attempt does not match the next scheduled run')
+                if not records.ARM_NAME.fullmatch(retain_failed_run):
+                    raise ValueError('invalid reviewed run ID')
+                record = root / 'results' / arm / f'{retain_failed_run}.json'
+                receipt.setdefault('retained_failures', {})[retain_failed_run] = {
+                    'reason': review_reason, 'record_sha256': _sha(record),
+                    'cost_and_usage_complete': False}
+                saved = _check_record(root, receipt, position, retain_failed_run)
+                receipt['completed'].append(saved)
+                receipt['active'] = None
+                receipt['budget_checkpoint'] = _budget_state(budget, receipt['budget_checkpoint'])
+                _verify_progress(root, receipt)
+                _save(path, receipt)
             _verify_progress(root, receipt)
         else:
+            if retain_failed_run:
+                raise ValueError('there is no interrupted measurement to review')
             if any((root / 'results' / arm['name']).exists() for arm in plan['arms'].values()):
                 raise ValueError('unbound/existing arms need review; never attach bindings retrospectively')
             receipt = {'version': 1, 'plan': plan, 'source': source, 'completed': [], 'active': None,
@@ -231,8 +263,41 @@ def run_pass(name, root=ROOT):
             _save(path, receipt)
         _continue(root, path, receipt, budget)
     return {'pass': name, 'completed_runs': len(receipt['completed']),
-            'planned_runs': plan['protocol']['runs_both_arms'], 'score_basis': 'grounded_checks_only',
+            'planned_runs': len(_schedule(plan)), 'score_basis': 'grounded_checks_only',
             'budget': budget.summary()}
+
+
+def load_measurement_plan(protocol_path, arm, root=ROOT):
+    """Reuse the same collector for a preregistered model arm or final sweep."""
+    root = Path(root).resolve()
+    path = Path(protocol_path).resolve()
+    if not path.is_relative_to(root / 'eval/thresholds'):
+        raise ValueError('measurement protocol must be under eval/thresholds')
+    spec = yaml.safe_load(path.read_text())
+    selected = spec['arms'][arm]
+    manifest = load_manifest(root / spec['manifest_path'], root)
+    threshold = yaml.safe_load((root / spec['thresholds']).read_text())
+    settings = load_settings(root / 'settings.yaml')
+    if (spec.get('version') != 1 or spec.get('k') != 3
+            or type(spec.get('sweeps_per_arm')) is not int or spec['sweeps_per_arm'] < 3
+            or spec['manifest_sha256'] != manifest['sha256'] or spec['task_sha256'] != manifest['task_sha256']
+            or threshold['manifest_sha256'] != manifest['sha256'] or threshold['task_sha256'] != manifest['task_sha256']
+            or threshold['k'] != spec['k'] or settings.model != selected['model']
+            or settings.model not in BudgetedBackend.models
+            or not records.ARM_NAME.fullmatch(selected['name']) or selected['name'] in ('pass4', 'pass5')):
+        raise ValueError('measurement model, counts, thresholds or dataset differ from the protocol')
+    overrides = selected.get('overrides', [])
+    configured = switches.apply(switches.load(root / 'switches.yaml'), overrides)
+    inputs = [str(path.relative_to(root)), spec['prediction'], spec['thresholds'], spec['manifest_path'],
+              'settings.yaml', 'switches.yaml', 'pricing.yaml', *manifest['task_sha256']]
+    if any(not (root / f).resolve().is_relative_to(root) for f in inputs):
+        raise ValueError('measurement inputs must stay in this repository')
+    return {'pass': selected['name'], 'protocol': spec,
+            'arms': {arm: {'name': selected['name'], 'overrides': overrides, 'switches': configured}},
+            'requested_model': settings.model, 'budget_floor_usd': spec['minimum_accounted_usd'],
+            'tasks': [{'id': e['id'], 'file': e['file']} for e in manifest['tasks']],
+            'binding': _binding(manifest, manifest['tasks'], spec['k'], synthetic=False),
+            'settings': settings.digest(), 'inputs_sha256': {f: _sha(root / f) for f in inputs}}
 
 
 def _continue(root, path, receipt, budget):
@@ -280,11 +345,22 @@ def _continue(root, path, receipt, budget):
 
 def main(argv=None, *, root=ROOT):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--pass', dest='name', choices=('pass4', 'pass5'), required=True)
+    target = parser.add_mutually_exclusive_group(required=True)
+    target.add_argument('--pass', dest='name', choices=('pass4', 'pass5'))
+    target.add_argument('--protocol', type=Path, help='committed protocol for a model arm or final sweeps')
+    parser.add_argument('--arm', help='named arm inside --protocol')
     parser.add_argument('--execute', action='store_true', help='make paid calls; omission only displays the offline plan')
+    parser.add_argument('--retain-failed-run', help='after review and charge reconciliation, count this exact failed attempt without retrying it')
+    parser.add_argument('--review-reason', help='document the failed attempt and any unknown cost/usage')
     args = parser.parse_args(argv)
     try:
-        result = run_pass(args.name, root) if args.execute else load_plan(args.name, root)
+        if (args.retain_failed_run or args.review_reason) and not args.execute:
+            raise ValueError('failure review requires --execute')
+        if args.protocol and not args.arm:
+            raise ValueError('--protocol needs --arm')
+        plan = load_measurement_plan(args.protocol, args.arm, root) if args.protocol else load_plan(args.name, root)
+        result = run_plan(plan, root, retain_failed_run=args.retain_failed_run,
+                          review_reason=args.review_reason) if args.execute else plan
         print(json.dumps(result, indent=2))
         return 0
     except (ValueError, OSError, KeyError, TypeError, runner.RunError) as exc:

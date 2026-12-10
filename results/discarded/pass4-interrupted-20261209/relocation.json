@@ -1,0 +1,25 @@
+{
+  "reason": "Interrupted after APIConnectionError; originals are byte-preserved, including their original path references. Resolve those paths with this relocation map. New measurement starts a fresh full paired protocol.",
+  "moves": [
+    {
+      "from": "results/pass4-send-when-asked-off",
+      "to": "results/discarded/pass4-interrupted-20261209/pass4-send-when-asked-off"
+    },
+    {
+      "from": "state/evaluation/pass4-send-when-asked-off",
+      "to": "state/evaluation/archived-pass4-20261209/pass4-send-when-asked-off"
+    },
+    {
+      "from": "results/pass4-send-when-asked-on",
+      "to": "results/discarded/pass4-interrupted-20261209/pass4-send-when-asked-on"
+    },
+    {
+      "from": "state/evaluation/pass4-send-when-asked-on",
+      "to": "state/evaluation/archived-pass4-20261209/pass4-send-when-asked-on"
+    },
+    {
+      "from": "results/pass4-runner.json",
+      "to": "results/discarded/pass4-interrupted-20261209/pass4-runner.json"
+    }
+  ]
+}

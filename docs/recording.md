@@ -66,12 +66,26 @@ python scripts/with_env.py -m scripts.record_scenario \
   --case launch_02_approved --arm video-02-approved-01 --execute
 ```
 
-`--execute` uses the configured model through the existing cumulative **$5 ledger**, including earlier A5/A4
-spending. It refuses dirty source, pending charges, inadequate reservation headroom and existing takes. Each
+`--execute` uses the configured model through the existing cumulative ledger, including earlier A5/A4
+spending. The default ceiling is $5; after renewed authorization, set `PROJECT_EVAL_BUDGET_USD` to the
+authorized positive ceiling. This changes the limit without resetting any spending history.
+It refuses dirty source, pending charges, inadequate reservation headroom and existing takes. Each
 provider call is reserved and settled by `eval.live_backend.BudgetedBackend`, with no automatic provider retry.
 An interrupted take stays on disk. Never delete/reset `.a5-budget` or use unbudgeted `run.py` as a workaround.
 Exit 1 means a failed/unfinished grounded result or changed source; exit 2 means a preparation/execution error.
 Read the printed outcome and end reasons, rather than interpreting the mere presence of a report as success.
+
+For a take marked `judge_required`, judge its saved record after the run and show the resulting bundle:
+
+```sh
+python scripts/with_env.py -m eval.judge_live --packet eval/labels/pass5 \
+  --manifest eval/golden/v1/pass5-manifest.yaml --record results/<arm>/<run-id>.json \
+  --out results/judgments/<run-id>.json
+```
+
+Use the actual paths printed by the take. The bundle contains the semantic decision, its reason and source
+references. Show its held-out TPR/TNR too: the current small validation sample matched 2/2 passes and 6/6
+failures. The label provenance and rationale limitations are documented in `eval/labels/pass5/README.md`.
 
 Use the same command template for each case ID below, with a unique `video-...` arm. Both/multiple listed
 variants belong in their numbered chapter. For every row, show `/traces`; the last column names other evidence.
@@ -162,8 +176,9 @@ Rehearsal is available now. A **final submission recording** still requires:
 1. The measured model/switch decisions, including Pass 4/5. `workflow.send_when_asked` currently remains off
    pending its verdict, so a task requiring a send can honestly fail at that setting. Do not flip it merely to
    produce a passing clip.
-2. Independent A5 validation and actual semantic verdicts for cases marked `judge_required`. The command
-   does not invent those verdicts or turn assisted labels into independent evidence.
+2. Actual semantic verdicts for cases marked `judge_required`. A5 calibration is complete against Abraham's
+   retrospectively attested independent decisions (8/8 matched). Preserve its provenance and explanation
+   limitations, and generate each take's own verdict using the command above.
 3. One agreed final executable revision/configuration for final runs and the video. Any behavior change
    after a recorded run requires a new take on the final build; retain prior failures.
 4. Enough remaining authorized budget for the chosen live recordings. The helper shares the existing cap,

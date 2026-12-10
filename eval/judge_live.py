@@ -1,7 +1,7 @@
 """Explicit live A5 calibration, sharing one durable $5 authorization ledger."""
 import argparse
 from contextlib import closing
-from decimal import Decimal, ROUND_CEILING
+from decimal import Decimal, InvalidOperation, ROUND_CEILING
 import hashlib
 import json
 import math
@@ -32,6 +32,14 @@ LEDGER = ROOT / '.a5-budget/ledger.sqlite3'
 class Budget:
     """Integer microdollars; pending requests keep their full worst-case charge."""
     def __init__(self, path=None):
+        # A renewed authorization changes the ceiling, never the accumulated history.
+        try:
+            limit = Decimal(os.environ.get('PROJECT_EVAL_BUDGET_USD', '5')) * 1_000_000
+            if not limit.is_finite() or limit <= 0 or limit != limit.to_integral_value():
+                raise ValueError
+            self.limit_micro_usd = int(limit)
+        except (InvalidOperation, ValueError):
+            raise ValueError('PROJECT_EVAL_BUDGET_USD must be a positive finite amount in whole microdollars') from None
         # Only explicit paths (offline tests) may create a ledger. Paid entry points
         # require the original 24-call history recorded before the A4 pilot.
         self.path = Path(path) if path is not None else LEDGER
@@ -62,8 +70,8 @@ class Budget:
         return json.loads(row[1]) if row else None
 
     def reserve(self, amount, request):
-        if type(amount) is not int or not 0 < amount <= LIMIT_MICRO_USD:
-            raise ValueError('invalid reservation or $5 A5 budget exceeded')
+        if type(amount) is not int or not 0 < amount <= self.limit_micro_usd:
+            raise ValueError('invalid reservation or shared evaluation budget exceeded')
         payload = json.dumps(request, allow_nan=False)
         with closing(self._connect()) as db, db:
             db.execute('BEGIN IMMEDIATE')
@@ -72,8 +80,8 @@ class Budget:
             if db.execute('SELECT 1 FROM calls WHERE request_key=?', (_digest(request),)).fetchone():
                 raise ValueError('request already recorded; reuse settled evidence or reconcile its pending charge')
             used = db.execute('SELECT COALESCE(SUM(amount),0) FROM calls').fetchone()[0]
-            if used + amount > LIMIT_MICRO_USD:
-                raise ValueError('$5 total A5 budget has insufficient unreserved funds')
+            if used + amount > self.limit_micro_usd:
+                raise ValueError('shared evaluation budget has insufficient unreserved funds')
             return db.execute('INSERT INTO calls(amount,pending,request_key,request) VALUES (?,1,?,?)',
                               (amount, _digest(request), payload)).lastrowid
 
@@ -90,8 +98,8 @@ class Budget:
         with closing(self._connect()) as db:
             total, pending = db.execute('SELECT COALESCE(SUM(amount),0), '
                                        'COALESCE(SUM(CASE WHEN pending=1 THEN amount ELSE 0 END),0) FROM calls').fetchone()
-        return {'limit_usd': LIMIT_MICRO_USD / 1_000_000, 'accounted_usd': total / 1_000_000,
-                'pending_usd': pending / 1_000_000, 'remaining_usd': (LIMIT_MICRO_USD - total) / 1_000_000}
+        return {'limit_usd': self.limit_micro_usd / 1_000_000, 'accounted_usd': total / 1_000_000,
+                'pending_usd': pending / 1_000_000, 'remaining_usd': (self.limit_micro_usd - total) / 1_000_000}
 
 
 class LiveJudge:
@@ -235,10 +243,44 @@ def load_config(root=ROOT):
     return yaml.safe_load((Path(root) / 'eval/judge_config.yaml').read_text())
 
 
+def measurement_rows(folder, record, manifest, target, root=ROOT):
+    """Reject incomplete arms and writes into frozen evidence before inference."""
+    root, target = Path(root), Path(target).resolve()
+    protected = [p.parent.resolve() for p in (root / 'results').glob('*/evaluation.json')]
+    protected.append(Path(folder or record.parent).resolve())
+    if any(target.is_relative_to(p) for p in protected):
+        raise ValueError('write judgments outside the frozen run folders')
+    if record:
+        from eval.label_packet import read_source
+        row, _, _ = read_source(record, root)
+        return [row]
+    from eval.__main__ import read_bound_arm
+    from eval.report import analyze
+    from eval.pass_live import _schedule, _verify_progress
+    rows, entries, bound = read_bound_arm(folder, manifest, 3)
+    if not bound:
+        raise ValueError('measured arm must have its prospective dataset binding')
+    analyze(rows, entries, 3)  # Clean, homogeneous, complete grid; never synthesize missing runs.
+    receipts = [load_json(p) for p in Path(folder).parent.glob('*-runner.json')]
+    matches = [r for r in receipts if Path(folder).name in
+               {a['name'] for a in r.get('plan', {}).get('arms', {}).values()}]
+    if len(matches) != 1:
+        raise ValueError('measured arm needs exactly one completed collector receipt')
+    receipt = matches[0]
+    _verify_progress(root, receipt)
+    if len(receipt['completed']) != len(_schedule(receipt['plan'])):
+        raise ValueError('finish all declared measurement runs before judging the arm')
+    return rows
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--packet', type=Path, default=ROOT / 'eval/labels/round3')
     parser.add_argument('--manifest', type=Path, default=ROOT / 'eval/golden/v1/manifest.yaml')
+    measurement = parser.add_mutually_exclusive_group()
+    measurement.add_argument('--folder', type=Path, help='bound measured arm to judge after calibration')
+    measurement.add_argument('--record', type=Path, help='one saved live video run to judge')
+    parser.add_argument('--out', type=Path, help='new judgment bundle path for --folder or --record')
     args = parser.parse_args(argv)
     try:
         calibration = load_packet(args.packet, root=ROOT)
@@ -248,15 +290,23 @@ def main(argv=None):
                 calibration.get('judge_config_sha256') != _digest(config)
                 or calibration.get('judge_version_at_selection') != judge_version(config, manifest)):
             raise ValueError('packet judge/rubric/manifest changed; prepare a compatible independent packet')
-        target = args.packet / 'calibration.json'
+        rows = []
+        if args.folder or args.record:
+            if args.out is None:
+                raise ValueError('measured judging requires --out; never replace calibration.json')
+            rows = measurement_rows(args.folder, args.record, manifest, args.out)
+        elif args.out is not None:
+            raise ValueError('--out is only for measured judging')
+        target = args.out if rows else args.packet / 'calibration.json'
         if target.exists():
             raise ValueError('calibration.json already exists; do not overwrite calibrated evidence')
         budget = Budget()
-        bundle = run_judge([], manifest, config, calibration, complete=LiveJudge(budget), allow_live=True)
+        bundle = run_judge(rows, manifest, config, calibration, complete=LiveJudge(budget), allow_live=True)
         save_bundle(bundle, target)
         validation = validate(bundle['calibration']['labels'], bundle['calibration']['verdicts'],
                               bundle['judge_version'], records=bundle['calibration']['records'])
-        print(json.dumps({'saved': str(target), 'budget': budget.summary(), 'validation': validation}, indent=2))
+        print(json.dumps({'saved': str(target), 'measured_verdicts': len(bundle['verdicts']),
+                          'budget': budget.summary(), 'validation': validation}, indent=2))
         return 0
     except CalibrationFailure as exc:
         failed = {'status': 'ineffective', 'synthetic': False, 'config': config,

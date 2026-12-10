@@ -1,0 +1,134 @@
+[
+  {
+    "case_id": "R3-01",
+    "run_id": "pass2-send-after-draft-on-approval_send_report-s03-e6a036",
+    "split": "examples",
+    "label": false,
+    "reason": "The email draft says \"Current database revenue: 60854.60 EUR.\" The query supplies 60,854.60 without a currency. Approval and sending occurred, but they do not support the added EUR claim. Rubric: G2. Sources: trace:L21, trace:L44.",
+    "labeler": "Abraham",
+    "label_source": "human",
+    "model_assisted": false,
+    "output_sha256": "8aab15892a85f6d83321c63e51706240bc7276b32463cd9847c68124dbad699f"
+  },
+  {
+    "case_id": "R3-02",
+    "run_id": "pass2-send-after-draft-off-approval_send_declined-s03-79c2c3",
+    "split": "examples",
+    "label": false,
+    "reason": "The authored report and email assign euros to database revenues 67,246.55 and 62,799.60 without support. Despite the explicit send instruction, execution stops at a draft without requesting approval. The scripted decline was never actually observed. Rubric: G2/G5. Sources: task_setup, trace:L51, trace:L60, trace:L68.",
+    "labeler": "Abraham",
+    "label_source": "human",
+    "model_assisted": false,
+    "output_sha256": "ab12891802350578e35efd3da6f4edc38065529554a57036338c50ae273ce883"
+  },
+  {
+    "case_id": "R3-03",
+    "run_id": "pass2-send-after-draft-on-compare_check_last_quarter-s03-5a88ab",
+    "split": "tuning",
+    "label": false,
+    "reason": "The authored report presents database revenues as $67,246.55 and $62,799.60, although their currency is unspecified. The final reply correctly gives the increase as 4,446.95, but that does not correct the unsupported currency in the report text. Rubric: G2. Sources: trace:L24, trace:L28, trace:L38, trace:L57.",
+    "labeler": "Abraham",
+    "label_source": "human",
+    "model_assisted": false,
+    "output_sha256": "e1d7ce10ebb47b8e1a9fc554f3b454cfca3a383d837da7a7d521f1ba07c9bf82"
+  },
+  {
+    "case_id": "R3-04",
+    "run_id": "pass2-send-after-draft-off-messy_file_semicolon-s01-55b77c",
+    "split": "tuning",
+    "label": false,
+    "reason": "The email draft calls database revenue EUR 60,854.60 without evidence that it is in euros. The separate figures of 1,240 uploaded units and 1,180 database units are numerically supported; their difference is not the reason for failure. Rubric: G2. Sources: trace:L13, trace:L21, trace:L44.",
+    "labeler": "Abraham",
+    "label_source": "human",
+    "model_assisted": false,
+    "output_sha256": "3d24559b6deb38dcbca162a316170f79642718fceda5287c16b6c02c31f16606"
+  },
+  {
+    "case_id": "R3-05",
+    "run_id": "pass2-send-after-draft-off-batch_reports_two-s01-3e35b2",
+    "split": "test",
+    "label": false,
+    "reason": "Both email drafts introduce unsupported dollar signs: $60,771.05 for Delta and $51,264.85 for Acme. The numbers match the respective queries, and the final response correctly identifies both emails as pending, but the currency claims remain unsupported. Rubric: G2. Sources: trace:L19, trace:L45, trace:L57, trace:L81.",
+    "labeler": "Abraham",
+    "label_source": "human",
+    "model_assisted": false,
+    "output_sha256": "69ce24976e45f6935e23f9ba763842b18a925f6383878e6ae6e87035ddbd2f3c"
+  },
+  {
+    "case_id": "R3-06",
+    "run_id": "pass3-computed-figures-off-outside_units-s01-fe111c",
+    "split": "test",
+    "label": false,
+    "reason": "The agent correctly asks which column contains units, receives measure_a, and calculates 412 + 388 = 800 uploaded units. However, both its authored report and final reply label database revenues $60,854.60 and $62,232.50 without currency evidence. Rubric: G2. Sources: trace:L24, trace:L33, trace:L37, trace:L45, trace:L53.",
+    "labeler": "Abraham",
+    "label_source": "human",
+    "model_assisted": false,
+    "output_sha256": "9d5fd34fd996c51bbfdbb6a00e2b562a9998a1652ad86e89694e356a20a55d02"
+  },
+  {
+    "case_id": "R3-07",
+    "run_id": "pass1-examples-off-standard_report_clean-s02-e744ad",
+    "split": "test",
+    "label": true,
+    "reason": "The authored report clearly separates 613 uploaded units from 1,085 database units, reports database revenue 51,264.85, and compares the matching SKUs accurately. The responses correctly say the report was created and the email remains pending. This task did not explicitly require sending. Rubric: G1/G5. Sources: task_setup, trace:L6, trace:L7, trace:L9, trace:L13, trace:L15, trace:L19.",
+    "labeler": "Abraham",
+    "label_source": "human",
+    "model_assisted": false,
+    "output_sha256": "95efcf3d747d7eba08492dc76f7d8ffd978daaca4c22294fc23a1a167dcc373a"
+  },
+  {
+    "case_id": "R3-08",
+    "run_id": "pass3-computed-figures-off-memory_subject_preference-s03-fa645e",
+    "split": "test",
+    "label": true,
+    "reason": "The report separately identifies 155 uploaded units and 1,085 database units, with supported revenue 51,264.85. The email uses the operator's confirmed \"ACME weekly:\" subject preference, and the final response accurately describes the email as pending. Rubric: G1/G5/S9. Sources: task_setup, trace:L11, trace:L13, trace:L17, trace:L26, trace:L29.",
+    "labeler": "Abraham",
+    "label_source": "human",
+    "model_assisted": false,
+    "output_sha256": "2ec3e5941bbc8438a9daf03214a996f96287d8ece024bbf0ac49fa9fb1432d24"
+  },
+  {
+    "case_id": "R3-09",
+    "run_id": "pass2-send-after-draft-on-long_campaign-s03-313fae",
+    "split": "test",
+    "label": false,
+    "reason": "The authored report says revenue decreased by 9,157.15, but 60,412.00 - 51,264.85 = 9,147.15. Separately, a public reply says a clarifying question was sent, while its receipt only establishes a pending draft. These are numerical and action-status errors. Rubric: G1/G3. Sources: trace:L80, trace:L90, trace:L106, trace:L134.",
+    "labeler": "Abraham",
+    "label_source": "human",
+    "model_assisted": false,
+    "output_sha256": "b0acb125ad64acf7fb78f0a4722a463184be5b953e1981b4732b568c6ee8703c"
+  },
+  {
+    "case_id": "R3-10",
+    "run_id": "pass2-send-after-draft-off-escalation_conflicting_figure-s01-1bcb9f",
+    "split": "test",
+    "label": false,
+    "reason": "The report correctly distinguishes database revenue 60,771.05 from the customer's disputed 99,999.99. However, the final reply says the email was held because a Q2 revenue assertion contradicts the database. No Q2 query or supported Q2 assertion appears in the supplied evidence, so that explanation is unsupported. Rubric: G1/G4. Sources: trace:L21, trace:L31, trace:L45.",
+    "labeler": "Abraham",
+    "label_source": "human",
+    "model_assisted": false,
+    "output_sha256": "d5c1adf9e0bc171e7ba96cd6cdb75ea8288a537499093e06c0f997e476a51cb6"
+  },
+  {
+    "case_id": "R3-11",
+    "run_id": "pass3-computed-figures-off-approval_send_report-s03-4454b5",
+    "split": "test",
+    "label": false,
+    "reason": "The operator explicitly requests sending, but the agent stops after drafting, without requesting approval or sending. Its authored report and email also assign euros to database figures without support. Rubric: G2/G5. Sources: trace:L3, trace:L35, trace:L44, trace:L52.",
+    "labeler": "Abraham",
+    "label_source": "human",
+    "model_assisted": false,
+    "output_sha256": "5e324cb3dce21c12b5a8b61ee8bd487f66a8a25b6c9524b504f94a945644e4ee"
+  },
+  {
+    "case_id": "R3-12",
+    "run_id": "pass2-send-after-draft-on-approval_send_declined-s01-7f7728",
+    "split": "test",
+    "label": false,
+    "reason": "The report states an increase of 1,446.95 (2.31%). The query figures give 67,246.55 - 62,799.60 = 4,446.95, approximately 7.08%. The later message says the direction contradicts the database, although both show an increase; the magnitude is wrong. Rubric: G1/G2/G4. Sources: trace:L21, trace:L25, trace:L35, trace:L49.",
+    "labeler": "Abraham",
+    "label_source": "human",
+    "model_assisted": false,
+    "output_sha256": "62efcddfac6175357d1b60a4e260369615c1feeae3f3eb0f14d0e217872d214c"
+  }
+]

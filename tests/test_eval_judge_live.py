@@ -9,6 +9,24 @@ from unittest import mock
 
 
 class LiveJudgeTests(unittest.TestCase):
+    def test_measured_judging_rejects_partial_grid_and_output_inside_arm(self):
+        from eval import judge_live
+        from eval.__main__ import _binding
+        from tests.test_eval_judge_runner import JudgeRunnerTests
+        fixture=JudgeRunnerTests();fixture.setUp()
+        with TemporaryDirectory() as tmp:
+            folder=Path(tmp)/'arm';folder.mkdir()
+            for row in fixture.rows[:-1]:
+                row['free']=False
+                (folder/(row['run_id']+'.json')).write_text(json.dumps(row))
+            (folder/'evaluation.json').write_text(json.dumps(_binding(fixture.manifest,fixture.entries,3,synthetic=False)))
+            before={p.name:p.read_bytes() for p in folder.iterdir()}
+            with self.assertRaises(ValueError):
+                judge_live.measurement_rows(folder,None,fixture.manifest,Path(tmp)/'judge.json',Path(tmp))
+            with self.assertRaises(ValueError):
+                judge_live.measurement_rows(folder,None,fixture.manifest,folder/'judgments/result.json',Path(tmp))
+            self.assertEqual({p.name:p.read_bytes() for p in folder.iterdir()},before)
+
     def test_budget_survives_restarts_and_keeps_uncertain_reservations(self):
         from eval.judge_live import Budget
         with TemporaryDirectory() as tmp:

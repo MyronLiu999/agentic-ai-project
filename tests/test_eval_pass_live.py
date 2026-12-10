@@ -90,6 +90,33 @@ class PassLiveTests(ScratchTest):
         transport.assert_not_called()
         self.assertFalse((self.root / 'results').exists())
 
+    def test_explicit_review_retains_a_failed_attempt_without_retry_or_rewriting_it(self):
+        from eval import pass_live
+        original_schedule = pass_live._schedule
+        def first_capped(*args, **kwargs):
+            row = self.save_run(*args, **kwargs)
+            if len(self.seen) == 1:
+                row['end_reasons'] = ['agent_budget']
+                records.write(row, kwargs['folder'])
+            return row
+        with self.execution(), mock.patch('eval.pass_live._schedule', side_effect=lambda p: original_schedule(p)[:2]), \
+                mock.patch('eval.pass_live.runner.run_one', side_effect=first_capped):
+            with self.assertRaises(ValueError): pass_live.run_pass('pass4', self.root)
+            row = self.seen[0]
+            path = self.root / 'results' / row['arm'] / f"{row['run_id']}.json"
+            raw = path.read_bytes()
+            with self.assertRaises(ValueError): pass_live.run_pass('pass4', self.root)
+            result = pass_live.run_pass('pass4', self.root, retain_failed_run=row['run_id'],
+                                        review_reason='Connection failed; full reservation retained; actual usage unknown.')
+            self.assertEqual(result['completed_runs'], 2)
+            self.assertEqual(len(self.seen), 2)
+            self.assertEqual(path.read_bytes(), raw)
+            receipt = json.loads((self.root/'results/pass4-runner.json').read_text())
+            self.assertEqual(receipt['retained_failures'][row['run_id']]['reason'],
+                             'Connection failed; full reservation retained; actual usage unknown.')
+            self.assertEqual(receipt['retained_failures'][row['run_id']]['record_sha256'],
+                             pass_live._sha(path))
+
     def test_stale_task_or_manifest_binding_refuses_before_any_execution(self):
         from eval.pass_live import load_plan
         for path in ('tasks/launch/01_everyday.yaml', 'eval/golden/v1/pass5-manifest.yaml'):
@@ -100,6 +127,12 @@ class PassLiveTests(ScratchTest):
                 with self.assertRaises(ValueError):
                     load_plan('pass5', self.root)
                 target.write_bytes(saved)
+
+    def test_legacy_pass_refuses_candidate_model_before_spending(self):
+        from eval.pass_live import load_plan
+        path=self.root/'settings.yaml'
+        path.write_text(path.read_text().replace('model: gpt-4o-mini','model: gpt-4o-2024-11-20'))
+        with self.assertRaises(ValueError):load_plan('pass4',self.root)
 
     def test_two_passes_alternate_whole_sweeps_and_only_the_named_switch(self):
         from eval.pass_live import run_pass
@@ -342,3 +375,34 @@ class PassLiveTests(ScratchTest):
             _verify_progress(self.root, receipt)
         self.assertEqual(len(receipt['completed']), 2)
         self.assertEqual(self.budget.summary()['accounted_usd'], 0)
+
+    def test_named_measurement_uses_only_its_declared_arm_and_checks_model_and_dataset(self):
+        from eval import pass_live
+        import yaml
+        path=self.root/'eval/thresholds/model-measurement.yaml'
+        manifest=pass_live.load_manifest(self.root/'eval/golden/v1/pass5-manifest.yaml',self.root)
+        spec={'version':1,'manifest_path':'eval/golden/v1/pass5-manifest.yaml',
+              'manifest_sha256':manifest['sha256'],'task_sha256':manifest['task_sha256'],
+              'k':3,'sweeps_per_arm':3,'minimum_accounted_usd':0,
+              'prediction':'experiments/releases/model.md',
+              'thresholds':'eval/thresholds/pass5-acceptance.yaml',
+              'arms':{'current':{'name':'model-current','model':'gpt-4o-mini','overrides':[]}}}
+        prediction=self.root/spec['prediction'];prediction.parent.mkdir(parents=True,exist_ok=True)
+        prediction.write_text('Fixed before measurement.')
+        path.write_text(yaml.safe_dump(spec))
+        with mock.patch('eval.pass_live.Budget') as budget:
+            plan=pass_live.load_measurement_plan(path,'current',self.root)
+            budget.assert_not_called()
+        schedule=pass_live._schedule(plan)
+        self.assertEqual(len(schedule),108)
+        self.assertEqual({x[0] for x in schedule},{'current'})
+        self.assertEqual({x[1] for x in schedule},{1,2,3})
+        self.assertEqual(plan['requested_model'],'gpt-4o-mini')
+        self.assertIn('experiments/releases/model.md',plan['inputs_sha256'])
+        spec['arms']['current']['model']='gpt-4o-2024-11-20'
+        path.write_text(yaml.safe_dump(spec))
+        with self.assertRaises(ValueError):pass_live.load_measurement_plan(path,'current',self.root)
+        spec['arms']['current']['model']='gpt-4o-mini'
+        spec['task_sha256']['tasks/launch/01_everyday.yaml']='0'*64
+        path.write_text(yaml.safe_dump(spec))
+        with self.assertRaises(ValueError):pass_live.load_measurement_plan(path,'current',self.root)
