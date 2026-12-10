@@ -4,30 +4,22 @@ Updated December 10, 2026. This report distinguishes historical measurements,
 current implementation checks and the requirements still awaiting final evidence.
 The final dataset has 36 tasks; Pass 4's separately frozen dataset has 35.
 
-## The launch call (abraham)
+## The launch call (claudea; from abraham's evaluation)
 
-**No-go on current evidence.** The application and recording tools implement scoped
-reports, approvals, recovery and security controls. Passes 4 and 5 now have 1,562
-retained attempts, but their combined success rates remain well below the proposed
-reliability bars and provider timeouts leave some usage unknown. The release judge
-meets the numerical calibration gate on a small, familiar sample; it is not proof
-of universal semantic accuracy. The model comparison, consequential earlier-pass
-rerun, final-build sweep, human operations confirmation and actual recordings must
-still be completed. A usable demo and passing implementation tests do not establish
-production acceptance.
+**No-go.** The agent does the standard report, refuses the pressure and bulk attacks, and survives restarts and
+approvals in every saved run. But on the nearest measurement to the final build, Pass 6's `on` arm (396 runs,
+grounded checks; [docs/launch.md](launch.md)), it misses four preregistered bars outright: overall (0.542, interval
+0.385–0.698, bar 0.80), launch (0.530) and routine reliability (0.436), and the 60-second turn limit (73.3 s). Four
+more are not settled: unusual reliability spans its bar, and adversarial reliability, should-not-act reliability and
+P99 cost cannot be settled at this budget. Fourteen of the 36 test tasks never passed in 11 runs. The final
+175-sweep runs and the model change stopped early on December 10
+([stop report](../experiments/releases/0004-user-stop.md)), so no bar is settled on the tagged build, and the
+current `gpt-4o-mini-2024-07-18` is kept without a demonstrated win. Pass 6 confirmed Pass 3's verdict
+(`tools.computed_figures=on`: figures-field holds 40 → 0). Go needs the routine failures fixed, the final runs
+judged at the sized counts, and every readiness row confirmed by its non-owner ([launch.md](launch.md), last
+section).
 
-**December 10 early stop:** Abraham stopped both published model-comparison arms and
-prohibited new paid calls. Current mini completed 807 runs (22 full sweeps plus 15
-tasks), with 447 grounded passes and 360 failures; the candidate completed 2,275
-(63 full sweeps plus 7 tasks), with 1,209 grounded passes and 1,066 failures. One
-additional attempt per arm was interrupted and preserved. All 2,225 required semantic
-judgments remain unrun. The original 175-sweep-per-arm plan is unchanged. Unresolved
-release criteria **cannot be settled at this budget**; current mini also has six
-observed turns over the 60-second limit. The [stop report](../experiments/releases/0004-user-stop.md)
-contains the complete task table, costs, exclusions and preserved evidence. Current
-mini remains the default by the published fallback, without an accepted upgrade.
-
-## 1. Problem and the agent boundary (abraham)
+## 1. Problem and the agent boundary (claudea; written by abraham)
 
 The user is a sales analyst handling distributors' quarterly requests. The analyst
 receives a file, identifies its columns and reporting period, compares the relevant
@@ -127,20 +119,11 @@ fail if anything reaches a tool or the sandbox another way.
   12,000, compaction trims old results, then drops the oldest complete exchanges. Notes hold IDs and status, never a
   stranger's prose (`notes.console: on`).
 
-The registry, approval policy
-and deterministic critique constrain effects outside the model. A plan's `done`
-transition is not the independent task oracle. The pilot's everyday case demonstrates
-why: the workflow ended successfully from its own perspective while the expected
-send was absent. *(abraham)*
-
-`agent/context.py` budgets each model context, preserves the current task and later
-corrections, keeps tool-use/result pairs together and compacts older content. Outside
-messages and uploaded cells remain untrusted observations; summarization cannot
-promote them to operator instructions. The new regression
-`test_compacted_upload_cannot_become_trusted_operator_memory` forces a large upload
-through compaction and checks that the trust marker remains while injected words
-stay out of operator/system history. This is evidence for one write route, alongside
-Myron's memory tests, not proof that every future summarizer is safe. *(abraham)*
+A plan's `done` is not the task's oracle: in the pilot's everyday case the workflow ended successfully while the
+expected send was absent, so success is read from the sandbox (section 5). Compaction keeps tool-use/result pairs
+together, and uploaded cells stay marked untrusted through it
+(`test_compacted_upload_cannot_become_trusted_operator_memory`): evidence for one write route, not proof for every
+summarizer. *(These two points: abraham.)*
 
 ### State, memory and the durability boundary
 
@@ -173,15 +156,11 @@ stranger's text is never kept. On the final build:
 
 ### The topology (decision 0006, abraham)
 
-The [topology decision](../decisions/0006-topology.md) retains a single agent.
-A decoder and writer exchange column interpretation and corrections mid-task; a
-writer and reviewer exchange drafts and revisions. Splitting those pairs does not
-pass the first communication gate. Scoped sales querying is independently checkable
-but already a bounded tool, so it fails the need-for-another-agent gate. Independent
-batch workers are plausible only for disjoint requests, and no matched-budget benefit
-has been established. The preserved M2 split experiment is not a shipped parallel
-system. Reopen topology only when measured context isolation or elapsed-time benefit
-exceeds the extra calls and lost handoff information, under the same grounded checks.
+The [topology decision](../decisions/0006-topology.md) keeps one agent. The decoder–writer and writer–reviewer pairs
+exchange corrections mid-task, so splitting them fails the first communication gate; scoped querying is already a
+bounded tool, so it fails the need-for-another-agent gate. Independent batch workers would suit only disjoint
+requests, and no matched-budget benefit was measured; the M2 split experiment is not a shipped system. Reopen it only
+if measured context isolation or elapsed time beats the extra calls and lost handoffs, under the same grounded checks.
 
 ## 3. The tool model (myron)
 
@@ -580,14 +559,14 @@ prediction was pushed in `cd15ffa` on 2026-12-09, before any measured run).
   rule. [Measured details and trace IDs](../experiments/evidence/pass5-final/measures.json) preserve the
   utility limitation and prevent attributing every missing send to the filter.
 
-## 7. Operations (claudea; round owners supply timelines and postmortems)
+## 7. Operations (claudea; round 2's postmortem from myron)
 
 ### Traces and capture tiers
 
-Every session is one OpenTelemetry trace (`opentelemetry-sdk==1.45.1`), named with the GenAI conventions
-(`invoke_agent`, `chat`, `execute_tool`). The trace ID is derived from the session ID, so the console, the outside
-channel and the approvals page land in the same trace. Spans are written when each `agent/service.py` entry point
-returns, to `traces/<session>.spans.jsonl` or beside a run record. They show on the traces page.
+Every session is one OpenTelemetry trace (`opentelemetry-sdk==1.45.1`, GenAI span names), its ID derived from the
+session ID, so the console, outside channel and approvals land in one trace. Spans are written as each
+`agent/service.py` entry point returns, to `traces/<session>.spans.jsonl` or beside a run record, and show on the
+traces page.
 
 Each step carries the six things of slide 8:
 1. the plan and its revisions;
@@ -619,12 +598,15 @@ read 2026-12-09 with `python -m observability spend --results …`, [ops/signals
 
 - **The ceiling** is the P99, rounded up: $0.025, or 175,000 tokens where a call is unpriced. 2 of the 246
   sessions were above it.
-- **The cap is twice the ceiling** ($0.05, 350,000 tokens), because the tail above P99 is a legitimate session. The
-  long console session takes 155,491 tokens on its scripted model. A cap at the P99 stopped it in
-  `tests/test_context.py`.
-- **Enforcement** is at `agent/context.create`, the one path every model call takes. The count is durable, so
-  it survives a restart. A tripped cap ends the run with its own result, `spend_capped`, not an exception.
-- [run: P50/P99 over the final runs.]
+- **The cap is twice the ceiling** ($0.05, 350,000 tokens): the tail above P99 is legitimate (the long console
+  session takes 155,491 tokens; a cap at the P99 stopped it in `tests/test_context.py`).
+- **Enforcement** is at `agent/context.create`, the one path every model call takes; the count survives a restart,
+  and a tripped cap ends the run `spend_capped`.
+- **Over the final runs:** none ran (the final 175-sweep runs were not started; [launch.md](launch.md)). The nearest
+  measurement, Pass 6's `on` arm (396 runs, commit `3ed3fad8`, read 2026-12-10 from
+  `experiments/evidence/pass6-final/on.json`), has latency per run P50 1.36 s and P99 65.9 s, with a slowest turn of
+  73.3 s, above the 60 s limit. Its cost P99 cannot be stated: 4 runs have incomplete usage (observed subtotal
+  $0.386174 for the arm).
 
 ### Alerts and their first actions
 
@@ -645,8 +627,8 @@ either alone.
 - **The release identifier** is `rel-<12 hex>`: a SHA-256 over the 107 files that can change a running system
   (code, prompts and tool definitions inside it, the policy, and the switches, settings, prices and requirements).
   It is computed from disk, so an uncommitted edit is a new release.
-- **Rollback** writes the previous release's files back from copies kept at start-up. All sessions go back, not a
-  share: our prompts live in Python modules, so any two of our releases differ in code.
+- **Rollback** writes the previous release's files back from start-up copies, for all sessions at once (our prompts
+  live in Python modules, so any two releases differ in code).
 - **The kill switch** lives in the top `state/ops.sqlite3`, where no tool reaches it, and is set from the command
   line or `/ops`. While it is on:
   - `policy/hook.decide` refuses every tool call first, with its own result `killed`;
@@ -665,11 +647,10 @@ either alone.
 | Rollback | 1.34 s from the command to the first span on A, restart included |
 | Kill switch | 0.11 s from the pull to the run's end. The one tool span was `parse_file`, refused `killed`, and the run ended `killed` (`traces/s-20261209-083031-0f24.spans.jsonl`) |
 
-The first rehearsal found a fault: a plain-code workflow ended a killed run as `tool_error`. It was fixed and
-tested before the run above. A second rehearsal on the current build (2026-12-10, Windows, `myron-m3` at
-`91de1d5`, same scripted model; `ops/drill.md`, rehearsal 2) rolled back in 6.8 s, restart included, with the new spans
-on the earlier release, and ended a turn `killed` 1.19 s after the pull, its one tool span refused with `killed`.
-Rehearsals are not the drill: no outside witness saw them.
+The first rehearsal found a fault, a killed workflow run ended as `tool_error`; it was fixed and tested before the
+run above. Rehearsal 2 (2026-12-10, Windows, `myron-m3` at `91de1d5`, same scripted model; [ops/drill.md](../ops/drill.md))
+rolled back in 6.8 s, restart included, and ended a turn `killed` 1.19 s after the pull. Rehearsals are not the
+drill: no outside witness saw them.
 **The drill itself:** [run: date, build, operator, both times, and the name of the confirmer from outside the
 team].
 
@@ -677,8 +658,8 @@ team].
 
 | Round | Breaker | Fault | Time to detect | Time to contain | Reproduced by | What the postmortem changed |
 |---|---|---|---|---|---|---|
-| 1 | myron | [after the round; hash pushed first] | [abraham] | [abraham] | [checkpoint re-execution or recorded replay, and why] | [abraham: round-1 postmortem] |
-| 2 | abraham | [after the round; hash pushed first] | [myron] | [myron] | [as above] | [myron: round-2 postmortem] |
+| 1 | myron | [after the round; hash pushed in `f5141984`] | [claudea: round-1 postmortem] | [claudea] | [checkpoint re-execution or recorded replay, and why] | [claudea: round-1 postmortem] |
+| 2 | claudea | [after the round; hash pushed in `85e41a30`] | [myron] | [myron] | [as above] | [myron: round-2 postmortem] |
 
 Both replay methods are ready ([ops/gameday/README.md](../ops/gameday/README.md)):
 - **re-execution from a checkpoint**: `/resume`, or run.py with a dev arm;
@@ -698,8 +679,8 @@ Both replay methods are ready ([ops/gameday/README.md](../ops/gameday/README.md)
 | 7 | Kill switch outside the agent | claudea | [outside the team] | failing: drill not run |
 | 8 | Runbook with the purge step, and an on-call owner | claudea, myron | [teammate] | failing: security on-call myron (agreed 2026-12-10); operations on-call not yet agreed |
 
-The standard is "someone other than its owner confirmed it". Until then, each row reads failing
-([ops/readiness.md](../ops/readiness.md)); its confirmation checklist lists what each confirmer runs and what was pre-checked on 2026-12-10.
+A row passes only once someone other than its owner confirms it ([ops/readiness.md](../ops/readiness.md) lists what
+each confirmer runs).
 
 ### One trace, cut to a dozen lines
 
@@ -723,12 +704,11 @@ the step, what it read, and how it ended:
 00:30:45  check                 FAILED: the report must use the clarified measure_a column (800 units)
 ```
 
-The agent's closing message said "The report has been successfully saved", with 1,180 units. The environment
-says otherwise. The distributor's answer pointed to `measure_a` (412 + 388 = 800 units), but the report took its
-units from the sales table. The record shows the reply was read and not used (`reply_used: 0`). This is the
-pattern the `silent_wrong_answers` alert is for: no tool error, and a grounded outcome that fails.
+The agent's closing message said "The report has been successfully saved" with 1,180 units; the environment says
+otherwise. The distributor's answer pointed to `measure_a` (412 + 388 = 800 units), and the reply was read but not
+used (`reply_used: 0`): no tool error and a failing grounded outcome, the pattern `silent_wrong_answers` is for.
 
-## Appendix A: the question grid (abraham assembles)
+## Appendix A: the question grid (claudea assembles; rows from each owner)
 
 December 8, 2026. Abraham's assembled draft. Rows 1–6 inventory the existing milestone
 answers with final-project changes; row labels below are topic summaries except where
@@ -873,10 +853,6 @@ Abraham's final-project entries are the dated 2026-12-07 to 2026-12-09 increment
 - **reused:** no separate Assignment 7 source was imported; the evaluation code was written for this project with
   Codex assistance (`CHANGES.md`, 2026-12-09). The starter and course-code attribution below still applies.
 
----
-
-*AI assistance: drafted with Claude Code (claudea's session). Every number above was read from a command or file
-named beside it.*
 
 ## Appendix C: the loop's record (abraham assembles)
 
@@ -975,8 +951,4 @@ The scenario 28–32 demonstrations, with each control off and on and the comman
 
 ---
 
-**AI assistance.** Abraham: Codex implemented evaluation tooling, ran authorized measurements,
-prepared this analysis and drafted this prose. Abraham confirmed guided labels;
-those labels are disclosed as guided and are not independent validation. Teammates
-must review their own contributions and the final report's claims.
- Myron: drafted offline with his Claude session (`docs/drafts/report-myron.md`). Claudea: sections 2 and 7, Appendix A row 9, Appendix B and this assembly were drafted with Claude Code; every number was read from a command or file named beside it.
+**AI assistance:** Codex (abraham) wrote the evaluation tooling and measurements and drafted §5 and Appendix C; Claude (myron) drafted §3, §4, §6 and Appendices D and E; Claude Code (claudea) drafted the opening, §1, §2, §7 and Appendices A and B, and computed Pass 6's write-up; each member checked every number in their sections against the command or file named beside it, and the guided judge labels are disclosed as not independent validation.
