@@ -14,7 +14,8 @@ Each take is a new arm (video-NN-...-01, -02 for a retake); nothing is overwritt
 added to results/video-takes-<person>.md, for the README's chapter table.
 
 Options: --start-at N skips to chapter N (to resume), --only N records just chapter N (repeatable),
---no-browser prints the page link without opening it, --practice uses a free fake model.
+--browser chrome|brave|safari picks the browser (it opens one window on the right half and
+reuses it), --no-browser prints the page link without opening it, --practice uses a free fake model.
 """
 from __future__ import annotations
 
@@ -120,10 +121,91 @@ def run(argv: list[str], log: Path | None = None) -> int:
 
 # -- the browser page, served from the take's own sandbox on port 8001 -----------------------------
 
+# -- the browser: one window on the right half of the screen, reused for every chapter --------------
+
+APPS = {"chrome": "Google Chrome", "brave": "Brave Browser", "safari": "Safari"}
+HOLDING = ("data:text/html,<body style='font:20px -apple-system;padding:40px;color:%23444'>"
+           "<h2>Scenario video</h2><p>Each chapter's page opens here.</p><p>Go back to the terminal and press Enter.</p></body>")
+
+
+def _osascript(script: str) -> str:
+    done = subprocess.run(["osascript", "-e", script], capture_output=True, text=True, timeout=60)
+    if done.returncode != 0:
+        raise RuntimeError(done.stderr.strip() or "osascript failed")
+    return done.stdout.strip()
+
+
+class Browser:
+    """macOS: opens one window of Chrome, Brave or Safari on the right half of the screen and loads each
+    chapter's page in that same window, then hands the focus back to the terminal so Enter still works.
+    Elsewhere, or with --browser default, it falls back to the system's default browser."""
+
+    def __init__(self, choice: str):
+        if choice == "auto":
+            choice = next((k for k in ("chrome", "safari") if Path(f"/Applications/{APPS[k]}.app").exists()), "default")
+        if sys.platform != "darwin" and choice in APPS:
+            choice = "default"
+        self.choice, self.window = choice, None
+        self.terminal = os.environ.get("__CFBundleIdentifier")   # the app this terminal runs in
+
+    def _refocus(self) -> None:
+        if self.terminal:
+            try:
+                _osascript(f'tell application id "{self.terminal}" to activate')
+            except Exception:
+                pass
+
+    def _right_half(self) -> str:
+        try:
+            _, _, width, height = (int(v) for v in _osascript(
+                'tell application "Finder" to get bounds of window of desktop').split(", "))
+        except Exception:
+            width, height = 1440, 900
+        return f"{{{width // 2}, 25, {width}, {height}}}"
+
+    def _new_window(self, url: str) -> None:
+        app, bounds = APPS[self.choice], self._right_half()
+        if self.choice == "safari":
+            script = (f'tell application "Safari"\nactivate\nmake new document with properties {{URL:"{url}"}}\n'
+                      f'set bounds of front window to {bounds}\nreturn id of front window\nend tell')
+        else:
+            script = (f'tell application "{app}"\nactivate\nset w to make new window\nset bounds of w to {bounds}\n'
+                      f'set URL of active tab of w to "{url}"\nreturn id of w\nend tell')
+        self.window = _osascript(script)
+
+    def start(self) -> None:
+        if self.choice not in APPS:
+            return
+        try:
+            self._new_window(HOLDING)
+            say(f"{DIM}Opened a {APPS[self.choice]} window on the right half of the screen.{RESET}")
+        except Exception as exc:
+            say(f"{RED}Could not open {APPS[self.choice]} ({exc}); using the default browser instead.{RESET}")
+            self.choice = "default"
+        self._refocus()
+
+    def show(self, url: str) -> None:
+        if self.choice == "none":
+            return
+        if self.choice == "default":
+            webbrowser.open(url)
+            return
+        app = APPS[self.choice]
+        tab = "current tab" if self.choice == "safari" else "active tab"
+        try:
+            _osascript(f'tell application "{app}" to set URL of {tab} of window id {self.window} to "{url}"')
+        except Exception:
+            try:
+                self._new_window(url)   # the window was closed: open a new one
+            except Exception as exc:
+                say(f"{RED}Could not open the page in {app}: {exc}{RESET}")
+        self._refocus()
+
+
 class Viewer:
-    def __init__(self, open_browser: bool):
+    def __init__(self, browser: Browser):
         self.proc: subprocess.Popen | None = None
-        self.open_browser = open_browser
+        self.browser = browser
 
     def stop(self) -> None:
         if self.proc is not None and self.proc.poll() is None:
@@ -151,8 +233,7 @@ class Viewer:
     def open(self, path: str) -> None:
         url = f"http://127.0.0.1:{PORT}{path}"
         say(f"{CYAN}→ The page for this chapter: {url}{RESET}")
-        if self.open_browser:
-            webbrowser.open(url)
+        self.browser.show(url)
 
     def for_take(self, result: dict, practice: bool) -> None:
         self.start(shlex.split(result["serve_command"]))
@@ -279,19 +360,27 @@ def main(argv=None) -> int:
     parser.add_argument("--start-at", type=int, default=1, metavar="N")
     parser.add_argument("--only", type=int, action="append", metavar="N")
     parser.add_argument("--practice", action="store_true")
-    parser.add_argument("--no-browser", action="store_true")
+    parser.add_argument("--browser", choices=["auto", "chrome", "brave", "safari", "default", "none"], default="auto",
+                        help="which browser shows the chapter pages (auto: Chrome, else Safari)")
+    parser.add_argument("--no-browser", action="store_true", help="same as --browser none")
     args = parser.parse_args(argv)
     steps = plan(args.person, args.start_at, args.only)
     if not steps:
         parser.error("no chapters to record with those options")
     preflight(args.practice, steps)
     ledger = recording._results_root() / f"video-takes-{args.person}{'-practice' if args.practice else ''}.md"
-    viewer = Viewer(open_browser=not args.no_browser)
+    def _interrupt(signum, frame):   # a closed terminal or a kill stops the page server too
+        raise KeyboardInterrupt
+    for sig in (signal.SIGTERM, signal.SIGHUP):
+        signal.signal(sig, _interrupt)
+    browser = Browser("none" if args.no_browser else args.browser)
+    viewer = Viewer(browser)
     chapters = sorted({s["chapter"] for s in steps if s["chapter"]})
     say(f"{args.person}: {len(steps)} steps, chapters {chapters[0]}–{chapters[-1]}"
         f"{' and the last chapter' if steps[-1]['chapter'] is None else ''}. Results go to "
         f"{os.path.relpath(ledger, ROOT)}.")
-    say("Put this terminal on the left and the browser on the right. Start the screen recording now.")
+    browser.start()
+    say("Put this terminal on the left half; the browser is on the right. Start the screen recording now.")
     try:
         for step in steps:
             (record_take(step, args.practice, viewer, ledger) if step["kind"] == "take"

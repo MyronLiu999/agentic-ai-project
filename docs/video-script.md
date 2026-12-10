@@ -65,7 +65,11 @@ git status --short                   # nothing, or only traces/ and results/
 ```
 
 1. Make the terminal font big (⌘+ two or three times). Put the terminal on the **left half** of the screen.
-2. Open the browser on the **right half**, zoomed to about 90%. Pages open there as new tabs.
+2. You don't need to open the browser yourself. When the runner starts, it opens **one Chrome window on the right
+   half of the screen** (Safari if there's no Chrome; pick with `--browser chrome|brave|safari`). It loads every
+   chapter's page into that same window, then hands the focus back to the terminal, so Enter keeps working.
+   Scroll the page with the mouse or trackpad over it, without clicking into it. The first time, macOS may ask
+   whether your terminal app may control Chrome: click **OK**.
 3. Rehearse once for free (fake model, nothing counts):
    `python -m scripts.record_video --person <you> --only 1 --practice` (use `--only 15` for myron).
 4. Start the screen recording, then run your section:
