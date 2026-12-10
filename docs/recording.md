@@ -19,6 +19,15 @@ actual result, including failures. [Launch remains no-go](launch.md) until the r
 measurement and human operations requirements are resolved. If executable code, model
 or switches change after a take, record that take again on the final build.
 
+## Two-person recording split
+
+Ab owns chapters 1–19 and 21 (26 task variants); Myron owns chapter 20,
+chapters 22–32 and the final full-suite chapter. [Ab's handoff](abraham-final-handoff.md)
+contains exact safe previews. Both must record the same agreed code, model and
+switch settings; combine the chapters in order without editing within a run.
+These offline previews use the existing runner and make no model calls. The merged
+build also includes the browser scenario form; see README for its walkthrough.
+
 ## Prepare the machine
 
 From the repository root:

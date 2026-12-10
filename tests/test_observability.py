@@ -295,6 +295,19 @@ class ReleaseTest(ScratchTest):
             self.assertNotIn(now, seen, f"an edit to {rel} is a new release")
             seen.add(now)
 
+    def test_dependency_lock_changes_release_and_is_restored_by_rollback(self):
+        from observability import release
+        root = self.tree()
+        lock = root / "requirements.lock"
+        lock.write_text("example==1.0\n")
+        before = release.register(root)
+        lock.write_text("example==2.0\n")
+        after = release.register(root)
+        self.assertNotEqual(before, after)
+        release.rollback(root, who="abraham")
+        self.assertEqual(lock.read_text(), "example==1.0\n")
+        self.assertEqual(release.current(root), before)
+
     def test_rollback_writes_the_previous_release_back_and_new_spans_carry_it(self):
         from harness.trace import SessionTrace
         from observability import release, spans

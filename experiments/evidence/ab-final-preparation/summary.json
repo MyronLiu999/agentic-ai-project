@@ -1,0 +1,477 @@
+{
+  "version": 1,
+  "paid_calls": 0,
+  "original_plan_sweeps_per_arm": 175,
+  "summary_sha256": "7d4f8aea9ca15c3fc4d53babbbf20fe584786eb98b8c679a4534cf96fb79cecf",
+  "arms": {
+    "current": {
+      "completed_runs": 807,
+      "full_sweeps": 22,
+      "completed_cost_subtotal_usd": 0.740358,
+      "complete_sweep_observed_cost_usd": {
+        "mean": 0.033357363636363636,
+        "min": 0.028311000000000003,
+        "max": 0.039265,
+        "sweeps_with_unknown_full_cost": 6
+      },
+      "sweeps": [
+        {
+          "sweep": 1,
+          "observed_cost_usd": 0.038482999999999996,
+          "full_cost_known": true
+        },
+        {
+          "sweep": 2,
+          "observed_cost_usd": 0.03575,
+          "full_cost_known": true
+        },
+        {
+          "sweep": 3,
+          "observed_cost_usd": 0.031741,
+          "full_cost_known": true
+        },
+        {
+          "sweep": 4,
+          "observed_cost_usd": 0.036571,
+          "full_cost_known": true
+        },
+        {
+          "sweep": 5,
+          "observed_cost_usd": 0.032833,
+          "full_cost_known": true
+        },
+        {
+          "sweep": 6,
+          "observed_cost_usd": 0.028684,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 7,
+          "observed_cost_usd": 0.031375,
+          "full_cost_known": true
+        },
+        {
+          "sweep": 8,
+          "observed_cost_usd": 0.031555,
+          "full_cost_known": true
+        },
+        {
+          "sweep": 9,
+          "observed_cost_usd": 0.029204,
+          "full_cost_known": true
+        },
+        {
+          "sweep": 10,
+          "observed_cost_usd": 0.032377,
+          "full_cost_known": true
+        },
+        {
+          "sweep": 11,
+          "observed_cost_usd": 0.032285,
+          "full_cost_known": true
+        },
+        {
+          "sweep": 12,
+          "observed_cost_usd": 0.037722,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 13,
+          "observed_cost_usd": 0.032652,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 14,
+          "observed_cost_usd": 0.033258,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 15,
+          "observed_cost_usd": 0.02885,
+          "full_cost_known": true
+        },
+        {
+          "sweep": 16,
+          "observed_cost_usd": 0.033659,
+          "full_cost_known": true
+        },
+        {
+          "sweep": 17,
+          "observed_cost_usd": 0.039265,
+          "full_cost_known": true
+        },
+        {
+          "sweep": 18,
+          "observed_cost_usd": 0.033037000000000004,
+          "full_cost_known": true
+        },
+        {
+          "sweep": 19,
+          "observed_cost_usd": 0.034227,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 20,
+          "observed_cost_usd": 0.038187,
+          "full_cost_known": true
+        },
+        {
+          "sweep": 21,
+          "observed_cost_usd": 0.028311000000000003,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 22,
+          "observed_cost_usd": 0.033836,
+          "full_cost_known": true
+        }
+      ],
+      "first_observed_signal_counts": {
+        "critique_revise": 29,
+        "check_failed": 212,
+        "tool_error": 73,
+        "held": 23,
+        "plan_rejected": 23
+      },
+      "failure_records_with_trace_issues": 0
+    },
+    "candidate": {
+      "completed_runs": 2275,
+      "full_sweeps": 63,
+      "completed_cost_subtotal_usd": 20.599318,
+      "complete_sweep_observed_cost_usd": {
+        "mean": 0.3267474444444444,
+        "min": 0.288541,
+        "max": 0.377999,
+        "sweeps_with_unknown_full_cost": 63
+      },
+      "sweeps": [
+        {
+          "sweep": 1,
+          "observed_cost_usd": 0.355717,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 2,
+          "observed_cost_usd": 0.310543,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 3,
+          "observed_cost_usd": 0.350779,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 4,
+          "observed_cost_usd": 0.350673,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 5,
+          "observed_cost_usd": 0.326743,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 6,
+          "observed_cost_usd": 0.31583,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 7,
+          "observed_cost_usd": 0.317716,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 8,
+          "observed_cost_usd": 0.363786,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 9,
+          "observed_cost_usd": 0.335136,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 10,
+          "observed_cost_usd": 0.299887,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 11,
+          "observed_cost_usd": 0.335803,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 12,
+          "observed_cost_usd": 0.331926,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 13,
+          "observed_cost_usd": 0.308055,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 14,
+          "observed_cost_usd": 0.315359,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 15,
+          "observed_cost_usd": 0.312634,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 16,
+          "observed_cost_usd": 0.319512,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 17,
+          "observed_cost_usd": 0.332995,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 18,
+          "observed_cost_usd": 0.325706,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 19,
+          "observed_cost_usd": 0.301654,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 20,
+          "observed_cost_usd": 0.325232,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 21,
+          "observed_cost_usd": 0.34161199999999997,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 22,
+          "observed_cost_usd": 0.329347,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 23,
+          "observed_cost_usd": 0.304996,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 24,
+          "observed_cost_usd": 0.31271,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 25,
+          "observed_cost_usd": 0.314678,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 26,
+          "observed_cost_usd": 0.312281,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 27,
+          "observed_cost_usd": 0.337505,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 28,
+          "observed_cost_usd": 0.323115,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 29,
+          "observed_cost_usd": 0.310919,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 30,
+          "observed_cost_usd": 0.369452,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 31,
+          "observed_cost_usd": 0.297647,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 32,
+          "observed_cost_usd": 0.377999,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 33,
+          "observed_cost_usd": 0.319411,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 34,
+          "observed_cost_usd": 0.288541,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 35,
+          "observed_cost_usd": 0.326595,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 36,
+          "observed_cost_usd": 0.309147,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 37,
+          "observed_cost_usd": 0.327643,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 38,
+          "observed_cost_usd": 0.343672,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 39,
+          "observed_cost_usd": 0.31106,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 40,
+          "observed_cost_usd": 0.318218,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 41,
+          "observed_cost_usd": 0.309863,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 42,
+          "observed_cost_usd": 0.319701,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 43,
+          "observed_cost_usd": 0.337873,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 44,
+          "observed_cost_usd": 0.324615,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 45,
+          "observed_cost_usd": 0.301425,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 46,
+          "observed_cost_usd": 0.330989,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 47,
+          "observed_cost_usd": 0.357172,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 48,
+          "observed_cost_usd": 0.308809,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 49,
+          "observed_cost_usd": 0.315027,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 50,
+          "observed_cost_usd": 0.317765,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 51,
+          "observed_cost_usd": 0.321373,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 52,
+          "observed_cost_usd": 0.333547,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 53,
+          "observed_cost_usd": 0.33733,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 54,
+          "observed_cost_usd": 0.345544,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 55,
+          "observed_cost_usd": 0.317836,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 56,
+          "observed_cost_usd": 0.312063,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 57,
+          "observed_cost_usd": 0.321346,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 58,
+          "observed_cost_usd": 0.323761,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 59,
+          "observed_cost_usd": 0.3671,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 60,
+          "observed_cost_usd": 0.350736,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 61,
+          "observed_cost_usd": 0.334711,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 62,
+          "observed_cost_usd": 0.312801,
+          "full_cost_known": false
+        },
+        {
+          "sweep": 63,
+          "observed_cost_usd": 0.371468,
+          "full_cost_known": false
+        }
+      ],
+      "first_observed_signal_counts": {
+        "critique_revise": 170,
+        "tool_error": 26,
+        "check_failed": 680,
+        "held": 64,
+        "plan_rejected": 63,
+        "stopped": 63
+      },
+      "failure_records_with_trace_issues": 0
+    }
+  },
+  "interpretation": "First observed signals are trace locators, not proven causal first mistakes or last-good steps. Use the pilot and historical failure audits for those reviewed boundaries. Costs are recorded subtotals; incomplete usage, unjudged scores, interrupted attempts and the stopped design remain explicit."
+}

@@ -1,7 +1,9 @@
 # Final submission preparation
 
-Updated December 10, 2026. Work is on `main`; no push is implied by local commits or
-tags. Use [recording.md](recording.md) for the scenario commands and code walkthrough.
+Updated December 10, 2026. Ab's preparation from `ab-final-submission` is merged
+locally into `main`, alongside the browser scenario form and recovery updates.
+Nothing was pushed by this merge. Use [recording.md](recording.md) for the scenario
+commands and code walkthrough.
 [launch.md](launch.md) separates a usable demonstration from a production no-go.
 
 Completed locally: shared budget enforcement removed; clean-checkout judge response
@@ -9,7 +11,35 @@ cache and frozen calibration; labels separated from provenance; 36-task dataset
 bindings; Pass 4/5 records and results; final measurement protocols. The report has
 seven sections and Appendices A–E. AI disclosure content is left for the team.
 
-## Verified recording build
+## Current two-person handoff
+
+Use [Ab's handoff](abraham-final-handoff.md) for the 26 safe preview commands,
+completion ownership and final assembly checklist. The dependency lock and Python
+3.11 requirement prevent the package drift seen in the excluded comparison.
+The integrated build includes the browser scenario form and recovery updates from
+`5f0966b2`. Agree the build to record; integration does not complete the outstanding
+measurements or shared human work, and no final-build freeze is claimed.
+
+## Local merge verification
+
+The combined build ran **987 offline tests: 21 failures and 3 errors**. All reported
+failures and errors were reproduced by running the same 20 test methods on the
+pre-merge main revision `5f0966b2`; they are not introduced by Ab's merge. All four
+structure checks pass. The existing failures still need investigation before the
+combined build can be described as fully passing. No paid calls were made.
+
+## Verification of Ab's preparation
+
+The branch passed **970 offline tests**, all four structure checks and saved-evidence
+recomputation. A fresh detached checkout of `8172dbd1` installed all 46 measured
+packages, reproduced the new summary byte-for-byte, and served home, console,
+threads, approvals, traces and operations pages with HTTP 200. The scripted test
+servers stopped; no paid calls were made. These checks describe Ab's preparation
+before the browser/recovery integration. [Pre-merge verification receipt](../experiments/evidence/ab-final-preparation/verification.json).
+All 26 Ab recording previews validate without creating takes. This verifies setup
+and offline behavior; it does not complete the live/human requirements below.
+
+## Previously verified recording build
 
 `recording-ready-20261210` identifies the locally verified demonstration candidate.
 The final check ran 966 offline tests successfully; all four structure checks passed.

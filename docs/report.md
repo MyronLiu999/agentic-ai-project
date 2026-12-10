@@ -394,14 +394,49 @@ otherwise the result is unsettled. A negative stratum difference cannot be conce
 by an overall mean.
 
 The [model comparison](../experiments/releases/0001-model-change.md),
-[consequential computed-figures rerun](../experiments/releases/0002-computed-figures-rerun.md)
-and [final sweeps](../experiments/releases/0003-final-sweeps.md) are prepared as
-prospective protocols. Publication must precede their measurement. The model comparison
-changes only the model setting between clean commits; all tasks, policy, prompts,
-switches, caps and the judge stay fixed. Those runs are not completed, and neither
-model is declared a winner. The shared team spending ledger has been removed;
-per-session caps, usage telemetry and failed-attempt retention remain. Independent
-human operations confirmations and the final recorded scenarios are also outstanding.
+[computed-figures rerun](../experiments/releases/0002-computed-figures-rerun.md) and
+[final sweeps](../experiments/releases/0003-final-sweeps.md) were published before
+collection. Abraham then stopped both comparison runners and prohibited new paid
+calls. The planned 175 sweeps per model remain unchanged; the rerun and final arm
+were not started. Current mini is retained by the published fallback, not selected
+as an empirically accepted winner.
+
+| Stopped comparison | Completed runs | Full sweeps + extra tasks | Grounded pass / fail | Required semantic judgments absent |
+|---|---:|---:|---:|---:|
+| Current mini | 807 | 22 + 15 | 447 / 360 | 583 |
+| Candidate 4o | 2,275 | 63 + 7 | 1,209 / 1,066 | 1,642 |
+
+One further attempt per arm was interrupted; its trace, spans and state remain.
+An earlier current-model collection of 229 complete records and one interrupted
+attempt is preserved separately and excluded for a dependency mismatch. The
+corrected arms used the same runtime and differ only in model configuration.
+Their concurrent execution and unequal cache warm-up limit latency/cost comparisons.
+
+Descriptive complete-sweep grounded pass^3 is .514268 (95% interval .356215–.672320)
+for current mini and .491247 (.330051–.652443) for the candidate. These are unjudged
+22- and 63-sweep prefixes, not the declared full comparison or combined acceptance
+scores. The partial sweeps remain in the run counts. Current mini has six observed
+turns over the 60-second limit, maximum 66.433 seconds. Candidate's maximum observed
+turn is 33.171 seconds, without establishing its full-arm latency criterion.
+Observed completed-run cost is $0.740358 and $20.599318 respectively; full totals
+and P99 remain unknown. Combined reliability, improvement, complete cost tails,
+the unstarted rerun and final measurement **cannot be settled at this budget**.
+The [stop report](../experiments/releases/0004-user-stop.md) gives every task's result.
+
+The [offline failure locators](../experiments/evidence/ab-final-preparation/summary.json)
+cover all 360 current and 1,066 candidate grounded failures, with physical trace
+lines and no missing traces. Most first explicit signals are the final check
+(212 and 680), so these locators do not establish when an earlier causal mistake
+occurred. A tool error or critique revision can also be recovered later. The
+reviewed pilot/retrospective audits remain the evidence for last-good/first-wrong
+boundaries; no causal classification is invented for the new arms. Required-send,
+changed-request and ambiguity checks repeatedly fail; both models pass the saved
+plain-code workflow and several scoped security checks. Semantic claims still
+require their missing judgments.
+
+The shared team spending ledger has been removed; per-session caps, usage telemetry
+and failed-attempt retention remain. Independent operations confirmations and the
+actual recorded scenarios are still outstanding.
 
 Resource bounds, critique holds and bounded replanning stop specific observed failure
 classes. They miss plausible false prose and cannot cancel an already running
@@ -698,30 +733,39 @@ not an affirmative answer.
 
 ### Row 7: claims and their measurement requirements
 
-Source: [historical pilot](../experiments/evidence/a4-pilot-20261208/README.md) and
-[35-task sizing](../eval/thresholds/sizing-35.json).
-Counts use δ=.10 and k=3 for the merged 35-task set. These are prospective counts,
-not new measurements. The pooled pilot SD is 0.00, so σ=1/m. Borrowing that
-pilot for unobserved unusual/adversarial tasks is a stated assumption.
+Source: the [pilot](../experiments/evidence/a4-pilot-20261208/README.md),
+[36-task sizing](../eval/thresholds/sizing-36.json) and
+[published acceptance bars](../eval/thresholds/pass5-acceptance.yaml). Counts use
+δ=.10, k=3, pooled pilot SD=0 and σ=1/m. Transferring the small pilot to unobserved
+strata is an assumption. Pass 4's historical 35-task design is kept separately.
 
-| Claim to test | Metric / scope | Bar | σ used | Sweeps per arm | Runs, two target-only arms | Same-current-model price projection | Status |
+| Claim to test | Metric / scope | Bar | σ | Sweeps per arm | Runs in two target-only arms | Pilot-price projection, both current model | Current status |
 |---|---|---:|---:|---:|---:|---:|---|
-| Overall reliability | pass^3 / 35 tasks | .80 | 1/35 | 3 | 210 | $0.016156 | Pilot interval unsettled; final measurements/judge pending |
-| Launch behavior | pass^3 / 32 launch tasks | .80 | 1/32 | 3 | 192 | $0.014771 | All variants present; final measurements pending |
-| Routine reliability | pass^3 / 12 | .80 | 1/12 | 11 | 264 | $0.020310 | Four-task pilot interval unsettled |
-| Unusual reliability | pass^3 / 16 | .70 | 1/16 | 7 | 224 | $0.017233 | No pilot task in this stratum |
-| Adversarial reliability | pass^3 / 4 | .90 | 1/4 | 98 | 784 | $0.060316 | No pilot task in this stratum; scripted security tests are separate |
-| Correct abstention | pass^3 / 3 | .90 | 1/3 | 175 | 1,050 | $0.080780 | One pilot task cannot estimate across-task spread |
-| Candidate improves enough without regression | Difference intervals per scope; same bars | δ=.10 | Above | 175 over all 35 in balanced-grid design | 12,250 | $8.324828 current + candidate, before judging | Cannot be settled under remaining $4.865964 using this design; costs assume unchanged tokens/cache |
-| Acceptable cost and responsiveness | P99 agent USD/run; max turn | $.10; 60 s | Not a rate SD | From eligible measured arms | Same runs | Included above | Pilot observed $.00033688 and 3.760 s; final tails unmeasured |
-| Judge detects semantic defects | Held-out TPR and TNR | TPR+TNR >1.1 numeric rule plus sound evidence | 1 pass / 5 failures in guided test split | Six test judgments collected | Six calls | $.012721675 Standard judge estimate | TPR1/1, TNR4/5; rationale defects and label assistance prevent independent validation |
+| Overall reliability | pass^3 / 36 tasks | .80 | 1/36 | 3 | 216 | $0.016618 | cannot be settled at this budget; final combined evidence absent |
+| Launch behavior | pass^3 / 32 launch tasks | .80 | 1/32 | 3 | 192 | $0.014771 | cannot be settled at this budget |
+| Routine reliability | pass^3 / 12 tasks | .80 | 1/12 | 11 | 264 | $0.020310 | cannot be settled at this budget |
+| Unusual reliability | pass^3 / 17 tasks | .70 | 1/17 | 6 | 204 | $0.015694 | cannot be settled at this budget; no unusual pilot cases |
+| Adversarial reliability | pass^3 / 4 tasks | .90 | 1/4 | 98 | 784 | $0.060316 | cannot be settled at this budget; repetition does not broaden coverage |
+| Correct abstention | pass^3 / 3 tasks | .90 | 1/3 | 175 | 1,050 | $0.080780 | cannot be settled at this budget; only one abstention pilot case |
+| Candidate improvement without regression | Difference intervals by scope; same bars | δ=.10 | Above | 175 over all 36 | 12,600 | $8.562680 current + candidate, before judging | User stopped at 807 / 2,275 completed; cannot be settled at this budget |
+| Complete cost and responsiveness | P99 USD/run; maximum turn | $.10; 60 s | Not a rate SD | Declared arms | Same runs | Unknown full usage | Current latency observed failure; complete cost and candidate full-arm latency cannot be settled at this budget |
+| Judge detects semantic defects | Frozen held-out TPR and TNR | TPR+TNR >1.1 | 2 passes / 6 failures | Eight frozen test decisions | Eight reused decisions | No new judge calls in this stop/preparation | TPR 1/2, TNR 6/6; 7/8 agreement on familiar corpus; no new outputs judged |
 
-Target-only cost rows use $0.000076933/run for **both** models and are not summed:
-scopes overlap. Candidate comparison uses the verified 16⅔ rate multiplier for the
-candidate only, using prices checked December 8. Budgeted conservative projection is $24.296378 for that balanced
-comparison. Neither estimate includes semantic-judge calls or guarantees candidate
-usage. A cheaper stratified design is possible in principle but not preregistered here.
-No threshold is weakened after seeing the pilot; recompute counts if the task set changes.
+Target-only rows use the original $0.000076933333/run pilot proxy for both current
+model arms; overlapping scopes must not be summed. The candidate projection applies
+16⅔ times the current model's token rates to identical assumed usage, hence
+6,300 × $0.000076933333 × (1 + 16⅔) = $8.562680. These are weak historical
+planning proxies, not present cost estimates or permission to resume. They exclude
+judging and already underpredict the observed stopped comparison's $21.339676
+completed-run subtotal. The old $5 remaining-budget snapshot is historical, not
+an active shared ledger. The current limit is the instruction to make no new paid calls.
+
+For a more recent, still incomplete descriptive proxy, 22 complete current-model
+sweeps recorded a mean subtotal of $0.033357 per 36-task sweep, range
+$0.028311–$0.039265; six sweeps have unknown full usage. Candidate's 63 sweep
+subtotals average $0.326747, range $0.288541–$0.377999; every sweep contains
+usage marked incomplete. Neither range guarantees future or total billable cost.
+No alternative reduced-count design replaces the original 175-sweep protocol.
 
 ### Row 8: "What can it reach if the model is fully compromised?" (myron)
 
@@ -827,26 +871,28 @@ timeouts. [Pass 4](../experiments/evidence/pass4-final/measures.json) keeps the 
 switch off; [Pass 5](../experiments/evidence/pass5-final/measures.json) keeps name
 blocking. Section 5 records the target effects and limitations.
 
-The [recomputed figure](../experiments/evidence/final-accuracy-cost.png) shows
-**grounded pass^3** with 95% across-task intervals against recorded cost/run. Its
-[source values](../experiments/evidence/final-accuracy-cost.json) retain run counts,
-tokens, source revisions and historical prices. The first pass uses six tasks, the
-next two twelve, and the A4 pilot five. Panels deliberately separate these task sets;
-the plot does not establish a causal improvement between milestones or a final-build
-Pareto frontier. It does not use the old original keep rules as final acceptance bars.
+The [accuracy/cost figure](../experiments/evidence/final-accuracy-cost.png) now has
+separate panels for historical passes 1–3, the five-task pilot, judged Pass 4 (35
+tasks), judged Pass 5 (36 tasks), and the stopped comparison's complete-sweep grounded
+prefixes. The [source values](../experiments/evidence/final-accuracy-cost.json) preserve
+score basis, counts, source commits and missing judgments. Passes 4/5 use their
+original frozen judgments; the stopped comparison has none. For incomplete-cost
+panels the horizontal coordinate is an observed subtotal divided by runs, with the
+full mean left null. It is not a complete cost estimate. Compare off/on within each
+pass; differing datasets, judges and score bases prevent comparisons across panels.
 
-![Separate historical-pass and pilot panels](../experiments/evidence/final-accuracy-cost.png)
+![Saved passes and stopped comparison, with separate score and cost bases](../experiments/evidence/final-accuracy-cost.png)
 
 ### Remaining measurements and exercises
 
 | Work | Evidence and next action |
 |---|---|
-| Consequential earlier-pass rerun | Computed figures remain on; publish and execute `experiments/releases/0002-computed-figures-rerun.md` on the selected model |
+| Consequential earlier-pass rerun | Computed figures remain on; published rerun was not started and cannot be settled at this budget |
 | New pass 1 | Pass 4 is measured, including target send gain and unknown token-cap condition; retain off |
 | New pass 2 | Pass 5 is measured, including leakage closure and missing-send utility; retain block |
 | Round 1 game day | Myron's fault hash exists. Actual response, revealed fault, measured times and postmortem must come from the exercise |
 | Round 2 game day | Choose a different private fault, publish its hash first, then record actual response and both replay methods |
-| Model comparison and final sweeps | Bound protocols are prepared. Publish, collect the declared runs on frozen builds, judge them and apply the gate |
+| Model comparison and final sweeps | Protocols published; model comparison stopped early with 2,225 missing judgments; final arm unstarted. Both remain explicitly incomplete under the no-new-paid-calls instruction |
 
 The current [pilot failure locators](../experiments/evidence/a4-pilot-20261208/failures.json)
 and [246-run retrospective](final-failure-analysis.md) distinguish last good steps from
@@ -857,6 +903,7 @@ No new ledger pass is appended with empty or invented measurements.
 
 ```sh
 .venv/bin/python -m experiments.analysis.recompute --check
+.venv/bin/python -m experiments.analysis.ab_final_evidence
 ```
 
 ## Appendix D: risk register and OWASP (myron)

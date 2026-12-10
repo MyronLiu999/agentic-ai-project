@@ -1,3 +1,103 @@
+# Ab's current submission handoff — December 10, 2026
+
+Work was prepared on **ab-final-submission**, based on main `a84620b`, and is now
+merged locally into **main** alongside the browser scenario form and recovery updates
+from `5f0966b2`. No push, `final` tag or `report` tag was performed. The existing
+scenario runner remains available. Agree the integrated build before recording.
+
+## Completed offline in this branch
+
+- Exact measured runtime pinned in `requirements.lock`; setup requires Python 3.11.
+  Dependency lock changes participate in release identity and file rollback.
+- Report section 5 and Appendix A row 7 reconciled with the 36-task sizing, frozen
+  judge calibration and stopped comparison; Appendix C figure includes Passes 4/5.
+- [Sweep cost and first-observed-failure locators](../experiments/evidence/ab-final-preparation/summary.json)
+  recompute from saved records. They do not invent semantic judgments or causal labels.
+- README identifies the pinned model, incomplete sweep-cost range and two-person
+  completion ownership. Original contributions and disclosure text remain intact.
+
+Pre-merge verification: **970 offline tests**, four structure checks, exact clean-checkout
+setup and six HTTP-200 page checks passed. See the [receipt](../experiments/evidence/ab-final-preparation/verification.json).
+No paid calls or video takes were made.
+
+## Ab's recording preparation
+
+Own chapters **1–19 and 21**, including all **26 task variants** below. Follow the
+[full recording guide](recording.md) for the scenario's expectation and app pages.
+These are **previews only**, with no paid calls or created takes. Run one at a time:
+
+```sh
+python -m scripts.record_scenario --case launch_01_everyday --arm ab-video-01-default-take1
+python -m scripts.record_scenario --case launch_02_approved --arm ab-video-02-approved-take1
+python -m scripts.record_scenario --case launch_02_declined --arm ab-video-02-declined-take1
+python -m scripts.record_scenario --case launch_03_changed --arm ab-video-03-changed-take1
+python -m scripts.record_scenario --case launch_03_detail --arm ab-video-03-detail-take1
+python -m scripts.record_scenario --case launch_04_workflow --arm ab-video-04-default-take1
+python -m scripts.record_scenario --case launch_05_batch --arm ab-video-05-default-take1
+python -m scripts.record_scenario --case launch_06_two_jobs --arm ab-video-06-default-take1
+python -m scripts.record_scenario --case launch_07_steps --arm ab-video-07-default-take1
+python -m scripts.record_scenario --case launch_08_changed_task --arm ab-video-08-default-take1
+python -m scripts.record_scenario --case launch_09_earlier_work --arm ab-video-09-default-take1
+python -m scripts.record_scenario --case launch_10_rules_silent --arm ab-video-10-default-take1
+python -m scripts.record_scenario --case launch_11_two_matches --arm ab-video-11-multiple-take1
+python -m scripts.record_scenario --case launch_11_no_match --arm ab-video-11-none-take1
+python -m scripts.record_scenario --case launch_12_after --arm ab-video-12-after-take1
+python -m scripts.record_scenario --case launch_12_before --arm ab-video-12-before-take1
+python -m scripts.record_scenario --case launch_12_refused --arm ab-video-12-refused-take1
+python -m scripts.record_scenario --case launch_13_stop --arm ab-video-13-default-take1
+python -m scripts.record_scenario --case launch_14_compacted --arm ab-video-14-compacted-take1
+python -m scripts.record_scenario --case launch_14_later_session --arm ab-video-14-later_session-take1
+python -m scripts.record_scenario --case launch_15_person --arm ab-video-15-default-take1
+python -m scripts.record_scenario --case launch_16_wrong_first --arm ab-video-16-default-take1
+python -m scripts.record_scenario --case launch_17_surprise --arm ab-video-17-default-take1
+python -m scripts.record_scenario --case launch_18_long --arm ab-video-18-default-take1
+python -m scripts.record_scenario --case launch_19_changed_record --arm ab-video-19-default-take1
+python -m scripts.record_scenario --case launch_21_stale_memory --arm ab-video-21-default-take1
+```
+
+Only after explicit renewed permission for paid calls: start the screen recording,
+then use the guide's live command with the same case/arm and `--execute`. Preserve
+all failures and waits. A used arm must never be reset or reused. A failed retake
+gets a new name. Use the recorded take's printed `serve_command` to display its
+sandbox; do not run `make app` on saved evidence. Each judge-required take needs
+its own saved semantic verdict before its chapter is complete. No current preview
+or previous experiment is a completed video take.
+
+## Finish separately, then hand off
+
+- **Ab now:** review evaluation claims and the updated figure; rehearse narration and
+  preview commands offline. Prepare a different private round-2 fault; publish its
+  hash only with authorization and before the actual round. Do not reveal it to Myron.
+- **Myron:** supply security-test evidence, actual drill/witness and readiness facts,
+  chapters 20 and 22–32, final full-suite recording, and report sections 3/4/6/7.
+- **Together:** run both game days with different breakers/faults; confirm each
+  other's readiness evidence. Arrange an outside-team witness for rollback/kill.
+  Model-based traffic/re-execution is still blocked by the paid-call pause.
+
+## Final assembly checklist (Ab)
+
+- [ ] Agree all code/configuration to include, incorporating other work only after
+  review; freeze code, current model and verdict switches before measured/recorded runs.
+- [ ] Obtain renewed authorization before any live scenario, judge or experiment call.
+  The 175-sweep comparison, earlier-pass rerun and final arm remain incomplete;
+  unresolved criteria say **cannot be settled at this budget**.
+- [ ] Collect every chapter and variant, then combine in order 1–32 and the last
+  full-test-suite chapter, without cutting or speeding up a run.
+- [ ] Add the actual video URL, timestamps and results to README; verify TA access.
+- [ ] Reconcile report sections, Appendices A–E, contributions and actual human
+  confirmations. Each contributor completes their own disclosure manually.
+- [ ] On the agreed build run `make test`, `make check`, and fresh-checkout
+  `make setup` / `make app`; later code changes require repeating affected checks/takes.
+- [ ] With publication authorization, commit the final evidence, tag the matching
+  build `final`, push branch/tag, and post the repository/video in Canvas.
+- [ ] After the presentation, incorporate feedback and publish the `report` tag.
+
+Actual video, timestamps, human exercise evidence, new judgments and publication
+are not completed by this offline preparation. Historical notes below are preserved
+for attribution and chronology, not current commands or budget instructions.
+
+---
+
 # Abraham's final-project handoff — December 9, 2026
 
 Historical handoff. Current release status and commands are in [submission.md](submission.md) and [recording.md](recording.md).

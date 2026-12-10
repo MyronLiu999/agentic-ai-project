@@ -11,10 +11,10 @@ help:            ## list the commands
 	@grep -E '^[a-z]+:.*## ' Makefile | sed 's/:.*## /\t/' | expand -t 10
 
 setup:           ## create .venv and install the dependencies
-	@python3 -c 'import sys; sys.exit(sys.version_info < (3, 10))' || { echo "Python 3.10 or later is needed"; exit 1; }
+	@python3 -c 'import sys; sys.exit(sys.version_info < (3, 11))' || { echo "Python 3.11 or later is needed"; exit 1; }
 	python3 -m venv .venv
-	.venv/bin/pip install -q -r requirements.txt
-	@echo "ready. Next: set your model in settings.yaml and its price line in pricing.yaml, set your key, then make ping."
+	.venv/bin/python -m pip install -q -r requirements.lock
+	@echo "ready. make test and make check run offline; make app starts the application."
 
 test:            ## the starter's tests and yours; they spend no tokens
 	$(PY) -m unittest discover -s tests -t .
