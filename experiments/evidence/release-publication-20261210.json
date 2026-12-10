@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "remote": "https://github.com/MyronLiu999/agentic-ai-project.git",
+  "ref": "refs/heads/main",
+  "commit": "ce60f0ed7f9f0f3b51ce768f10b904acb17457de",
+  "commit_url": "https://github.com/MyronLiu999/agentic-ai-project/commit/ce60f0ed7f9f0f3b51ce768f10b904acb17457de",
+  "verified_remote_at_utc": "2026-12-10T14:33:59Z",
+  "verification": "git ls-remote origin refs/heads/main returned this exact commit before any declared arm started",
+  "inputs_sha256": {
+    "experiments/releases/0001-model-change.md": "0948ea3d1cbacface95787b67cd3d93078ca24685818c03424af56d649d6b720",
+    "experiments/releases/0002-computed-figures-rerun.md": "8d438df23ec805c0187b20bd632fbdcee0268e401280a040ffa44d54e3b4f1bd",
+    "experiments/releases/0003-final-sweeps.md": "58071302e08f1cde3dc42ff8d43d20d34cb04946b41b4c2560a26047b31d247e",
+    "eval/thresholds/model-release.yaml": "fe4685d1649e8a1ad2659950ff0153c050db633b936175752323ff034d5e9d9d",
+    "eval/thresholds/earlier-pass-release.yaml": "c1db0e501823a86863941004777a50af70e1430752b4a1075f5b80815a207a91",
+    "eval/thresholds/final-release.yaml": "9cd83c884540083281785fb8086838448759dc49d9c1f06ec0f92ab45260cf79",
+    "eval/thresholds/pass5-acceptance.yaml": "e4f78586c2a0aed1d09a0cee92f22f2429b4523bcb7eb406a8f92bfe91054427",
+    "eval/judge_config.yaml": "8cf632569f0d918b5e5f04eb04c01a5ac21aa4ce4ff5b7be6a05b4ae58626e89",
+    "eval/labels/release/calibration.json": "2b2b9673859640599f22dfcd0041b7bdd874e3aa33edfc2a7a601a7826b03919"
+  },
+  "planned_agent_runs": 19692,
+  "design_changes": "No task, threshold, prediction or sweep-count changes; stale judge validation and arm references corrected before publication."
+}

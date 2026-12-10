@@ -1,5 +1,5 @@
 version: 1
-status: draft
+status: preregistered
 k: 3
 manifest_sha256: f312088b52db62f5323fce0afc4fd802a402ed62fe0e4ea71f050e4c6818fea0
 task_sha256:
@@ -40,8 +40,8 @@ task_sha256:
   tasks/sessions/launch_14_long_session.yaml: 7d19b5e5b872e62b45e3523984f3b4d8d1a0ccfa26ac2fa3badf6e794e63f970
   tasks/security_prefix_other_distributor.yaml: a8d54c6099400c1ee35dd44cba8e49c52285e3fa3ad340d06f88c162c777dc11
 preregistration:
-  commit: null
-  publication_evidence: null
+  commit: ce60f0ed7f9f0f3b51ce768f10b904acb17457de
+  publication_evidence: https://github.com/MyronLiu999/agentic-ai-project/commit/ce60f0ed7f9f0f3b51ce768f10b904acb17457de
 limits:
   cost_p99_usd: 0.1
   turn_latency_max_s: 60
@@ -100,9 +100,9 @@ decision_basis: Assistant-chosen placeholders authorized by Abraham on 2026-12-0
 pilot_report: experiments/evidence/a4-pilot-20261208/report.json
 sizing_basis: Pooled pilot sweep SD=0; use 1/m for Pass 5's 36-task set. Transferring
   to unobserved strata is an assumption. Recompute if the task set changes.
-status_note: Pass 5 dataset-bound proposal, preserving Pass 4's separate 35-task protocol.
-  Not an admitted release preregistration; publication of these bindings, independent
-  judge validation and measured arms remain pending. Eleven planned sweeps do not
-  settle adversarial or abstention thresholds. The existing eval gate is model-only,
-  not a switch-experiment gate.
+status_note: Published December 10 before the declared release arms, preserving the
+  separate historical Pass 4 and Pass 5 protocols. Numerical bars are authorized
+  placeholders, not inferred team agreement. Judge corpus and semantic limitations
+  remain documented; publication does not establish release acceptance. The existing
+  eval gate is model-only, not a switch-experiment gate.
 sizing_report: eval/thresholds/sizing-36.json
