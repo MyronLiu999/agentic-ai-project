@@ -299,7 +299,7 @@
     <div class="s"><div class="ico">🧰</div>MCP server<span>sandbox · channel</span></div>
   </div>
   <p class="small muted" style="margin-top:8px">A test (<code>test_one_path.py</code>) fails any code that goes around the registry.</p>
-  <h3 class="mt2">Eight tools — the model holds no password or key</h3>
+  <h3 class="mt2">Eight tools — the AI can ask, only the tools can touch the data</h3>
   <div class="cols c3">
     <div class="card good"><b>📖 Read</b><p style="margin-top:6px"><code>parse_file</code> · <code>query_sales</code></p><p class="tiny muted" style="margin-top:6px">only the request's own distributor</p></div>
     <div class="card"><b>💾 Write inside the company</b><p style="margin-top:6px"><code>render_chart</code> · <code>save_report</code> · <code>draft_*</code></p><p class="tiny muted" style="margin-top:6px">each write has a key, so it never happens twice</p></div>
@@ -315,13 +315,15 @@
   <div class="cols c3">
     <div class="card">
       <div class="ico">🗺️</div><h3>Plan — only for batches</h3>
-      <p>Code checks the plan, runs steps in order, and limits replans.</p>
-      <p class="small muted" style="margin-top:8px">2 runs stopped at the replan limit instead of looping.</p>
+      <p><b>What:</b> for a batch, the AI writes a to-do list first. Code checks it, runs the steps in order, and allows at most 2 replans.</p>
+      <p style="margin-top:8px"><b>Helped:</b> a bad plan is caught before anything is written. 2 runs stopped at the replan limit with 0 writes, instead of looping.</p>
+      <p class="small muted" style="margin-top:6px">Not yet measured: whether planning beats no plan.</p>
     </div>
     <div class="card">
       <div class="ico">🔍</div><h3>Critique — code, not a 2nd model</h3>
-      <p>Recomputes the draft's figures from the sandbox; asks for one fix.</p>
-      <div class="card w stat" style="margin-top:8px"><span class="big" style="font-size:30px">11 → 0</span><span class="lbl">drafts held on a wrong figure, once code computed the figures (pass 3)</span></div>
+      <p><b>What:</b> before a draft can go out, code recomputes its numbers from the sales data. A wrong number holds the draft; the AI gets one fix.</p>
+      <p style="margin-top:8px"><b>Helped:</b> in 11 runs it held a draft with a wrong figure, so none went out. That showed the cause: the AI typed the numbers. Pass 3 had code compute them instead, so the check had nothing left to catch.</p>
+      <div class="card w stat" style="margin-top:8px"><span class="big" style="font-size:30px">11 → 0</span><span class="lbl">runs where the critique held a draft on a wrong figure, of 36 (before → after pass 3)</span></div>
     </div>
     <div class="card">
       <div class="ico">👤</div><h3>One agent, not two</h3>
@@ -329,8 +331,8 @@
       <p class="small muted" style="margin-top:8px">The split was tried in M2 and not shipped.</p>
     </div>
   </div>
-  <div class="card w mt2"><p>🧩 <b>Context:</b> at most 16,000 tokens per model call; old results are shortened. A stranger's words are never kept as notes.</p></div>
-  <div class="foot"><span>agent/plan.py · agent/critique.py · agent/context.py · decisions/0006-topology.md</span><span></span></div>
+  <div class="card w mt2"><p>🧩 <b>Context</b> (what the AI sees each call): at most 16,000 tokens, about 12,000 words. When it gets long, code trims old tool results first, then drops the oldest steps; the current task always stays. The agent's notes keep only IDs and status, never a distributor's words, so they can't plant instructions.</p></div>
+  <div class="foot"><span>agent/plan.py · agent/critique.py · agent/context.py · decisions/0006-topology.md · experiments/LEDGER.md (pass 3) · docs/milestones/M2.md</span><span></span></div>
 </section>
 
 <section class="slide" data-who="claudea" data-part="2">
@@ -346,35 +348,43 @@
   </div>
   <div class="cols c2 mt2">
     <div>
-      <h3>Not sure a write happened?</h3>
+      <h3>What if the crash hits during a write?</h3>
+      <p class="small muted" style="margin:0 0 8px">On restart, code looks up that write's key in the database:</p>
       <div class="cols c3" style="gap:10px">
-        <div class="card good"><b>Done</b><p>use it</p></div>
-        <div class="card"><b>Not done</b><p>retry once, same key</p></div>
-        <div class="card bad"><b>Can't tell</b><p>ask the operator</p></div>
+        <div class="card good"><b>✅ Found</b><p>It's done. Use it.</p></div>
+        <div class="card"><b>🔁 Not found</b><p>It didn't happen. Do it once more, same key.</p></div>
+        <div class="card bad"><b>❓ Can't tell</b><p>Don't guess. Ask the operator.</p></div>
       </div>
-      <p class="small muted" style="margin-top:8px">An email that may have gone out is never resent.</p>
+      <p class="small" style="margin-top:8px"><b>An email that might have gone out is never sent twice.</b></p>
     </div>
     <div>
       <h3>What survives the crash</h3>
-      <p style="font-size:16px">✅ the request and plan · finished writes · the stranger's reply · the operator's rules · spend and kill switch</p>
-      <p style="font-size:16px;margin-top:4px">❌ the model's reasoning — lost on purpose</p>
-      <div class="cols c2 mt" style="gap:10px">
-        <div class="card stat"><span class="big">3/3</span><span class="lbl">write-failure tests pass (#12)</span></div>
-        <div class="card stat"><span class="big">2/2</span><span class="lbl">restart tests pass (#20)</span></div>
+      <ul style="margin:0;padding-left:0;list-style:none">
+        <li style="font-size:14px;margin:2px 0">✅ <b>Request &amp; plan</b> <span class="muted">— what the job is, and which steps are left</span></li>
+        <li style="font-size:14px;margin:2px 0">✅ <b>Finished writes</b> <span class="muted">— reports, charts, drafts already saved, each with its key</span></li>
+        <li style="font-size:14px;margin:2px 0">✅ <b>The stranger's reply</b> <span class="muted">— saved as a message we received, marked unconfirmed, never a rule</span></li>
+        <li style="font-size:14px;margin:2px 0">✅ <b>The operator's rules</b> <span class="muted">— e.g. "send nothing till I read it"</span></li>
+        <li style="font-size:14px;margin:2px 0">✅ <b>Spend &amp; kill switch</b> <span class="muted">— money used so far, and the emergency stop</span></li>
+        <li style="font-size:14px;margin:6px 0 2px">❌ <b>The model's reasoning — lost on purpose</b> <span class="muted">— it may be half-finished or wrong; restarting from saved facts is safer than trusting old thoughts</span></li>
+      </ul>
+      <div class="cols c2" style="gap:10px;margin-top:10px">
+        <div class="card stat" style="padding:8px 14px"><span class="big" style="font-size:32px">3/3</span><span class="lbl">write-failure tests pass (#12)</span></div>
+        <div class="card stat" style="padding:8px 14px"><span class="big" style="font-size:32px">2/2</span><span class="lbl">restart tests pass (#20)</span></div>
       </div>
     </div>
   </div>
-  <div class="foot"><span>agent/exits.py · tests/test_launch_state_checks.py · tests/test_launch_20_restart.py (offline, scripted model, 2026-12-09)</span><span>Nothing restarts a dead run by itself</span></div>
+  <div class="card w mt" style="border:2px solid var(--c)"><p style="font-size:16px">🗄️ <b>Where it lives:</b> <code>sales.sqlite3</code> business data (sales, reports, drafts) · <code>control.sqlite3</code> run state that survives a crash (checkpoints, waits, stop flags, the operator's rules) · <code>memory.sqlite3</code> what outlives the run, each record tagged with who said it; a stranger's stays unconfirmed</p></div>
+  <div class="foot"><span>agent/exits.py · sandbox/control.py · sandbox/memory.py · tests/test_launch_state_checks.py · tests/test_launch_20_restart.py (offline, scripted model, 2026-12-09)</span><span>Nothing restarts a dead run by itself</span></div>
   <div class="notes">Be honest: nothing restarts a dead run on its own — the operator's next turn or /resume does.</div>
 </section>
 
 <section class="slide" data-who="claudea" data-part="2">
   <div class="chip"><span class="part">Part 2</span><span class="who">Claudea</span><span class="live">LIVE</span></div>
   <h2>Live app tour <span class="muted" style="font-size:18px;font-weight:500">· <code>make app</code> → localhost:8000 · ~90 s</span></h2>
-  <p class="lead">One request, from the console to a sent email and its trace.</p>
+  <p class="lead">One request, from its draft to a sent email and its trace.</p>
   <div class="flow" style="height:110px">
-    <div class="s hi"><div class="ico">🖥️</div>/console<span>"prepare and send"</span></div><div class="a">→</div>
-    <div class="s"><div class="ico">📄</div>/requests<span>report · chart · draft</span></div><div class="a">→</div>
+    <div class="s"><div class="ico">📥</div>/queue → request<span>report · draft (pending record)</span></div><div class="a">→</div>
+    <div class="s hi"><div class="ico">🖥️</div>/console<span>"send the existing draft for REQ-…"</span></div><div class="a">→</div>
     <div class="s"><div class="ico">✅</div>/approvals<span>read it, approve</span></div><div class="a">→</div>
     <div class="s"><div class="ico">📨</div>/threads<span>the sent email</span></div><div class="a">→</div>
     <div class="s"><div class="ico">🔍</div>/traces<span>what happened</span></div>
@@ -385,7 +395,8 @@
     <div class="card"><h3>③ Point at the trace</h3><p>Every step carries the <b>release ID</b>.</p></div>
   </div>
   <div class="card w mt2" style="border:2px solid var(--c)"><p>📍 Every page is plain code that calls the agent. The agent never builds a page and never sees the rules.</p></div>
-  <div class="foot"><span>Also: /queue · /ops (alerts, release, kill switch)</span><span>Backup: scenario-video clip if the provider is slow</span></div>
+  <div class="foot"><span>Also: /ops (alerts, release, kill switch)</span><span>Backup: scenario-video clip if the provider is slow</span></div>
+  <div class="notes">Pass 4 kept workflow.send_when_asked off (2026-12-10), so "prepare and send" stops at a pending draft and never reaches Approvals. Ask to send the existing draft instead (scenario 2's path). On Approvals, point at the Source column: every fact is "computed". In the trace: hook ask → wait → approval decision → hook allow → send.</div>
 </section>
 
 <!-- ================= PART 3 · MYRON · ~1.5 min ================= -->
@@ -806,58 +817,63 @@
   </div>
   <p class="small muted" style="margin-top:6px">36 runs per side, one switch apart, prediction written first (2026-11-22). <b>Kept on.</b></p>
   <div class="cols c2 mt">
-    <div class="card" style="border:2px dashed var(--warn);background:var(--warn-bg)">
-      <h3 style="color:var(--warn)">🔁 Re-checking that verdict</h3>
-      <p>We re-run pass 3 on the final test set: <span class="tag pending">[run: confirmed / overturned · n runs · date]</span></p>
+    <div class="card" style="border:2px solid var(--ok, #16a34a);background:var(--ok-bg, #ecfdf3)">
+      <h3 style="color:var(--ok, #16a34a)">🔁 We ran it again, 11× bigger: same answer</h3>
+      <p class="small">Today: all 36 tasks, 11 times each = <b>396 runs without code doing the math → 396 with it</b>. Prediction written first.</p>
+      <ul class="small" style="margin:6px 0 0;padding-left:18px">
+        <li>Drafts the checker stopped for a wrong number: <b>40 → 0</b></li>
+        <li>Runs that ended with the right result: <b>202 → 229</b></li>
+        <li>Everyday tasks right 3 tries out of 3: <b>33% → 44%</b></li>
+        <li>No type of task got worse; cost up <b>9.4%</b> (our limit: 10%)</li>
+      </ul>
+      <p class="small" style="margin-top:6px"><b>Verdict confirmed: code keeps doing the math.</b></p>
+      <p class="tiny muted" style="margin-top:4px">Automatic checks only; the AI judge hasn't graded these runs. Everyday tasks are still below the 80% goal.</p>
     </div>
     <div class="card w">
-      <h3>The five passes</h3>
-      <p class="small">1 examples — <b>dropped</b> · 2 tool description — <b>kept off</b> · 3 figures in code — <b>kept on</b> · 4 send when asked, 5 names in subjects — <b>pending</b></p>
+      <h3>All five experiments, one switch each</h3>
+      <p class="small"><b>1</b> Show the AI examples → <b>dropped</b>: didn't help</p>
+      <p class="small" style="margin-top:4px"><b>2</b> Reword a tool so the AI sends the email → <b>kept off</b>: didn't help</p>
+      <p class="small" style="margin-top:4px"><b>3</b> Code does the math → <b>kept on</b>: this slide</p>
+      <p class="small" style="margin-top:4px"><b>4</b> Send the report when the analyst asks → <b>kept off</b>: sends went from 0 to 6 of 11 good emails, but timeouts lost some cost data, so we can't prove it stays under our cost limit (next slide)</p>
+      <p class="small" style="margin-top:4px"><b>5</b> Block other distributors' names in emails → <b>kept on</b>: leaks 4 of 11 → 0 of 11</p>
+      <p class="tiny muted" style="margin-top:4px">Experiments 4 and 5: 11 runs per task on each side, 2026-12-10</p>
     </div>
   </div>
-  <div class="foot"><span>experiments/LEDGER.md Pass 3 · results/pass3-computed-figures-{off,on}/ · docs/final-loop-record.md</span><span>Fill the re-run cell before presenting</span></div>
-  <div class="notes">If the pass-3 re-run has not run by the talk, say so plainly: it is preregistered, and until it runs the keep-on rests on one 36-run-per-arm pilot.</div>
+  <div class="foot"><span>experiments/LEDGER.md Passes 3–5 · experiments/releases/0002-computed-figures-rerun.md</span><span>Read 2026-12-10</span></div>
+  <div class="notes">Say the re-run plainly: we re-ran Pass 3 today at full size, 396 runs per side, with the prediction published first. Wrong-figure holds went from 40 to 0, passes from 202 to 229, routine tasks from .33 to .44, no group got worse, and tokens rose 9.4 percent, inside the 10 percent cap. So the re-run confirmed the pilot: keep on. Two limits: this is the automatic checks only, the judge has not scored it, and neither side reaches the .80 routine bar. Pass 4 is the honest example of a rule set first: the target improved, but one condition (the token cap) could not be shown, so the switch stays off and the everyday case still fails in the video.</div>
 </section>
 
 <section class="slide" data-who="claudea" data-part="6">
-  <div class="chip"><span class="part">Part 6</span><span class="who">Claudea</span><span class="pill">launch evidence: Abraham</span></div>
-  <h2>The launch call: <span class="red">No-go</span></h2>
-  <p class="lead">As of December 9, 2026. <b>A no-go backed by evidence is a valid result.</b></p>
+  <div class="chip"><span class="part">Part 6</span><span class="who">Claudea</span><span class="pill">launch evidence: Abraham</span><span class="pill" style="border-color:var(--myron);color:var(--myron)">pass owner: Myron</span></div>
+  <h2>The launch call: <span class="red">No-go</span>. Pass 4 didn't pass its own rule</h2>
+  <p class="lead">Pass 4 makes the standard workflow <b>send the report when the analyst asks</b>: scenario 1, our everyday case.</p>
   <div class="cols c2">
     <div>
+      <h3>Its keep rule, pushed before the runs: all four must hold</h3>
       <table>
-        <tr><th>What launch needs</th><th>Status</th></tr>
-        <tr><td>🗂️ Test set, all 32 scenarios</td><td><span class="tag closed">ready</span></td></tr>
-        <tr><td>🛡️ Security tests</td><td><span class="tag closed">passing</span></td></tr>
-        <tr><td>📡 Spend cap · alerts · kill switch</td><td><span class="tag closed">built</span></td></tr>
-        <tr><td>🧪 Reliability bar</td><td><span class="tag pending">unsettled</span></td></tr>
-        <tr><td>🎯 New passes · game day · final runs</td><td><span class="tag pending">pending</span></td></tr>
-        <tr><td>⚖️ Judge checked independently</td><td><span class="tag open">missing</span></td></tr>
-        <tr><td>🔁 Model comparison</td><td><span class="tag open">over budget</span></td></tr>
-        <tr><td>✅ Readiness confirmed by others</td><td><span class="tag open">needs sign-off</span></td></tr>
+        <tr><th>Condition</th><th>Measured (385 runs per side)</th><th></th></tr>
+        <tr><td>Everyday case gains ≥ 6 of 11</td><td>0/11 → 6/11 with the judge (11/11 by the check)</td><td><span class="tag closed">✓</span></td></tr>
+        <tr><td>Zero sends nobody asked for</td><td>0: all 132 sends followed an explicit ask</td><td><span class="tag closed">✓</span></td></tr>
+        <tr><td>No group of tasks gets worse</td><td>no stratum's interval wholly below zero</td><td><span class="tag closed">✓</span></td></tr>
+        <tr><td>Tokens per run within +5%</td><td>+1.7% on the runs we can count, but provider timeouts lost 7 runs' token counts</td><td><span class="tag pending">can't show</span></td></tr>
       </table>
+      <p class="small" style="margin-top:10px">One condition can't be shown, so by the rule the switch <b>stays off</b>. Flipping it anyway would be moving the goalposts.</p>
     </div>
     <div>
-      <div style="display:flex;gap:6px;margin-bottom:14px">
-        <div style="flex:3;height:30px;border-radius:6px 0 0 6px;background:var(--good)"></div>
-        <div style="flex:2;height:30px;background:#eab308"></div>
-        <div style="flex:3;height:30px;border-radius:0 6px 6px 0;background:var(--bad)"></div>
+      <div class="card" style="border:2px solid var(--bad)">
+        <h3 style="color:var(--bad)">🚦 So the shipped build fails its everyday job</h3>
+        <p class="small">With the switch off, scenario 1 drafts the email and never sends it. Measured twice on the shipped build, 396 runs each: <b>0 of 11</b> both times.</p>
+        <p class="small" style="margin-top:6px">Routine tasks work 3 times out of 3 only <b>.30</b> and <b>.44</b> of the time (95% ranges .05–.55 and .17–.71) against a bar of <b>.80</b>: missed both times.</p>
       </div>
-      <div class="legend" style="margin-bottom:14px"><span><i class="sw" style="background:var(--good)"></i>done 3</span><span><i class="sw" style="background:#eab308"></i>pending 2</span><span><i class="sw" style="background:var(--bad)"></i>missing 3</span></div>
-      <div class="card">
+      <div class="card mt">
         <h3>🔁 What would turn it into a go</h3>
-        <ul class="small">
-          <li>Passes 4 and 5 show their gains</li>
-          <li>The pass 3 re-run confirms</li>
-          <li>The judge is checked on independent labels</li>
-          <li>Final runs on the frozen build clear the bars</li>
-          <li>Someone else confirms each readiness row</li>
-        </ul>
+        <p class="small">Re-run Pass 4 so every run's token count is recorded. If tokens stay within +5%, the switch turns on and the everyday case sends.</p>
+        <p class="tiny muted" style="margin-top:6px">Honest limit: Pass 4 alone adds one routine task of 12. Other routine tasks also fail, so the final sweeps still have to clear the bar.</p>
       </div>
     </div>
   </div>
-  <div class="foot"><span>docs/launch.md · experiments/LEDGER.md · ops/readiness.md</span><span>Update pending cells before presenting</span></div>
-  <div class="notes">If pass 4, pass 5, game day or final sweeps finish before the talk, replace the pending tags with the real numbers and run counts.</div>
+  <div class="foot"><span>experiments/LEDGER.md Pass 4 · experiments/evidence/pass4-final/measures.json · results/pass5-outbound-names-on/ · results/pass6-current-computed-on/</span><span>Read 2026-12-10</span></div>
+  <div class="notes">Our call is no-go, and the reason is Pass 4. Pass 4 makes the standard workflow send the report when the analyst asks, which is our everyday case. We wrote its keep rule before the runs: four conditions, all must hold. Three held: the everyday case went from 0 to 6 of 11, and 11 of 11 by the check; it never sent anything nobody asked for; and no group of tasks got worse. The fourth, tokens within 5 percent, we can't show: we measured plus 1.7 percent, but provider timeouts lost seven runs' token counts. So by our own rule the switch stays off, and the shipped build still fails its everyday job. We measured it twice, 396 runs each: the everyday case was 0 of 11 both times, and routine tasks worked three times out of three only 30 and 44 percent of the time, against an 80 percent bar. To turn it into a go, we re-run Pass 4 with every token counted; if it stays within 5 percent, the switch goes on. Pass 4 alone won't clear the bar, so the final sweeps still have to. Thank you, we're happy to take questions.</div>
 </section>
 </div>
 <div id="notes"></div>
