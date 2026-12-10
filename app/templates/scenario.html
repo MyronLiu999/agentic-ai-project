@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}New scenario · Sales Analyst{% endblock %}
+{% block content %}
+<style>
+  .scenario { max-width: 860px; margin: 0 auto; }
+  .scenario .intro { max-width: 650px; }
+  .scenario .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+                     padding: 20px; margin: 20px 0; box-shadow: var(--shadow); }
+  .scenario .panel h2 { margin-top: 0; }
+  .scenario label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .scenario .field { margin: 0 0 18px; }
+  .scenario select { width: 100%; padding: 9px; border-radius: 6px; border: 1px solid var(--line);
+                     font: inherit; color: var(--fg); background: var(--bg); }
+  .scenario .columns { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; }
+  .scenario .preset-row { display: flex; gap: 10px; align-items: end; }
+  .scenario .preset-row > div { flex: 1; }
+  .scenario .preset-row button { flex-shrink: 0; }
+  .scenario .hint { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+  .scenario .csv { font: 13px/1.5 ui-monospace, monospace; }
+  .scenario .footer { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  @media (max-width: 650px) {
+    .scenario .columns { grid-template-columns: 1fr; gap: 0; }
+    .scenario .preset-row { align-items: stretch; flex-direction: column; }
+  }
+</style>
+<div class="scenario">
+  <p><a href="/">← Requests</a></p>
+  <h1>New scenario</h1>
+  <p class="muted intro">Prepare a distributor's incoming request for your demo. Start with a sample or write your own,
+    then review the request before asking the analyst to process it.</p>
+
+  {% if error %}<div class="notice error" role="alert">{{ error }}</div>{% endif %}
+  {% if not distributors %}
+  <div class="notice">No distributors are available. Initialize the demo data before preparing a scenario.</div>
+  {% endif %}
+
+  <form method="get" action="/scenarios/new" class="panel">
+    <h2>1. Choose a starting point</h2>
+    <div class="preset-row">
+      <div>
+        <label for="preset">Scenario</label>
+        <select id="preset" name="preset">
+          {% for p in presets %}<option value="{{ p.id }}"{% if preset == p.id %} selected{% endif %}>{{ p.title }}</option>{% endfor %}
+          <option value="custom"{% if preset == 'custom' %} selected{% endif %}>Custom request</option>
+        </select>
+      </div>
+      <button type="submit">Load preset</button>
+    </div>
+    <p class="hint">Loading a preset replaces the fields below. It does not create a request.</p>
+  </form>
+
+  <form method="post" action="/scenarios/new" class="panel">
+    <h2>2. Prepare the incoming request</h2>
+    <input type="hidden" name="preset" value="{{ preset }}">
+    <div class="columns">
+      <div class="field">
+        <label for="distributor">Distributor</label>
+        <select id="distributor" name="distributor_id" required>
+          {% if values.distributor_id not in distributors|map(attribute='id')|list %}
+          <option value="" selected>Choose a distributor</option>
+          {% endif %}
+          {% for d in distributors %}<option value="{{ d.id }}"{% if values.distributor_id == d.id %} selected{% endif %}>{{ d.name }} · {{ d.contact_email }}</option>{% endfor %}
+        </select>
+        <p class="hint">Replies use this distributor's saved contact.</p>
+      </div>
+      <div class="field">
+        <label for="period">Quarter</label>
+        <input id="period" type="text" name="period" value="{{ values.period }}" placeholder="2026Q3"
+               pattern="[0-9]{4}[Qq][1-4]" maxlength="6" required>
+        <p class="hint">Sample orders cover 2026Q2 and 2026Q3.</p>
+      </div>
+    </div>
+    <div class="field">
+      <label for="question">Distributor's question</label>
+      <textarea id="question" name="question" rows="4" maxlength="4000" required>{{ values.question }}</textarea>
+    </div>
+    <div class="field">
+      <label for="file-name">CSV filename</label>
+      <input id="file-name" type="text" name="file_name" value="{{ values.file_name }}" maxlength="120" required>
+    </div>
+    <div class="field">
+      <label for="csv-text">CSV contents</label>
+      <textarea id="csv-text" class="csv" name="csv_text" rows="10" maxlength="20000" spellcheck="false"
+                aria-describedby="csv-help">{{ values.csv_text }}</textarea>
+      <p class="hint" id="csv-help">Edit or paste CSV text, up to 20,000 characters. Empty files and missing values are allowed for testing.</p>
+    </div>
+    <div class="footer">
+      <button class="primary" type="submit"{% if not distributors %} disabled{% endif %}>Create request</button>
+      <a href="/">Cancel</a>
+    </div>
+    <p class="hint">Creates a fresh request, attachment and incoming message. Existing work is preserved.
+      The analyst runs only after you ask it to; nothing is sent during setup.</p>
+  </form>
+</div>
+{% endblock %}

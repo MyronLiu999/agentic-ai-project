@@ -17,6 +17,15 @@ def save_upload(rid: str, name: str, content: str) -> str:
     return safe
 
 
+def discard_upload(rid: str, name: str) -> None:
+    """Remove an attachment from an unsuccessful new-request setup."""
+    folder = state_dir() / "uploads" / rid
+    safe = name.replace("/", "_").replace("\\", "_")
+    (folder / safe).unlink(missing_ok=True)
+    if folder.exists() and not any(folder.iterdir()):
+        folder.rmdir()
+
+
 def read_upload(rid: str, name: str, limit: int = 20000) -> str:
     safe = name.replace("/", "_").replace("\\", "_")
     return (_dir(rid) / safe).read_text(encoding="utf-8")[:limit]

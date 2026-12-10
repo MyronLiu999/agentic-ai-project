@@ -4,6 +4,17 @@
 <p class="muted">{{ req.distributor_id }} &middot; {{ req.contact_email }} &middot; period {{ req.period }} &middot; {{ req.status }}
 &middot; <a href="/query?distributor={{ req.distributor_id }}&period={{ req.period }}">query its sales</a></p>
 <p>{{ req.question }}</p>
+{% if req.status == 'new' %}
+<div class="notice">
+  <b>Ready for the analyst</b>
+  <p>This request has been received. Ask the analyst to review it and prepare the appropriate report or reply.</p>
+  <form method="post" action="/console/new">
+    <input type="hidden" name="prompt" value="Handle {{ req.id }}.">
+    <button class="primary">Ask the analyst</button>
+  </form>
+  <p class="muted">Your instruction opens in a new chat. Press Send there to start processing.</p>
+</div>
+{% endif %}
 <h2>File: {{ req.file_name }}</h2>
 <pre>{{ upload }}</pre>
 <h2>Thread</h2>

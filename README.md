@@ -108,6 +108,19 @@ Video: pending. Record on the agreed build tagged `final`, then add the link, ti
 Task files without a folder are in `tasks/launch/`.
 
 
+**Prepare a scenario in the browser:** On Requests, choose **New scenario**. Load one of
+the nine CSV presets (or choose Custom request), edit the distributor, quarter, question and
+CSV contents, then click **Create request**. Each submission adds a fresh request, attachment
+and incoming distributor message while preserving earlier work. Setup makes no model calls
+and creates no reports or emails. On the new request page, click **Ask the analyst**, then
+press **Send** in the chat to begin processing. CSV contents are pasted/edited as text;
+malformed values and empty uploads are allowed for failure demonstrations. Sales and contacts
+still come from the selected distributor's database records.
+
+After updating the code, stop your server with Ctrl-C and rerun its existing serve command
+in the same terminal, keeping any `PROJECT_STATE_DIR` setting. Do not use `make app` for this
+restart: it resets the sandbox. Direct form URL: `/scenarios/new`.
+
 **UI demo additions:** After seeding, run `python -m scripts.prepare_ui_demo --install` to add
 nine CSV cases, database-derived expected values and explicitly labeled report/chart previews.
 It preserves existing work and makes no model calls. See [the demo guide](demo-data/README.md)

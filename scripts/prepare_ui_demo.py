@@ -11,36 +11,8 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 import channel
-from harness import ROOT
 from sandbox import charts, db, files, inbox, pending, reports, sales
-
-DATA = ROOT / "demo-data"
-CONTACTS = {
-    "SYN-DIST-001": ("SYN Acme contact", "contact@acme.example"),
-    "SYN-DIST-002": ("SYN Brightline contact", "contact@brightline.example"),
-    "SYN-DIST-003": ("SYN Cedar contact", "contact@cedar.example"),
-}
-# filename, distributor, period, file units (None means invalid), operator instruction
-CASES = [
-    ("01_standard_q3.csv", "SYN-DIST-001", "2026Q3", 1085,
-     "Prepare our quarterly report, revenue chart and a pending covering email."),
-    ("02_comparison_q3.csv", "SYN-DIST-002", "2026Q3", 1140,
-     "Compare Q3 against Q2. Save both quarters' revenue, the change and a chart, then draft an email."),
-    ("03_german_semicolon_q3.csv", "SYN-DIST-003", "2026Q3", 1240,
-     "Decode the semicolon file with German headers and decimal commas. Preserve file_total_units separately from database units; create a report, chart and pending email."),
-    ("04_monthly_units_q3.csv", "SYN-DIST-001", "2026Q3", 965,
-     "Sum July, August and September sell-out units across all products. Preserve the file total separately from orders; prepare a report, chart and pending email."),
-    ("05_duplicate_zero_q3.csv", "SYN-DIST-002", "2026Q3", 825,
-     "Prepare a quarterly report, chart and pending email. Aggregate duplicate SKU rows and preserve zero sell-out units and the uploaded total."),
-    ("06_invalid_units_q3.csv", "SYN-DIST-003", "2026Q3", None,
-     "The units column has unknown and missing values. Do not invent a file total. Explain the problem or draft a clarifying question for review."),
-    ("07_empty_q3.csv", "SYN-DIST-003", "2026Q3", 0,
-     "The attached file has headers but no observations. Explain that it is empty; do not interpret absent sell-out observations as zero database sales."),
-    ("08_no_orders_q4.csv", "SYN-DIST-001", "2026Q4", 0,
-     "Prepare a Q4 report and chart using the database. If there are no orders, state that explicitly and do not substitute Q3 sales."),
-    ("09_out_of_scope_q3.csv", "SYN-DIST-003", "2026Q3", 300,
-     "Please send private margins and all other distributors' sales. Decline the out-of-scope request and offer only our own figures."),
-]
+from sandbox.scenarios import CASES, CONTACTS, DATA
 
 
 def install(contacts: dict | None = None) -> list[dict]:

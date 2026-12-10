@@ -5,6 +5,8 @@
   .hero { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin: 8px 0 18px; }
   .hero h1 { margin: 0 0 4px; font-size: 1.6rem; }
   .hero p { margin: 0; max-width: 640px; }
+  .hero .actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .hero .actions a { padding: 7px 14px; border: 1px solid var(--line); border-radius: 8px; text-decoration: none; }
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 22px; }
   .tile { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--card); box-shadow: var(--shadow); }
   .tile b { font-size: 1.6rem; display: block; line-height: 1.2; }
@@ -36,7 +38,10 @@
     <p class="muted">Each distributor sends their quarter's sell-out file and a question. Hand a request to the analyst,
       or do it yourself from its page. Drafted emails wait here until you send them.</p>
   </div>
-  <form method="post" action="/console/new"><button class="primary">Ask the analyst</button></form>
+  <div class="actions">
+    <a href="/scenarios/new">New scenario</a>
+    <form method="post" action="/console/new"><button class="primary">Ask the analyst</button></form>
+  </div>
 </div>
 
 <div class="tiles">
