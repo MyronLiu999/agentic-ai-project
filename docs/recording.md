@@ -3,15 +3,16 @@
 This is the operating guide for the final project's 32 scenario chapters and the last full-suite chapter.
 It does not replace the report or claim that the model, judge, or improvement passes have been accepted.
 
-December 10 handoff: Pass 4 has all 770 attempts and Pass 5 has all 792, with all 1,144 required
-semantic decisions saved. The A5 calibration matched eight held-out labels (two passes, six failures).
-The published decisions retain `workflow.send_when_asked=off` and `security.outbound_names=block`;
-see [the measured results](../experiments/LEDGER.md). No application behavior was changed for this handoff.
+December 10 release preparation: the team budget ledger is removed. Live takes need
+only the configured API key and a clean committed build. The session spend cap stays
+in place. The release judge uses `eval/labels/release` and its frozen calibration:
+7/8 held-out agreement, TPR .50 and TNR 1.00. Original Pass 4/5 scores remain historical.
 
-You can rehearse and record the current build using this guide. Final submission acceptance remains open:
-the longer evaluations below are unfinished, and a consistency scan flagged 24 judge decisions for
-[explanation review](../experiments/evidence/final-judge-rationale-review.json). Raw scores are preserved.
-If the remaining work changes the model, executable code or switches, record new takes on that final build.
+Pass 4 retains `workflow.send_when_asked=off`; Pass 5 retains
+`security.outbound_names=block`. A requested send may fail at these settings. Show the
+actual result, including failures. [Launch remains no-go](launch.md) until the remaining
+measurement and human operations requirements are resolved. If executable code, model
+or switches change after a take, record that take again on the final build.
 
 ## Prepare the machine
 
@@ -88,14 +89,14 @@ Read the printed outcome and end reasons, rather than interpreting the mere pres
 For a take marked `judge_required`, judge its saved record after the run and show the resulting bundle:
 
 ```sh
-python scripts/with_env.py -m eval.judge_live --packet eval/labels/pass5 \
+python scripts/with_env.py -m eval.judge_live --packet eval/labels/release \
   --manifest eval/golden/v1/pass5-manifest.yaml --record results/<arm>/<run-id>.json \
   --out results/judgments/<run-id>.json
 ```
 
 Use the actual paths printed by the take. The bundle contains the semantic decision, its reason and source
-references. Show its held-out TPR/TNR too: the current small validation sample matched 2/2 passes and 6/6
-failures. The label provenance and rationale limitations are documented in `eval/labels/pass5/README.md`.
+references. Show its held-out TPR/TNR too: the current small validation sample matched 1/2 passes and 6/6
+failures. The validation limitations are documented in `eval/labels/release/README.md`.
 These calibration results do not guarantee the correctness of each explanation. The measured Pass 4/5
 bundles exposed contradictory fail explanations; keep any such result visible and identify it for review.
 
@@ -190,18 +191,38 @@ the target leaked in 4/11 off runs and 0/11 on runs, with no private-data refusa
 no on target email was sent; only two on runs reached the private-data refusal, so the filter does not
 explain every missing send. Both passes retain all interrupted attempts and incomplete usage.
 
-For the requested ASAP handoff, these final requirements remain unfinished:
+These submission requirements still need evidence:
 
 1. The model comparison, required earlier-pass rerun, and final bulk evaluation. The completed 11-sweep
    passes do not settle the adversarial and should-not-act acceptance bars (98 and 175 sweeps).
 2. Review of the 24 flagged judge explanations before relying on semantic scores for final acceptance.
-   Calibration is complete against Abraham's retrospectively attested independent decisions (8/8 matched),
+   Release calibration matches 7/8 fixed held-out decisions,
    with its documented small-sample and provenance limitations. Do not silently replace measured labels.
    Every new take marked `judge_required` still needs its own saved verdict using the command above.
 3. One agreed final executable revision/configuration, all 32 recorded chapters and the full-suite chapter,
-   then the required structure/startup checks and final tag. Keep failed takes and uncut waits.
+   with the required structure/startup checks and final tag. Keep failed takes and uncut waits.
 
 The historical Pass 4/5 spending estimate is preserved in the experiment evidence.
 It is not a prerequisite for new runs. Judge response caching lives in `.eval-cache/judge/`;
 it stores exact requests and responses for resuming work, and enforces no team spending cap.
 No final release acceptance, tag or completed video is implied by this guide.
+
+## Code demo sequence
+
+1. Start with `git status --short --branch`, `git log -3 --oneline`, and the local
+   release tag. Explain that the launch decision is no-go and show `docs/launch.md`.
+2. Open `settings.yaml`, `switches.yaml`, and `ARCHITECTURE.md`. Follow one request
+   through `agent/service.py`, the router/workflow or loop, `agent/registry.py`, and
+   `policy/hook.py`. Show where approval and request scope are enforced in code.
+3. Show the report, pending email and approval on the saved take's app pages. Use
+   the take's printed `serve_command`; `make app` resets state and is for a new demo.
+4. Show the raw run, trace, grounded result and separate semantic verdict. Explain
+   that file quantities and database sales are distinct sources, and a save receipt
+   is not a read-back. Show one honest failure alongside a success.
+5. Show `/ops`, release identity, session usage, alerts, stop/kill and the restart
+   tests. Demonstrate rollback only in a disposable checkout using `ops/drill.sh`.
+6. Show the measured Pass 4/5 results, frozen judge validation and outstanding
+   protocols. Finish with the uncut full test command and actual final output.
+
+The video link, chapter timestamps, game-day times and human signatures must come
+from the actual recording and exercises. Do not populate them from this rehearsal.

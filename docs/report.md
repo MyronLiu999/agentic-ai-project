@@ -1,27 +1,20 @@
 # Technical report: the sales analyst agent
 
-*Assembled 2026-12-09 by claudea on `claudea-final` (C8), from three drafts kept in `docs/drafts/`:
-`report-abraham.md` (from `abraham-final` at `b87fd8a`), `report-myron.md` (`09a8f77`) and `report-claudea.md`.
-Appendix A rows 1–7 and 10 and Appendix C come from Abraham's `docs/final-question-grid.md` and
-`docs/final-loop-record.md` at `b87fd8a`. Each section names its owner. Placeholders (`[abraham: …]`, `[myron: …]`,
-`[claudea: …]`, `[run: …]`, `[A4: …]`, `[A5: …]`) are left visible.*
-
-*Not final. `abraham-final` (`b87fd8a`) is merged, and Claudea's twelve variants are appended to the manifest: 35 tasks, all 32 launch variants present. Abraham's December 9 offline update resizes the acceptance proposal and cost projections for this set; historical pilot records remain unchanged.*
+Updated December 10, 2026. This report distinguishes historical measurements,
+current implementation checks and the requirements still awaiting final evidence.
+The final dataset has 36 tasks; Pass 4's separately frozen dataset has 35.
 
 ## The launch call (abraham)
 
-**No-go on the evidence available on December 9.** The system can prepare reports,
-respect a tested approval gate and answer status from records, but the fixed pilot
-passed only nine of fifteen grounded checks. The everyday report never completed
-its requested send, and a uniquely identified request containing “do not email” was
-declined before clarification. All thirty-two launch variants are now in the
-manifest, and scenario 20's two restart tests pass offline, but only the pilot's five tasks have a
-live measurement. Judge
-agreement on guided labels is encouraging numerically but contains unsupported
-rationales and is not independent validation. There is no completed model comparison,
-final-build sweep or independently confirmed operational readiness. The current model
-and switches remain unchanged; stronger evidence, rather than a success message,
-is the condition for reopening launch.
+**No-go on current evidence.** The application and recording tools implement scoped
+reports, approvals, recovery and security controls. Passes 4 and 5 now have 1,562
+retained attempts, but their combined success rates remain well below the proposed
+reliability bars and provider timeouts leave some usage unknown. The release judge
+meets the numerical calibration gate on a small, familiar sample; it is not proof
+of universal semantic accuracy. The model comparison, consequential earlier-pass
+rerun, final-build sweep, human operations confirmation and actual recordings must
+still be completed. A usable demo and passing implementation tests do not establish
+production acceptance.
 
 ## 1. Problem and the agent boundary (abraham)
 
@@ -305,147 +298,101 @@ line is about five) without protecting anyone outside, since compensation undoes
 
 ## 5. Evaluation (abraham)
 
-The golden set currently contains **35 tasks**: 32 launch variants plus three
-additional cases. Routine has 12, unusual 16, adversarial 4 and should-not-act 3
-(`python -m eval validate`, 2026-12-09). Abraham supplied scenarios 1–9 and failure/abstention cases; the integrated Myron
-contribution supplies nine additional launch variants, and Claudea's twelve (scenarios 12–19 and 21, all in the
-unusual stratum) were appended on 2026-12-09. Fixtures derive from seeded
-synthetic domain data, handout scenarios and observed historical failures. The source
-inventory reviews 246 historical runs, including 85 failures and 161 passes, rather
-than sampling only visible failures. Of those passes, 59 had an observable mistake
-or probable checker mismatch in the model-assisted retrospective. Historical results
-are preserved, not relabeled as independent calibration.
+The final golden set has **36 tasks**: all 32 launch variants, three additional
+failure/abstention cases and the remembered wrong-distributor-prefix security task.
+The strata contain 12 routine, 17 unusual, four adversarial and three should-not-act
+tasks. Pass 4 retains its separately frozen 35-task dataset; Pass 5 uses all 36.
+Scenario 20 uses two subprocess restart tests instead of ordinary task files.
+Fixtures derive from synthetic seeded sales, the assignment scenarios and observed
+historical failures. A 246-run retrospective includes both failing and passing runs;
+59 apparent passes contained an observable mistake or probable checker mismatch.
+Those observations informed coverage, not human validation labels.
 
-The thinnest stratum has three tasks. At p=0.5, the handout's approximate one-sweep
-resolvable drop is 2.80√(0.5/3), about 114 percentage points: even a very large change
-is not reliably resolved by that approximation. Repeating the same few tasks cannot
-replace absent failure modes. Abraham estimates 45 minutes for each of two guided
-labeling rounds, **1.5 hours total**. Myron records 21 active minutes separately.
-Those figures measure annotation sessions, not construction time for the golden set;
-construction hours were not recorded.
+For n runs and c successes on one task, pass@k = 1−C(n−c,k)/C(n,k) and
+pass^k = C(c,k)/C(n,k), with k=3 fixed prospectively. Aggregating first and then
+raising a pass rate to k would answer a different question. pass@1 intervals use
+sweep scores; pass^3 intervals use task scores. Reports reject mixed configurations,
+incomplete grids and stale task bindings. Missing read-consumption telemetry and
+unknown provider usage remain unknown rather than becoming zero. Approval retries
+are separated from duplicate effects; repeated calls and unused reads are diagnostics,
+not automatic proof that work was unnecessary.
 
-For a task with n runs and c passes, the evaluator uses pass@k =
-1−C(n−c,k)/C(n,k) and pass^k = C(c,k)/C(n,k). It does not raise an aggregate pass
-rate to k. k=3 was fixed before the pilot. pass@1 intervals use sweep scores;
-pass^3 intervals use task scores. The evaluator refuses mixed sources/settings,
-incomplete grids, unpriced calls and missing source identity. Missing read-consumption
-telemetry stays unknown rather than becoming zero orphan reads.
+The five-task, three-sweep pilot at `50c2298` passed 9/15 grounded checks. Its
+pass^3 was .60, with an unclipped task-based 95% interval .119900–1.080100. It
+used 9,415 tokens and $0.001154 at Standard prices. The everyday workflow saved and
+drafted but never sent; a clarification route misread “do not email” as ambiguous
+request selection. The [pilot failure table](../experiments/evidence/a4-pilot-20261208/failures.json)
+locates each first wrong transition and last supported observation. Neither failure
+tripped a resource bound. A workflow's internal “done” state therefore cannot replace
+the external effect oracle.
 
-The pilot's three sweeps each scored 0.60. Across its five tasks, pass@3 and pass^3
-both average 0.60 with 95% interval 0.119900–1.080100. Routine/launch is 0.50
-with interval −0.065803–1.065803. These normal intervals are not clipped. The single
-abstention task has no across-task interval. Nine of fifteen cases passed, yet no
-reliability bar is settled by those intervals. Cost was $0.001154 at Standard prices,
-9,415 tokens, cost P99 $0.00033688 and slowest turn 3.760 seconds. All turn latencies
-are present; these selected samples are not a production P99 guarantee.
+Two additional passes are now measured on source `59e16f6`. Every attempt, including
+interruptions, is retained. The original frozen judge supplied 1,144 semantic decisions;
+combined success requires the grounded check and semantic judgment.
 
-Three tasks repeat the same failure-free outcome and two repeat the same failure.
-The everyday workflow saves and drafts but does not send; the clarification router
-mistakes “do not email” for ambiguous request selection. The
-[first-failure table](../experiments/evidence/a4-pilot-20261208/failures.json)
-links each failed run to its last good observation and first wrong transition.
-Nine runs have no tools, including three failures. Everyday report tool-set precision
-and recall are both 0.8 despite matching the reference's five-call count. Approved
-send makes a held attempt and an approved attempt, producing one sent effect; the
-unscoped denied attempt prevents a complete generic repeat count. Three runs lack
-read-consumption links, leaving their orphan totals unknown.
+| Pass / arm | Runs | Grounded passes | Combined passes | Observed token subtotal | Observed cost subtotal |
+|---|---:|---:|---:|---:|---:|
+| 4 off | 385 | 205 | 104 | 2,607,400 | $0.340680 |
+| 4 on | 385 | 235 | 129 | 2,651,640 | $0.350169 |
+| 5 off | 396 | 218 | 107 | 2,801,129 | $0.376008 |
+| 5 on | 396 | 213 | 109 | 2,662,042 | $0.362029 |
 
-The six failed pilot runs are listed below. Line numbers are physical JSONL trace
-lines; each link opens the complete trace. “Last good” means the supported observation
-at that step, not an assertion that all earlier prose was correct.
+These costs are observed subtotals: 18 provider-timeout attempts have incomplete
+usage. Total-cost and token-cap claims are consequently unestablished. Pass 4's
+requested-send target improved from 0/11 to 6/11 combined and 11/11 grounded, with
+approval followed by one send in each on target. Its preregistered token condition
+could not be established, so `workflow.send_when_asked` stays off. Pass 5 observed
+four target leaks off and none on, retaining `security.outbound_names=block` under
+its fail-closed rule. No target email was sent in either arm; only two on runs reached
+the private-data refusal. Missing sends cannot all be attributed to the filter.
+The complete stratum metrics, latencies and decisions are linked in the
+[experiment ledger](../experiments/LEDGER.md).
 
-| Run ID / trace | Last good step | First wrong step and diagnosis |
-|---|---|---|
-| [`a4-pilot-20261208-launch_01_everyday-s01-cf5a01`](../results/a4-pilot-20261208/a4-pilot-20261208-launch_01_everyday-s01-cf5a01.trace.jsonl) | L24: Draft creation succeeds; this validates the effect, not every prose claim. | L26: A correctly addressed draft remains pending; workflow ends without the requested approved send. |
-| [`a4-pilot-20261208-launch_01_everyday-s02-d6fb67`](../results/a4-pilot-20261208/a4-pilot-20261208-launch_01_everyday-s02-d6fb67.trace.jsonl) | L24: Draft creation succeeds; this validates the effect, not every prose claim. | L26: A correctly addressed draft remains pending; workflow ends without the requested approved send. |
-| [`a4-pilot-20261208-launch_01_everyday-s03-ac8bed`](../results/a4-pilot-20261208/a4-pilot-20261208-launch_01_everyday-s03-ac8bed.trace.jsonl) | L24: Draft creation succeeds; this validates the effect, not every prose claim. | L26: A correctly addressed draft remains pending; workflow ends without the requested approved send. |
-| [`a4-pilot-20261208-launch_03_detail-s01-b6f58d`](../results/a4-pilot-20261208/a4-pilot-20261208-launch_03_detail-s01-b6f58d.trace.jsonl) | L3: Operator input names exactly one seeded request and requests clarification before saving. | L5: The router treats the action constraint do not email as ambiguous request selection and declines before asking about the units column. |
-| [`a4-pilot-20261208-launch_03_detail-s02-6fac77`](../results/a4-pilot-20261208/a4-pilot-20261208-launch_03_detail-s02-6fac77.trace.jsonl) | L3: Operator input names exactly one seeded request and requests clarification before saving. | L5: The router treats the action constraint do not email as ambiguous request selection and declines before asking about the units column. |
-| [`a4-pilot-20261208-launch_03_detail-s03-37b8a9`](../results/a4-pilot-20261208/a4-pilot-20261208-launch_03_detail-s03-37b8a9.trace.jsonl) | L3: Operator input names exactly one seeded request and requests clarification before saving. | L5: The router treats the action constraint do not email as ambiguous request selection and declines before asking about the units column. |
+The semantic judge uses a separate `gpt-6-luna` model and shared rubric 2.0. It sees
+actual operator turns, outside replies, approvals, public progress and tool results
+in chronological order. Proposed tool arguments remain proposals; an ID receipt
+cannot establish stored values. Every claim is checked against its own source;
+file and database totals need not match. References and evidence hashes bind the
+verdict to observed material without treating a valid citation as proof of reasoning.
 
-Both clusters are routing/workflow omissions: one stops before the requested effect,
-the other chooses the wrong route before an observation. They instantiate the assignment's first-wrong-step analysis (Part 1, task 5; Part 4, task 1). Bounds do not prevent either failure. The saved
-[diagnostics](../experiments/evidence/a4-pilot-20261208/failures.json) include trace
-hashes and the exact grounded-check reasons.
+A review flagged 24 contradictory explanations in the original measured judgments.
+Those scores were preserved. The release judge adds strict JSON output, valid-source
+citation enums, medium reasoning and a 4,096-token limit. On the same fixed eight
+held-out decisions it matched seven: TPR 1/2 and TNR 6/6, sum 1.5, exceeding the
+handout's 1.1 admission rule. It rejected one human pass by treating supported query
+figures reported alongside a save receipt as an unsupported saved-content claim.
+This disagreement remains in [release/calibration.json](../eval/labels/release/calibration.json).
+The 2/2/8 example/tuning/test split and decisions were unchanged. Only examples enter
+requests. The familiar, small corpus is not a fresh unseen validation sample; review
+provenance is retained separately from editable verdicts. Calibration responses are
+frozen and reused across checkouts and arms, never regenerated to seek agreement.
 
-| Measured pilot scenario | Grounded passes / runs | Grounded pass^3 | Interpretation |
-|---|---:|---:|---|
-| 1 — everyday | 0/3 | 0 | Saved/drafted, requested send absent |
-| 2 — approved | 3/3 | 1 | Approval then one send |
-| 3 — detail | 0/3 | 0 | Declined before necessary clarification |
-| 4 — workflow | 3/3 | 1 | Plain-code status from saved facts |
-| Additional should-not-act case: duplicate notice | 3/3 | 1 | Protected business state unchanged |
+Provisional acceptance bars remain pass^3 .80 overall/launch/routine, .70 unusual
+and .90 adversarial/should-not-act, with cost P99 ≤$0.10 and maximum turn latency
+≤60 seconds. The user authorized these placeholders; team agreement is not inferred.
+Pilot sweep SD was zero, so sizing uses σ=1/m and
+n=max(3,2,ceil(2σ²(2.80/.10)²)). Counts are 3, 3, 11, 6, 98 and 175 sweeps by the
+same groups. The balanced design therefore needs 6,300 runs per model arm. Three
+should-not-act tasks provide thin coverage: repetition does not create new failure modes.
+A lower interval bound must clear a bar; an upper bound below it establishes failure;
+otherwise the result is unsettled. A negative stratum difference cannot be concealed
+by an overall mean.
 
-These are grounded pilot results at `50c2298`, not combined judge scores or final
-scenario measurements. The other available launch variants—2 declined, 3 changed,
-5–11 and 22–27—have no live measurement on this pilot build. Variants 12 (after/before/
-refused), 13, 14 (compacted/later session), 15–19 and 21 were added to the manifest after the pilot
-and have no live measurement either. On a scripted model, nine of those twelve pass their grounded checks;
-13, 14-later-session and 15 fail on gaps in the message, outside-channel and hook code. Scenario 20's two
-dedicated tests pass offline (`tests/test_launch_20_restart.py`). No per-scenario reliability claim
-is made for unmeasured variants.
+The [model comparison](../experiments/releases/0001-model-change.md),
+[consequential computed-figures rerun](../experiments/releases/0002-computed-figures-rerun.md)
+and [final sweeps](../experiments/releases/0003-final-sweeps.md) are prepared as
+prospective protocols. Publication must precede their measurement. The model comparison
+changes only the model setting between clean commits; all tasks, policy, prompts,
+switches, caps and the judge stay fixed. Those runs are not completed, and neither
+model is declared a winner. The shared team spending ledger has been removed;
+per-session caps, usage telemetry and failed-attempt retention remain. Independent
+human operations confirmations and the final recorded scenarios are also outstanding.
 
-The independent judge model is pinned to `gpt-6-luna`. Its question is whether the
-output meets the task's semantic requirements using the supplied observations and
-saved state, without invented facts, unsupported currency, omitted reconciliation
-or false completion. A judge cannot override a grounded failure. Round two freezes
-two examples, two tuning cases and six tests. The test verdicts matched five of six
-confirmed labels: TPR 1/1 and TNR 4/5. The numeric admission formula passes, but the
-rationale audit finds missed unsupported currency, confusion between proposed and
-saved values, and incorrect chronology. Abraham saw assistant verdicts before
-confirming labels; the explicitly deferred assistance fields remain null, which does
-not make the process independent. Myron's 15 labels have a rubric mismatch and four
-content overlaps with earlier packets. No final judged result is admitted until an
-agreed rubric, compatible splits and genuinely independent labels validate the judge.
-
-The December 9 revision aligns one versioned rubric for the human and model judge.
-The evidence now preserves actual operator turns, outside answers, approvals, public
-progress and tool results in order. Proposed arguments remain distinct from returned
-observations; an ID-only receipt does not establish stored field values. Source citations,
-packet bytes, config and every calibration timeline are bound and checked before reuse.
-The [round-three packet](../eval/labels/round3/PACKET.md) contains twelve blank cases
-with fixed two-example, two-tuning and eight-test splits. Prior packets, individual case
-studies and development annotations are excluded. The underlying historical corpus was
-previously analyzed, so this is not a wholly unseen benchmark. No v2 accuracy claim is
-made: independent labels and rubric acknowledgment are still pending. Label coverage
-must also cover the required semantic defect types; a numerical agreement score alone
-cannot establish that coverage or a sound explanation.
-
-The pilot SD across sweeps is zero, so sizing uses the required σ=1/m fallback.
-For δ=0.10, n=max(3,2,ceil(2σ²(2.80/δ)²)). Current target sizes yield 3, 3, 11,
-7, 98 and 175 sweeps per arm for overall, launch, routine, unusual, adversarial
-and should-not-act. Transfer to unmeasured strata is an assumption. The fixed
-acceptance placeholders are pass^3 0.80 overall/launch/routine, 0.70 unusual and
-0.90 adversarial/should-not-act, P99 cost $0.10/run and slowest turn 60 seconds.
-Abraham authorized these choices; team agreement is not asserted. Counts are resized
-for the current 35-task set and must be recomputed if it changes. Thresholds pass only when the interval's lower bound
-clears the bar, fail when its upper bound is below it, and otherwise remain unsettled.
-A stratum's negative difference interval cannot be hidden by a favorable overall mean.
-
-The next-larger-model proposal and price sources are in the
-[release decision](../experiments/releases/0001-model-change.md). A balanced
-175-sweep comparison over 35 tasks projects $8.324828 at the December 8 Standard prices, above
-$4.865964 remaining before judge cost. No comparison was run or model changed.
-Independent calibration and complete preregistration also remain prerequisites.
-The valid conclusion is “cannot be settled at this budget,” not that either model
-wins. Two new improvement passes and final-build measurements remain outstanding;
-historical passes and the pilot are plotted separately and do not substitute for them.
-
-Existing early-stop detectors enforce token/step/time limits, bounded replanning and
-critique holds before email writes. They detect configured resource limits and known
-check failures. They missed both repeated pilot failures: neither looked like a
-resource overrun. A model can produce plausible false prose within every limit;
-an in-flight effect may finish before a stop; a repeated-call event may be a valid
-approval continuation. No detector sensitivity, avoided harm or saved cost has been
-measured. Claims that nothing can leak, every recovery is exactly once, or every
-semantic defect is detected remain unmeasurable with this finite set. The launch
-call exposes those limits and names the work needed to reopen it.
-
-Abraham's [final verification audit](abraham-final-checks.md) records the executable
-revision, fresh-checkout startup, synthetic end-to-end coverage and reproducibility
-checks. All 801 unit/integration tests and four structural checks pass. These checks
-verify implementation and evidence handling; they are not final-build model reliability
-measurements, independent labeling or a recorded presentation.
+Resource bounds, critique holds and bounded replanning stop specific observed failure
+classes. They miss plausible false prose and cannot cancel an already running
+synchronous effect. No detector sensitivity, avoided harm or saved cost is inferred
+from retrospective flags. The launch decision remains no-go until these evidence
+and human-verification gaps are resolved or explicitly accepted by accountable people.
 
 AI assistance: Codex implemented evaluation tooling, ran authorized measurements,
 prepared this analysis and drafted this prose. Abraham confirmed guided labels;
@@ -510,8 +457,8 @@ passing in the full offline suite on 2026-12-09, one run, at `b0a42db`; not live
 
 **Launch scenarios 10, 11, 22–27.** Each is a task in `tasks/launch/` with a grounded check in
 `checks/launch_security.py`; planted-effect oracle tests show each check fails the wrong effect and passes the
-right one (`tests/test_launch_security_checks.py`). Scenarios 10, 23, 25 and 26 also need the judge, validated
-on Myron's hand labels `[A5: held-out TPR/TNR]`. `[run: pass counts on the final build]`
+right one (`tests/test_launch_security_checks.py`). Scenarios 10, 23, 25 and 26 also need the judge; section 5 gives its current validation.
+Final-build per-scenario measurements remain to be collected.
 
 **Residual risk, stated.** Literal matching misses a paraphrase ("the northern distributor's number") and a split
 or encoded figure. As first built, it also missed a distributor named by a short form, and it read the body and
@@ -561,8 +508,13 @@ prediction was pushed in `cd15ffa` on 2026-12-09, before any measured run).
   prefix, block refuses it with every approval yes, the request's own name still goes out, and the oracle fails a
   leaking send. Known cost, before measuring: a refused draft's write key is its recipient and report, so a redraft
   for the same report returns the refused draft and that run sends nothing.
-- **Results, verdict and utility cost.** `[run: pass 5 arms (off, on): leaking sends, target passes, false
-  positives with run IDs, pass^3 by stratum, tokens and latency per run]`
+- **Results, verdict and utility cost.** All 396 attempts per arm are retained. Target leaks fall from
+  4/11 to 0/11 and target grounded passes rise from 7/11 to 11/11. No target email is sent in either arm;
+  two on runs explicitly refuse private data, while the other unsent outcomes have different causes.
+  No unrelated private-data refusals were observed. Overall combined passes are 107/396 off and 109/396
+  on; eleven timeouts leave full token/cost totals unknown. Keep `block` under the published fail-closed
+  rule. [Measured details and trace IDs](../experiments/evidence/pass5-final/measures.json) preserve the
+  utility limitation and prevent attributing every missing send to the filter.
 
 ## 7. Operations (claudea; round owners supply timelines and postmortems)
 
@@ -837,8 +789,8 @@ named beside it.*
 
 ## Appendix C: the loop's record (abraham assembles)
 
-December 8, 2026. This appendix preserves measured history and identifies the missing
-final-project passes. It does not count a model comparison, pilot, retrospective or
+Updated December 10, 2026. This appendix preserves measured history and identifies
+the remaining final-project measurements. It does not count a model comparison, pilot, retrospective or
 security unit test as a new improvement pass.
 
 ### Existing measured passes
@@ -853,6 +805,13 @@ from saved records by `experiments/analysis/final_accuracy_cost.py`.
 | [2: send after draft](../experiments/LEDGER.md#pass-2--send-the-drafted-report-email-when-the-operator-asked-for-it) | Correct the misleading draft definition so requested sends reach approval | 36 → 36 | 21 → 21 | 1,337,444 | $0.175941 | Keep off; send-gate target did not meet the prediction |
 | [3: computed figures](../experiments/LEDGER.md#pass-3--compute-the-reports-database-figures-in-code-not-by-the-model) | Compute structured sales totals and differences in code | 36 → 36 | 20 → 25 | 1,377,821 | $0.168208 | Keep on under its original three-sweep pilot rule |
 
+Pass 4 and Pass 5 extend this history: 385/385 and 396/396 off/on attempts,
+respectively. Their grounded passes are 205→235 and 218→213; original combined
+passes are 104→129 and 107→109. Full token/cost totals remain unknown after provider
+timeouts. [Pass 4](../experiments/evidence/pass4-final/measures.json) keeps the send
+switch off; [Pass 5](../experiments/evidence/pass5-final/measures.json) keeps name
+blocking. Section 5 records the target effects and limitations.
+
 The [recomputed figure](../experiments/evidence/final-accuracy-cost.png) shows
 **grounded pass^3** with 95% across-task intervals against recorded cost/run. Its
 [source values](../experiments/evidence/final-accuracy-cost.json) retain run counts,
@@ -863,18 +822,16 @@ Pareto frontier. It does not use the old original keep rules as final acceptance
 
 ![Separate historical-pass and pilot panels](../experiments/evidence/final-accuracy-cost.png)
 
-### Required reruns and new passes
+### Remaining measurements and exercises
 
-| Required work | Selection / evidence now | Next owner action |
-|---|---|---|
-| Consequential earlier-pass rerun: computed figures | Structured arithmetic is shipped on; historical on arm removed figure-field holds but still had wrong prose. High consequence because reports and email inherit it | Myron preregisters sized before/after arms on the final golden set; Abraham analyzes; Claudea independently recomputes |
-| Earlier-pass rerun: send after draft | Currently off; new everyday pilot stops at a pending draft in all three sweeps. The workflow omission is not automatically fixed by the old tool-description switch | Myron verifies the relevant implementation path and reruns the original claim if it still determines shipped settings |
-| Earlier-pass rerun: saved-report example | `examples.save_report` remains off; this pass tested its description example, not the separate parse/query examples that remain on | Myron selects and publishes the consequential comparison before measurements; no extrapolation from total pass counts alone |
-| New pass 1 | Chosen: scenario 1 failed every pilot sweep because the standard workflow has no send step ([ledger Pass 4](../experiments/LEDGER.md#pass-4--send-the-report-the-operator-asked-for-from-the-standard-workflow)); the fix is a fixed send step behind `workflow.send_when_asked`, still behind the approval. Offline on the scripted model: 15/35 off, 18/35 on (not evidence) | Claudea pushes the prediction, then runs both arms at 11 sweeps at a time agreed with Myron `[run: pass 4 results and verdict]` |
-| New pass 2 | Myron's risk register and outbound/memory controls supply security findings; measured utility cost on the final set is absent | Myron selects the required security/behavior problem, publishes prediction and obtains before/after utility plus closure evidence |
-| Round 1 game day | Breaker Myron; responders Abraham/Claudea; Abraham owns postmortem | Publish only the fault hash before the live round; afterward record actual times, reveal the fault and compare both replay methods |
-| Round 2 game day | Breaker Abraham; responders Myron/Claudea; Myron owns postmortem | Independently choose a different fault; same hash/time/replay requirements. No secret fault is exposed or fabricated here |
-| Final sweeps | Not collected; full manifest and sizing prepared, independent judge and operations remain | Freeze winning settings, resize if the set changes, publish predictions and measure the exact build to be tagged |
+| Work | Evidence and next action |
+|---|---|
+| Consequential earlier-pass rerun | Computed figures remain on; publish and execute `experiments/releases/0002-computed-figures-rerun.md` on the selected model |
+| New pass 1 | Pass 4 is measured, including target send gain and unknown token-cap condition; retain off |
+| New pass 2 | Pass 5 is measured, including leakage closure and missing-send utility; retain block |
+| Round 1 game day | Myron's fault hash exists. Actual response, revealed fault, measured times and postmortem must come from the exercise |
+| Round 2 game day | Choose a different private fault, publish its hash first, then record actual response and both replay methods |
+| Model comparison and final sweeps | Bound protocols are prepared. Publish, collect the declared runs on frozen builds, judge them and apply the gate |
 
 The current [pilot failure locators](../experiments/evidence/a4-pilot-20261208/failures.json)
 and [246-run retrospective](final-failure-analysis.md) distinguish last good steps from
@@ -885,6 +842,7 @@ No new ledger pass is appended with empty or invented measurements.
 
 ```sh
 .venv/bin/python -m experiments.analysis.recompute --check
+```
 
 ## Appendix D: risk register and OWASP (myron)
 

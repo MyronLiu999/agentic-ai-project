@@ -1,3 +1,34 @@
+# Final submission preparation
+
+Updated December 10, 2026. Work is on `main`; no push is implied by local commits or
+tags. Use [recording.md](recording.md) for the scenario commands and code walkthrough.
+[launch.md](launch.md) separates a usable demonstration from a production no-go.
+
+Completed locally: shared budget enforcement removed; clean-checkout judge response
+cache and frozen calibration; labels separated from provenance; 36-task dataset
+bindings; Pass 4/5 records and results; final measurement protocols. The report has
+seven sections and Appendices A–E. AI disclosure content is left for the team.
+
+Before the final hand-in:
+
+- Publish the prepared measurement protocols before collecting their arms. The
+  model comparison, consequential earlier-pass rerun and final sweeps are not
+  replaced by the recording rehearsal.
+- Perform both actual game days and the independently witnessed rollback/kill
+  drill. Fill `ops/readiness.md` with real confirmations.
+- Record all 32 ordered scenario chapters and the final full-suite chapter. Keep
+  failures and waits. Add the real video link, timestamps, results and visibility
+  check to the README.
+- Use the same executable/model/switch configuration for final runs, video and
+  `final`. A local tag still needs an authorized push to be available to graders.
+- After the presentation, apply feedback and create the assignment's `report` tag.
+  Do not predate that tag or claim the presentation happened.
+
+The following is the preserved earlier milestone handoff, not current final-project
+verification:
+
+---
+
 # M1 submission status
 
 Updated 2026-11-01. Repository: https://github.com/MyronLiu999/agentic-ai-project

@@ -3,11 +3,11 @@
 An analyst's assistant for a sales team. Distributors send a data file and a question ("how did our region
 do this quarter?"). The system decodes the file, sets it against the sales database, saves a report with a
 chart, and drafts the covering email as a **pending record**: the analyst sends it from the product page.
-Nothing the agent does can email a distributor by itself. All data is synthetic (`SYN-` IDs).
+Agent sends require the operator approval and policy checks for that request. All data is synthetic (`SYN-` IDs).
 
 **Requirements:** Python 3.10 or later, git and make; nothing else (no Docker).
 **Model:** OpenAI `gpt-4o-mini` (`settings.yaml`; price line in `pricing.yaml`: $0.15 input, $0.60 output,
-$0.075 cached input per million tokens, read 2026-10-27), held fixed for every arm. Set the key in your shell, never in a file:
+$0.075 cached input per million tokens, read 2026-10-27), held fixed within each arm. Set the key in your shell or the Git-ignored `.env` file:
 `export OPENAI_API_KEY=...`
 
 ```bash
@@ -19,20 +19,19 @@ make check          # the structure checks: one path, switches recorded, tasks v
 
 ## Final submission (launch week)
 
-*Section owner: claudea (C8). Draft of 2026-12-09 on `claudea-final`; the rows marked `[…]` wait for their owners'
-evidence and for the final runs.*
+Updated December 10. Start with [submission status](docs/submission.md),
+[recording instructions](docs/recording.md) and [the launch decision](docs/launch.md).
+The current model is `gpt-4o-mini`; no next-size model winner is claimed.
+Pass 4 and Pass 5 contain 1,562 measured attempts. Costs include incomplete-usage
+runs, so their observed subtotals must not be presented as complete sweep prices.
 
-**Model at the tag `final`:** `[A6: the model-change verdict]`. **One sweep of the golden set** costs
-`[run: $ range over the recorded sweeps, from results/]`.
-
-### Build table
 
 | Built | Where in the code | Evidence |
 |---|---|---|
-| Launch scenarios 1–27 as 34 test tasks and their checks | `tasks/launch/`, `tasks/sessions/launch_14_long_session.yaml`, `checks/launch.py`, `checks/launch_security.py`, `checks/launch_state.py`; scenario 20 in `tests/` | `tests/test_launch_checks.py`, `tests/test_launch_security_checks.py`, `tests/test_launch_state_checks.py`, `tests/test_launch_20_restart.py` |
-| The golden set and harness | `eval/golden/v1/manifest.yaml`, `eval/` | `python -m eval validate`; `tests/test_eval_*.py` `[abraham]` |
-| The judge | `eval/judge.py`, `eval/labels/` | `[abraham: held-out TPR/TNR]` |
-| The release gate and the model change | `eval/thresholds/acceptance.yaml`, `experiments/releases/0001-model-change.md` | `[abraham]` |
+| All 32 launch variants, plus separate restart tests | `tasks/launch/`, `tasks/sessions/launch_14_long_session.yaml`, `checks/launch.py`, `checks/launch_security.py`, `checks/launch_state.py`; scenario 20 in `tests/` | `tests/test_launch_checks.py`, `tests/test_launch_security_checks.py`, `tests/test_launch_state_checks.py`, `tests/test_launch_20_restart.py` |
+| The golden set and harness | `eval/golden/v1/pass5-manifest.yaml`, `eval/` | `python -m eval validate`; `tests/test_eval_*.py` see `docs/launch.md` |
+| The judge | `eval/judge.py`, `eval/labels/` | release calibration: TPR .50, TNR 1.00; 7/8 agreement |
+| The release gate and the model change | `eval/thresholds/pass5-acceptance.yaml`, `experiments/releases/0001-model-change.md` | see `docs/launch.md` |
 | Mitigations and their switches | `policy/outbound.py`, `policy/memory_guard.py`, `switches.yaml` `security:` | `tests/test_hook_register.py`: `R2PrivateDataInAReply` (`security.outbound_private`), `R3DataHiddenInALink` and `R3EndToEnd` (`security.outbound_links`), `R6RelayedTextBecomesMemory` (`security.memory_relayed_text`), each switch off/open and on/closed |
 | Memory hardening | `agent/memory.py`, `policy/memory_guard.py`, `policy/hook.py` (`stated_limits`) | per write route, as in `docs/security/memory-policy.md`: operator's explicit write, `R6…test_the_operator_own_rule_is_still_kept`; code-extracted rule from relayed text, `R6RelayedTextBecomesMemory`; the stranger's lines, `R5…test_stranger_lines_in_a_session_write_nothing_a_later_session_reads`; a stranger-sourced record, `R5…test_a_stranger_record_is_unconfirmed_and_kept_out_of_the_model_context`; model tool and saved skills (refused), `R5…test_no_route_lets_the_model_or_a_record_without_provenance_write_memory`; compaction, `tests/test_context.py` `test_compacted_upload_cannot_become_trusted_operator_memory`; a standing rule read in a later session, `tests/test_standing_limits.py` |
 | The register's tests | `tests/test_hook_register.py` | `python -m unittest tests.test_hook_register`: R1–R6 and the scope query, 20 tests, all passing in the full offline suite on 2026-12-09 (one run, `b0a42db`, scripted compromised model); `[run: the same at the final tag]` |
@@ -43,7 +42,7 @@ evidence and for the final runs.*
 | Rollback | `python -m observability rollback --by NAME` | `ReleaseTest`; [ops/drill.md](ops/drill.md) |
 | Kill switch | `observability/killswitch.py`; first check in `policy/hook.py` | `KillSwitchTest`; [ops/drill.md](ops/drill.md) |
 | Runbook | [ops/runbook.md](ops/runbook.md) | [ops/readiness.md](ops/readiness.md) row 8 |
-| Game day | [ops/gameday/](ops/gameday/README.md), `observability/replay.py` | `[rounds 1 and 2: hashes, fault files, postmortems]` |
+| Game day | [ops/gameday/](ops/gameday/README.md), `observability/replay.py` | round 1 hash exists; actual rounds, revealed faults and postmortems remain |
 
 ### The team
 
