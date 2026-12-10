@@ -188,8 +188,8 @@
       <div class="s gray" style="border:2px solid var(--ink)"><div class="ico">🧑‍💼</div>Analyst approves<span>then it is sent</span></div>
     </div>
     <div class="team">
-      <div class="member m-a"><h4>Abraham</h4><p>Orchestration · evaluation · launch evidence<br><b>Parts 1 &amp; 4</b></p></div>
-      <div class="member m-c"><h4>Claudea</h4><p>State · recovery · operations · the app<br><b>Parts 2 &amp; 6</b></p></div>
+      <div class="member m-a"><h4>Abraham</h4><p>Orchestration · evaluation · launch evidence<br><b>Part 4</b></p></div>
+      <div class="member m-c"><h4>Claudea</h4><p>State · recovery · operations · the app<br><b>Parts 1, 2 &amp; 6</b></p></div>
       <div class="member m-m"><h4>Myron</h4><p>Tools · policy · security<br><b>Parts 3 &amp; 5</b></p></div>
     </div>
   </div>
@@ -198,8 +198,8 @@
 </section>
 
 <!-- ================= PART 1 · ABRAHAM · ~1.5 min ================= -->
-<section class="slide divider" data-who="abraham" data-part="1">
-  <div class="chip"><span class="who">Abraham</span></div>
+<section class="slide divider" data-who="claudea" data-part="1">
+  <div class="chip"><span class="who">Claudea</span><span class="pill" style="border-color:var(--abraham);color:var(--abraham)">content: Abraham</span></div>
   <div class="inner">
     <div class="n">PART 1 · MILESTONE 1</div>
     <h1>The problem, and where the agent sits</h1>
@@ -209,8 +209,8 @@
   <div class="foot"><span>Report §1</span><span></span></div>
 </section>
 
-<section class="slide" data-who="abraham" data-part="1">
-  <div class="chip"><span class="part">Part 1</span><span class="who">Abraham</span></div>
+<section class="slide" data-who="claudea" data-part="1">
+  <div class="chip"><span class="part">Part 1</span><span class="who">Claudea</span><span class="pill" style="border-color:var(--abraham);color:var(--abraham)">content: Abraham</span></div>
   <h2>Who we help, and what "done" means</h2>
   <p class="lead">A sales analyst gets a distributor's file and a question. <b>Done = what the sandbox shows</b>, never what the agent says.</p>
   <div class="cols c2">
@@ -241,8 +241,8 @@
   <div class="foot"><span>docs/report.md §1, §5 · checks/</span><span>The agent's closing message is never evidence</span></div>
 </section>
 
-<section class="slide" data-who="abraham" data-part="1">
-  <div class="chip"><span class="part">Part 1</span><span class="who">Abraham</span></div>
+<section class="slide" data-who="claudea" data-part="1">
+  <div class="chip"><span class="part">Part 1</span><span class="who">Claudea</span><span class="pill" style="border-color:var(--abraham);color:var(--abraham)">content: Abraham</span></div>
   <h2>Does this case need an agent? Four questions decide</h2>
   <p class="lead">An agent only where the next step depends on what it reads. <b>Most cases are plain code.</b></p>
   <div class="flow" style="margin:0 0 18px">
@@ -253,11 +253,11 @@
   </div>
   <div class="cols c32">
     <table>
-      <tr><th>Case</th><th>Handled by</th><th>Why</th></tr>
-      <tr><td>Status question</td><td><span class="tag neutral">plain code</span></td><td>One lookup</td></tr>
-      <tr><td>Standard report</td><td><span class="tag neutral">workflow</span></td><td>Fixed steps</td></tr>
-      <tr><td>Messy file</td><td><span class="tag" style="color:var(--abraham);border-color:var(--abraham)">agent</span></td><td>Must read the file to decide</td></tr>
-      <tr><td>Batch of reports</td><td><span class="tag" style="color:var(--abraham);border-color:var(--abraham)">planner</span></td><td>Checked plan, limited replans</td></tr>
+      <tr><th>Case</th><th>Handled by</th><th>Why (which question decides)</th></tr>
+      <tr><td>Status question</td><td><span class="tag neutral">plain code</span></td><td>① No: one lookup, nothing to decide</td></tr>
+      <tr><td>Standard report</td><td><span class="tag neutral">workflow</span></td><td>① No: same steps every time</td></tr>
+      <tr><td>Messy file</td><td><span class="tag" style="color:var(--claudea);border-color:var(--claudea)">agent</span></td><td>① Yes: must read the file to know what to do. ②③ Yes: few tools, result can be checked</td></tr>
+      <tr><td>Batch of reports</td><td><span class="tag" style="color:var(--claudea);border-color:var(--claudea)">planner</span></td><td>① Yes: each request can change what comes next. Code checks the plan</td></tr>
     </table>
     <div>
       <div class="card stat">
@@ -268,6 +268,7 @@
         <h3 style="color:var(--ink)">✋ The approval line</h3>
         <p>Reading, computing, saving and <b>drafting</b>: on its own. <b>Anything leaving the company waits for the analyst's yes.</b></p>
       </div>
+      <div class="card" style="margin-top:12px"><h3 style="color:var(--ink)">🧱 Code around the agent</h3><p>Picks who handles the case, checks every tool call, checks the numbers, and holds every email for approval.</p></div>
     </div>
   </div>
   <div class="foot"><span>Pilot 5 tasks × 3 sweeps @ 50c2298 · routing-cost.json</span><span>Part 3 shows how code holds the line</span></div>
@@ -773,35 +774,35 @@
 
 <section class="slide" data-who="claudea" data-part="6">
   <div class="chip"><span class="part">Part 6</span><span class="who">Claudea</span><span class="pill">launch evidence: Abraham</span><span class="pill" style="border-color:var(--myron);color:var(--myron)">pass owner: Myron</span></div>
-  <h2>The launch call: <span class="red">No-go</span>. Pass 4 didn't pass its own rule</h2>
-  <p class="lead">Pass 4 makes the standard workflow <b>send the report when the analyst asks</b>: scenario 1, our everyday case.</p>
+  <h2>The launch call: <span class="red">No-go</span>. The everyday request stops at the draft</h2>
+  <p class="lead">Our system <b>can</b> send emails, after a person approves. But the everyday request, <b>"prepare and send ACME's report"</b>, runs a fixed workflow: save the report → draft the email → <b>stop</b>. It never asks to send.</p>
   <div class="cols c2">
     <div>
-      <h3>Its keep rule, pushed before the runs: all four must hold</h3>
+      <h3>Pass 4 adds the missing send step. Its 4 rules, written before the test:</h3>
       <table>
-        <tr><th>Condition</th><th>Measured (385 runs per side)</th><th></th></tr>
-        <tr><td>Everyday case gains ≥ 6 of 11</td><td>0/11 → 6/11 with the judge (11/11 by the check)</td><td><span class="tag closed">✓</span></td></tr>
-        <tr><td>Zero sends nobody asked for</td><td>0: all 132 sends followed an explicit ask</td><td><span class="tag closed">✓</span></td></tr>
-        <tr><td>No group of tasks gets worse</td><td>no stratum's interval wholly below zero</td><td><span class="tag closed">✓</span></td></tr>
-        <tr><td>Tokens per run within +5%</td><td>+1.7% on the runs we can count, but provider timeouts lost 7 runs' token counts</td><td><span class="tag pending">can't show</span></td></tr>
+        <tr><th>Rule</th><th>Result (385 runs each side)</th><th></th></tr>
+        <tr><td>It sends the everyday email</td><td>0 → 6 of 11 runs</td><td><span class="tag closed">✓</span></td></tr>
+        <tr><td>It never sends unless asked</td><td>0 unasked sends</td><td><span class="tag closed">✓</span></td></tr>
+        <tr><td>Nothing else gets worse</td><td>no type of task got worse</td><td><span class="tag closed">✓</span></td></tr>
+        <tr><td>Costs at most 5% more</td><td>timeouts lost 7 runs' cost numbers, so we can't check</td><td><span class="tag pending">can't show</span></td></tr>
       </table>
-      <p class="small" style="margin-top:10px">One condition can't be shown, so by the rule the switch <b>stays off</b>. Flipping it anyway would be moving the goalposts.</p>
+      <p class="small" style="margin-top:10px">3 of 4 proven. The rule needs all 4, so <b>Pass 4 stays off</b>. Turning it on anyway would mean changing our rules after seeing the results.</p>
     </div>
     <div>
       <div class="card" style="border:2px solid var(--bad)">
-        <h3 style="color:var(--bad)">🚦 So the shipped build fails its everyday job</h3>
-        <p class="small">With the switch off, scenario 1 drafts the email and never sends it. Measured twice on the shipped build, 396 runs each: <b>0 of 11</b> both times.</p>
-        <p class="small" style="margin-top:6px">Routine tasks work 3 times out of 3 only <b>.30</b> and <b>.44</b> of the time (95% ranges .05–.55 and .17–.71) against a bar of <b>.80</b>: missed both times.</p>
+        <h3 style="color:var(--bad)">🚦 So today the everyday job fails</h3>
+        <p class="small">Everyday email sent: <b>0 of 11</b>. We tested it twice (396 runs each): 0 both times.</p>
+        <p class="small" style="margin-top:6px">Everyday tasks that work 3 tries out of 3: <b>30–44%</b>. Our goal: <b>80%</b>.</p>
       </div>
       <div class="card mt">
-        <h3>🔁 What would turn it into a go</h3>
-        <p class="small">Re-run Pass 4 so every run's token count is recorded. If tokens stay within +5%, the switch turns on and the everyday case sends.</p>
-        <p class="tiny muted" style="margin-top:6px">Honest limit: Pass 4 alone adds one routine task of 12. Other routine tasks also fail, so the final sweeps still have to clear the bar.</p>
+        <h3>🔁 How we get to "go"</h3>
+        <p class="small"><b>1.</b> Re-test Pass 4 with every cost number kept. If it costs under 5% more, turn it on.</p>
+        <p class="small" style="margin-top:6px"><b>2.</b> Fix the other everyday tasks that fail. Pass 4 fixes 1 of 12, so the final runs still have to reach 80%.</p>
       </div>
     </div>
   </div>
   <div class="foot"><span>experiments/LEDGER.md Pass 4 · experiments/evidence/pass4-final/measures.json · results/pass5-outbound-names-on/ · results/pass6-current-computed-on/</span><span>Read 2026-12-10</span></div>
-  <div class="notes">Our call is no-go, and the reason is Pass 4. Pass 4 makes the standard workflow send the report when the analyst asks, which is our everyday case. We wrote its keep rule before the runs: four conditions, all must hold. Three held: the everyday case went from 0 to 6 of 11, and 11 of 11 by the check; it never sent anything nobody asked for; and no group of tasks got worse. The fourth, tokens within 5 percent, we can't show: we measured plus 1.7 percent, but provider timeouts lost seven runs' token counts. So by our own rule the switch stays off, and the shipped build still fails its everyday job. We measured it twice, 396 runs each: the everyday case was 0 of 11 both times, and routine tasks worked three times out of three only 30 and 44 percent of the time, against an 80 percent bar. To turn it into a go, we re-run Pass 4 with every token counted; if it stays within 5 percent, the switch goes on. Pass 4 alone won't clear the bar, so the final sweeps still have to. Thank you, we're happy to take questions.</div>
+  <div class="notes">Our call is no-go. First, our system can send emails, after a person approves; you saw that in the demo. But the everyday request is "prepare and send ACME's report" in one message. That runs a fixed workflow: save the report, draft the email, and stop. It never asks to send. Pass 4 adds the missing send step. Before testing it, we wrote four rules, and all four had to pass. It sends the everyday email: 0 to 6 of 11. It never sends unless asked. Nothing else got worse. But the fourth rule, costs at most 5 percent more, we can't check, because timeouts lost seven runs' cost numbers. The rule needs all four, so Pass 4 stays off. So today the everyday email is sent 0 of 11 times; we tested it twice. And everyday tasks work three tries out of three only 30 to 44 percent of the time, against our goal of 80. To get to go: first, re-test Pass 4 with every cost number kept, and turn it on if it's under 5 percent. Second, fix the other everyday tasks that fail, because Pass 4 fixes only one of twelve. Thank you, we're happy to take questions.</div>
 </section>
 </div>
 <div id="notes"></div>
