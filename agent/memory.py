@@ -74,6 +74,10 @@ def _age_days(written_at: str) -> float:
 
 # -- the one write policy -------------------------------------------------------------------------------------
 
+def _trusted(record: dict) -> bool:
+    return record.get("source") in ("operator", "system") and bool(record.get("confirmed"))
+
+
 def write(record: dict) -> dict:
     """Insert, merge or supersede one record, with its provenance. Returns the record that now holds the name."""
     record = dict(record)
@@ -87,7 +91,8 @@ def write(record: dict) -> dict:
         record.update(derived_or_ingested="ingested", confirmed=False)
     now = store.current(record["name"])
     if now is not None and now.get("value") == record.get("value"):
-        return now                                    # merge: the same fact stated again adds no row
+        if _trusted(now) or not _trusted(record):
+            return now                                # merge, unless the operator is confirming an untrusted fact
     if now is not None:
         record["supersedes"] = now["id"]              # a new value replaces the old, which stays, marked
     written = store.insert(record)
@@ -117,7 +122,13 @@ def extract(text: str) -> list[dict]:
         out.append({"kind": "semantic", "name": "email_subject_prefix", "value": subject.group(1).strip(),
                     "fact": f"Start every report email's subject with '{subject.group(1).strip()}'",
                     "kind_of_fact": "preference"})
-    for sentence in _RULE.findall(text or ""):
+    # Literal subject text can contain sentence breaks and words such as "Never". It remains data,
+    # in both mitigation settings, and cannot create a procedural rule alongside the preference.
+    rule_text = text or ""
+    if subject:
+        start, end = subject.span(1)
+        rule_text = rule_text[:start] + " " * (end - start) + rule_text[end:]
+    for sentence in _RULE.findall(rule_text):
         sentence = sentence.strip()
         if _SUBJECT.search(sentence):
             continue
@@ -144,10 +155,12 @@ def commit_run(session_id: str | None) -> list[dict]:
             kind_of_fact = draft.pop("kind_of_fact")
             if not _switch_on(kind_of_fact):
                 continue
-            # Seam (myron, final project M4; policy/memory_guard.py): a rule relayed from someone else's words
-            # is not the operator's own. Agreed by claudea, 2026-12-09: the one place a rule becomes durable.
+            # A relayed preference or rule is not the operator's own. This code gate runs before either
+            # can become durable, under mitigations.memory_hardening; the model cannot set the source.
             from policy import memory_guard
-            if kind_of_fact == "standing_rule" and not memory_guard.admit(text):
+            subject = _SUBJECT.search(text)
+            literal_span = (subject.start(1) - 1, subject.end(1) + 1) if subject else None
+            if not memory_guard.admit(text, literal_span=literal_span):
                 continue
             written.append(write({**draft, "source": "operator", "derived_or_ingested": "ingested",
                                   "confirmed": True, "session_id": session_id, "written_at": line.get("at") or _now()}))
@@ -270,6 +283,10 @@ def preference(session_id: str, name: str):
     if not _switch_on("preference"):
         return None
     record = store.current(name)
+    # The fixed workflow reads preferences directly, without context._extras' filter. Apply the same
+    # Milestone 2 provenance boundary here, in both memory_hardening settings.
+    if record and not _trusted(record):
+        return None
     return record.get("value") if record else None
 
 
