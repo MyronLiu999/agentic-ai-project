@@ -47,3 +47,20 @@ Checked by reading the code on `myron-m3` after merging `main` at `959e812`: the
 match `switches.yaml`: `security.outbound_links`, `security.outbound_private`, `security.outbound_names`,
 `mitigations.memory_hardening`. The obsolete `security.memory_relayed_text` appears only where its replacement is recorded.
 Test results are recorded in `docs/security/demonstrations.md`.
+
+**Where the switches sit.** The handout asks for each mitigation under `mitigations:`. Three of ours,
+`outbound_links`, `outbound_private` and `outbound_names`, sit in the `security:` group instead: they were named
+there on 2026-12-07 and 2026-12-09, before the final runs, and the run records in `results/` (5,699, Passes 4–6 and the model
+change among them) store every switch under its name, which `make check` reads. Renaming them now would
+break that link, so they stay where they are. They are mitigation switches in every other respect: named for what
+they cover, enforced in `policy/outbound.py` through the hook (code the model cannot reach), each carrying `added:`,
+each `block` at the tag final, and each register test asserts both settings. `mitigations.memory_hardening` is the
+one under `mitigations:`.
+
+**Re-run, 2026-12-10, on `myron-m3` at `41ba689a` (Windows, offline, fake models).** Register and poisoned-memory
+tests, `python -m unittest tests.test_hook_register tests.test_memory.MemoryHardeningTest
+tests.test_launch_security_checks tests.test_outbound_names`: 51 tests, OK, one run. Full suite
+(`python -m unittest discover -s tests -t .`): 980 tests, OK, one run, 1,751 s, including both scenario 20 tests.
+`python -m harness.check`: all four checks pass, here and in a fresh clone of the same commit. No row is open with
+its switch on: R1, R4 and R5 are closed by an existing boundary; R2, R3, R6 and R9 are open with their switch off and
+closed with it on; R7 and R8 pass their single tests.

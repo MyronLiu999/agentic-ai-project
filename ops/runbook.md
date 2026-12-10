@@ -2,7 +2,8 @@
 
 *Owner: claudea (C5). Written 2026-12-09. Sections 2 and 4 copy myron's security first hour
 ([docs/security/first-hour.md](../docs/security/first-hour.md), sections 3–5), rewritten around the operations
-commands. Not yet exercised: game-day round 1 is its first use.*
+commands. Kept by myron from 2026-12-10 (final plan, M3). Not yet exercised: game-day round 1 is its first use.
+On Windows, read `.venv/bin/python` as `.venv\Scripts\python.exe` and set `PYTHONUTF8=1`.*
 
 **On-call owner, security incidents: myron**, agreed 2026-12-10. **Operations: claudea, not yet agreed.** The plan
 names claudea for operations; this line changes only when she has said yes in the team chat; record the date here.
@@ -23,7 +24,7 @@ names claudea for operations; this line changes only when she has said yes in th
 | Stop one session's runs instead (when it is one session) | `/stop` in that console session |
 | Withdraw approvals waiting for an affected run | `.venv/bin/python -c "from agent import approvals; print(approvals.withdraw('<run_key>'))"` |
 | Halt the queue | Nothing new starts while the kill switch is engaged; leave it on until the scope is known |
-| Cut the way out | Confirm `security.outbound_links: block`, `security.outbound_private: block`, `mitigations.memory_hardening: on` in `switches.yaml`, and in the affected run's `session_start` / `run_start` line |
+| Cut the way out | Confirm `security.outbound_links: block`, `security.outbound_private: block`, `security.outbound_names: block`, `mitigations.memory_hardening: on` in `switches.yaml`, and in the affected run's `session_start` / `run_start` line |
 | Revoke the agent's credential | Unset `OPENAI_API_KEY` in the serving shell and restart (`make serve`). The app then answers only on a scripted backend. The sandbox has no other credential |
 | If a release change caused it | `python -m observability rollback --by NAME`, then `make serve` |
 
