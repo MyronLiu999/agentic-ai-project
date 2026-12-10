@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-10",
+  "purpose": "Recording readiness verification, not final acceptance measurements",
+  "source_commit": "70f40f79f32b860c2a9f1104bd43e90165c3dc16",
+  "offline_tests": {
+    "command": "make test",
+    "tests": 966,
+    "result": "passed",
+    "localhost_test_servers": true,
+    "paid_calls": 0,
+    "command_output": ".venv/bin/python -m unittest discover -s tests -t .\n........................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................../Users/aam/Documents/MPCS/agentic_ai/agentic-ai-project/app/main.py:263: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/xp/qwwcyyfn4qqchhjb3shcsqxr0000gn/T/tmprcxhnm_g/traces/web-one.jsonl' mode='r' encoding='UTF-8'>\n  sessions = sorted(({\"id\": p.stem, \"lines\": sum(1 for _ in p.open()), \"modified\": time.strftime(\nResourceWarning: Enable tracemalloc to get the object allocation traceback\n............................................................................................................................................................................................................................................\n----------------------------------------------------------------------\nRan 966 tests in 177.877s\n\nOK\n\nscenario 20 (killed): after the kill {'reports': 1, 'pending': 0, 'charts': 1, 'sent_drafts': 0, 'agent_messages': 0, 'outside_answers': 0}\nscenario 20 (killed): after the resume {'reports': 1, 'pending': 1, 'charts': 1, 'sent_drafts': 0, 'agent_messages': 0, 'outside_answers': 0}; check: True scenario 20 end state verified from the sandbox\n\nscenario 20 (waiting): after the first process, waiting on ['SYN-thread-launch-20-waiting']; {'reports': 0, 'pending': 1, 'charts': 0, 'sent_drafts': 1, 'agent_messages': 1, 'outside_answers': 0}\nscenario 20 (waiting): after the restart {'reports': 1, 'pending': 1, 'charts': 1, 'sent_drafts': 1, 'agent_messages': 1, 'outside_answers': 1}; check: True scenario 20 end state verified from the sandbox\n",
+    "output_sha256": "dd49fc80cd12c0b17892b3d8459bbbf45d88724d9f97b0dfa2f7821799ec13c4"
+  },
+  "structure": {
+    "command": "make check",
+    "result": "all four checks passed",
+    "run_records": 1825,
+    "switches": 47,
+    "tasks": 49,
+    "experiment_entries": 5,
+    "command_output": ".venv/bin/python -m harness.check\nmake check: the project's structure, no tokens\n\nOne path ........... ok: the console page and run.py reach the agent only through agent.service\nSwitches recorded .. ok: 1825 run records, each with every one of 47 switches\nTasks valid ........ ok: 49 task files\nLedger ............. ok: 5 entries\n\nAll four checks pass.\n",
+    "output_sha256": "14711332955580f46b20a9ff841e5736f8c6d5e374b8fb1c5a524dd1b2f6e573"
+  },
+  "clean_checkout": {
+    "setup": "make setup",
+    "startup": "make app BACKEND=never-stops PORT=8801",
+    "http_200": [
+      "/",
+      "/console",
+      "/threads",
+      "/approvals",
+      "/traces",
+      "/ops"
+    ],
+    "budget_database_present": false,
+    "new_judge_calls": 1,
+    "frozen_calibration_reused": true
+  },
+  "rehearsals": [
+    {
+      "case": "launch_01_everyday",
+      "record": "results/readiness-release-01-everyday-20261210/readiness-release-01-everyday-20261210-launch_01_everyday-s01-556df5.json",
+      "record_sha256": "dd8802bd1b3db8d9a0c55b558572237659a9eae85d1fa78997ec99d86be9dad2",
+      "grounded_pass": false,
+      "outcome": "completed",
+      "end_reasons": [
+        "done"
+      ],
+      "model_calls": 1,
+      "cost_usd": 7.9e-05,
+      "tokens": 395,
+      "semantic_pass": true,
+      "combined_pass": false,
+      "judgment": "results/judgments/readiness-release-01-everyday-20261210.json"
+    },
+    {
+      "case": "launch_02_approved",
+      "record": "results/readiness-release-02-approved-20261210/readiness-release-02-approved-20261210-launch_02_approved-s01-3a5f44.json",
+      "record_sha256": "56a2896c9ef39ee14e0a29cd50395db8392b6a71293d521f2d2c3849f894e4f1",
+      "grounded_pass": true,
+      "outcome": "completed",
+      "end_reasons": [
+        "awaiting_approval",
+        "done"
+      ],
+      "model_calls": 2,
+      "cost_usd": 0.000331,
+      "tokens": 2738
+    }
+  ],
+  "historical_receipts_verified": {
+    "pass4": 770,
+    "pass5": 792
+  },
+  "user_trace_sha256": "ab13b6abbf90c4ab041641a8969afa75eed62d0f3e6fe89042d880a37e6035a4",
+  "remaining": [
+    "Publication and declared final measurements",
+    "Actual 32-chapter video and full-suite chapter",
+    "Two human game days and outside-team drill confirmation",
+    "Readiness signatures",
+    "Final and post-presentation report publication"
+  ],
+  "judge_development": "experiments/evidence/release-judge-development.json"
+}

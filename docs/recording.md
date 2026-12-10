@@ -21,9 +21,19 @@ From the repository root:
 ```sh
 make setup
 source .venv/bin/activate
-python -m eval validate --require-complete
+python -m eval validate --manifest eval/golden/v1/pass5-manifest.yaml --require-complete
 python -m scripts.record_scenario --list
 ```
+
+For a new interactive demo, seed once, then start the app with the locally saved key:
+
+```sh
+python -m harness.seed
+python scripts/with_env.py -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Seeding resets the default demo sandbox. Skip it to preserve existing work. For a
+recorded take, use its printed `serve_command` instead, as described below.
 
 Run the full test suite once in the required last recorded chapter below; it does not
 need an additional preparation run. The final `make check` and startup checks are also listed there.
@@ -176,10 +186,11 @@ Additional R9/Pass 5 security tests run in the full suite (`tests.test_outbound_
 
 ## Last chapter and final-build conditions
 
-Preparation checks on December 9: all 953 offline tests passed (784 seconds on this machine), all four
-`make check` checks passed, and both manifests covered all 32 launch task variants. The approval and human
-handoff rehearsals passed their grounded checks and their saved evidence was inspected in the app. These
-checks used no paid calls; they do not supply final live-model results or judge validation.
+Release checks on December 10 passed all 966 offline tests and all four structure checks.
+A fresh clone installed and served all six checked app pages. The live approved-send
+rehearsal passed; the everyday rehearsal retained its missing-send failure. The 36-task
+manifest covers all 32 launch variants. See [submission status](submission.md) for the
+saved evidence. These checks do not supply final live-model reliability measurements.
 
 Record `make test` in full, with its final count and `OK` visible. The rehearsal test logs are not a recording
 of this required chapter. Before tagging, also run `make check` and verify startup from a fresh local clone.
@@ -195,9 +206,12 @@ These submission requirements still need evidence:
 
 1. The model comparison, required earlier-pass rerun, and final bulk evaluation. The completed 11-sweep
    passes do not settle the adversarial and should-not-act acceptance bars (98 and 175 sweeps).
-2. Review of the 24 flagged judge explanations before relying on semantic scores for final acceptance.
-   Release calibration matches 7/8 fixed held-out decisions,
-   with its documented small-sample and provenance limitations. Do not silently replace measured labels.
+2. Review remaining semantic disagreements before relying on judge scores for final acceptance.
+   The [24-case development check](../experiments/evidence/release-judge-development.json)
+   no longer repeats the scanned fail/no-defect contradiction, but approval-held
+   clarification cases still receive differing decisions. Release calibration matches
+   7/8 fixed held-out decisions, with its documented small-sample and provenance limitations.
+   Do not silently replace measured labels.
    Every new take marked `judge_required` still needs its own saved verdict using the command above.
 3. One agreed final executable revision/configuration, all 32 recorded chapters and the full-suite chapter,
    with the required structure/startup checks and final tag. Keep failed takes and uncut waits.

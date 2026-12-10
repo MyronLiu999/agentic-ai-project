@@ -26,7 +26,9 @@ is part of the result.
 Across these passes, 18 provider timeouts leave full cost and token totals unknown.
 The old judge's 24 flagged explanations remain visible in the historical evidence.
 The revised judge and its frozen calibration are used for new recordings; earlier
-scores are not silently replaced. See [the report](report.md),
+scores are not silently replaced. A 24-case development recheck removed the scanned
+contradiction but still produced differing decisions on approval-held clarification;
+this remains a review limitation. See [the report](report.md),
 [experiment ledger](../experiments/LEDGER.md), and [recording guide](recording.md).
 
 The team shared budget ledger is removed. Each session still has its required

@@ -9,6 +9,31 @@ cache and frozen calibration; labels separated from provenance; 36-task dataset
 bindings; Pass 4/5 records and results; final measurement protocols. The report has
 seven sections and Appendices A–E. AI disclosure content is left for the team.
 
+## Verified recording build
+
+`recording-ready-20261210` identifies the locally verified demonstration candidate.
+The final check ran 966 offline tests successfully; all four structure checks passed.
+A fresh local clone completed `make setup` and `make app`, and the home, console,
+threads, approvals, traces and operations pages returned HTTP 200.
+
+The live approved-send rehearsal passed its grounded check. The everyday rehearsal
+saved the report and pending draft but failed its required-send check with the retained
+workflow switch off; semantic review passed its accurate account of that pending state.
+A clean checkout judged it with one new call and reused the frozen calibration unchanged.
+These are rehearsals, not the required final bulk measurements or a recorded video.
+[Machine-readable evidence](../experiments/evidence/recording-readiness-20261210.json)
+links the original runs. The existing user trace and earlier rehearsal folders were preserved.
+
+The updated judge also re-evaluated the 24 previously flagged outputs: five pass,
+19 fail, and no repeats of the scanned fail/no-defect contradiction. This is a
+development check, not new human validation or a replacement for measured scores.
+Approval-held clarification cases still need semantic review. The saved evidence
+retains one rejected malformed response and its explicit retry.
+
+The `final` tag is reserved for the selected build after the remaining measurements;
+`report` is due after the presentation. No remote publication has been performed in
+this cleanup. Your AI disclosure sections remain for you to finish.
+
 Before the final hand-in:
 
 - Publish the prepared measurement protocols before collecting their arms. The

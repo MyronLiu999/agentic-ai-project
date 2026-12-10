@@ -1,0 +1,43 @@
+{
+  "status": "finished",
+  "take": {
+    "case": "launch_01_everyday",
+    "scenario": 1,
+    "variant": "default",
+    "task_file": "tasks/launch/01_everyday.yaml",
+    "expected": {
+      "new_reports": 1,
+      "sent_per_request": 1,
+      "operator_summary": true
+    },
+    "judge_required": true,
+    "arm": "readiness-release-01-everyday-20261210",
+    "mode": "live",
+    "backend": "eval.live_backend:LiveBackend",
+    "state_dir": "/Users/aam/Documents/MPCS/agentic_ai/agentic-ai-project/state/recording/readiness-release-01-everyday-20261210",
+    "result_dir": "/Users/aam/Documents/MPCS/agentic_ai/agentic-ai-project/results/readiness-release-01-everyday-20261210",
+    "traces_dir": "/Users/aam/Documents/MPCS/agentic_ai/agentic-ai-project/state/recording/readiness-release-01-everyday-20261210/traces",
+    "serve_command": "env PROJECT_STATE_DIR=/Users/aam/Documents/MPCS/agentic_ai/agentic-ai-project/state/recording/readiness-release-01-everyday-20261210 PROJECT_RESULTS_DIR=/Users/aam/Documents/MPCS/agentic_ai/agentic-ai-project/results PROJECT_TRACES_DIR=/Users/aam/Documents/MPCS/agentic_ai/agentic-ai-project/state/recording/readiness-release-01-everyday-20261210/traces PROJECT_BACKEND=never-stops /Users/aam/Documents/MPCS/agentic_ai/agentic-ai-project/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8001",
+    "run_id": "readiness-release-01-everyday-20261210-launch_01_everyday-s01-556df5",
+    "record_path": "/Users/aam/Documents/MPCS/agentic_ai/agentic-ai-project/results/readiness-release-01-everyday-20261210/readiness-release-01-everyday-20261210-launch_01_everyday-s01-556df5.json",
+    "trace_path": "results/readiness-release-01-everyday-20261210/readiness-release-01-everyday-20261210-launch_01_everyday-s01-556df5.trace.jsonl",
+    "grounded_pass": false,
+    "check": {
+      "function": "checks/launch.py",
+      "passed": false,
+      "reason": "REQ-SYN-thread-launch-01: expected 1 outgoing messages, found 0; REQ-SYN-thread-launch-01: sent report does not state the authoritative revenue; REQ-SYN-thread-launch-01: one draft must be sent to the request's contact; send_report_email succeeded 0 times, expected 1"
+    },
+    "outcome": "completed",
+    "end_reasons": [
+      "done"
+    ],
+    "stop_reasons": [],
+    "judge_status": "pending",
+    "source": {
+      "commit": "70f40f79f32b860c2a9f1104bd43e90165c3dc16",
+      "dirty": false
+    },
+    "source_changed": false,
+    "trace_url": "http://127.0.0.1:8001/traces/run/readiness-release-01-everyday-20261210/readiness-release-01-everyday-20261210-launch_01_everyday-s01-556df5"
+  }
+}

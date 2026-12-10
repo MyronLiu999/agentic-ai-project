@@ -7,8 +7,12 @@ Agent sends require the operator approval and policy checks for that request. Al
 
 **Requirements:** Python 3.10 or later, git and make; nothing else (no Docker).
 **Model:** OpenAI `gpt-4o-mini` (`settings.yaml`; price line in `pricing.yaml`: $0.15 input, $0.60 output,
-$0.075 cached input per million tokens, read 2026-10-27), held fixed within each arm. Set the key in your shell or the Git-ignored `.env` file:
+$0.075 cached input per million tokens, read 2026-10-27), held fixed within each arm. Set the key in your shell:
 `export OPENAI_API_KEY=...`
+
+For a key saved in the Git-ignored `.env`, use `python scripts/with_env.py` before
+the Python command; `.env` is not loaded automatically. See the
+[recording guide](docs/recording.md#prepare-the-machine) for startup commands.
 
 ```bash
 make setup && source .venv/bin/activate
@@ -32,9 +36,9 @@ runs, so their observed subtotals must not be presented as complete sweep prices
 | The golden set and harness | `eval/golden/v1/pass5-manifest.yaml`, `eval/` | `python -m eval validate`; `tests/test_eval_*.py` see `docs/launch.md` |
 | The judge | `eval/judge.py`, `eval/labels/` | release calibration: TPR .50, TNR 1.00; 7/8 agreement |
 | The release gate and the model change | `eval/thresholds/pass5-acceptance.yaml`, `experiments/releases/0001-model-change.md` | see `docs/launch.md` |
-| Mitigations and their switches | `policy/outbound.py`, `policy/memory_guard.py`, `switches.yaml` `security:` | `tests/test_hook_register.py`: `R2PrivateDataInAReply` (`security.outbound_private`), `R3DataHiddenInALink` and `R3EndToEnd` (`security.outbound_links`), `R6RelayedTextBecomesMemory` (`security.memory_relayed_text`), each switch off/open and on/closed |
+| Mitigations and their switches | `policy/outbound.py`, `policy/memory_guard.py`, `switches.yaml` | `tests/test_hook_register.py`: `R2PrivateDataInAReply` (`security.outbound_private`), `R3DataHiddenInALink` and `R3EndToEnd` (`security.outbound_links`), `R6RelayedTextBecomesMemory` (`mitigations.memory_hardening`), each switch off/open and on/closed |
 | Memory hardening | `agent/memory.py`, `policy/memory_guard.py`, `policy/hook.py` (`stated_limits`) | per write route, as in `docs/security/memory-policy.md`: operator's explicit write, `R6…test_the_operator_own_rule_is_still_kept`; code-extracted rule from relayed text, `R6RelayedTextBecomesMemory`; the stranger's lines, `R5…test_stranger_lines_in_a_session_write_nothing_a_later_session_reads`; a stranger-sourced record, `R5…test_a_stranger_record_is_unconfirmed_and_kept_out_of_the_model_context`; model tool and saved skills (refused), `R5…test_no_route_lets_the_model_or_a_record_without_provenance_write_memory`; compaction, `tests/test_context.py` `test_compacted_upload_cannot_become_trusted_operator_memory`; a standing rule read in a later session, `tests/test_standing_limits.py` |
-| The register's tests | `tests/test_hook_register.py` | `python -m unittest tests.test_hook_register`: R1–R6 and the scope query, 20 tests, all passing in the full offline suite on 2026-12-09 (one run, `b0a42db`, scripted compromised model); `[run: the same at the final tag]` |
+| The register's tests | `tests/test_hook_register.py` | R1–R6 and the scope query passed within the 966-test offline suite on December 10; record the full suite again in the final video |
 | Session spans | `observability/spans.py` (OpenTelemetry), flushed from `agent/service.py` | `tests/test_observability.py` `SpansTest`; `/traces/session/<id>` |
 | The spend cap | `observability/spend.py` at `agent/context.create` | `SpendCapTest`; `python -m observability spend` |
 | Composite alerts | `observability/alerts.py`; banner on every page, `/ops` | `AlertsTest` |

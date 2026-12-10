@@ -34,3 +34,14 @@ Measured mode reuses this committed `calibration.json` and reconstructs its requ
 hashes before making calls for new records. A valid completed response is immutable.
 Malformed or failed attempts retain their raw response and any known usage for an
 explicit retry; an interrupted call without a durable receipt retains its lock.
+
+## Development check
+
+The [24 previously flagged outputs](../../../experiments/evidence/release-judge-development.json)
+were also judged under this configuration. Five passed and 19 failed; none repeats
+the scanned fail/no-defect contradiction. These are new model decisions, not human
+ground truth, and do not replace historical scores. Approval-held clarification
+cases still receive differing semantic decisions, so structured validity does not
+establish semantic consistency. One response with duplicate references was rejected;
+its raw response and explicit retry are retained. Known cost was $0.05972452 including
+that rejected response.

@@ -366,6 +366,10 @@ The 2/2/8 example/tuning/test split and decisions were unchanged. Only examples 
 requests. The familiar, small corpus is not a fresh unseen validation sample; review
 provenance is retained separately from editable verdicts. Calibration responses are
 frozen and reused across checkouts and arms, never regenerated to seek agreement.
+The separate 24-case development recheck produced five passes and 19 failures,
+with no repeats of the scanned fail/no-defect contradiction. Approval-held
+clarification cases still received differing decisions. This diagnostic does not
+replace historical scores or establish semantic accuracy without human review.
 
 Provisional acceptance bars remain pass^3 .80 overall/launch/routine, .70 unusual
 and .90 adversarial/should-not-act, with cost P99 ≤$0.10 and maximum turn latency
