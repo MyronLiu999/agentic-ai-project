@@ -1,0 +1,10 @@
+{
+  "status": "reviewed_timeout_after_successful_effect",
+  "run_id": "pass4-send-when-asked-off-launch_18_long-s02-42a938",
+  "budget_call_id": 434,
+  "recorded_error": "APITimeoutError",
+  "grounded_pass": true,
+  "accounted_upper_bound_usd": 0.0528,
+  "actual_provider_cost_usd": null,
+  "decision": "Retain full reservation and all raw effects/checks. Archive the interrupted measurement because the collector must be fixed to retain a timeout after a successful grounded effect. No original record is relabeled or overwritten."
+}

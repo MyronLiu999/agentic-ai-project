@@ -2,7 +2,9 @@
 .venv/
 .env
 state/
+# Historical local evidence; no longer used by any runner
 /.a5-budget/
+/.eval-cache/
 __pycache__/
 *.pyc
 .DS_Store

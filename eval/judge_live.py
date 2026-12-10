@@ -1,20 +1,18 @@
-"""Explicit live A5 calibration, sharing one durable $5 authorization ledger."""
+"""Explicit live A5 calibration with metered, resumable response evidence."""
 import argparse
-from contextlib import closing
-from decimal import Decimal, ROUND_CEILING
 import hashlib
 import json
 import math
 import os
+import re
 from pathlib import Path
-import sqlite3
 import sys
 import time
 
 import yaml
 
 from eval.judge import _digest, judge_version, validate, validate_labels, validate_independence
-from eval.judge_runner import CalibrationFailure, load_json, run_judge, save_bundle
+from eval.judge_runner import CalibrationFailure, load_json, parse_response, run_judge, save_bundle
 from eval.manifest import load_manifest
 from harness import ROOT
 from harness.client import ModelResponse, Usage
@@ -22,98 +20,25 @@ from harness.pricing import PriceSheet
 
 MODEL = 'gpt-6-luna'
 CONTEXT = 1_050_000
-SETTINGS = {'temperature': 0, 'max_completion_tokens': 512,
-            'reasoning_effort': 'none', 'service_tier': 'default'}
-LIMIT_MICRO_USD = 5_000_000
-# Keep this outside disposable app/test state. Never reset it to obtain more budget.
-LEDGER = ROOT / '.a5-budget/ledger.sqlite3'
-
-
-class Budget:
-    """Integer microdollars; pending requests keep their full worst-case charge."""
-    def __init__(self, path=None):
-        # Only explicit paths (offline tests) may create a ledger. Paid entry points
-        # require the original 24-call history recorded before the A4 pilot.
-        self.path = Path(path) if path is not None else LEDGER
-        if path is not None:
-            self.path.parent.mkdir(parents=True, exist_ok=True)
-            with closing(sqlite3.connect(self.path)) as db, db:
-                db.execute('CREATE TABLE IF NOT EXISTS calls (id INTEGER PRIMARY KEY, '
-                           'amount INTEGER NOT NULL, pending INTEGER NOT NULL, request_key TEXT NOT NULL UNIQUE, '
-                           'request TEXT NOT NULL, response TEXT)')
-        else:
-            try:
-                with closing(self._connect()) as db:
-                    rows = db.execute('SELECT id,amount,pending,request_key FROM calls WHERE id<=24 ORDER BY id').fetchall()
-                digest = hashlib.sha256(json.dumps(rows, separators=(',', ':')).encode()).hexdigest()
-                if digest != '844ca45054c46db1a9a6e9dfb2fab46d85bd0de7853c2bb7438888dd4bee4687':
-                    raise ValueError('original spending history does not match')
-            except (sqlite3.Error, ValueError):
-                raise ValueError('restore the original shared budget ledger; a new $5 allowance is not authorized') from None
-
-    def _connect(self):
-        return sqlite3.connect(self.path.resolve().as_uri() + '?mode=rw', uri=True)
-
-    def lookup(self, request):
-        with closing(self._connect()) as db:
-            row = db.execute('SELECT pending,response FROM calls WHERE request_key=?', (_digest(request),)).fetchone()
-        if row and row[0]:
-            raise ValueError('identical request has an uncertain/pending charge; reconcile before retrying')
-        return json.loads(row[1]) if row else None
-
-    def reserve(self, amount, request):
-        if type(amount) is not int or not 0 < amount <= LIMIT_MICRO_USD:
-            raise ValueError('invalid reservation or $5 A5 budget exceeded')
-        payload = json.dumps(request, allow_nan=False)
-        with closing(self._connect()) as db, db:
-            db.execute('BEGIN IMMEDIATE')
-            if db.execute('SELECT 1 FROM calls WHERE pending=1').fetchone():
-                raise ValueError('uncertain shared charge; reconcile before any further call')
-            if db.execute('SELECT 1 FROM calls WHERE request_key=?', (_digest(request),)).fetchone():
-                raise ValueError('request already recorded; reuse settled evidence or reconcile its pending charge')
-            used = db.execute('SELECT COALESCE(SUM(amount),0) FROM calls').fetchone()[0]
-            if used + amount > LIMIT_MICRO_USD:
-                raise ValueError('$5 total A5 budget has insufficient unreserved funds')
-            return db.execute('INSERT INTO calls(amount,pending,request_key,request) VALUES (?,1,?,?)',
-                              (amount, _digest(request), payload)).lastrowid
-
-    def settle(self, token, amount, response):
-        with closing(self._connect()) as db, db:
-            db.execute('BEGIN IMMEDIATE')
-            held = db.execute('SELECT amount,pending FROM calls WHERE id=?', (token,)).fetchone()
-            if (not held or held[1] != 1 or type(amount) is not int or not 0 <= amount <= held[0]):
-                raise ValueError('invalid budget settlement; original reservation retained')
-            db.execute('UPDATE calls SET amount=?,pending=0,response=? WHERE id=?',
-                       (amount, json.dumps(response, allow_nan=False), token))
-
-    def summary(self):
-        with closing(self._connect()) as db:
-            total, pending = db.execute('SELECT COALESCE(SUM(amount),0), '
-                                       'COALESCE(SUM(CASE WHEN pending=1 THEN amount ELSE 0 END),0) FROM calls').fetchone()
-        return {'limit_usd': LIMIT_MICRO_USD / 1_000_000, 'accounted_usd': total / 1_000_000,
-                'pending_usd': pending / 1_000_000, 'remaining_usd': (LIMIT_MICRO_USD - total) / 1_000_000}
+SETTINGS = {'max_completion_tokens': 4096,
+            'reasoning_effort': 'medium', 'service_tier': 'default'}
+CACHE = ROOT / '.eval-cache/judge'
 
 
 class LiveJudge:
     free = False
 
-    def __init__(self, budget, *, send=None):
-        self.budget, self.send = budget, send
+    def __init__(self, *, cache=None, send=None, retry_requests=()):
+        self.cache = Path(cache) if cache is not None else CACHE
+        self.send = send
+        self.retry_requests = set(retry_requests)
+        if any(len(k) != 64 or any(c not in '0123456789abcdef' for c in k) for k in self.retry_requests):
+            raise ValueError('retry request must be an exact saved SHA-256 request ID')
         self.price = PriceSheet().models[MODEL]
         rates = [self.price.input, self.price.output, self.price.cache_read,
                  self.price.cache_write_5m, self.price.cache_write_1h]
         if any(not math.isfinite(x) or x <= 0 for x in rates) or not self.price.source or not self.price.read:
             raise ValueError('live judge needs verified positive prices')
-        # Reserve the whole documented context, not a tokenizer estimate. Include
-        # long-context, Fast and regional premiums even though Standard is requested.
-        self.input_ceiling = max(Decimal(str(x)) for x in rates[0:1] + rates[2:]) * 2 * 2 * Decimal('1.1')
-        self.output_ceiling = Decimal(str(self.price.output)) * Decimal('1.5') * 2 * Decimal('1.1')
-
-    def _charge(self, input_tokens, output_tokens):
-        # USD/million * tokens is already micro-USD.
-        return int((input_tokens * self.input_ceiling + output_tokens * self.output_ceiling)
-                   .to_integral_value(rounding=ROUND_CEILING))
-
     def _transport(self):
         if self.send is None:
             import openai
@@ -127,30 +52,55 @@ class LiveJudge:
 
     def __call__(self, request):
         if request['model'] != MODEL or request['settings'] != SETTINGS:
-            raise ValueError('live judge model/settings differ from the budgeted configuration')
-        saved = self.budget.lookup(request)
-        if saved is not None:
-            return self._decode(saved['data'], saved['latency_s'], saved['standard_cost_usd'])[0]
-        send = self._transport()
+            raise ValueError('live judge model/settings differ from the frozen configuration')
+        key = _digest(request)
+        self.cache.mkdir(parents=True, exist_ok=True)
+        path, lock = self.cache / f'{key}.json', self.cache / f'{key}.lock'
         try:
-            token = self.budget.reserve(self._charge(CONTEXT, SETTINGS['max_completion_tokens']), request)
-        except ValueError:
-            # Another process may have finished between lookup and reservation.
-            saved = self.budget.lookup(request)
-            if saved is not None:
-                return self._decode(saved['data'], saved['latency_s'], saved['standard_cost_usd'])[0]
-            raise
-        start = time.monotonic()
+            lock.mkdir()
+        except FileExistsError:
+            raise ValueError(f'judge request {key} is active or interrupted; inspect its lock before continuing') from None
+        dispatched, durable = False, False
         try:
-            data = send(model=MODEL, messages=[{'role': 'system', 'content': request['system']},
-                                              *request['messages']], **SETTINGS)
-            response, charge = self._decode(data, time.monotonic()-start)
-            self.budget.settle(token, charge, {'data': data, 'latency_s': response.latency_s,
-                                              'standard_cost_usd': response.cost_usd, 'pricing_read': self.price.read})
+            if path.exists():
+                saved = load_json(path)
+                if saved['request'] != request:
+                    raise ValueError('judge cache input mismatch')
+                if key not in self.retry_requests:
+                    if saved['status'] != 'complete':
+                        raise ValueError(f'judge request {key} failed; review it before using --retry-request {key}')
+                    return self._decode(saved['data'], saved['latency_s'], saved['standard_cost_usd'])
+                if saved['status'] == 'complete':
+                    raise ValueError('valid completed judge decisions are immutable; use the frozen response')
+                archive = self.cache / 'attempts'
+                archive.mkdir(exist_ok=True)
+                path.replace(archive / f'{key}-{time.time_ns()}.json')
+                self.retry_requests.remove(key)
+            send = self._transport()
+            start, data, response = time.monotonic(), None, None
+            try:
+                extra = {'response_format': request['response_format']} if 'response_format' in request else {}
+                dispatched = True
+                data = send(model=MODEL, messages=[{'role': 'system', 'content': request['system']},
+                                                  *request['messages']], **SETTINGS, **extra)
+                response = self._decode(data, time.monotonic() - start)
+                parse_response(response, request, set(re.findall(r'^FAIL ([a-z][a-z0-9_]*):', request['system'], re.M)))
+                saved = {'status': 'complete', 'request': request, 'data': data,
+                         'latency_s': response.latency_s, 'standard_cost_usd': response.cost_usd,
+                         'pricing_read': self.price.read}
+            except Exception as exc:
+                # Keep unknown usage and raw responses; never expose provider/key error text.
+                save_bundle({'status': 'failed', 'request': request, 'data': data,
+                             'error_type': type(exc).__name__, 'latency_s': time.monotonic() - start,
+                             'standard_cost_usd': response.cost_usd if response is not None else None}, path)
+                durable = True
+                raise ValueError(f'live judge stopped ({type(exc).__name__}); review request {key} before retrying') from None
+            save_bundle(saved, path)
+            durable = True
             return response
-        except Exception as exc:
-            # Never retry an uncertain billed attempt or expose provider/key text.
-            raise ValueError(f'live judge stopped ({type(exc).__name__}); check the budget ledger before retrying') from None
+        finally:
+            if not dispatched or durable:
+                lock.rmdir()
 
     def _decode(self, data, latency, saved_cost=None):
         if data.get('model') != MODEL or data.get('service_tier', 'default') != 'default':
@@ -171,15 +121,44 @@ class LiveJudge:
                 + output * self.price.output * (1.5 if multiplier == 2 else 1)) / 1_000_000
         from harness.backends import from_openai_response
         content, reason, model, _ = from_openai_response(data, MODEL)
-        return (ModelResponse(content, reason, model, metered, latency, cost if saved_cost is None else saved_cost),
-                self._charge(prompt, output))
+        return ModelResponse(content, reason, model, metered, latency, cost if saved_cost is None else saved_cost)
+
+
+def load_labels(packet):
+    """Merge separately stored provenance, without inferring independence."""
+    packet = Path(packet)
+    labels = load_json(packet / 'labels.json')
+    path = packet / 'provenance.json'
+    if not path.exists():
+        return labels  # Historical inline metadata remains supported.
+    provenance = load_json(path)
+    if (provenance.get('version') != 1 or not isinstance(labels, list)
+            or provenance.get('labels_sha256') != _digest(labels)):
+        raise ValueError('label provenance does not match the editable verdicts')
+    source = provenance.get('labels', [])
+    by_id = {row['run_id']: row for row in source}
+    if len(source) != len(by_id) or set(by_id) != {row['run_id'] for row in labels}:
+        raise ValueError('label provenance has duplicate or missing decisions')
+    merged = []
+    for row in labels:
+        audit = by_id[row['run_id']]
+        if audit.get('output_sha256') != row.get('output_sha256'):
+            raise ValueError('label provenance belongs to different source output')
+        result = dict(row)
+        for field in ('label_source', 'model_assisted'):
+            if field in audit:
+                if field in row and row[field] != audit[field]:
+                    raise ValueError('conflicting label provenance')
+                result[field] = audit[field]
+        merged.append(result)
+    return merged
 
 
 def load_packet(packet, root=ROOT):
     packet, root = Path(packet), Path(root).resolve()
     metadata = load_json(packet / 'samples.json')
     samples = metadata.get('samples') if isinstance(metadata, dict) else None
-    labels = load_json(packet / 'labels.json')
+    labels = load_labels(packet)
     if (not isinstance(samples, list) or not samples or not isinstance(labels, list)
             or any(not isinstance(s, dict) for s in [*samples, *labels])):
         raise ValueError('label packet needs nonempty sample mappings and a labels array')
@@ -231,14 +210,63 @@ def load_packet(packet, root=ROOT):
     return result
 
 
+def load_frozen_calibration(packet, calibration, config, manifest):
+    """Reuse the published baseline; run_judge rechecks every request and decision."""
+    bundle = load_json(Path(packet) / 'calibration.json')
+    saved = bundle.get('calibration', {})
+    if (bundle.get('synthetic') is not False or bundle.get('config') != config
+            or bundle.get('judge_version') != judge_version(config, manifest)
+            or bundle.get('verdicts') != []
+            or any(saved.get(key) != value for key, value in calibration.items())
+            or not isinstance(saved.get('verdicts'), list)):
+        raise ValueError('frozen calibration differs from its packet, configuration or source evidence')
+    return saved
+
+
 def load_config(root=ROOT):
     return yaml.safe_load((Path(root) / 'eval/judge_config.yaml').read_text())
+
+
+def measurement_rows(folder, record, manifest, target, root=ROOT):
+    """Reject incomplete arms and writes into frozen evidence before inference."""
+    root, target = Path(root), Path(target).resolve()
+    protected = [p.parent.resolve() for p in (root / 'results').glob('*/evaluation.json')]
+    protected.append(Path(folder or record.parent).resolve())
+    if any(target.is_relative_to(p) for p in protected):
+        raise ValueError('write judgments outside the frozen run folders')
+    if record:
+        from eval.label_packet import read_source
+        row, _, _ = read_source(record, root)
+        return [row]
+    from eval.__main__ import read_bound_arm
+    from eval.report import analyze
+    from eval.pass_live import _schedule, _verify_progress
+    rows, entries, bound = read_bound_arm(folder, manifest, 3)
+    if not bound:
+        raise ValueError('measured arm must have its prospective dataset binding')
+    analyze(rows, entries, 3)  # Clean, homogeneous, complete grid; never synthesize missing runs.
+    receipts = [load_json(p) for p in Path(folder).parent.glob('*-runner.json')]
+    matches = [r for r in receipts if Path(folder).name in
+               {a['name'] for a in r.get('plan', {}).get('arms', {}).values()}]
+    if len(matches) != 1:
+        raise ValueError('measured arm needs exactly one completed collector receipt')
+    receipt = matches[0]
+    _verify_progress(root, receipt, require_state=False)
+    if len(receipt['completed']) != len(_schedule(receipt['plan'])):
+        raise ValueError('finish all declared measurement runs before judging the arm')
+    return rows
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--packet', type=Path, default=ROOT / 'eval/labels/round3')
     parser.add_argument('--manifest', type=Path, default=ROOT / 'eval/golden/v1/manifest.yaml')
+    measurement = parser.add_mutually_exclusive_group()
+    measurement.add_argument('--folder', type=Path, help='bound measured arm to judge after calibration')
+    measurement.add_argument('--record', type=Path, help='one saved live video run to judge')
+    parser.add_argument('--out', type=Path, help='new judgment bundle path for --folder or --record')
+    parser.add_argument('--retry-request', action='append', default=[], metavar='SHA256',
+                        help='explicitly retry one reviewed request; archive its earlier response')
     args = parser.parse_args(argv)
     try:
         calibration = load_packet(args.packet, root=ROOT)
@@ -248,15 +276,24 @@ def main(argv=None):
                 calibration.get('judge_config_sha256') != _digest(config)
                 or calibration.get('judge_version_at_selection') != judge_version(config, manifest)):
             raise ValueError('packet judge/rubric/manifest changed; prepare a compatible independent packet')
-        target = args.packet / 'calibration.json'
+        rows = []
+        if args.folder or args.record:
+            if args.out is None:
+                raise ValueError('measured judging requires --out; never replace calibration.json')
+            rows = measurement_rows(args.folder, args.record, manifest, args.out)
+            calibration = load_frozen_calibration(args.packet, calibration, config, manifest)
+        elif args.out is not None:
+            raise ValueError('--out is only for measured judging')
+        target = args.out if rows else args.packet / 'calibration.json'
         if target.exists():
             raise ValueError('calibration.json already exists; do not overwrite calibrated evidence')
-        budget = Budget()
-        bundle = run_judge([], manifest, config, calibration, complete=LiveJudge(budget), allow_live=True)
+        bundle = run_judge(rows, manifest, config, calibration, complete=LiveJudge(retry_requests=args.retry_request), allow_live=True,
+                           allow_saved_calibration=bool(rows))
         save_bundle(bundle, target)
         validation = validate(bundle['calibration']['labels'], bundle['calibration']['verdicts'],
                               bundle['judge_version'], records=bundle['calibration']['records'])
-        print(json.dumps({'saved': str(target), 'budget': budget.summary(), 'validation': validation}, indent=2))
+        print(json.dumps({'saved': str(target), 'measured_verdicts': len(bundle['verdicts']),
+                          'validation': validation}, indent=2))
         return 0
     except CalibrationFailure as exc:
         failed = {'status': 'ineffective', 'synthetic': False, 'config': config,
@@ -264,9 +301,9 @@ def main(argv=None):
         target = args.packet / f'calibration.failed-{_digest(failed)[:16]}.json'
         if not target.exists():
             save_bundle(failed, target)
-        print(json.dumps({'saved': str(target), 'budget': budget.summary(), 'validation': exc.validation}, indent=2))
+        print(json.dumps({'saved': str(target), 'validation': exc.validation}, indent=2))
         return 2
-    except (OSError, ValueError, KeyError, sqlite3.Error) as exc:
+    except (OSError, ValueError, KeyError) as exc:
         print(f'judge-live: {exc}', file=sys.stderr)
         return 2
 

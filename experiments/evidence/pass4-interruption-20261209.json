@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-09",
+  "status": "interrupted_preserved",
+  "pass": "pass4",
+  "completed_prefix": 97,
+  "active": {
+    "arm": "pass4-send-when-asked-off",
+    "sweep": 2,
+    "task": "launch_14_later_session"
+  },
+  "source": {
+    "commit": "6ed3e1d41400b72f570f1ffd8d033b0b5203e3c5",
+    "dirty": false
+  },
+  "receipt_sha256": "7f013e9000a0aad459e3c5419269cf2ab3fcd1ec84a9d448911599d752b92228",
+  "budget_call_id": 225,
+  "run_id": "pass4-send-when-asked-off-launch_14_later_session-s02-5c1928",
+  "error_class": "APIConnectionError",
+  "reconciliation": "Retain the entire reserved worst-case charge. No refund, no known provider response, no claim of actual invoice amount.",
+  "accounted_upper_bound_usd": 0.0528,
+  "actual_provider_cost_usd": null,
+  "decision": "Preserve original attempts in results/discarded/pass4-interrupted-20261209 with a relocation map. Restart the entire published paired protocol on a new clean build in the now-vacant original arm paths; the interrupted measurement remains separate and is not counted as a completed experiment."
+}

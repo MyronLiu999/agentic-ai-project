@@ -1,5 +1,7 @@
 # Abraham's final-project handoff — December 9, 2026
 
+Historical handoff. Current release status and commands are in [submission.md](submission.md) and [recording.md](recording.md).
+
 Work remains on **abraham-final**, separate from main. Authorized increments are
 committed/pushed there; no new branch or final/report tag is created. The cumulative
 live cap is **$5**, using the original durable ledger. Current conservative accounting:

@@ -1,5 +1,7 @@
 # Abraham's final checks — December 9, 2026
 
+Historical handoff. Current release status and commands are in [submission.md](submission.md) and [recording.md](recording.md).
+
 The owned implementation, report contributions and handoff were checked on
 `abraham-final`, executable revision `50fc8de9e1fdfd35147dbc8d4af5b440930f206d`.
 This is **not a declaration that A1–A8 or the complete final project are finished**.

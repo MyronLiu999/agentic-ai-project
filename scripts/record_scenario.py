@@ -1,8 +1,8 @@
-"""Preview or run one launch-video take, preserving its sandbox and shared $5 budget.
+"""Preview or run one launch-video take, preserving its sandbox and metered usage.
 
 No arguments lists the launch cases. --case ID --arm NAME previews a take without
 running it. Add --rehearse module:Class for a free scripted rehearsal, or --execute
-for the configured live model through the existing cumulative budget transport.
+for the configured live model through the metered live transport.
 """
 import argparse
 from contextlib import contextmanager, nullcontext
@@ -13,16 +13,15 @@ from pathlib import Path
 import shlex
 import sys
 
-from eval.judge_live import Budget
-from eval.live_backend import BudgetedBackend, admitted_pilot
+from eval.live_backend import LiveBackend, admitted_evaluation
 from eval.manifest import load_manifest
-from eval.pass_live import SIZING, STOP_REASONS, _budget_state
+from eval.pass_live import STOP_REASONS
 from harness import ROOT, records, runner, runtime
 from harness.paths import RESULTS_ENV, STATE_ENV, TRACES_ENV
 from harness.settings import load_settings
 
 MANIFEST = ROOT / 'eval/golden/v1/pass5-manifest.yaml'
-BACKEND = 'eval.live_backend:BudgetedBackend'
+BACKEND = 'eval.live_backend:LiveBackend'
 
 
 def cases():
@@ -72,20 +71,13 @@ def run_take(case_id, arm, rehearsal_backend=None):
     if state.exists() or folder.exists():
         raise ValueError('take already exists; preserve its evidence and choose a new --arm')
     source = records.source(ROOT)
-    budget, admission = None, nullcontext()
+    admission = nullcontext()
     if rehearsal_backend is None:
         if not source.get('commit') or source.get('dirty') is not False:
             raise ValueError('commit source changes before live recording')
-        budget = Budget()
-        floor = json.loads((ROOT / SIZING).read_text())['budget_snapshot']['accounted_usd']
-        _budget_state(budget, minimum=floor)
-        summary = budget.summary()
-        probe = BudgetedBackend(load_settings(ROOT / 'settings.yaml'), budget=budget)
-        reservation = probe.charge(probe.context, probe.settings.max_tokens) / 1_000_000
-        if summary['pending_usd'] or summary['remaining_usd'] < reservation:
-            raise ValueError('shared budget has a pending charge or cannot reserve the next call')
+        LiveBackend(load_settings(ROOT / 'settings.yaml'))  # Validate without contacting the provider.
         price_path = ROOT / 'pricing.yaml'
-        admission = admitted_pilot(budget, arm, price_path, hashlib.sha256(price_path.read_bytes()).hexdigest())
+        admission = admitted_evaluation( arm, price_path, hashlib.sha256(price_path.read_bytes()).hexdigest())
     tasks, settings, backend = runner.prepare([prepared['task_file']], arm, [], prepared['backend'])
     folder.mkdir(parents=True, exist_ok=False)
     state.mkdir(parents=True, exist_ok=False)
@@ -102,8 +94,6 @@ def run_take(case_id, arm, rehearsal_backend=None):
               'judge_status': 'pending' if prepared['judge_required'] else 'not_required',
               'source': source, 'source_changed': records.source(ROOT) != source,
               'trace_url': f"http://127.0.0.1:8001/traces/run/{'_free/' if rehearsal_backend else ''}{arm}/{row['run_id']}"}
-    if budget is not None:
-        result['budget'] = budget.summary()
     receipt.write_text(json.dumps({'status': 'finished', 'take': result}, indent=2) + '\n')
     return result
 
@@ -114,7 +104,7 @@ def main(argv=None):
     parser.add_argument('--case')
     parser.add_argument('--arm')
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument('--execute', action='store_true', help='run the live model through the shared $5 ledger')
+    mode.add_argument('--execute', action='store_true', help='run the live model with metered usage')
     mode.add_argument('--rehearse', metavar='BACKEND', help='run a free scripted backend; never live evidence')
     args = parser.parse_args(argv)
     try:

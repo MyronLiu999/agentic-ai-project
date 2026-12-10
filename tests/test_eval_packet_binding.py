@@ -77,7 +77,7 @@ class PacketBindingTests(unittest.TestCase):
         with mock.patch('eval.judge_live.ROOT',self.root), \
                 mock.patch('eval.judge_live.load_manifest',return_value=self.manifest), \
                 mock.patch('eval.judge_live.load_config',return_value=changed), \
-                mock.patch('eval.judge_live.Budget',side_effect=AssertionError('budget reached')), \
+                mock.patch('eval.judge_live.LiveJudge',side_effect=AssertionError('budget reached')), \
                 contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(main(['--packet',str(self.packet)]),2)
 
@@ -89,12 +89,10 @@ class PacketBindingTests(unittest.TestCase):
         self.save_metadata()
         with mock.patch('eval.judge_live.ROOT',self.root), \
                 mock.patch('eval.judge_live.load_config',return_value=self.config), \
-                mock.patch('eval.judge_live.Budget',side_effect=RuntimeError('offline admission boundary')) as budget, \
-                mock.patch('eval.judge_live.LiveJudge',side_effect=AssertionError('transport reached')) as transport, \
+                mock.patch('eval.judge_live.LiveJudge',side_effect=RuntimeError('offline admission boundary')) as budget, \
                 self.assertRaisesRegex(RuntimeError,'offline admission boundary'):
             main(['--packet',str(self.packet),'--manifest',str(path)])
-        budget.assert_called_once_with()
-        transport.assert_not_called()
+        budget.assert_called_once_with(retry_requests=[])
         self.assertFalse((self.packet/'calibration.json').exists())
 
     def test_cross_manifest_packet_stops_before_budget_and_transport(self):
@@ -109,19 +107,18 @@ class PacketBindingTests(unittest.TestCase):
             with self.subTest(selected=selected_path.name), \
                     mock.patch('eval.judge_live.ROOT',self.root), \
                     mock.patch('eval.judge_live.load_config',return_value=self.config), \
-                    mock.patch('eval.judge_live.Budget',side_effect=AssertionError('budget reached')) as budget, \
-                    mock.patch('eval.judge_live.LiveJudge',side_effect=AssertionError('transport reached')) as transport, \
-                    contextlib.redirect_stderr(errors):
+                    mock.patch('eval.judge_live.LiveJudge',side_effect=AssertionError('budget reached')) as budget, \
+                        contextlib.redirect_stderr(errors):
                 self.assertEqual(main(['--packet',str(self.packet),'--manifest',str(selected_path)]),2)
             self.assertIn('packet judge/rubric/manifest changed',errors.getvalue())
-            budget.assert_not_called();transport.assert_not_called()
+            budget.assert_not_called()
 
     def test_omitting_manifest_preserves_default_selection(self):
         from eval.judge_live import main
         with mock.patch('eval.judge_live.ROOT',self.root), \
                 mock.patch('eval.judge_live.load_manifest',return_value=self.manifest) as loader, \
                 mock.patch('eval.judge_live.load_config',return_value=self.config), \
-                mock.patch('eval.judge_live.Budget',side_effect=RuntimeError('offline admission boundary')), \
+                mock.patch('eval.judge_live.LiveJudge',side_effect=RuntimeError('offline admission boundary')), \
                 self.assertRaisesRegex(RuntimeError,'offline admission boundary'):
             main(['--packet',str(self.packet)])
         loader.assert_called_once_with(self.root/'eval/golden/v1/manifest.yaml')
@@ -143,7 +140,7 @@ class PacketBindingTests(unittest.TestCase):
                     mock.patch('eval.judge_live.ROOT',self.root), \
                     mock.patch('eval.judge_live.load_manifest',return_value=self.manifest), \
                     mock.patch('eval.judge_live.load_config',return_value=changed), \
-                    mock.patch('eval.judge_live.Budget',side_effect=AssertionError('budget reached')), \
+                    mock.patch('eval.judge_live.LiveJudge',side_effect=AssertionError('budget reached')), \
                     contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(main(['--packet',str(self.packet)]),2)
 
@@ -153,3 +150,46 @@ class PacketBindingTests(unittest.TestCase):
         with self.assertRaises(ValueError):load_packet(self.packet,self.root)
         path.unlink()
         with self.assertRaises(ValueError):load_packet(self.packet,self.root)
+
+    def test_verdicts_can_keep_provenance_in_a_separate_bound_file(self):
+        from eval.judge_live import load_packet
+        path = self.packet / 'labels.json'
+        labels = json.loads(path.read_text())
+        provenance = {'version': 1, 'labels': []}
+        for row in labels:
+            provenance['labels'].append({
+                'run_id': row['run_id'], 'output_sha256': row['output_sha256'],
+                'label_source': row.pop('label_source'), 'model_assisted': row.pop('model_assisted')})
+        path.write_text(json.dumps(labels))
+        provenance['labels_sha256'] = _digest(labels)
+        sidecar = self.packet / 'provenance.json';sidecar.write_text(json.dumps(provenance))
+        loaded = load_packet(self.packet, self.root)
+        self.assertTrue(all(row['model_assisted'] is False for row in loaded['labels']))
+        provenance['labels'][0]['output_sha256'] = '0' * 64
+        sidecar.write_text(json.dumps(provenance))
+        with self.assertRaisesRegex(ValueError, 'provenance'):
+            load_packet(self.packet, self.root)
+
+    def test_unset_or_conflicting_provenance_is_not_independent(self):
+        from eval.judge_live import load_packet
+        path = self.packet / 'labels.json';labels = json.loads(path.read_text())
+        original = labels[0].pop('model_assisted')
+        path.write_text(json.dumps(labels))
+        with self.assertRaises(ValueError):load_packet(self.packet, self.root)
+        labels[0]['model_assisted'] = original;path.write_text(json.dumps(labels))
+        (self.packet / 'provenance.json').write_text(json.dumps({'version':1,'labels_sha256':_digest(labels),'labels':[
+            {'run_id':r['run_id'],'output_sha256':r['output_sha256'],
+             'label_source':'human','model_assisted':True} for r in labels]}))
+        with self.assertRaises(ValueError):load_packet(self.packet, self.root)
+
+    def test_frozen_calibration_reuse_preserves_exact_verdicts_and_rejects_changed_labels(self):
+        from eval.judge_live import load_frozen_calibration, load_packet
+        calibration = load_packet(self.packet, self.root)
+        saved = {'synthetic':False,'config':self.config,'judge_version':judge_version(self.config,self.manifest),
+                 'calibration':{**calibration,'verdicts':[{'run_id':'saved'}],'evidence_sha256':{'saved':'digest'}},'verdicts':[]}
+        (self.packet/'calibration.json').write_text(json.dumps(saved))
+        reused = load_frozen_calibration(self.packet, calibration, self.config, self.manifest)
+        self.assertEqual(reused, saved['calibration'])
+        calibration['labels'][0]['label'] = not calibration['labels'][0]['label']
+        with self.assertRaisesRegex(ValueError, 'calibration'):
+            load_frozen_calibration(self.packet, calibration, self.config, self.manifest)

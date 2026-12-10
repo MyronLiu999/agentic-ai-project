@@ -1,10 +1,12 @@
 """Validate saved post-run judgments locally; never invoke a model or invent labels."""
 import math
 
+from harness import ROOT
+
 from eval.judge import _digest, content_digest, judge_version, output_digest, validate, validate_independence
 
 
-def evaluate_bundle(bundle, manifest, records, entries):
+def evaluate_bundle(bundle, manifest, records, entries, *, root=ROOT):
     if bundle.get("version") != 1 or type(bundle.get("synthetic")) is not bool:
         raise ValueError("judge bundle needs version 1 and an explicit synthetic flag")
     version = judge_version(bundle["config"], manifest)
@@ -57,6 +59,9 @@ def evaluate_bundle(bundle, manifest, records, entries):
         tokens += row["tokens_total"]
     if set(verdicts) != set(required):
         raise ValueError("missing required judge verdicts")
+    if bundle['config'].get('evidence_version', 1) == 2:
+        from eval.judge_runner import verify_bound_bundle
+        verify_bound_bundle(bundle, manifest, records, root=root)
     # Freeze the validation evidence as well as the model/prompt version. Both
     # arms must reuse this exact calibration, disjoint from each arm's outputs.
     calibration_identity = {

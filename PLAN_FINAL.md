@@ -10,19 +10,15 @@ are this team's proposed plan. Nothing below asserts that the final-project work
 built or tested. The split follows the existing responsibilities in `PLAN_M2.md`: Abraham
 owns orchestration, Myron tools and policy, and Claudea state, recovery and the application.
 
-**Abraham's implementation status (December 9):** evaluation tooling, the grounded
-pilot, all 11 owned launch variants, the historical evidence review, report contributions
-and the v2 judge/blank labeling packet are delivered on `abraham-final`. After bringing in
-merged main, the manifest has 35 tasks and all 32 launch variants; acceptance bindings
-and sizing now match it. See the [current evaluation handoff](eval/README.md#current-35-task-measurement-handoff--december-9)
-and the [earlier acceptance audit](docs/abraham-final-checks.md), which predates this merge.
-A5's [Round 4 packet](eval/labels/round4/PACKET.md) now binds the 35-task manifest,
-but independent human decisions and calibration remain pending. Abraham requested
-early assistant verdicts in a separate [cross-check](eval/labels/round4/CROSSCHECK.md);
-he has now confirmed all twelve labels (two passes, ten failures), while assistance
-flags remain unset at his request. Operational
-confirmation, passes, final measurements and recordings are not claimed complete. Total live authorization
-remains $5; conservative cumulative accounting is $0.134036 with no pending charges.
+**Current status (December 10):** work is integrated on `main`. Pass 4 and Pass 5
+have 1,562 retained attempts; the final set has 36 tasks and all 32 launch variants.
+The shared budget ledger is removed, while session caps and usage remain. The release
+judge has fixed validation with TPR .50 and TNR 1.00. Editable labels are separated
+from their preserved provenance. See [submission status](docs/submission.md),
+[recording commands](docs/recording.md), and the [evaluation guide](eval/README.md).
+The model comparison, consequential earlier-pass rerun, final sweeps, human operations
+confirmations and actual video still require evidence. Historical progress entries
+below describe their dates; they are not current execution instructions.
 
 The handout header shows December 10, 2026. Its submission instructions separately require
 the `final` build and scenario video **the day before presentations**, and the `report` tag
@@ -211,7 +207,7 @@ Pass 5's unusual-stratum requirement falls from seven to six sweeps; adversarial
 - Ruling: remove the ledger's unusable `eval gate` switch-comparison instruction;
   that command enforces model-only differences. Use bound reports and the existing
   ledger decision rules; no new comparison runner is in this setup's scope. Future
-  live execution still needs pre-run receipts and the shared budget enforcement.
+  live execution needs pre-run receipts and frozen-input validation.
   Preserve the ledger's CRLF line endings and check whitespace with Git's
   `core.whitespace=cr-at-eol` setting instead of rewriting unrelated lines.
 
@@ -342,7 +338,7 @@ No live calls: the ledger remains 33 calls / $0.134036 / no pending charges.
 Next A5 step: obtain independently decided labels in a separate blind packet without
 showing the labeler suggested verdicts, preserving these confirmed guided decisions.
 Myron is the planned labeling collaborator. Once the rubric/independence requirements
-are met, run compatible judge calibration within the remaining shared budget and
+are met, run compatible judge calibration using the explicit live command and
 review both its held-out TPR/TNR and the evidence behind its reasons.
 
 ### Increment 3 — owned behavior gaps

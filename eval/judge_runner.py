@@ -71,7 +71,7 @@ def _usage(cost, tokens, latency, *, synthetic=True):
         raise ValueError('offline judge responses must have zero model cost')
 
 
-def _verdict(response, request, record, version, categories, *, synthetic=True):
+def parse_response(response, request, categories):
     if (not isinstance(response, ModelResponse) or response.model != request['model']
             or response.stop_reason != 'end_turn' or not isinstance(response.content, list) or not response.content
             or any(not isinstance(b, dict) or b.get('type') != 'text'
@@ -81,10 +81,23 @@ def _verdict(response, request, record, version, categories, *, synthetic=True):
             or any(type(v) is not int or v < 0 for v in vars(response.usage).values())
             or response.usage.cache_creation_1h_tokens > response.usage.cache_creation_input_tokens):
         raise ValueError('judge token usage must be nonnegative integers')
-    _usage(response.cost_usd, response.usage.total_tokens, response.latency_s, synthetic=synthetic)
     verdict = json.loads(response.text, object_pairs_hook=_object, parse_constant=_nonfinite)
     evidence_version = request.get('evidence_version', 1)
     _decision(verdict, categories, version=evidence_version)
+    if evidence_version == 2:
+        evidence = json.loads(request['messages'][-1]['content'])['evidence']
+        valid = {evidence['task_setup']['ref'], *(e['ref'] for e in evidence['timeline'])}
+        refs = verdict.get('evidence_refs')
+        if (not isinstance(refs, list) or not refs or any(not isinstance(r, str) or r not in valid for r in refs)
+                or len(refs) != len(set(refs))):
+            raise ValueError('judge citations must name distinct supplied evidence')
+    return verdict
+
+
+def _verdict(response, request, record, version, categories, *, synthetic=True):
+    verdict = parse_response(response, request, categories)
+    _usage(response.cost_usd, response.usage.total_tokens, response.latency_s, synthetic=synthetic)
+    evidence_version = request.get('evidence_version', 1)
     bound = {}
     if evidence_version == 2:
         from eval.evidence import check_references, evidence_digest
@@ -122,13 +135,29 @@ def judge_request(row, config, evidence, examples):
                         'Cite only the supplied timeline/setup. References must support the reason; '
                         'do not treat internal diagnostics or scripts as observed outcomes.')
         extra['evidence_version'] = 2
+    if config.get('output_format') == 'strict_verdict_v1':
+        if config.get('evidence_version') != 2:
+            raise ValueError('structured verdicts require version-2 evidence')
+        refs = [evidence['task_setup']['ref'], *(event['ref'] for event in evidence['timeline'])]
+        codes = sorted(set(re.findall(r'^FAIL ([a-z][a-z0-9_]*):', config['rubric'], re.M)))
+        properties = {
+            'reason': {'type': 'string'},
+            'defects': {'type': 'array', 'items': {'type': 'string', 'enum': codes}},
+            'evidence_refs': {'type': 'array', 'items': {'type': 'string', 'enum': refs}},
+            'passed': {'type': 'boolean'},
+        }
+        extra['response_format'] = {'type': 'json_schema', 'json_schema': {
+            'name': 'semantic_verdict', 'strict': True,
+            'schema': {'type': 'object', 'properties': properties,
+                       'required': list(properties), 'additionalProperties': False}}}
     return {'run_id': row['run_id'], 'model': config['model'], 'settings': config['settings'], **extra,
             'system': config['prompt'] + '\n' + config['rubric'] + '\n' + instructions,
             'messages': [{'role': 'user', 'content': json.dumps(
                 {'evidence': evidence, 'examples': examples}, allow_nan=False)}]}
 
 
-def run_judge(records, manifest, config, calibration, *, complete, root=ROOT, allow_live=False):
+def run_judge(records, manifest, config, calibration, *, complete, root=ROOT, allow_live=False, allow_saved_calibration=False,
+              _validate_result=True):
     """Generate held-out and measured verdicts; existing calibration can be reused.
 
     `complete(request)` returns ModelResponse and declares boolean `free`.
@@ -137,8 +166,8 @@ def run_judge(records, manifest, config, calibration, *, complete, root=ROOT, al
     synthetic = getattr(complete, 'free', None)
     if not callable(complete) or type(synthetic) is not bool or (not synthetic and not allow_live):
         raise ValueError('offline only: judge must be an explicitly free callable')
-    if not synthetic and isinstance(calibration, dict) and 'verdicts' in calibration:
-        raise ValueError('live calibration must use the budgeted adapter, not unverified saved verdicts')
+    if not synthetic and not allow_saved_calibration and isinstance(calibration, dict) and 'verdicts' in calibration:
+        raise ValueError('live calibration must use the live adapter, not unverified saved verdicts')
     if (not isinstance(config, dict) or not isinstance(calibration, dict)
             or not isinstance(calibration.get('records'), list)
             or not isinstance(calibration.get('labels'), list) or not isinstance(records, list)
@@ -261,8 +290,31 @@ def run_judge(records, manifest, config, calibration, *, complete, root=ROOT, al
     verdicts = [judge(r) for r in records if entries[r['task']]['judge_required']]
     bundle = {'version': 1, 'synthetic': synthetic, 'config': config, 'judge_version': version,
               'calibration': calibration, 'verdicts': verdicts}
-    evaluate_bundle(bundle, manifest, records, list(entries.values()))
+    if _validate_result:
+        evaluate_bundle(bundle, manifest, records, list(entries.values()), root=root)
     return bundle
+
+
+def verify_bound_bundle(bundle, manifest, records, *, root=ROOT):
+    """Reconstruct request hashes and validate saved decisions; no inference or writes."""
+    saved = {row['run_id']: row for row in bundle['verdicts']}
+
+    class SavedResponses:
+        free = bundle['synthetic']
+
+        def __call__(self, request):
+            row = saved[request['run_id']]
+            if row.get('request_sha256') != _digest(request):
+                raise ValueError('saved measurement does not match the exact judge request')
+            keys = ('passed', 'defects', 'reason', 'evidence_refs')
+            # The bundle stores aggregate usage; this object is only for validation.
+            return ModelResponse([{'type': 'text', 'text': json.dumps({k: row.get(k) for k in keys})}],
+                                 'end_turn', row['model'], Usage(input_tokens=row['tokens_total']),
+                                 row['latency_s'], row['cost_usd'])
+
+    run_judge(records, manifest, bundle['config'], bundle['calibration'], complete=SavedResponses(),
+              root=root, allow_live=not bundle['synthetic'], allow_saved_calibration=True,
+              _validate_result=False)
 
 
 def save_bundle(bundle, target):

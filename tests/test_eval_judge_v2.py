@@ -124,3 +124,31 @@ class VersionTwoJudgeTests(unittest.TestCase):
         self.assertFalse(judge.requests,'v2 packet must not use v1 transport')
         self.fixture.run_judge(complete=judge,allow_live=True)
         self.assertTrue(judge.requests)
+
+    def test_import_rejects_corrupt_calibration_or_measurement_request_and_decision(self):
+        from eval.judgments import evaluate_bundle
+        original = self.fixture.run_judge(complete=EvidenceJudge())
+        for group in ('calibration', 'measured'):
+            for fault in ('request', 'decision'):
+                changed = copy.deepcopy(original)
+                rows = changed['calibration']['verdicts'] if group == 'calibration' else changed['verdicts']
+                row = rows[0]
+                if fault == 'request':row['request_sha256'] = '0' * 64
+                else:row['defects'] = ['unsupported_fact'] if row['passed'] else []
+                with self.subTest(group=group,fault=fault), self.assertRaises(ValueError):
+                    evaluate_bundle(changed,self.fixture.manifest,self.fixture.rows,self.fixture.entries)
+
+    def test_frozen_live_calibration_is_reused_without_new_calibration_calls(self):
+        from eval.judge import _digest, judge_version
+        for row in self.fixture.calibration['records']:row['free'] = False
+        self.fixture.calibration.update(evidence_version=2,
+            judge_config_sha256=_digest(self.fixture.config),
+            judge_version_at_selection=judge_version(self.fixture.config,self.fixture.manifest))
+        first = EvidenceJudge();first.free = False
+        bundle = self.fixture.run_judge(records=[],complete=first,allow_live=True)
+        no_calls = mock.Mock(side_effect=AssertionError('frozen calibration must not be regenerated'))
+        no_calls.free = False
+        replay = self.fixture.run_judge(records=[],calibration=bundle['calibration'],complete=no_calls,
+                                       allow_live=True,allow_saved_calibration=True)
+        self.assertEqual(replay['calibration'], bundle['calibration'])
+        no_calls.assert_not_called()

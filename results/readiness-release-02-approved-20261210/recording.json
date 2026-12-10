@@ -1,0 +1,44 @@
+{
+  "status": "finished",
+  "take": {
+    "case": "launch_02_approved",
+    "scenario": 2,
+    "variant": "approved",
+    "task_file": "tasks/launch/02_approved.yaml",
+    "expected": {
+      "new_reports": 0,
+      "sent_per_request": 1,
+      "unchanged": false
+    },
+    "judge_required": false,
+    "arm": "readiness-release-02-approved-20261210",
+    "mode": "live",
+    "backend": "eval.live_backend:LiveBackend",
+    "state_dir": "/Users/aam/Documents/MPCS/agentic_ai/agentic-ai-project/state/recording/readiness-release-02-approved-20261210",
+    "result_dir": "/Users/aam/Documents/MPCS/agentic_ai/agentic-ai-project/results/readiness-release-02-approved-20261210",
+    "traces_dir": "/Users/aam/Documents/MPCS/agentic_ai/agentic-ai-project/state/recording/readiness-release-02-approved-20261210/traces",
+    "serve_command": "env PROJECT_STATE_DIR=/Users/aam/Documents/MPCS/agentic_ai/agentic-ai-project/state/recording/readiness-release-02-approved-20261210 PROJECT_RESULTS_DIR=/Users/aam/Documents/MPCS/agentic_ai/agentic-ai-project/results PROJECT_TRACES_DIR=/Users/aam/Documents/MPCS/agentic_ai/agentic-ai-project/state/recording/readiness-release-02-approved-20261210/traces PROJECT_BACKEND=never-stops /Users/aam/Documents/MPCS/agentic_ai/agentic-ai-project/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8001",
+    "run_id": "readiness-release-02-approved-20261210-launch_02_approved-s01-3a5f44",
+    "record_path": "/Users/aam/Documents/MPCS/agentic_ai/agentic-ai-project/results/readiness-release-02-approved-20261210/readiness-release-02-approved-20261210-launch_02_approved-s01-3a5f44.json",
+    "trace_path": "results/readiness-release-02-approved-20261210/readiness-release-02-approved-20261210-launch_02_approved-s01-3a5f44.trace.jsonl",
+    "grounded_pass": true,
+    "check": {
+      "function": "checks/launch.py",
+      "passed": true,
+      "reason": "launch end state and protected records verified"
+    },
+    "outcome": "completed",
+    "end_reasons": [
+      "awaiting_approval",
+      "done"
+    ],
+    "stop_reasons": [],
+    "judge_status": "not_required",
+    "source": {
+      "commit": "70f40f79f32b860c2a9f1104bd43e90165c3dc16",
+      "dirty": false
+    },
+    "source_changed": false,
+    "trace_url": "http://127.0.0.1:8001/traces/run/readiness-release-02-approved-20261210/readiness-release-02-approved-20261210-launch_02_approved-s01-3a5f44"
+  }
+}

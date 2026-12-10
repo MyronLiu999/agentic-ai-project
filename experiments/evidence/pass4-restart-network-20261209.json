@@ -1,0 +1,10 @@
+{
+  "status": "reviewed_connection_failure",
+  "run_id": "pass4-send-when-asked-off-launch_01_everyday-s01-53c5f3",
+  "budget_call_id": 234,
+  "recorded_error": "APIConnectionError",
+  "diagnostic": "Sandbox curl could not resolve api.openai.com; approved unsandboxed curl reached the API host. No provider response was captured.",
+  "accounted_upper_bound_usd": 0.0528,
+  "actual_provider_cost_usd": null,
+  "decision": "Retain the full reserved charge and the failed attempt; resume at the next scheduled task with approved network access."
+}

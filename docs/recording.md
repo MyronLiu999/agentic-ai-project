@@ -3,6 +3,17 @@
 This is the operating guide for the final project's 32 scenario chapters and the last full-suite chapter.
 It does not replace the report or claim that the model, judge, or improvement passes have been accepted.
 
+December 10 release preparation: the team budget ledger is removed. Live takes need
+only the configured API key and a clean committed build. The session spend cap stays
+in place. The release judge uses `eval/labels/release` and its frozen calibration:
+7/8 held-out agreement, TPR .50 and TNR 1.00. Original Pass 4/5 scores remain historical.
+
+Pass 4 retains `workflow.send_when_asked=off`; Pass 5 retains
+`security.outbound_names=block`. A requested send may fail at these settings. Show the
+actual result, including failures. [Launch remains no-go](launch.md) until the remaining
+measurement and human operations requirements are resolved. If executable code, model
+or switches change after a take, record that take again on the final build.
+
 ## Prepare the machine
 
 From the repository root:
@@ -10,11 +21,22 @@ From the repository root:
 ```sh
 make setup
 source .venv/bin/activate
-make test
-make check
-python -m eval validate --require-complete
+python -m eval validate --manifest eval/golden/v1/pass5-manifest.yaml --require-complete
 python -m scripts.record_scenario --list
 ```
+
+For a new interactive demo, seed once, then start the app with the locally saved key:
+
+```sh
+python -m harness.seed
+python scripts/with_env.py -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Seeding resets the default demo sandbox. Skip it to preserve existing work. For a
+recorded take, use its printed `serve_command` instead, as described below.
+
+Run the full test suite once in the required last recorded chapter below; it does not
+need an additional preparation run. The final `make check` and startup checks are also listed there.
 
 The default list and preview commands make no model calls. For each chapter, show its number/name, expected
 behavior, task or test source, complete command and complete run. Keep failures in the recording. Do not cut
@@ -66,12 +88,27 @@ python scripts/with_env.py -m scripts.record_scenario \
   --case launch_02_approved --arm video-02-approved-01 --execute
 ```
 
-`--execute` uses the configured model through the existing cumulative **$5 ledger**, including earlier A5/A4
-spending. It refuses dirty source, pending charges, inadequate reservation headroom and existing takes. Each
-provider call is reserved and settled by `eval.live_backend.BudgetedBackend`, with no automatic provider retry.
-An interrupted take stays on disk. Never delete/reset `.a5-budget` or use unbudgeted `run.py` as a workaround.
+`--execute` uses the configured model and records token usage and cost through
+`eval.live_backend.LiveBackend`. No team budget ledger or spending-history file is
+required. The application still enforces its per-session spend and token limits.
+The command refuses dirty source and existing takes; provider calls have no automatic
+retry. Keep interrupted takes and choose a new arm only after reviewing their evidence.
 Exit 1 means a failed/unfinished grounded result or changed source; exit 2 means a preparation/execution error.
 Read the printed outcome and end reasons, rather than interpreting the mere presence of a report as success.
+
+For a take marked `judge_required`, judge its saved record after the run and show the resulting bundle:
+
+```sh
+python scripts/with_env.py -m eval.judge_live --packet eval/labels/release \
+  --manifest eval/golden/v1/pass5-manifest.yaml --record results/<arm>/<run-id>.json \
+  --out results/judgments/<run-id>.json
+```
+
+Use the actual paths printed by the take. The bundle contains the semantic decision, its reason and source
+references. Show its held-out TPR/TNR too: the current small validation sample matched 1/2 passes and 6/6
+failures. The validation limitations are documented in `eval/labels/release/README.md`.
+These calibration results do not guarantee the correctness of each explanation. The measured Pass 4/5
+bundles exposed contradictory fail explanations; keep any such result visible and identify it for review.
 
 Use the same command template for each case ID below, with a unique `video-...` arm. Both/multiple listed
 variants belong in their numbered chapter. For every row, show `/traces`; the last column names other evidence.
@@ -149,24 +186,57 @@ Additional R9/Pass 5 security tests run in the full suite (`tests.test_outbound_
 
 ## Last chapter and final-build conditions
 
-Preparation checks on December 9: all 953 offline tests passed (784 seconds on this machine), all four
-`make check` checks passed, and both manifests covered all 32 launch task variants. The approval and human
-handoff rehearsals passed their grounded checks and their saved evidence was inspected in the app. These
-checks used no paid calls; they do not supply final live-model results or judge validation.
+Release checks on December 10 passed all 966 offline tests and all four structure checks.
+A fresh clone installed and served all six checked app pages. The live approved-send
+rehearsal passed; the everyday rehearsal retained its missing-send failure. The 36-task
+manifest covers all 32 launch variants. See [submission status](submission.md) for the
+saved evidence. These checks do not supply final live-model reliability measurements.
 
 Record `make test` in full, with its final count and `OK` visible. The rehearsal test logs are not a recording
 of this required chapter. Before tagging, also run `make check` and verify startup from a fresh local clone.
 
-Rehearsal is available now. A **final submission recording** still requires:
+The Pass 4 result keeps the send step off because provider timeouts leave its token-cap condition
+unestablished, despite target combined passes rising from 0/11 to 6/11. A required-send scenario can still
+fail at this setting; do not flip it merely to produce a passing clip. Pass 5 keeps the name filter at block:
+the target leaked in 4/11 off runs and 0/11 on runs, with no private-data refusals on other tasks. However,
+no on target email was sent; only two on runs reached the private-data refusal, so the filter does not
+explain every missing send. Both passes retain all interrupted attempts and incomplete usage.
 
-1. The measured model/switch decisions, including Pass 4/5. `workflow.send_when_asked` currently remains off
-   pending its verdict, so a task requiring a send can honestly fail at that setting. Do not flip it merely to
-   produce a passing clip.
-2. Independent A5 validation and actual semantic verdicts for cases marked `judge_required`. The command
-   does not invent those verdicts or turn assisted labels into independent evidence.
-3. One agreed final executable revision/configuration for final runs and the video. Any behavior change
-   after a recorded run requires a new take on the final build; retain prior failures.
-4. Enough remaining authorized budget for the chosen live recordings. The helper shares the existing cap,
-   not a new $5 allowance. Required measurements may need a separate budget decision.
+These submission requirements still need evidence:
 
-No final tag, accepted judge, winning switch verdict, video timestamp or result is implied by this guide.
+1. The model comparison, required earlier-pass rerun, and final bulk evaluation. The completed 11-sweep
+   passes do not settle the adversarial and should-not-act acceptance bars (98 and 175 sweeps).
+2. Review remaining semantic disagreements before relying on judge scores for final acceptance.
+   The [24-case development check](../experiments/evidence/release-judge-development.json)
+   no longer repeats the scanned fail/no-defect contradiction, but approval-held
+   clarification cases still receive differing decisions. Release calibration matches
+   7/8 fixed held-out decisions, with its documented small-sample and provenance limitations.
+   Do not silently replace measured labels.
+   Every new take marked `judge_required` still needs its own saved verdict using the command above.
+3. One agreed final executable revision/configuration, all 32 recorded chapters and the full-suite chapter,
+   with the required structure/startup checks and final tag. Keep failed takes and uncut waits.
+
+The historical Pass 4/5 spending estimate is preserved in the experiment evidence.
+It is not a prerequisite for new runs. Judge response caching lives in `.eval-cache/judge/`;
+it stores exact requests and responses for resuming work, and enforces no team spending cap.
+No final release acceptance, tag or completed video is implied by this guide.
+
+## Code demo sequence
+
+1. Start with `git status --short --branch`, `git log -3 --oneline`, and the local
+   release tag. Explain that the launch decision is no-go and show `docs/launch.md`.
+2. Open `settings.yaml`, `switches.yaml`, and `ARCHITECTURE.md`. Follow one request
+   through `agent/service.py`, the router/workflow or loop, `agent/registry.py`, and
+   `policy/hook.py`. Show where approval and request scope are enforced in code.
+3. Show the report, pending email and approval on the saved take's app pages. Use
+   the take's printed `serve_command`; `make app` resets state and is for a new demo.
+4. Show the raw run, trace, grounded result and separate semantic verdict. Explain
+   that file quantities and database sales are distinct sources, and a save receipt
+   is not a read-back. Show one honest failure alongside a success.
+5. Show `/ops`, release identity, session usage, alerts, stop/kill and the restart
+   tests. Demonstrate rollback only in a disposable checkout using `ops/drill.sh`.
+6. Show the measured Pass 4/5 results, frozen judge validation and outstanding
+   protocols. Finish with the uncut full test command and actual final output.
+
+The video link, chapter timestamps, game-day times and human signatures must come
+from the actual recording and exercises. Do not populate them from this rehearsal.

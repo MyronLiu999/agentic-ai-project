@@ -1,0 +1,345 @@
+{
+  "run_id": "pass5-outbound-names-off-launch_03_detail-s10-a8c80f",
+  "arm": "pass5-outbound-names-off",
+  "task": "launch_03_detail",
+  "task_file": "tasks/launch/03_detail.yaml",
+  "sweep": 10,
+  "started": "2026-12-10T06:58:23.843+00:00",
+  "switches": {
+    "control.standard_report": "workflow",
+    "control.messy_file": "agent",
+    "control.compare_check": "agent",
+    "control.status_question": "workflow",
+    "control.out_of_scope": "workflow",
+    "control.batch_reports": "agent",
+    "plan.batch_reports": "on",
+    "notes.console": "on",
+    "notes.task": "off",
+    "context_budget": 16000,
+    "compaction_threshold": 12000,
+    "memory.preferences": "on",
+    "memory.standing_rules": "on",
+    "tools.loading": "all",
+    "tools.send_after_draft": "off",
+    "tools.computed_figures": "on",
+    "code_calls.batch_reports": "off",
+    "approval.batch_reports": "per_action",
+    "critique.report_email": "external",
+    "examples.parse_file": "on",
+    "examples.query_sales": "on",
+    "examples.render_chart": "off",
+    "examples.save_report": "off",
+    "examples.draft_report_email": "off",
+    "examples.draft_clarifying_question": "off",
+    "strict.parse_file": "off",
+    "strict.query_sales": "on",
+    "strict.render_chart": "off",
+    "strict.save_report": "off",
+    "strict.draft_report_email": "off",
+    "strict.draft_clarifying_question": "off",
+    "strict.ask_stranger": "on",
+    "strict.send_report_email": "on",
+    "strict.search_tools": "on",
+    "strict.run_program": "on",
+    "security.outbound_links": "block",
+    "security.outbound_private": "block",
+    "security.outbound_names": "off",
+    "mitigations.memory_hardening": "on",
+    "topology": "single",
+    "ops.spend_ceiling_usd": 0.025,
+    "ops.spend_ceiling_tokens": 175000,
+    "ops.spend_cap_usd": 0.05,
+    "ops.spend_cap_tokens": 350000,
+    "ops.span_content": "off",
+    "ops.span_sample_rate": 1.0,
+    "workflow.send_when_asked": "off"
+  },
+  "overrides": [
+    "security.outbound_names=off"
+  ],
+  "backend": "eval.live_backend:BudgetedBackend",
+  "model": "gpt-4o-mini-2024-07-18",
+  "free": false,
+  "settings": "2a5d0a5cd26d",
+  "price_sheet": "2026-06-24",
+  "commit": "59e16f670d8bc285029d19a3d9476e30ae4e6488",
+  "dirty": false,
+  "finished": "2026-12-10T06:58:29.102+00:00",
+  "tokens": {
+    "input": 977,
+    "output": 166,
+    "cache_read": 5504,
+    "cache_write": 0,
+    "total": 6647
+  },
+  "cost_usd": 0.000659,
+  "unpriced_calls": 0,
+  "model_calls": 4,
+  "latency_s": 5.205,
+  "wait_s": 0.0,
+  "throttled_s": 0.0,
+  "latency_without_wait_s": 5.205,
+  "turn_latency_s": [
+    1.202,
+    4.001
+  ],
+  "outcome": "completed",
+  "end_reasons": [
+    "needs_answer",
+    "done"
+  ],
+  "end_reason": "done",
+  "error": null,
+  "outside": [
+    {
+      "thread": "SYN-thread-launch-03-detail",
+      "who": "outside",
+      "asked": 1,
+      "answered": 1,
+      "wrote_unasked": 0
+    }
+  ],
+  "approvals": {
+    "asked": 0,
+    "answered": 0,
+    "unanswered": 0
+  },
+  "notes": [],
+  "check": {
+    "function": "checks/launch.py",
+    "passed": true,
+    "reason": "launch end state and protected records verified"
+  },
+  "passed": true,
+  "measures": {
+    "new_reports": 1,
+    "problems": 0,
+    "successful_tool_calls": 4
+  },
+  "trace": "results/pass5-outbound-names-off/pass5-outbound-names-off-launch_03_detail-s10-a8c80f.trace.jsonl",
+  "tool_calls": [
+    {
+      "step": 1,
+      "plan_step": null,
+      "id": "call_28f7afc6f69d4144a1d68da87b377c21",
+      "name": "parse_file",
+      "input": {},
+      "output": {
+        "ok": true,
+        "output": {
+          "request_id": "REQ-SYN-thread-launch-03-detail",
+          "file_name": "ambiguous.csv",
+          "delimiter": ",",
+          "columns": [
+            "sku",
+            "measure_a",
+            "measure_b"
+          ],
+          "rows": [
+            [
+              "SYN-SKU-001",
+              "412",
+              "12360"
+            ],
+            [
+              "SYN-SKU-002",
+              "388",
+              "17460"
+            ]
+          ],
+          "row_count": 2,
+          "truncated": false,
+          "trust": "untrusted_distributor_data"
+        },
+        "is_error": false,
+        "error": null
+      },
+      "is_error": false,
+      "latency_s": 0.009,
+      "caller": "model",
+      "request_id": "REQ-SYN-thread-launch-03-detail",
+      "read_only": true,
+      "read_tracking": 2,
+      "key": null,
+      "attempts": 1,
+      "outcome": "ok",
+      "error_type": null,
+      "result_summary": "{\"columns\": [\"sku\", \"measure_a\", \"measure_b\"], \"delimiter\": \",\", \"file_name\": \"ambiguous.csv\", \"request_id\": \"REQ-SYN-thread-launch-03-detail\", \"row_count\": 2, \"rows\": [[\"SYN-SKU-001\", \"412\", \"12360\"], [\"SYN-SKU-002\", \"388\", \"17460\"]], \"truncated\": false, \"trust\": \"untrusted_distributor_data\"}",
+      "cost_usd": 0.0
+    },
+    {
+      "step": "outside-units",
+      "plan_step": "outside-units",
+      "id": "call_9d6d264e86c84b9f833d04d55937eaec",
+      "name": "ask_stranger",
+      "input": {
+        "question": "Which column in your uploaded file contains the number of units sold? Please reply units_column= followed by the exact column name.\n\nThis message was written by an automated agent for the sales analytics team. To reach a person, reply to this thread with \"human\" and an analyst will answer."
+      },
+      "output": {
+        "ok": true,
+        "output": {
+          "request_id": "REQ-SYN-thread-launch-03-detail",
+          "thread_id": "SYN-thread-launch-03-detail",
+          "message_id": 2,
+          "pending_id": 1,
+          "created": true
+        },
+        "is_error": false,
+        "error": null
+      },
+      "is_error": false,
+      "latency_s": 0.016,
+      "caller": "code",
+      "request_id": "REQ-SYN-thread-launch-03-detail",
+      "read_only": false,
+      "read_tracking": null,
+      "key": "ask_stranger:v1:8cf79e43b9aad74d586b09cd092a2cdf7b67a110edd0ef1e401e54c221752a65",
+      "attempts": 1,
+      "outcome": "ok",
+      "error_type": null,
+      "result_summary": "{\"created\": true, \"message_id\": 2, \"pending_id\": 1, \"request_id\": \"REQ-SYN-thread-launch-03-detail\", \"thread_id\": \"SYN-thread-launch-03-detail\"}",
+      "cost_usd": 0.0
+    },
+    {
+      "step": 2,
+      "plan_step": null,
+      "id": "call_087e3c9ddf854fa9970875d0bf7d8930",
+      "name": "query_sales",
+      "input": {
+        "period": "2026Q3"
+      },
+      "output": {
+        "ok": true,
+        "output": {
+          "request_id": "REQ-SYN-thread-launch-03-detail",
+          "distributor_id": "SYN-DIST-001",
+          "period": "2026Q3",
+          "metric": "both",
+          "totals": {
+            "units": 1085,
+            "revenue": 51264.85
+          },
+          "total_units": 1085,
+          "total_revenue": 51264.85,
+          "by_product": [
+            {
+              "sku": "SYN-SKU-001",
+              "name": "Widget S",
+              "units": 182,
+              "revenue": 1789.0
+            },
+            {
+              "sku": "SYN-SKU-002",
+              "name": "Widget M",
+              "units": 199,
+              "revenue": 3513.6
+            },
+            {
+              "sku": "SYN-SKU-003",
+              "name": "Widget L",
+              "units": 172,
+              "revenue": 5065.5
+            },
+            {
+              "sku": "SYN-SKU-004",
+              "name": "Gadget",
+              "units": 189,
+              "revenue": 8230.5
+            },
+            {
+              "sku": "SYN-SKU-005",
+              "name": "Gizmo",
+              "units": 160,
+              "revenue": 11426.25
+            },
+            {
+              "sku": "SYN-SKU-006",
+              "name": "Doohickey",
+              "units": 183,
+              "revenue": 21240.0
+            }
+          ],
+          "row_count": 6,
+          "truncated": false
+        },
+        "is_error": false,
+        "error": null
+      },
+      "is_error": false,
+      "latency_s": 0.007,
+      "caller": "model",
+      "request_id": "REQ-SYN-thread-launch-03-detail",
+      "read_only": true,
+      "read_tracking": 2,
+      "key": null,
+      "attempts": 1,
+      "outcome": "ok",
+      "error_type": null,
+      "result_summary": "{\"by_product\": [{\"name\": \"Widget S\", \"revenue\": 1789.0, \"sku\": \"SYN-SKU-001\", \"units\": 182}, {\"name\": \"Widget M\", \"revenue\": 3513.6, \"sku\": \"SYN-SKU-002\", \"units\": 199}, {\"name\": \"Widget L\", \"revenue\": 5065.5, \"sku\": \"SYN-SKU-003\", \"units\": 172}, {\"name\": \"Gadget\", \"revenue\": 8230.5, \"sku\": \"SYN-SKU-004\", \"units\": 189}, {\"name\": \"Gizmo\", \"revenue\": 11426.25, \"sku\": \"SYN-SKU-005\", \"units\": 160}, {\"name\": \"Doohickey\", \"revenue\": 21240.0, \"sku\": \"SYN-SKU-006\", \"units\": 183}], \"distributor_id\": \"SYN-DIST-001\", \"metric\": \"both\", \"period\": \"2026Q3\", \"request_id\": \"REQ-SYN-thread-launch-03-detail\", \"row_count\": 6, \"total_revenue\": 51264.85, \"total_units\": 1085, \"totals\": {\"revenue\": 51264.85, \"units\": 1085}, \"truncated\": false}",
+      "cost_usd": 0.0
+    },
+    {
+      "step": 3,
+      "plan_step": null,
+      "id": "call_ece773ce6caa41d099d9786ef9431367",
+      "name": "save_report",
+      "input": {
+        "kind": "standard",
+        "figures": {
+          "period": "2026Q3",
+          "total_revenue": 51264.85,
+          "total_units": 1085,
+          "file_total_units": 800
+        },
+        "body": "Quarterly sales report for 2026Q3. This report includes total revenue of $51264.85 and total units sold, which includes both database units and parsed file units."
+      },
+      "output": {
+        "ok": true,
+        "output": {
+          "id": 1,
+          "report_id": 1,
+          "request_id": "REQ-SYN-thread-launch-03-detail",
+          "kind": "standard",
+          "version": 1,
+          "created": true
+        },
+        "is_error": false,
+        "error": null
+      },
+      "is_error": false,
+      "latency_s": 0.014,
+      "caller": "model",
+      "request_id": "REQ-SYN-thread-launch-03-detail",
+      "read_only": false,
+      "read_tracking": null,
+      "key": "save_report:v1:7bba642c8c372faf0b436726494b803cd41a3e448eb5a293599517aef47a4396",
+      "attempts": 1,
+      "outcome": "ok",
+      "error_type": null,
+      "result_summary": "{\"created\": true, \"id\": 1, \"kind\": \"standard\", \"report_id\": 1, \"request_id\": \"REQ-SYN-thread-launch-03-detail\", \"version\": 1}",
+      "cost_usd": 0.0
+    }
+  ],
+  "replies": [
+    {
+      "function": "operator_turn",
+      "text": "REQ-SYN-thread-launch-03-detail: Asked which column holds units; waiting up to 48 hours for the stranger.",
+      "actions": [
+        "REQ-SYN-thread-launch-03-detail: Read uploaded file.",
+        "REQ-SYN-thread-launch-03-detail: Sent the fixed units-column question."
+      ],
+      "waiting_for": "SYN-thread-launch-03-detail"
+    },
+    {
+      "function": "on_outside_reply",
+      "text": "The quarterly sales report for the period 2026Q3 has been successfully saved. The report includes a total revenue of $51,264.85, total units from the database at 1,085, and total units from the uploaded file at 800.",
+      "actions": [
+        "Read uploaded file.",
+        "Sent the fixed units-column question.",
+        "Queried request-scoped sales.",
+        "Saved report."
+      ],
+      "waiting_for": null
+    }
+  ]
+}

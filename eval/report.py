@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import math
 from pathlib import Path
 
@@ -13,6 +14,11 @@ from harness.formats import OUTCOMES, UNFINISHED
 
 def read_arm(folder: Path) -> list[dict]:
     folder = Path(folder)
+    reviewed = {}
+    for receipt in folder.parent.glob('*-runner.json'):
+        saved = json.loads(receipt.read_text())
+        if folder.name in {a['name'] for a in saved.get('plan', {}).get('arms', {}).values()}:
+            reviewed.update(saved.get('retained_failures', {}))
     rows = []
     for path in sorted(folder.glob("*.json")):
         if path.name == "evaluation.json":
@@ -23,6 +29,11 @@ def read_arm(folder: Path) -> list[dict]:
         trace = path.with_suffix(".trace.jsonl")
         value["_trace"] = [json.loads(line) for line in trace.read_text(encoding="utf-8").splitlines() if line.strip()] if trace.exists() else []
         value["_trace_missing"] = not trace.exists()
+        if value['run_id'] in reviewed:
+            review = reviewed[value['run_id']]
+            if review.get('record_sha256') != hashlib.sha256(path.read_bytes()).hexdigest():
+                raise ValueError('reviewed failure record changed')
+            value['_usage_incomplete'] = review.get('cost_and_usage_complete') is False
         rows.append(value)
     if not rows:
         raise ValueError(f"no run records in {folder}")
@@ -121,7 +132,7 @@ def analyze(rows: list[dict], entries: list[dict], k: int, *, allow_free=False,
     pending = 0 if judge else sum(by_id[r["task"]]["judge_required"] for r in rows)
     missing_turns = sum(not r.get("turn_latency_s") for r in rows)
     slowest_observed = max((x for r in rows for x in r.get("turn_latency_s", [])), default=None)
-    return {"arm": rows[0]["arm"], "k": k, "runs": len(rows), "sweeps": len(sweeps),
+    result = {"arm": rows[0]["arm"], "k": k, "runs": len(rows), "sweeps": len(sweeps),
             "synthetic": synthetic, "score_basis": "grounded_and_judged" if judge else "grounded_checks_only",
             "pending_judgments": pending, "judge": judge,
             "configuration": {**{key: rows[0][key] for key in ("backend", "settings", "switches", "commit")},
@@ -145,3 +156,15 @@ def analyze(rows: list[dict], entries: list[dict], k: int, *, allow_free=False,
             "trajectory": {"no_tool_runs": sum(t["no_tool"] for t in trajectory_rows),
                            "runs_with_unknown_orphans": sum(t["orphan_reads"] is None for t in trajectory_rows),
                            "per_run": {r["run_id"]: t for r, t in zip(rows, trajectory_rows)}}}
+    incomplete = [r['run_id'] for r in rows if r.get('_usage_incomplete') or any(
+        e.get('type') == 'end' and 'live evaluation stopped (' in str(e.get('detail', ''))
+        for e in r.get('_trace', []))]
+    if incomplete:
+        result['cost_usd']['observed_total'] = result['cost_usd']['total']
+        result['cost_usd']['incomplete_runs'] = incomplete
+        for field in ('total', 'mean', 'sd', 'low', 'high', 'p50', 'p99'):
+            result['cost_usd'][field] = None
+        result['tokens']['incomplete_runs'] = incomplete
+        for field in ('mean', 'sd', 'low', 'high'):
+            result['tokens'][field] = None
+    return result

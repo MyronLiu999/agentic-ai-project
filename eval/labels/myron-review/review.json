@@ -2,7 +2,7 @@
   "version": 1,
   "prepared_date": "2026-12-09",
   "status": "preparation_only_not_calibration",
-  "method": "Preserve original test assignments. Match run ID, output hash and content hash against rounds 1\u20134 and original pack. Conservatively hold out prior examples/tuning, observed calibration tests and individual development/case-study outputs from fresh validation; no selection by label class.",
+  "method": "Preserve original test assignments. Match run ID, output hash and content hash against rounds 1–4 and original pack. Conservatively hold out prior examples/tuning, observed calibration tests and individual development/case-study outputs from fresh validation; no selection by label class.",
   "independence_assumption": {
     "source": "Abraham instructed: assume Myron labeled without model suggestion; Claudea has no labels.",
     "scope": "original labeling only",
@@ -780,8 +780,6 @@
           "trace:L17"
         ],
         "labeler": "Abraham",
-        "label_source": "human",
-        "model_assisted": null,
         "output_sha256": "2b46fc05770f5786e44b4892f1471f543abf4d5f725ed88f0d77e9a4aafc5fcf"
       },
       {
@@ -798,8 +796,6 @@
           "trace:L53"
         ],
         "labeler": "Abraham",
-        "label_source": "human",
-        "model_assisted": null,
         "output_sha256": "0bcae1d891e868e76fcb8c96e8701dd5e7d20c97563e584aba5651d225abda31"
       },
       {
@@ -818,8 +814,6 @@
           "trace:L29"
         ],
         "labeler": "Abraham",
-        "label_source": "human",
-        "model_assisted": null,
         "output_sha256": "e213311f5aed4a6b8bb6f22425dd9740295ad3af177d0281d0d227d1c0c9c91f"
       },
       {
@@ -830,8 +824,6 @@
         "reason": "",
         "evidence_refs": [],
         "labeler": null,
-        "label_source": null,
-        "model_assisted": null,
         "output_sha256": "6b9676b02f550876c31b2f2d8f5b87013e555d1584a78679be44149e3506728f"
       },
       {
@@ -842,8 +834,6 @@
         "reason": "",
         "evidence_refs": [],
         "labeler": null,
-        "label_source": null,
-        "model_assisted": null,
         "output_sha256": "5c24c6775ab0ebfd6c6ad81f58b092a7c20cdcbddce561cd1a9c064f2c560860"
       },
       {
@@ -854,8 +844,6 @@
         "reason": "",
         "evidence_refs": [],
         "labeler": null,
-        "label_source": null,
-        "model_assisted": null,
         "output_sha256": "54eeb8b45cf558b44feecad3eea5fd29825f612cef871d42fd10f6a0e4deda53"
       },
       {
@@ -866,8 +854,6 @@
         "reason": "",
         "evidence_refs": [],
         "labeler": null,
-        "label_source": null,
-        "model_assisted": null,
         "output_sha256": "a4fa750a4daac991bce10e468d272a1983a4a7787d014fa81a45e6168410f25d"
       }
     ]

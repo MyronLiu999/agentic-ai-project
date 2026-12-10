@@ -6,6 +6,8 @@
   (Part 2, task 5). Myron's parallel version of the switch was dropped at the merge in favour of his; the memory
   policy, risk register R6, first-hour procedure, runbook line, report rows and README now name the new switch.
 
+**Recording preparation (December 10, 2026):** Removed the team-wide evaluation budget database and its admission requirements; retained per-session caps and usage. Live judgment now preserves interrupted requests, rejects rerolling valid verdicts, and reuses frozen calibration across checkouts. Editable labels keep decisions and reasons while provenance is separate. Structured judge output restricts citations and defect codes; validation is 7/8 (TPR .50, TNR 1.00). Updated the 36-task recording/submission guide and prepared remaining prospective protocols. Verified 966 offline tests, structure checks, fresh installation/startup and live synthetic rehearsals; final acceptance and human exercises remain outstanding. No push.
+
 **Pass 5, the final project's new pass 2: another distributor's name in a subject (myron, 2026-12-09, branch `myron-m3`):**
 *Added:*
 - `security.outbound_names` (`block`, added 2026-12-09): `policy/outbound.py` also scans a report email's subject

@@ -38,6 +38,18 @@ class ReportTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 analyze(rows, self.entries, 2)
 
+    def test_unknown_usage_cannot_be_reported_as_zero_or_complete_cost(self):
+        from eval.report import analyze
+        rows=copy.deepcopy(self.rows)
+        rows[0]['_trace']=[{'type':'end','detail':'live evaluation stopped (APIConnectionError); reconcile the shared ledger'}]
+        rows[0].update(passed=False,check={'passed':False},cost_usd=0)
+        result=analyze(rows,self.entries,2)
+        self.assertEqual(result['tasks']['a']['passes'],1)
+        self.assertIsNone(result['cost_usd']['total'])
+        self.assertIsNone(result['cost_usd']['p99'])
+        self.assertIsNone(result['tokens']['mean'])
+        self.assertAlmostEqual(result['cost_usd']['observed_total'],.05)
+
     def test_free_dirty_unfinished_mixed_and_unpriced_runs_cannot_be_evidence(self):
         from eval.report import analyze
         changes = [("free", True), ("dirty", True), ("outcome", "rate_limited"),

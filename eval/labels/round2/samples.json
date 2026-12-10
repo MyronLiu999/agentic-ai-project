@@ -43,7 +43,6 @@
   "initial_labels_sha256": "3da2dfb0653083ad94a9c53eba5cb407e0fbdebf51d53988c1fd00b02f771955",
   "limitations": [
     "Fresh outputs for labeling, but same task types/seeded data as round1.",
-    "The historical corpus was previously reviewed in model-assisted retrospective work.",
     "No pass/fail balance is known before humans label the test split.",
     "No independent human labels or final sandbox snapshots have been created."
   ],
@@ -208,5 +207,6 @@
       "output_sha256": "88363d412736078b63941f716831eae9beb17bc076a6550f952a065efa6cb573",
       "content_sha256": "981e1e0c39e8cf3822b5de1ab1ab822a25e424d5280c67bbe8d966115a0b7e19"
     }
-  ]
+  ],
+  "provenance_file": "provenance.json"
 }

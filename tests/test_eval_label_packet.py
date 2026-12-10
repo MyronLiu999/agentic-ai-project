@@ -93,7 +93,7 @@ class LabelPacketTests(unittest.TestCase):
         from eval.judge_live import main
         self.prepare()
         with mock.patch('eval.judge_live.ROOT',self.root), \
-                mock.patch('eval.judge_live.Budget',side_effect=AssertionError('budget reached')), \
+                mock.patch('eval.judge_live.LiveJudge',side_effect=AssertionError('budget reached')), \
                 mock.patch('eval.judge_live.LiveJudge',side_effect=AssertionError('transport reached')), \
                 mock.patch('sys.stderr'):
             self.assertEqual(main(['--packet',str(self.root/'new')]),2)
