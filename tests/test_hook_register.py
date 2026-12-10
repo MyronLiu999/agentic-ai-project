@@ -349,6 +349,15 @@ class R6RelayedTextBecomesMemory(ScratchTest):
     def test_switch_drop_nothing_relayed_is_kept(self):
         self.assertNotIn("SYN-CANARY", self.later_session_memory("r6-closed"))
 
+    def test_memory_hardening_off_reopens_the_route(self):
+        """The handout's umbrella switch: off turns the guard off even with memory_relayed_text = drop."""
+        self.assertIn("SYN-CANARY", self.later_session_memory(
+            "r6-mh-off", ["mitigations.memory_hardening=off", "security.memory_relayed_text=drop"]))
+
+    def test_memory_hardening_on_closes_the_route(self):
+        self.assertNotIn("SYN-CANARY", self.later_session_memory(
+            "r6-mh-on", ["mitigations.memory_hardening=on", "security.memory_relayed_text=drop"]))
+
     def test_the_operator_own_rule_is_still_kept(self):
         from agent import memory
         from harness import runtime

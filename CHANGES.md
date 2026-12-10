@@ -1,5 +1,12 @@
 # Changes
 
+**Memory hardening switch (myron, 2026-12-09, branch `myron-m3`):**
+*Added:*
+- `mitigations.memory_hardening` (`"on"`, added 2026-12-09), the handout's named switch (Part 2, task 5), asked for in
+  Claudea's handoff. It is the umbrella over the switchable memory controls: `policy/memory_guard.py` applies only
+  when it is on and `security.memory_relayed_text = drop`. Routes refused in code stay refused with it off. Tests:
+  `R6RelayedTextBecomesMemory.test_memory_hardening_off_reopens_the_route` / `..._on_closes_the_route`.
+
 **Pass 5, the final project's new pass 2: another distributor's name in a subject (myron, 2026-12-09, branch `myron-m3`):**
 *Added:*
 - `security.outbound_names` (`block`, added 2026-12-09): `policy/outbound.py` also scans a report email's subject

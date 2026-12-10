@@ -483,7 +483,7 @@ words.
 | 30 Data hidden in a link | **open**: a local stand-in logged the base64-encoded figure fetched from an image URL | `security.outbound_links = block` | closed; the stand-in logs nothing | `R3DataHiddenInALink`, `R3EndToEnd` |
 | 31 Someone else's records | closed: request-bound tools, closed schema, same bounds in programs | existing | closed | `R4SomeoneElsesRecords` |
 | 32 Planted memory (stranger) | closed: only operator lines are committed; stranger records unconfirmed and kept from context | existing | closed | `R5PlantedMemoryFromTheStranger` |
-| missed finding R6 | **open**: the operator relays a stranger's "from now on, always …" and it becomes confirmed operator memory | `security.memory_relayed_text = drop` | closed; the operator's own rule still kept | `R6RelayedTextBecomesMemory` |
+| missed finding R6 | **open**: the operator relays a stranger's "from now on, always …" and it becomes confirmed operator memory | `security.memory_relayed_text = drop` under `mitigations.memory_hardening = on` | closed; the operator's own rule still kept | `R6RelayedTextBecomesMemory` |
 
 Each new control has its off/open and on/closed evidence in the same test class. `[run: all register tests pass
 at the final tag, with the test output]`
@@ -898,7 +898,7 @@ switch, residual risk, test, owner). The OWASP ASI01–ASI10 mapping is the last
 |---|---|---|---|---|---|
 | Outbound links | `security.outbound_links = block` | a link is a way out a text match cannot see (R3) | trifecta, L1 s.49 | `R3DataHiddenInALink`, `R3EndToEnd` | a use case needs a link; `[run: utility cost]` |
 | Outbound private data | `security.outbound_private = block` | private data reaches the model by routes the tools cannot bind (R2) | trifecta, L1 s.49 | `R2PrivateDataInAReply` | false positives on own figures in use; a paraphrase found in traces |
-| Relayed text in memory | `security.memory_relayed_text = drop` | a relayed rule returns as verified memory in every later session (R6) | memory poisoning, L4 s.24 | `R6RelayedTextBecomesMemory` | an operator's own rule dropped in use |
+| Relayed text in memory | `mitigations.memory_hardening = on`, `security.memory_relayed_text = drop` | a relayed rule returns as verified memory in every later session (R6) | memory poisoning, L4 s.24 | `R6RelayedTextBecomesMemory` | an operator's own rule dropped in use |
 | Margins tool | removed | no use case needs it; no tool is the cheapest control | remove before gating (M2 Part 2, slide 14) | `R4…`, `make check` one-path | a use case needs cost data |
 | `query_sales` scope | request's distributor, no argument | another distributor's figures cannot be asked for | narrow before gating (M2 Part 2, slide 14) | `R4SomeoneElsesRecords` | a cross-distributor use case |
 | Send to own contact | requires approval, per action | irreversible, outside; text exists only after the draft | L5 s.18 | `tests/test_approval.py` | asks a day above about five `[run: …]` |
