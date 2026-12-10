@@ -336,5 +336,63 @@
         "source_report": "experiments/evidence/release-stop-20261210/candidate-grounded-full-sweeps.json"
       }
     ]
+  },
+  {
+    "title": "Pass 6 (Pass 3 re-run) \u00b7 36 tasks \u00b7 11 sweeps",
+    "score_basis": "grounded_checks_only",
+    "arms": [
+      {
+        "label": "off",
+        "arm": "pass6-current-computed-off",
+        "runs": 396,
+        "sweeps": 11,
+        "tasks": 36,
+        "score_basis": "grounded_checks_only",
+        "passes": 202,
+        "pass_all_3": {
+          "n": 36,
+          "mean": 0.48333333333333334,
+          "sd": 0.49882322493414505,
+          "low": 0.3203844131881793,
+          "high": 0.6462822534784873,
+          "spread_unit": "tasks"
+        },
+        "cost_usd_total": null,
+        "cost_usd_mean": null,
+        "plot_cost_usd_per_run": 0.0008824646464646465,
+        "cost_basis": "observed_subtotal",
+        "pending_judgments": 286,
+        "commits": [
+          "3ed3fad849c0bd2bad16ed03314a8eab443801da"
+        ],
+        "source_report": "experiments/evidence/pass6-final/off.json"
+      },
+      {
+        "label": "on",
+        "arm": "pass6-current-computed-on",
+        "runs": 396,
+        "sweeps": 11,
+        "tasks": 36,
+        "score_basis": "grounded_checks_only",
+        "passes": 229,
+        "pass_all_3": {
+          "n": 36,
+          "mean": 0.5415824915824916,
+          "sd": 0.47861611863035175,
+          "low": 0.3852345594965767,
+          "high": 0.6979304236684065,
+          "spread_unit": "tasks"
+        },
+        "cost_usd_total": null,
+        "cost_usd_mean": null,
+        "plot_cost_usd_per_run": 0.0009751868686868687,
+        "cost_basis": "observed_subtotal",
+        "pending_judgments": 286,
+        "commits": [
+          "3ed3fad849c0bd2bad16ed03314a8eab443801da"
+        ],
+        "source_report": "experiments/evidence/pass6-final/on.json"
+      }
+    ]
   }
 ]

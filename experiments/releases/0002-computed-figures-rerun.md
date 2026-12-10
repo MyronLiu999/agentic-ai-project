@@ -12,4 +12,25 @@
 - **Tasks and sweeps:** All 36 tasks of `eval/golden/v1/pass5-manifest.yaml`, 11 sweeps/arm, k=3; 396 runs/arm, 792 total. Eleven covers the routine target stratum's sizing and the unusual stratum's six; it does not settle the adversarial 98-sweep or should-not-act 175-sweep bars. Report those limitations explicitly. No post-outcome reduction or substitute runs.
 - **Measures:** Combined grounded-and-judged pass^3 and intervals by stratum and launch task, raw grounded counts, figures-field holds (critique `held` reason names total_revenue, total_units, previous_period, previous_total_revenue or revenue_change), text-level critique flags, actual approvals, tokens per run and total, agent cost/session and latency median/slowest. Preserve any unknown provider usage; no zero filling.
 - **Decision:** Plot both measured configurations on combined pass^3 against mean agent cost and compare with the earlier pilot verdict. Prefer the cheapest undominated configuration whose lower accuracy bound clears the relevant published bar and has no demonstrated stratum regression. If neither is established as feasible, report no-go/unsettled and retain the prior `on` setting rather than claiming a newly proved winner. A new measured dominance/feasibility result can overturn the pilot; a missing cost or wide interval cannot establish that result.
-- **Results / tokens / verdict:** To be populated from these new records; no rerun has yet occurred.
+- **Results (read 2026-12-10 from `experiments/evidence/pass6-final/{off,on}.json`, `results/pass6-current-computed-{off,on}/` and their traces):** Completed 2026-12-10 on clean commit `3ed3fad8` with the current model `gpt-4o-mini-2024-07-18` (the comparison kept it), arms `current_off` / `current_on`: 36 tasks x 11 sweeps, 396 runs per arm, 792 in total. **Score basis: grounded checks only.** Each arm has 286 semantic decisions that have **not been judged yet**, so every combined grounded-and-judged figure below is still pending.
+
+  **Recompute:** pass rates, intervals, strata, cost and latency come from the two evaluation files above
+  (`python -m eval report results/<arm> --manifest eval/golden/v1/pass5-manifest.yaml --k 3`). The figures-field
+  holds, critique revise rounds and mean tokens per run come from the run records and traces:
+  `python -m experiments.analysis.pass6_rerun`.
+
+  | Measure | off | on | Prediction | Result |
+  |---|---|---|---|---|
+  | Runs held on a figures field (critique `held` reason naming a figure) | 40 / 396 | 0 / 396 | on at least 33 fewer, and at most 11 | **met** (40 fewer; 0) |
+  | Target-task grounded passes (6 tasks, 66 runs per arm) | 35 / 66 | 56 / 66 | at least 11 more combined passes | **met on grounded** (+21); judged half pending |
+  | Overall grounded passes | 202 / 396 | 229 / 396 | combined passes do not fall | **met on grounded** (+27); judged half pending |
+  | Grounded pass@1 over 11 sweeps (mean, 95% interval) | 0.510 (0.495–0.525) | 0.578 (0.562–0.594) | | intervals do not overlap |
+  | Grounded pass^3 over 36 tasks (mean, 95% interval) | 0.483 (0.320–0.646) | 0.542 (0.385–0.698) | | |
+  | Stratum pass^3 means: routine / unusual / adversarial / should-not-act | .333 / .553 / .500 / .667 | .436 / .604 / .500 / .667 | no stratum difference wholly below zero | **met** (no stratum falls) |
+  | Critique revise rounds | 58 | 31 | fewer revisions | **met** |
+  | Mean tokens per run (recorded subtotals; 3 off / 4 on runs have incomplete usage) | 6,582.5 | 7,303.0 | on at most 110% of off | **missed, narrowly** (110.9%); not a complete-usage comparison |
+  | Observed cost subtotal (whole arm; per run) | $0.349456; $0.000882 | $0.386174; $0.000975 | | on costs about 10.5% more |
+  | Median latency (s) | 1.413 | 1.362 | rises at most 10% | **met** (falls) |
+
+- **Accuracy against cost:** Pass 6 is the last panel of the [accuracy/cost figure](../evidence/final-accuracy-cost.png) (source values in [final-accuracy-cost.json](../evidence/final-accuracy-cost.json)), plotted as grounded pass^3 against observed cost per run. Neither configuration dominates: off is cheaper, on is more accurate. Neither reaches the published 0.8 pass^3 bar in `eval/thresholds/pass5-acceptance.yaml`, so neither is established as feasible.
+- **Verdict:** **Keep `tools.computed_figures=on`. Pass 3's pilot verdict survives at the sized counts on the grounded evidence.** The fix does what Pass 3 claimed: figures-field holds fall from 40 to 0, and grounded passes rise on the target tasks and overall, with no stratum regression. Under this protocol's decision rule, neither configuration clears the bar, so this is reported as **unsettled for launch, keeping the prior `on` setting**, not as a newly proved winner. The token condition was missed narrowly (110.9% against 110%), on incomplete usage. The judged half of the prediction cannot be settled until the 286 pending decisions per arm are judged. No switch changes.

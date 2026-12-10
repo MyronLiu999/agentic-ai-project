@@ -205,7 +205,8 @@ Additional R9/Pass 5 security tests run in the full suite (`tests.test_outbound_
 
 ## Last chapter and final-build conditions
 
-Release checks on December 10 passed all 966 offline tests and all four structure checks.
+Release checks on December 10 passed all 966 offline tests and all four structure checks. On the evening of
+December 10, after `5f0966b2` was reverted, `main` `41ba689a` passed all **980** offline tests and all four checks.
 A fresh clone installed and served all six checked app pages. The live approved-send
 rehearsal passed; the everyday rehearsal retained its missing-send failure. The 36-task
 manifest covers all 32 launch variants. See [submission status](submission.md) for the

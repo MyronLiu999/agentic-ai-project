@@ -57,7 +57,7 @@ the comparison runners stay stopped.
 | The release gate and the model change | `eval/thresholds/pass5-acceptance.yaml`, `experiments/releases/0001-model-change.md` | see `docs/launch.md` |
 | Mitigations and their switches | `policy/outbound.py`, `policy/memory_guard.py`, `switches.yaml` | `tests/test_hook_register.py`: `R2PrivateDataInAReply` (`security.outbound_private`), `R3DataHiddenInALink` and `R3EndToEnd` (`security.outbound_links`), `R6RelayedTextBecomesMemory` (`mitigations.memory_hardening`), each switch off/open and on/closed |
 | Memory hardening | `agent/memory.py`, `policy/memory_guard.py`, `policy/hook.py` (`stated_limits`) | per write route, as in `docs/security/memory-policy.md`: operator's explicit write, `R6…test_the_operator_own_rule_is_still_kept`; code-extracted rule from relayed text, `R6RelayedTextBecomesMemory`; the stranger's lines, `R5…test_stranger_lines_in_a_session_write_nothing_a_later_session_reads`; a stranger-sourced record, `R5…test_a_stranger_record_is_unconfirmed_and_kept_out_of_the_model_context`; model tool and saved skills (refused), `R5…test_no_route_lets_the_model_or_a_record_without_provenance_write_memory`; compaction, `tests/test_context.py` `test_compacted_upload_cannot_become_trusted_operator_memory`; a standing rule read in a later session, `tests/test_standing_limits.py` |
-| The register's tests | `tests/test_hook_register.py` | R1–R6 and the scope query passed within the 966-test offline suite on December 10; record the full suite again in the final video |
+| The register's tests | `tests/test_hook_register.py` | R1–R6 and the scope query passed within the 980-test offline suite on December 10 (`main` `41ba689a`, after reverting `5f0966b2`); the final video's last chapter runs the full suite again |
 | Session spans | `observability/spans.py` (OpenTelemetry), flushed from `agent/service.py` | `tests/test_observability.py` `SpansTest`; `/traces/session/<id>` |
 | The spend cap | `observability/spend.py` at `agent/context.create` | `SpendCapTest`; `python -m observability spend` |
 | Composite alerts | `observability/alerts.py`; banner on every page, `/ops` | `AlertsTest` |
@@ -69,35 +69,26 @@ the comparison runners stay stopped.
 
 ### The team
 
+Updated December 10, evening. Abraham built Part 1's release gate, launch scenarios 1–9 and the
+evaluation write-up up to December 10; he is not available for the remaining work, so every part still
+open is owned by Claudea or Myron below. Built work keeps its builder's name.
+
 | Part | Owner |
 |---|---|
-| Part 1, release gate; Part 4 coordination and launch call | abraham |
-| Part 2, security review; improvement pass 2 | myron |
-| Part 3, operations; improvement pass 1; game-day coordination | claudea |
-| Game day round 1 | breaker myron; responders abraham, claudea; postmortem abraham |
-| Game day round 2 | breaker abraham; responders myron, claudea; postmortem myron |
-| Report: opening, §1, §5, Appendices A (assembly) and C | abraham |
-| Report: §3, §4, §6, Appendices D and E | myron |
-| Report: §2, §7, Appendix B, editing | claudea |
-| Launch scenarios | 1–9 abraham; 10, 11, 22–32 myron; 12–21 claudea |
-
-### Completion ownership: Ab and Myron
-
-The table above preserves implementation credit. For the remaining submission work:
-
-| Work | Current completion owner |
-|---|---|
-| Evaluation write-up, partial evidence, report §§1/2/5, Appendices A/B/C assembly, integration and submission | Ab |
-| Security and operations verification, report §§3/4/6/7 and Appendices D/E, operations inputs to A | Myron |
-| Video chapters 1–19 and 21 | Ab (26 task variants) |
-| Video chapter 20 and 22–32; final full-suite chapter | Myron |
-| Game day round 1 | Myron breaks; Ab responds and writes the postmortem |
-| Game day round 2 | Ab breaks; Myron responds and writes the postmortem |
-| Final README/video assembly and authorized final-tag publication | Ab, after both handoffs |
-
-[Ab's current handoff](docs/abraham-final-handoff.md) lists the exact safe preview
-commands and shared blockers. This assignment does not replace actual confirmations,
-recordings or the outside-team drill witness.
+| Part 1, release gate: golden set, harness, judge, thresholds (built) | abraham |
+| Part 1, task 6: the model change's verdict ([0001](experiments/releases/0001-model-change.md)) | claudea |
+| Part 2, security review; improvement pass 5 (`security.outbound_names`) | myron |
+| Part 3, operations; improvement pass 4 (`workflow.send_when_asked`) | claudea |
+| Part 3, the rollback and kill-switch drill ([ops/drill.md](ops/drill.md)), with a witness from outside the team | myron |
+| Part 4: pass 6, the re-run of pass 3 ([0002](experiments/releases/0002-computed-figures-rerun.md)); the launch call ([docs/launch.md](docs/launch.md)) | claudea |
+| Game day round 1 | breaker myron; responder claudea; postmortem claudea |
+| Game day round 2 | breaker claudea; responder myron; postmortem myron |
+| Readiness rows ([ops/readiness.md](ops/readiness.md)) | each row confirmed by the member who does not own it |
+| Report: opening, §1, §2, §7, Appendices A and B, the AI-assistance line | claudea |
+| Report: §3, §4, §5, §6, Appendices C, D and E | myron |
+| Launch scenarios (built) | 1–9 abraham; 10, 11, 22–32 myron; 12–21 claudea |
+| Scenario video | chapters 9–21 claudea; chapters 1–8, 22–32 and the full-suite chapter myron |
+| Joining the video, the README chapter table, the `final` tag and Canvas | claudea |
 
 ### Scenario video chapters
 

@@ -121,3 +121,15 @@ appropriate, never backdated. No measurements or release verdict are claimed her
 Prepared locally on December 10. No release arm has started. Publish this protocol
 and its thresholds before running either arm; no publication timestamp is inferred
 from a local commit. Preserve all original Pass 4/5 results.
+
+## Verdict (added 2026-12-10, evening; Claudea)
+
+**Keep the current model, `gpt-4o-mini-2024-07-18`. The model change cannot be settled at this budget.**
+Abraham stopped both arms early on December 10 at 10:23 am
+([0004-user-stop.md](0004-user-stop.md)). At that point the current model had 22 complete 36-task sweeps
+and the candidate `gpt-4o-2024-11-20` had 63, against the 175 per model this protocol sized. The 2,225
+required semantic judgments are absent. Every bar is recorded there as **cannot be settled at this
+budget**; no upgrade is inferred from unequal partial samples. What would settle it: both arms
+completed at 175 sweeps (6,300 runs per model) and judged with the pinned release judge, at the costs in
+the protocol above. The current model stays because it is the measured build's model and the cheaper
+one; this is not a demonstrated win over the candidate.

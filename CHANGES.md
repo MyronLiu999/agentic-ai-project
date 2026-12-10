@@ -1,5 +1,53 @@
 # Changes
 
+## Final submission (the `final` tag), December 10
+
+What the final project added, removed and limited, in one place. The dated entries below give each
+member's detail.
+
+*Added:*
+- **Part 1, the release gate (abraham):** the 36-task golden set (`eval/golden/v1/pass5-manifest.yaml`: 32
+  launch variants plus 4 from our own runs, including should-not-act and multi-turn sessions); the harness
+  with pass@k, pass^k and trajectory metrics, each tested (`eval/`, `tests/test_eval_*.py`); the release judge
+  with hand labels and a held-out split (`eval/labels/release`, TPR .50, TNR 1.00 on 8 held-out labels);
+  thresholds preregistered before the runs they judge (`eval/thresholds/pass5-acceptance.yaml`).
+- **The model change (Part 1, task 6):** protocol and prediction pushed first
+  ([0001](experiments/releases/0001-model-change.md)); stopped early
+  ([0004](experiments/releases/0004-user-stop.md)). Verdict: cannot be settled at this budget; the
+  current model `gpt-4o-mini-2024-07-18` is kept.
+- **Part 2, the security review (myron):** the register tests R1–R6 in `tests/test_hook_register.py`; the
+  mitigations behind switches (`security.outbound_private`, `security.outbound_links`,
+  `security.outbound_names`, `mitigations.memory_hardening`); `scripts/security_demo.py` for chapters 28–32.
+- **Part 3, operations (claudea):** spans with the release identifier (`observability/`), the spend cap,
+  composite alerts, rollback and the kill switch, the runbook, the readiness rows and the game-day kit
+  (`ops/`).
+- **Part 4, the passes:** pass 4 (`workflow.send_when_asked`, claudea) and pass 5 (`security.outbound_names`,
+  myron) at 396 runs per arm; **pass 6**, the re-run of pass 3 at the sized counts
+  ([0002](experiments/releases/0002-computed-figures-rerun.md), claudea), with the
+  [accuracy/cost figure](experiments/evidence/final-accuracy-cost.png) now including it.
+- The launch scenarios 1–32 as test tasks with checks (`tasks/launch/`, `checks/launch*.py`, scenario 20's
+  restart tests), and `scripts/record_scenario.py` for the video.
+
+*Removed:*
+- The recovery and code-written report/email bodies of `5f0966b2`, reverted in `41ba689a`: they broke 24
+  tests (the stranger's clarified answer, operator corrections and the R3 link test). Pass 6 was measured
+  on a build without them.
+- The shared team spending ledger (per-session caps and usage telemetry remain).
+
+*Limited:*
+- The stop on paid calls (December 10, 10:23 am) is lifted for the scenario video's live takes and their
+  judging only; the model-comparison runners stay stopped.
+- Pass 6's 286 semantic decisions per arm are not judged yet; its verdict rests on grounded checks.
+- The final 175-sweep runs did not run: those thresholds cannot be settled at this budget, and the launch
+  call is no-go ([docs/launch.md](docs/launch.md)).
+- Switch verdicts kept for the recorded build: `workflow.send_when_asked="off"`,
+  `security.outbound_names=block`, `tools.computed_figures="on"`.
+
+*Reused code:* no assignment source was copied. The write-key and protocol-error design adapts Myron
+Liu's `MyronLiu999/agentic-ai-assignment3` (see abraham's entry below). Operations code has none from
+Assignments 7–9 (claudea's entry below). [myron: confirm that the security code reuses nothing from
+Assignments 7–9.]
+
 **Security verification, demonstrations and operations evidence (myron, 2026-12-10, branch `myron-m3`):**
 *Added:*
 - `scripts/security_demo.py`: chapters 28–32 in order, each control off and on, printing the evidence each register
