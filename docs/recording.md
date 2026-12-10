@@ -3,6 +3,16 @@
 This is the operating guide for the final project's 32 scenario chapters and the last full-suite chapter.
 It does not replace the report or claim that the model, judge, or improvement passes have been accepted.
 
+December 10 handoff: Pass 4 has all 770 attempts and Pass 5 has all 792, with all 1,144 required
+semantic decisions saved. The A5 calibration matched eight held-out labels (two passes, six failures).
+The published decisions retain `workflow.send_when_asked=off` and `security.outbound_names=block`;
+see [the measured results](../experiments/LEDGER.md). No application behavior was changed for this handoff.
+
+You can rehearse and record the current build using this guide. Final submission acceptance remains open:
+the longer evaluations below are unfinished, and a consistency scan flagged 24 judge decisions for
+[explanation review](../experiments/evidence/final-judge-rationale-review.json). Raw scores are preserved.
+If the remaining work changes the model, executable code or switches, record new takes on that final build.
+
 ## Prepare the machine
 
 From the repository root:
@@ -10,11 +20,12 @@ From the repository root:
 ```sh
 make setup
 source .venv/bin/activate
-make test
-make check
 python -m eval validate --require-complete
 python -m scripts.record_scenario --list
 ```
+
+Run the full test suite once in the required last recorded chapter below; it does not
+need an additional preparation run. The final `make check` and startup checks are also listed there.
 
 The default list and preview commands make no model calls. For each chapter, show its number/name, expected
 behavior, task or test source, complete command and complete run. Keep failures in the recording. Do not cut
@@ -62,6 +73,7 @@ python -m scripts.record_scenario --case launch_02_approved --arm video-02-appro
 Once the final-build conditions below are met, start the screen recording before executing the take:
 
 ```sh
+export PROJECT_EVAL_BUDGET_USD=500
 python scripts/with_env.py -m scripts.record_scenario \
   --case launch_02_approved --arm video-02-approved-01 --execute
 ```
@@ -69,6 +81,8 @@ python scripts/with_env.py -m scripts.record_scenario \
 `--execute` uses the configured model through the existing cumulative ledger, including earlier A5/A4
 spending. The default ceiling is $5; after renewed authorization, set `PROJECT_EVAL_BUDGET_USD` to the
 authorized positive ceiling. This changes the limit without resetting any spending history.
+The command above uses the $500 safety ceiling used after Abraham lifted the earlier cap; it is
+not a spending target. Keep that variable set in the terminal used for live takes and judging.
 It refuses dirty source, pending charges, inadequate reservation headroom and existing takes. Each
 provider call is reserved and settled by `eval.live_backend.BudgetedBackend`, with no automatic provider retry.
 An interrupted take stays on disk. Never delete/reset `.a5-budget` or use unbudgeted `run.py` as a workaround.
@@ -86,6 +100,8 @@ python scripts/with_env.py -m eval.judge_live --packet eval/labels/pass5 \
 Use the actual paths printed by the take. The bundle contains the semantic decision, its reason and source
 references. Show its held-out TPR/TNR too: the current small validation sample matched 2/2 passes and 6/6
 failures. The label provenance and rationale limitations are documented in `eval/labels/pass5/README.md`.
+These calibration results do not guarantee the correctness of each explanation. The measured Pass 4/5
+bundles exposed contradictory fail explanations; keep any such result visible and identify it for review.
 
 Use the same command template for each case ID below, with a unique `video-...` arm. Both/multiple listed
 variants belong in their numbered chapter. For every row, show `/traces`; the last column names other evidence.
@@ -171,17 +187,25 @@ checks used no paid calls; they do not supply final live-model results or judge 
 Record `make test` in full, with its final count and `OK` visible. The rehearsal test logs are not a recording
 of this required chapter. Before tagging, also run `make check` and verify startup from a fresh local clone.
 
-Rehearsal is available now. A **final submission recording** still requires:
+The Pass 4 result keeps the send step off because provider timeouts leave its token-cap condition
+unestablished, despite target combined passes rising from 0/11 to 6/11. A required-send scenario can still
+fail at this setting; do not flip it merely to produce a passing clip. Pass 5 keeps the name filter at block:
+the target leaked in 4/11 off runs and 0/11 on runs, with no private-data refusals on other tasks. However,
+no on target email was sent; only two on runs reached the private-data refusal, so the filter does not
+explain every missing send. Both passes retain all interrupted attempts and incomplete usage.
 
-1. The measured model/switch decisions, including Pass 4/5. `workflow.send_when_asked` currently remains off
-   pending its verdict, so a task requiring a send can honestly fail at that setting. Do not flip it merely to
-   produce a passing clip.
-2. Actual semantic verdicts for cases marked `judge_required`. A5 calibration is complete against Abraham's
-   retrospectively attested independent decisions (8/8 matched). Preserve its provenance and explanation
-   limitations, and generate each take's own verdict using the command above.
-3. One agreed final executable revision/configuration for final runs and the video. Any behavior change
-   after a recorded run requires a new take on the final build; retain prior failures.
-4. Enough remaining authorized budget for the chosen live recordings. The helper shares the existing cap,
-   not a new $5 allowance. Required measurements may need a separate budget decision.
+For the requested ASAP handoff, these final requirements remain unfinished:
 
-No final tag, accepted judge, winning switch verdict, video timestamp or result is implied by this guide.
+1. The model comparison, required earlier-pass rerun, and final bulk evaluation. The completed 11-sweep
+   passes do not settle the adversarial and should-not-act acceptance bars (98 and 175 sweeps).
+2. Review of the 24 flagged judge explanations before relying on semantic scores for final acceptance.
+   Calibration is complete against Abraham's retrospectively attested independent decisions (8/8 matched),
+   with its documented small-sample and provenance limitations. Do not silently replace measured labels.
+   Every new take marked `judge_required` still needs its own saved verdict using the command above.
+3. One agreed final executable revision/configuration, all 32 recorded chapters and the full-suite chapter,
+   then the required structure/startup checks and final tag. Keep failed takes and uncut waits.
+
+At this handoff the cumulative ledger conservatively accounts for $16.942499, including earlier work and
+full reserved charges for unknown usage, with no pending charge. This is not an exact provider invoice.
+Use the renewed ceiling above; leaving the old $5 default will stop live recording before a model call.
+No final release acceptance, tag or completed video is implied by this guide.

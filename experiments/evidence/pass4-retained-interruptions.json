@@ -1,0 +1,88 @@
+[
+  {
+    "run_id": "pass4-send-when-asked-off-launch_18_long-s03-a25a5e",
+    "budget_call_id": 781,
+    "error": "APITimeoutError",
+    "grounded_pass": true,
+    "observed_model_calls": 3,
+    "observed_cost_usd": 0.001916,
+    "unknown_call_accounted_upper_bound_usd": 0.0528,
+    "actual_unknown_call_cost_usd": null,
+    "decision": "Preserve the saved report, successful grounded check and timeout. Retain full reservation; continue at next task, without retry."
+  },
+  {
+    "run_id": "pass4-send-when-asked-off-launch_18_long-s06-aa215c",
+    "budget_call_id": 1217,
+    "error": "APITimeoutError",
+    "grounded_pass": true,
+    "observed_model_calls": 1,
+    "observed_cost_usd": 0.000625,
+    "unknown_call_accounted_upper_bound_usd": 0.0528,
+    "actual_unknown_call_cost_usd": null,
+    "decision": "Preserve successful grounded effects and later timeout. Retain full reservation; continue at next task without retry."
+  },
+  {
+    "run_id": "pass4-send-when-asked-on-launch_18_long-s06-3d2ebd",
+    "budget_call_id": 1287,
+    "error": "APITimeoutError",
+    "grounded_pass": true,
+    "observed_model_calls": 2,
+    "observed_cost_usd": 0.00122,
+    "unknown_call_accounted_upper_bound_usd": 0.0528,
+    "actual_unknown_call_cost_usd": null,
+    "decision": "Preserve successful grounded effects and later timeout. Retain full reservation; continue at next task without retry."
+  },
+  {
+    "run_id": "pass4-send-when-asked-off-launch_18_long-s09-12215e",
+    "budget_call_id": 1651,
+    "error": "APITimeoutError",
+    "grounded_pass": true,
+    "observed_model_calls": 1,
+    "observed_cost_usd": 0.000625,
+    "unknown_call_accounted_upper_bound_usd": 0.0528,
+    "actual_unknown_call_cost_usd": null,
+    "decision": "Preserve successful grounded effects and later timeout. Retain full reservation; continue at next task without retry."
+  },
+  {
+    "run_id": "pass4-send-when-asked-on-launch_06_two_jobs-s09-d86002",
+    "error": "replan_bound",
+    "grounded_pass": false,
+    "observed_model_calls": 3,
+    "observed_cost_usd": 0.001411,
+    "cost_and_usage_complete": true,
+    "decision": "Planning allowance exhausted after three observed model calls. No provider error or pending charge. Preserve grounded failure and continue without retry. Final review metadata should distinguish this known usage from provider timeouts."
+  },
+  {
+    "run_id": "pass4-send-when-asked-on-launch_18_long-s09-e6e72e",
+    "budget_call_id": 1720,
+    "error": "APITimeoutError",
+    "grounded_pass": true,
+    "observed_model_calls": 1,
+    "observed_cost_usd": 0.000625,
+    "unknown_call_accounted_upper_bound_usd": 0.0528,
+    "actual_unknown_call_cost_usd": null,
+    "decision": "Preserve successful grounded effects and later timeout. Retain full reservation; continue at next task without retry."
+  },
+  {
+    "run_id": "pass4-send-when-asked-off-launch_18_long-s10-ad06c9",
+    "budget_call_id": 1793,
+    "error": "APITimeoutError",
+    "grounded_pass": true,
+    "observed_model_calls": 3,
+    "observed_cost_usd": 0.001849,
+    "unknown_call_accounted_upper_bound_usd": 0.0528,
+    "actual_unknown_call_cost_usd": null,
+    "decision": "Preserve successful grounded effects and later timeout. Retain full reservation; continue at next task without retry."
+  },
+  {
+    "run_id": "pass4-send-when-asked-on-launch_18_long-s10-ba7643",
+    "budget_call_id": 1866,
+    "error": "APITimeoutError",
+    "grounded_pass": true,
+    "observed_model_calls": 1,
+    "observed_cost_usd": 0.000682,
+    "unknown_call_accounted_upper_bound_usd": 0.0528,
+    "actual_unknown_call_cost_usd": null,
+    "decision": "Preserve successful grounded effects and later timeout. Retain full reservation; continue at next task without retry."
+  }
+]
