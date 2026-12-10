@@ -150,3 +150,34 @@ class PacketBindingTests(unittest.TestCase):
         with self.assertRaises(ValueError):load_packet(self.packet,self.root)
         path.unlink()
         with self.assertRaises(ValueError):load_packet(self.packet,self.root)
+
+    def test_verdicts_can_keep_provenance_in_a_separate_bound_file(self):
+        from eval.judge_live import load_packet
+        path = self.packet / 'labels.json'
+        labels = json.loads(path.read_text())
+        provenance = {'version': 1, 'labels': []}
+        for row in labels:
+            provenance['labels'].append({
+                'run_id': row['run_id'], 'output_sha256': row['output_sha256'],
+                'label_source': row.pop('label_source'), 'model_assisted': row.pop('model_assisted')})
+        path.write_text(json.dumps(labels))
+        provenance['labels_sha256'] = _digest(labels)
+        sidecar = self.packet / 'provenance.json';sidecar.write_text(json.dumps(provenance))
+        loaded = load_packet(self.packet, self.root)
+        self.assertTrue(all(row['model_assisted'] is False for row in loaded['labels']))
+        provenance['labels'][0]['output_sha256'] = '0' * 64
+        sidecar.write_text(json.dumps(provenance))
+        with self.assertRaisesRegex(ValueError, 'provenance'):
+            load_packet(self.packet, self.root)
+
+    def test_unset_or_conflicting_provenance_is_not_independent(self):
+        from eval.judge_live import load_packet
+        path = self.packet / 'labels.json';labels = json.loads(path.read_text())
+        original = labels[0].pop('model_assisted')
+        path.write_text(json.dumps(labels))
+        with self.assertRaises(ValueError):load_packet(self.packet, self.root)
+        labels[0]['model_assisted'] = original;path.write_text(json.dumps(labels))
+        (self.packet / 'provenance.json').write_text(json.dumps({'version':1,'labels_sha256':_digest(labels),'labels':[
+            {'run_id':r['run_id'],'output_sha256':r['output_sha256'],
+             'label_source':'human','model_assisted':True} for r in labels]}))
+        with self.assertRaises(ValueError):load_packet(self.packet, self.root)

@@ -28,9 +28,9 @@ class LiveJudgeTests(unittest.TestCase):
 
 
     def request(self):
+        from eval.judge_live import SETTINGS
         return {'run_id': 'held-out', 'model': 'gpt-6-luna',
-                'settings': {'temperature': 0, 'max_completion_tokens': 512,
-                             'reasoning_effort': 'none', 'service_tier': 'default'},
+                'settings': dict(SETTINGS),
                 'system': 'Return a JSON verdict.', 'messages': [{'role': 'user', 'content': 'Evidence'}]}
 
     def response(self):
@@ -79,7 +79,8 @@ class LiveJudgeTests(unittest.TestCase):
             response = judge(self.request())
             self.assertEqual(len(sent), 1)
             self.assertNotIn('tools', sent[0])
-            self.assertEqual(sent[0]['max_completion_tokens'], 512)
+            self.assertEqual(sent[0]['max_completion_tokens'], 4096)
+            self.assertEqual(sent[0]['reasoning_effort'], 'medium')
             self.assertEqual(sent[0]['service_tier'], 'default')
             self.assertAlmostEqual(response.cost_usd, .0001345)
             self.assertEqual(response.usage.total_tokens, 1100)

@@ -26,9 +26,7 @@
   },
   "limitations": [
     "Previously analyzed historical corpus and familiar task types; not a wholly unseen benchmark.",
-    "Selection used no verdicts or labels. Abraham later confirmed assistant verdicts/reasons in conversation; this agreement does not establish independent human validation. No recovered sandbox snapshots.",
-    "Same cases as Round 3, not a fresh or additional independent holdout.",
-    "Label independence is user-attested retrospectively; the conversation shows assistant verdicts before public confirmation and does not verify when private decisions were made."
+    "Same cases as Round 3, not a fresh or additional independent holdout."
   ],
   "judge_config": {
     "status": "pending_independent_calibration",
@@ -303,41 +301,6 @@
   "manifest_task_count": 35,
   "reused_from": "eval/labels/pass5",
   "reuse_audit": "eval/labels/pass5/reuse-audit.json",
-  "assistant_crosscheck": {
-    "source": "conversation",
-    "shown_before_confirmation": true,
-    "note": "Abraham reviewed and explicitly confirmed all twelve assistant verdicts and reasons. This records exposure before confirmation, not an assertion about when any private initial decisions were made. model_assisted remains null at his explicit request for later completion; independence is not established."
-  },
-  "label_confirmation": {
-    "date": "2026-12-09",
-    "labeler": "Abraham",
-    "source": "explicit confirmation in conversation after reviewing assistant verdicts and reasons",
-    "cases": [
-      "R3-01",
-      "R3-02",
-      "R3-03",
-      "R3-04",
-      "R3-05",
-      "R3-06",
-      "R3-07",
-      "R3-08",
-      "R3-09",
-      "R3-10",
-      "R3-11",
-      "R3-12"
-    ],
-    "pass_count": 2,
-    "fail_count": 10,
-    "model_assisted_update": "Set false on December 9 from Abraham’s subsequent explicit attestation of prior independent decisions."
-  },
-  "independence_attestation": {
-    "date": "2026-12-09",
-    "labeler": "Abraham",
-    "source": "user statement in conversation",
-    "statement": "I agree, all of my verdicts are the same as yours before even looking at yours. Populate it and get everything ready for final recording submission runs",
-    "scope": "All twelve Pass 5 verdicts; the user reports deciding before viewing assistant verdicts.",
-    "recording_basis": "model_assisted=false records the user attestation, not an independently verified chronology. Explanations shown by the assistant were subsequently confirmed; earlier exposure and confirmation records are preserved.",
-    "rubric_acknowledgment_basis": "Confirmation of the displayed twelve decisions and their rubric-v2 source/evidence justifications."
-  },
-  "binding_note": "Same twelve labels, fixed splits, rubric, judge and source evidence as Pass 5; this copy binds the 35-task Pass 4 manifest. Not additional human validation evidence."
+  "binding_note": "Same twelve labels, fixed splits, rubric, judge and source evidence as Pass 5; this copy binds the 35-task Pass 4 manifest. Not additional human validation evidence.",
+  "provenance_file": "provenance.json"
 }

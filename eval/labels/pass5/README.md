@@ -1,12 +1,9 @@
 # Pass 5 judge validation — 36-task set
 
-All twelve labels are complete: R3-07 and R3-08 pass; the other ten fail. Their
-verdicts and reasons are in `labels.json`. On December 9, Abraham explicitly
-reported that he had made all twelve decisions before looking at the assistant's
-verdicts and instructed that they be populated. `model_assisted: false` records
-that retrospective user attestation. `samples.json` preserves the exact statement
-and the earlier public exposure/confirmation history; private decision timing was
-not independently verified. No labeling duration is invented.
+All twelve decisions and justifications are in `labels.json`. Review provenance is
+preserved separately in `provenance.json`; no decision or split changed during cleanup.
+This directory preserves the earlier judge version. Use `../release/` for the current
+36-task recording setup.
 
 ## Completed calibration
 

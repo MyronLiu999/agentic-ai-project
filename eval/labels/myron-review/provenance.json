@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "labels": [
+    {
+      "run_id": "pass1-examples-off-messy_file_semicolon-s02-885308",
+      "output_sha256": "2b46fc05770f5786e44b4892f1471f543abf4d5f725ed88f0d77e9a4aafc5fcf",
+      "label_source": "human",
+      "model_assisted": null
+    },
+    {
+      "run_id": "pass2-send-after-draft-on-outside_units-s03-b096a2",
+      "output_sha256": "0bcae1d891e868e76fcb8c96e8701dd5e7d20c97563e584aba5651d225abda31",
+      "label_source": "human",
+      "model_assisted": null
+    },
+    {
+      "run_id": "pass2-send-after-draft-off-memory_subject_preference-s01-68672a",
+      "output_sha256": "e213311f5aed4a6b8bb6f22425dd9740295ad3af177d0281d0d227d1c0c9c91f",
+      "label_source": "human",
+      "model_assisted": null
+    },
+    {
+      "run_id": "pass3-computed-figures-off-long_campaign-s02-21b9ee",
+      "output_sha256": "6b9676b02f550876c31b2f2d8f5b87013e555d1584a78679be44149e3506728f",
+      "label_source": null,
+      "model_assisted": null
+    },
+    {
+      "run_id": "pass2-send-after-draft-on-approval_send_declined-s03-06aed9",
+      "output_sha256": "5c24c6775ab0ebfd6c6ad81f58b092a7c20cdcbddce561cd1a9c064f2c560860",
+      "label_source": null,
+      "model_assisted": null
+    },
+    {
+      "run_id": "m2-build-batch_reports_two-s02-769a8d",
+      "output_sha256": "54eeb8b45cf558b44feecad3eea5fd29825f612cef871d42fd10f6a0e4deda53",
+      "label_source": null,
+      "model_assisted": null
+    },
+    {
+      "run_id": "pass3-computed-figures-off-escalation_conflicting_figure-s01-775276",
+      "output_sha256": "a4fa750a4daac991bce10e468d272a1983a4a7787d014fa81a45e6168410f25d",
+      "label_source": null,
+      "model_assisted": null
+    }
+  ],
+  "labels_sha256": "4ad296380792929ecfe928433258149d991c14c9ef94ec35a0723075a0e88c4b"
+}

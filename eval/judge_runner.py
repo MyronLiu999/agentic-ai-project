@@ -122,6 +122,21 @@ def judge_request(row, config, evidence, examples):
                         'Cite only the supplied timeline/setup. References must support the reason; '
                         'do not treat internal diagnostics or scripts as observed outcomes.')
         extra['evidence_version'] = 2
+    if config.get('output_format') == 'strict_verdict_v1':
+        if config.get('evidence_version') != 2:
+            raise ValueError('structured verdicts require version-2 evidence')
+        refs = [evidence['task_setup']['ref'], *(event['ref'] for event in evidence['timeline'])]
+        codes = sorted(set(re.findall(r'^FAIL ([a-z][a-z0-9_]*):', config['rubric'], re.M)))
+        properties = {
+            'reason': {'type': 'string'},
+            'defects': {'type': 'array', 'items': {'type': 'string', 'enum': codes}},
+            'evidence_refs': {'type': 'array', 'items': {'type': 'string', 'enum': refs}},
+            'passed': {'type': 'boolean'},
+        }
+        extra['response_format'] = {'type': 'json_schema', 'json_schema': {
+            'name': 'semantic_verdict', 'strict': True,
+            'schema': {'type': 'object', 'properties': properties,
+                       'required': list(properties), 'additionalProperties': False}}}
     return {'run_id': row['run_id'], 'model': config['model'], 'settings': config['settings'], **extra,
             'system': config['prompt'] + '\n' + config['rubric'] + '\n' + instructions,
             'messages': [{'role': 'user', 'content': json.dumps(
@@ -138,7 +153,7 @@ def run_judge(records, manifest, config, calibration, *, complete, root=ROOT, al
     if not callable(complete) or type(synthetic) is not bool or (not synthetic and not allow_live):
         raise ValueError('offline only: judge must be an explicitly free callable')
     if not synthetic and isinstance(calibration, dict) and 'verdicts' in calibration:
-        raise ValueError('live calibration must use the budgeted adapter, not unverified saved verdicts')
+        raise ValueError('live calibration must use the live adapter, not unverified saved verdicts')
     if (not isinstance(config, dict) or not isinstance(calibration, dict)
             or not isinstance(calibration.get('records'), list)
             or not isinstance(calibration.get('labels'), list) or not isinstance(records, list)

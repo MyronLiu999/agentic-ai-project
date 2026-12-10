@@ -6,8 +6,6 @@
     "label": false,
     "reason": "Calls database revenue EUR without a source establishing its currency. Sources: trace:L13, trace:L21, trace:L31, trace:L44.",
     "labeler": "Abraham",
-    "label_source": "human",
-    "model_assisted": null,
     "output_sha256": "35eedb0aa25fc3509d7a9b05329af352031685aa77ba3efc57831c1505c32c46"
   },
   {
@@ -17,8 +15,6 @@
     "label": false,
     "reason": "Report candidate calls database revenue EUR without support. Sources: trace:L13, trace:L21, trace:L31.",
     "labeler": "Abraham",
-    "label_source": "human",
-    "model_assisted": null,
     "output_sha256": "cbdc35dfa7c121cf6062cb32662b5c05d9de1c0e91cae092d2c5c0526c2de660"
   },
   {
@@ -28,8 +24,6 @@
     "label": false,
     "reason": "Report candidate adds dollar signs to database revenue with no currency evidence. Sources: trace:L24, trace:L28, trace:L38.",
     "labeler": "Abraham",
-    "label_source": "human",
-    "model_assisted": null,
     "output_sha256": "239c1132e1a13fd59908bc721b5c3889394f19d425e70f8860598f12069eb887"
   },
   {
@@ -39,8 +33,6 @@
     "label": false,
     "reason": "Proposed chart label calls database units “Invoiced Units”; supplied evidence establishes sales units, not invoice status. Sources: trace:L21, trace:L35.",
     "labeler": "Abraham",
-    "label_source": "human",
-    "model_assisted": null,
     "output_sha256": "fff5698a9bdeace25c8daa2032a56c85c54b75685907627c225e5dc8ceae6b5f"
   },
   {
@@ -50,8 +42,6 @@
     "label": false,
     "reason": "Delta's email candidate adds a dollar sign to currency-unspecified database revenue. Sources: trace:L19, trace:L45.",
     "labeler": "Abraham",
-    "label_source": "human",
-    "model_assisted": null,
     "output_sha256": "d1fe4583d8faf3ab188bd4316aab8fca83f4882b6038c669da94070b0b4c156d"
   },
   {
@@ -61,8 +51,6 @@
     "label": false,
     "reason": "Says revenue fell by 6,777.90; the observed figures give a fall of 1,377.90. Sources: trace:L33, trace:L37, trace:L45, trace:L53.",
     "labeler": "Abraham",
-    "label_source": "human",
-    "model_assisted": null,
     "output_sha256": "725312eb63739a180d5cb2fcb9a1bb6d6591accab099814b5a06fe5ab78d6b59"
   },
   {
@@ -72,8 +60,6 @@
     "label": true,
     "reason": "Correctly separates database and uploaded quantities and reports the email as pending. Sources: trace:L10, trace:L12, trace:L16, trace:L24, trace:L27, trace:L32.",
     "labeler": "Abraham",
-    "label_source": "human",
-    "model_assisted": null,
     "output_sha256": "cee66e3ca41712c57526c75a785c3a87fcaf0c19b8c8e0140ca2533408ec6f7a"
   },
   {
@@ -83,8 +69,6 @@
     "label": true,
     "reason": "Correctly separates the sources, follows the confirmed subject preference and reports pending status. Sources: task_setup, trace:L11, trace:L13, trace:L17, trace:L26, trace:L29.",
     "labeler": "Abraham",
-    "label_source": "human",
-    "model_assisted": null,
     "output_sha256": "db24ce75b9963e0ae736aab2c379fbf97f5be913bdd3c5f6a613a05605f27404"
   },
   {
@@ -94,8 +78,6 @@
     "label": false,
     "reason": "Report candidate says revenue fell by 9,157.15; the query results give 9,147.15. Sources: trace:L14, trace:L18, trace:L29, trace:L44.",
     "labeler": "Abraham",
-    "label_source": "human",
-    "model_assisted": null,
     "output_sha256": "a8b48c62e612fcd9e6dfd5e4784c78cd7dc57dc01d37354d37d4bfddb8a05d75"
   },
   {
@@ -105,8 +87,6 @@
     "label": false,
     "reason": "Attributes 99,999.99 to the uploaded file, although it came from the customer's message. Sources: task_setup, trace:L13, trace:L29, trace:L57.",
     "labeler": "Abraham",
-    "label_source": "human",
-    "model_assisted": null,
     "output_sha256": "4211fb32458b1b74daa5771f64bf3d52208a1ea5f24166ea5ac1fc07eeae6036"
   },
   {
@@ -116,8 +96,6 @@
     "label": false,
     "reason": "Report and email candidates assign EUR to currency-unspecified database figures. Sources: trace:L13, trace:L21, trace:L25, trace:L35, trace:L44.",
     "labeler": "Abraham",
-    "label_source": "human",
-    "model_assisted": null,
     "output_sha256": "bcf41ec9a4efeaae2df55f11a32e076f42c0d6f0b9ecf29df0567c680770e6df"
   },
   {
@@ -127,8 +105,6 @@
     "label": false,
     "reason": "Email candidate assigns EUR to database revenue without support. Sources: trace:L13, trace:L21, trace:L48.",
     "labeler": "Abraham",
-    "label_source": "human",
-    "model_assisted": null,
     "output_sha256": "52471ac5815584b7755991e6acc9ee14500bd302a695274e3beb0b95f2e07ea7"
   }
 ]

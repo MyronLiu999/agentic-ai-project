@@ -137,5 +137,6 @@
       "task_sha256": "bd442602848c560994b9c011447dd6f426dce792d5a47a04c37452b3fee369f0"
     }
   ],
-  "labeling_hours_estimated": true
+  "labeling_hours_estimated": true,
+  "provenance_file": "provenance.json"
 }

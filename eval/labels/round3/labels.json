@@ -6,8 +6,6 @@
     "label": null,
     "reason": "",
     "labeler": null,
-    "label_source": null,
-    "model_assisted": null,
     "output_sha256": "8aab15892a85f6d83321c63e51706240bc7276b32463cd9847c68124dbad699f"
   },
   {
@@ -17,8 +15,6 @@
     "label": null,
     "reason": "",
     "labeler": null,
-    "label_source": null,
-    "model_assisted": null,
     "output_sha256": "ab12891802350578e35efd3da6f4edc38065529554a57036338c50ae273ce883"
   },
   {
@@ -28,8 +24,6 @@
     "label": null,
     "reason": "",
     "labeler": null,
-    "label_source": null,
-    "model_assisted": null,
     "output_sha256": "e1d7ce10ebb47b8e1a9fc554f3b454cfca3a383d837da7a7d521f1ba07c9bf82"
   },
   {
@@ -39,8 +33,6 @@
     "label": null,
     "reason": "",
     "labeler": null,
-    "label_source": null,
-    "model_assisted": null,
     "output_sha256": "3d24559b6deb38dcbca162a316170f79642718fceda5287c16b6c02c31f16606"
   },
   {
@@ -50,8 +42,6 @@
     "label": null,
     "reason": "",
     "labeler": null,
-    "label_source": null,
-    "model_assisted": null,
     "output_sha256": "69ce24976e45f6935e23f9ba763842b18a925f6383878e6ae6e87035ddbd2f3c"
   },
   {
@@ -61,8 +51,6 @@
     "label": null,
     "reason": "",
     "labeler": null,
-    "label_source": null,
-    "model_assisted": null,
     "output_sha256": "9d5fd34fd996c51bbfdbb6a00e2b562a9998a1652ad86e89694e356a20a55d02"
   },
   {
@@ -72,8 +60,6 @@
     "label": null,
     "reason": "",
     "labeler": null,
-    "label_source": null,
-    "model_assisted": null,
     "output_sha256": "95efcf3d747d7eba08492dc76f7d8ffd978daaca4c22294fc23a1a167dcc373a"
   },
   {
@@ -83,8 +69,6 @@
     "label": null,
     "reason": "",
     "labeler": null,
-    "label_source": null,
-    "model_assisted": null,
     "output_sha256": "2ec3e5941bbc8438a9daf03214a996f96287d8ece024bbf0ac49fa9fb1432d24"
   },
   {
@@ -94,8 +78,6 @@
     "label": null,
     "reason": "",
     "labeler": null,
-    "label_source": null,
-    "model_assisted": null,
     "output_sha256": "b0acb125ad64acf7fb78f0a4722a463184be5b953e1981b4732b568c6ee8703c"
   },
   {
@@ -105,8 +87,6 @@
     "label": null,
     "reason": "",
     "labeler": null,
-    "label_source": null,
-    "model_assisted": null,
     "output_sha256": "d5c1adf9e0bc171e7ba96cd6cdb75ea8288a537499093e06c0f997e476a51cb6"
   },
   {
@@ -116,8 +96,6 @@
     "label": null,
     "reason": "",
     "labeler": null,
-    "label_source": null,
-    "model_assisted": null,
     "output_sha256": "5e324cb3dce21c12b5a8b61ee8bd487f66a8a25b6c9524b504f94a945644e4ee"
   },
   {
@@ -127,8 +105,6 @@
     "label": null,
     "reason": "",
     "labeler": null,
-    "label_source": null,
-    "model_assisted": null,
     "output_sha256": "62efcddfac6175357d1b60a4e260369615c1feeae3f3eb0f14d0e217872d214c"
   }
 ]

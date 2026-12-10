@@ -19,8 +19,8 @@ from harness.pricing import PriceSheet
 
 MODEL = 'gpt-6-luna'
 CONTEXT = 1_050_000
-SETTINGS = {'temperature': 0, 'max_completion_tokens': 512,
-            'reasoning_effort': 'none', 'service_tier': 'default'}
+SETTINGS = {'max_completion_tokens': 4096,
+            'reasoning_effort': 'medium', 'service_tier': 'default'}
 CACHE = ROOT / '.eval-cache/judge'
 
 
@@ -75,8 +75,9 @@ class LiveJudge:
             send = self._transport()
             start, data = time.monotonic(), None
             try:
+                extra = {'response_format': request['response_format']} if 'response_format' in request else {}
                 data = send(model=MODEL, messages=[{'role': 'system', 'content': request['system']},
-                                                  *request['messages']], **SETTINGS)
+                                                  *request['messages']], **SETTINGS, **extra)
                 response = self._decode(data, time.monotonic() - start)
                 saved = {'status': 'complete', 'request': request, 'data': data,
                          'latency_s': response.latency_s, 'standard_cost_usd': response.cost_usd,
@@ -113,11 +114,41 @@ class LiveJudge:
         return ModelResponse(content, reason, model, metered, latency, cost if saved_cost is None else saved_cost)
 
 
+def load_labels(packet):
+    """Merge separately stored provenance, without inferring independence."""
+    packet = Path(packet)
+    labels = load_json(packet / 'labels.json')
+    path = packet / 'provenance.json'
+    if not path.exists():
+        return labels  # Historical inline metadata remains supported.
+    provenance = load_json(path)
+    if (provenance.get('version') != 1 or not isinstance(labels, list)
+            or provenance.get('labels_sha256') != _digest(labels)):
+        raise ValueError('label provenance does not match the editable verdicts')
+    source = provenance.get('labels', [])
+    by_id = {row['run_id']: row for row in source}
+    if len(source) != len(by_id) or set(by_id) != {row['run_id'] for row in labels}:
+        raise ValueError('label provenance has duplicate or missing decisions')
+    merged = []
+    for row in labels:
+        audit = by_id[row['run_id']]
+        if audit.get('output_sha256') != row.get('output_sha256'):
+            raise ValueError('label provenance belongs to different source output')
+        result = dict(row)
+        for field in ('label_source', 'model_assisted'):
+            if field in audit:
+                if field in row and row[field] != audit[field]:
+                    raise ValueError('conflicting label provenance')
+                result[field] = audit[field]
+        merged.append(result)
+    return merged
+
+
 def load_packet(packet, root=ROOT):
     packet, root = Path(packet), Path(root).resolve()
     metadata = load_json(packet / 'samples.json')
     samples = metadata.get('samples') if isinstance(metadata, dict) else None
-    labels = load_json(packet / 'labels.json')
+    labels = load_labels(packet)
     if (not isinstance(samples, list) or not samples or not isinstance(labels, list)
             or any(not isinstance(s, dict) for s in [*samples, *labels])):
         raise ValueError('label packet needs nonempty sample mappings and a labels array')
