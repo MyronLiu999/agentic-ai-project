@@ -142,8 +142,8 @@ def _check_record(root, receipt, position, run_id):
     row = json.loads(path.read_text())
     reviewed = receipt.get('retained_failures', {}).get(run_id)
     if reviewed and (reviewed.get('record_sha256') != _sha(path) or not reviewed.get('reason')
-                     or row.get('passed') is not False):
-        raise ValueError('a reviewed failure must retain its exact failed record and review reason')
+                     or not STOP_REASONS.intersection(row.get('end_reasons', []))):
+        raise ValueError('a reviewed interruption must retain its exact record, stop reason and review reason')
     expected = dict(run_id=run_id, arm=arm['name'], task=task['id'], task_file=task['file'], sweep=sweep,
                     backend=BACKEND, free=False, settings=plan['settings'], switches=arm['switches'],
                     overrides=arm['overrides'], **receipt['source'])
@@ -350,7 +350,7 @@ def main(argv=None, *, root=ROOT):
     target.add_argument('--protocol', type=Path, help='committed protocol for a model arm or final sweeps')
     parser.add_argument('--arm', help='named arm inside --protocol')
     parser.add_argument('--execute', action='store_true', help='make paid calls; omission only displays the offline plan')
-    parser.add_argument('--retain-failed-run', help='after review and charge reconciliation, count this exact failed attempt without retrying it')
+    parser.add_argument('--retain-failed-run', help='after review and charge reconciliation, retain this interrupted attempt and its grounded result without retrying it')
     parser.add_argument('--review-reason', help='document the failed attempt and any unknown cost/usage')
     args = parser.parse_args(argv)
     try:

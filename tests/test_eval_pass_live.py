@@ -117,6 +117,34 @@ class PassLiveTests(ScratchTest):
             self.assertEqual(receipt['retained_failures'][row['run_id']]['record_sha256'],
                              pass_live._sha(path))
 
+    def test_review_keeps_successful_effects_when_a_later_model_call_times_out(self):
+        from eval import pass_live
+        original_schedule = pass_live._schedule
+        def timeout_after_effect(*args, **kwargs):
+            row = self.save_run(*args, **kwargs)
+            if len(self.seen) == 1:
+                row.update(passed=True, check={'passed': True}, end_reasons=['agent_budget'])
+                records.write(row, kwargs['folder'])
+                trace = kwargs['folder'] / f"{row['run_id']}.trace.jsonl"
+                events = [json.loads(line) for line in trace.read_text().splitlines()]
+                events[-1]['passed'] = True
+                trace.write_text(''.join(json.dumps(event) + '\n' for event in events))
+            return row
+        with self.execution(), mock.patch('eval.pass_live._schedule', side_effect=lambda p: original_schedule(p)[:2]), \
+                mock.patch('eval.pass_live.runner.run_one', side_effect=timeout_after_effect):
+            with self.assertRaises(ValueError): pass_live.run_pass('pass4', self.root)
+            row = self.seen[0]
+            path = self.root / 'results' / row['arm'] / f"{row['run_id']}.json"
+            raw = path.read_bytes()
+            result = pass_live.run_pass('pass4', self.root, retain_failed_run=row['run_id'],
+                                        review_reason='Saved report verified; later model call timed out; usage unknown.')
+            self.assertEqual(result['completed_runs'], 2)
+            self.assertEqual(len(self.seen), 2)
+            self.assertEqual(path.read_bytes(), raw)
+            self.assertTrue(json.loads(path.read_text())['passed'])
+            receipt = json.loads((self.root / 'results/pass4-runner.json').read_text())
+            self.assertFalse(receipt['retained_failures'][row['run_id']]['cost_and_usage_complete'])
+
     def test_stale_task_or_manifest_binding_refuses_before_any_execution(self):
         from eval.pass_live import load_plan
         for path in ('tasks/launch/01_everyday.yaml', 'eval/golden/v1/pass5-manifest.yaml'):

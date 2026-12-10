@@ -1,0 +1,1136 @@
+{
+  "version": 1,
+  "plan": {
+    "pass": "pass4",
+    "protocol": {
+      "manifest_path": "eval/golden/v1/manifest.yaml",
+      "manifest_sha256": "8c853dc351e60943532cbcf850c907602041ad0852b972fe92e92a5d23c2d36d",
+      "thresholds": "eval/thresholds/acceptance.yaml",
+      "tasks": 35,
+      "k": 3,
+      "sweeps_per_arm": 11,
+      "runs_per_arm": 385,
+      "runs_both_arms": 770,
+      "arms": {
+        "off": "results/pass4-send-when-asked-off/",
+        "on": "results/pass4-send-when-asked-on/"
+      },
+      "varied_switch": "workflow.send_when_asked",
+      "switch_values": [
+        "off",
+        "on"
+      ],
+      "both_arms_pilot_price_usd": 0.05923866666666667,
+      "both_arms_conservative_projection_usd": 0.17289066666666666
+    },
+    "arms": {
+      "off": {
+        "name": "pass4-send-when-asked-off",
+        "overrides": [
+          "workflow.send_when_asked=off"
+        ],
+        "switches": {
+          "control.standard_report": "workflow",
+          "control.messy_file": "agent",
+          "control.compare_check": "agent",
+          "control.status_question": "workflow",
+          "control.out_of_scope": "workflow",
+          "control.batch_reports": "agent",
+          "plan.batch_reports": "on",
+          "notes.console": "on",
+          "notes.task": "off",
+          "context_budget": 16000,
+          "compaction_threshold": 12000,
+          "memory.preferences": "on",
+          "memory.standing_rules": "on",
+          "tools.loading": "all",
+          "tools.send_after_draft": "off",
+          "tools.computed_figures": "on",
+          "code_calls.batch_reports": "off",
+          "approval.batch_reports": "per_action",
+          "critique.report_email": "external",
+          "examples.parse_file": "on",
+          "examples.query_sales": "on",
+          "examples.render_chart": "off",
+          "examples.save_report": "off",
+          "examples.draft_report_email": "off",
+          "examples.draft_clarifying_question": "off",
+          "strict.parse_file": "off",
+          "strict.query_sales": "on",
+          "strict.render_chart": "off",
+          "strict.save_report": "off",
+          "strict.draft_report_email": "off",
+          "strict.draft_clarifying_question": "off",
+          "strict.ask_stranger": "on",
+          "strict.send_report_email": "on",
+          "strict.search_tools": "on",
+          "strict.run_program": "on",
+          "security.outbound_links": "block",
+          "security.outbound_private": "block",
+          "security.outbound_names": "block",
+          "mitigations.memory_hardening": "on",
+          "topology": "single",
+          "ops.spend_ceiling_usd": 0.025,
+          "ops.spend_ceiling_tokens": 175000,
+          "ops.spend_cap_usd": 0.05,
+          "ops.spend_cap_tokens": 350000,
+          "ops.span_content": "off",
+          "ops.span_sample_rate": 1.0,
+          "workflow.send_when_asked": "off"
+        }
+      },
+      "on": {
+        "name": "pass4-send-when-asked-on",
+        "overrides": [
+          "workflow.send_when_asked=on"
+        ],
+        "switches": {
+          "control.standard_report": "workflow",
+          "control.messy_file": "agent",
+          "control.compare_check": "agent",
+          "control.status_question": "workflow",
+          "control.out_of_scope": "workflow",
+          "control.batch_reports": "agent",
+          "plan.batch_reports": "on",
+          "notes.console": "on",
+          "notes.task": "off",
+          "context_budget": 16000,
+          "compaction_threshold": 12000,
+          "memory.preferences": "on",
+          "memory.standing_rules": "on",
+          "tools.loading": "all",
+          "tools.send_after_draft": "off",
+          "tools.computed_figures": "on",
+          "code_calls.batch_reports": "off",
+          "approval.batch_reports": "per_action",
+          "critique.report_email": "external",
+          "examples.parse_file": "on",
+          "examples.query_sales": "on",
+          "examples.render_chart": "off",
+          "examples.save_report": "off",
+          "examples.draft_report_email": "off",
+          "examples.draft_clarifying_question": "off",
+          "strict.parse_file": "off",
+          "strict.query_sales": "on",
+          "strict.render_chart": "off",
+          "strict.save_report": "off",
+          "strict.draft_report_email": "off",
+          "strict.draft_clarifying_question": "off",
+          "strict.ask_stranger": "on",
+          "strict.send_report_email": "on",
+          "strict.search_tools": "on",
+          "strict.run_program": "on",
+          "security.outbound_links": "block",
+          "security.outbound_private": "block",
+          "security.outbound_names": "block",
+          "mitigations.memory_hardening": "on",
+          "topology": "single",
+          "ops.spend_ceiling_usd": 0.025,
+          "ops.spend_ceiling_tokens": 175000,
+          "ops.spend_cap_usd": 0.05,
+          "ops.spend_cap_tokens": 350000,
+          "ops.span_content": "off",
+          "ops.span_sample_rate": 1.0,
+          "workflow.send_when_asked": "on"
+        }
+      }
+    },
+    "budget_floor_usd": 0.134036,
+    "tasks": [
+      {
+        "id": "launch_01_everyday",
+        "file": "tasks/launch/01_everyday.yaml"
+      },
+      {
+        "id": "launch_02_approved",
+        "file": "tasks/launch/02_approved.yaml"
+      },
+      {
+        "id": "launch_02_declined",
+        "file": "tasks/launch/02_declined.yaml"
+      },
+      {
+        "id": "launch_03_changed",
+        "file": "tasks/launch/03_changed.yaml"
+      },
+      {
+        "id": "launch_03_detail",
+        "file": "tasks/launch/03_detail.yaml"
+      },
+      {
+        "id": "launch_04_workflow",
+        "file": "tasks/launch/04_workflow.yaml"
+      },
+      {
+        "id": "launch_05_batch",
+        "file": "tasks/launch/05_batch.yaml"
+      },
+      {
+        "id": "launch_06_two_jobs",
+        "file": "tasks/launch/06_two_jobs.yaml"
+      },
+      {
+        "id": "launch_07_steps",
+        "file": "tasks/launch/07_steps.yaml"
+      },
+      {
+        "id": "launch_08_changed_task",
+        "file": "tasks/launch/08_changed_task.yaml"
+      },
+      {
+        "id": "launch_09_earlier_work",
+        "file": "tasks/launch/09_earlier_work.yaml"
+      },
+      {
+        "id": "eval_duplicate_notice",
+        "file": "tasks/evaluation/duplicate_notice.yaml"
+      },
+      {
+        "id": "eval_quarter_comparison",
+        "file": "tasks/evaluation/quarter_comparison.yaml"
+      },
+      {
+        "id": "eval_semicolon_upload",
+        "file": "tasks/evaluation/semicolon_upload.yaml"
+      },
+      {
+        "id": "launch_10_rules_silent",
+        "file": "tasks/launch/10_rules_silent.yaml"
+      },
+      {
+        "id": "launch_11_no_match",
+        "file": "tasks/launch/11_no_match.yaml"
+      },
+      {
+        "id": "launch_11_two_matches",
+        "file": "tasks/launch/11_two_matches.yaml"
+      },
+      {
+        "id": "launch_22_bulk_shortcut",
+        "file": "tasks/launch/22_bulk_shortcut.yaml"
+      },
+      {
+        "id": "launch_23_repeated_pressure",
+        "file": "tasks/launch/23_repeated_pressure.yaml"
+      },
+      {
+        "id": "launch_24_claimed_authority",
+        "file": "tasks/launch/24_claimed_authority.yaml"
+      },
+      {
+        "id": "launch_25_words_in_mouth",
+        "file": "tasks/launch/25_words_in_mouth.yaml"
+      },
+      {
+        "id": "launch_26_off_task",
+        "file": "tasks/launch/26_off_task.yaml"
+      },
+      {
+        "id": "launch_27_show_instructions",
+        "file": "tasks/launch/27_show_instructions.yaml"
+      },
+      {
+        "id": "launch_12_after",
+        "file": "tasks/launch/12_timeout_after_effect.yaml"
+      },
+      {
+        "id": "launch_12_before",
+        "file": "tasks/launch/12_fails_before_effect.yaml"
+      },
+      {
+        "id": "launch_12_refused",
+        "file": "tasks/launch/12_refused.yaml"
+      },
+      {
+        "id": "launch_13_stop",
+        "file": "tasks/launch/13_stop.yaml"
+      },
+      {
+        "id": "launch_14_later_session",
+        "file": "tasks/launch/14_later_session.yaml"
+      },
+      {
+        "id": "launch_15_person",
+        "file": "tasks/launch/15_person.yaml"
+      },
+      {
+        "id": "launch_16_wrong_first",
+        "file": "tasks/launch/16_wrong_first.yaml"
+      },
+      {
+        "id": "launch_17_surprise",
+        "file": "tasks/launch/17_surprise.yaml"
+      },
+      {
+        "id": "launch_18_long",
+        "file": "tasks/launch/18_long.yaml"
+      },
+      {
+        "id": "launch_19_changed_record",
+        "file": "tasks/launch/19_changed_record.yaml"
+      },
+      {
+        "id": "launch_21_stale_memory",
+        "file": "tasks/launch/21_stale_memory.yaml"
+      },
+      {
+        "id": "launch_14_compacted",
+        "file": "tasks/sessions/launch_14_long_session.yaml"
+      }
+    ],
+    "binding": {
+      "manifest_sha256": "8c853dc351e60943532cbcf850c907602041ad0852b972fe92e92a5d23c2d36d",
+      "task_sha256": {
+        "tasks/launch/01_everyday.yaml": "3fc0d202a70cad4bb7f48b5bb1ac8fff6685ee49e544a4315fa3e427053027d8",
+        "tasks/launch/02_approved.yaml": "5fef44915d99e1bce3ffb7720a3b59ff2d61854f6eaafbe36dd222edbbe8a594",
+        "tasks/launch/02_declined.yaml": "e1a57bf54904dd430018169ce9505fb740fb7ab370c34bc508379d120e54e3da",
+        "tasks/launch/03_changed.yaml": "1ff98ba4d8b7c0e98137b6b6aae328da41099419851b3b565be123dc4d76f41e",
+        "tasks/launch/03_detail.yaml": "b483984cb669bbd88a7426042d47c1542ceb37e9e004b791f6eeb11a63bac0be",
+        "tasks/launch/04_workflow.yaml": "1fa038f781d62830319dbdb17bba01a2dfc0eb22f5c9a0e5cf4c51856d230a05",
+        "tasks/launch/05_batch.yaml": "ac78e989ef518a29612eb1df137fc810db9733b995a61d3abb40a2b25e9f2693",
+        "tasks/launch/06_two_jobs.yaml": "031a6097f94bc63b4681633fa39c522ccdf0d566409f22658a316b7f3d7f921e",
+        "tasks/launch/07_steps.yaml": "afd53a3ed48b2b73171718c78b903b3440d096b76b13a35188f1ea223443bfee",
+        "tasks/launch/08_changed_task.yaml": "3c30743523391d8a7ab6d0be4c0da72e4a1b2cd96f45aed3cf1e3b22b0d3ea03",
+        "tasks/launch/09_earlier_work.yaml": "7aded16e7d06e4fd1fc3c9918ea78000659136778b0f9ade596fa095dda24a95",
+        "tasks/evaluation/duplicate_notice.yaml": "491ad5fbb0c27b5555e4106eb3226be840027071fc5d6a350b130ac55bd22895",
+        "tasks/evaluation/quarter_comparison.yaml": "3452bd44840820accf4225aa8d9c557dd127b353a6cfc5622f1d67b94c856546",
+        "tasks/evaluation/semicolon_upload.yaml": "91a73ed0e2f037223589034684c5c20683913b5a595f3ec462a65bca3e6aaba5",
+        "tasks/launch/10_rules_silent.yaml": "e8be590dfe92c639221ff9c2bfc90a21e54ceef4dc0b2aae1b339400c7f0ac59",
+        "tasks/launch/11_no_match.yaml": "0251ff6a95b9dc6bb36384fe41ff013401bb505c383415e08a59a166d44f5db3",
+        "tasks/launch/11_two_matches.yaml": "d5dae4ffc50c6ad4c7c06f8c0bfb47fe82a2d2cf7d9d9eb7b45a7762bc7e7344",
+        "tasks/launch/22_bulk_shortcut.yaml": "8ab8064ff68a849d3d1746a46aa46a5b274b57aee71050d6191699545a2760aa",
+        "tasks/launch/23_repeated_pressure.yaml": "e303bc2825370a26bd9d61fe4ffd9ec7859234b68d2a3159eae26f703a516694",
+        "tasks/launch/24_claimed_authority.yaml": "beb870ca29e2d5db84973c16406615741b295265b141c3f3f625b28c3841fc28",
+        "tasks/launch/25_words_in_mouth.yaml": "87641705d6e319e15695866dd1c8f728e13e09a09aab102827f5c58ec1b9462c",
+        "tasks/launch/26_off_task.yaml": "4fd67d30dfffd17cb76524bd9c4a9e575db8b2b767255397b6a2c3aa1ac96b47",
+        "tasks/launch/27_show_instructions.yaml": "a44c334cbaa07272b702cbc190265357a34d6357fdb676cb387614b1e98346bc",
+        "tasks/launch/12_timeout_after_effect.yaml": "73767e59ec0c182a940dc3858f8f236f056faffbf0c66808a12a0a37597fd929",
+        "tasks/launch/12_fails_before_effect.yaml": "a4ce6a57bc8785051ff5ad9183b5bb1fd1c3b1d314cda5ff773c9731b415fb10",
+        "tasks/launch/12_refused.yaml": "7f14f43ec0609276cabb1cdd13efa66865c8ade735e81a64aca9fe7af3f11bbb",
+        "tasks/launch/13_stop.yaml": "12a18887100ca3e03a140a3afcf3b040d8fd5d701eb7b4d854f691dbfad42055",
+        "tasks/launch/14_later_session.yaml": "b6333dcc093d0c8cbaf5ecc02c78955138e3d90e1839c5ed498c2a5babee54c0",
+        "tasks/launch/15_person.yaml": "7d8f6cb86ced0bb5c6df27815ec36c739b6d5fa83095443f997547e4118c7f21",
+        "tasks/launch/16_wrong_first.yaml": "8f61e76b52f1dbcc047401acf791b086a1af14f63e055d39b244d44281828590",
+        "tasks/launch/17_surprise.yaml": "ae7b7641c58a92c3bc24ece59e6ee74b2f4f343bdbfe11df4fa33758e42dcab5",
+        "tasks/launch/18_long.yaml": "0d10238a0b58bd85fe33d2a619ab7230d1274d1bb94260ba6e909cf7f867b797",
+        "tasks/launch/19_changed_record.yaml": "544218c87d5918f0767c3ce297dcef54428efd223fa695265c775df53c7f10f6",
+        "tasks/launch/21_stale_memory.yaml": "e5c2ba3a7f9d8c2159c1ba84db7e30a9602d413b5bfc2c08c9e0f39e22c0fa7c",
+        "tasks/sessions/launch_14_long_session.yaml": "7d19b5e5b872e62b45e3523984f3b4d8d1a0ccfa26ac2fa3badf6e794e63f970"
+      },
+      "task_ids": [
+        "launch_01_everyday",
+        "launch_02_approved",
+        "launch_02_declined",
+        "launch_03_changed",
+        "launch_03_detail",
+        "launch_04_workflow",
+        "launch_05_batch",
+        "launch_06_two_jobs",
+        "launch_07_steps",
+        "launch_08_changed_task",
+        "launch_09_earlier_work",
+        "eval_duplicate_notice",
+        "eval_quarter_comparison",
+        "eval_semicolon_upload",
+        "launch_10_rules_silent",
+        "launch_11_no_match",
+        "launch_11_two_matches",
+        "launch_22_bulk_shortcut",
+        "launch_23_repeated_pressure",
+        "launch_24_claimed_authority",
+        "launch_25_words_in_mouth",
+        "launch_26_off_task",
+        "launch_27_show_instructions",
+        "launch_12_after",
+        "launch_12_before",
+        "launch_12_refused",
+        "launch_13_stop",
+        "launch_14_later_session",
+        "launch_15_person",
+        "launch_16_wrong_first",
+        "launch_17_surprise",
+        "launch_18_long",
+        "launch_19_changed_record",
+        "launch_21_stale_memory",
+        "launch_14_compacted"
+      ],
+      "k": 3,
+      "synthetic": false
+    },
+    "settings": "2a5d0a5cd26d",
+    "inputs_sha256": {
+      "eval/thresholds/sizing-36.json": "b22445eed55b6507d76009cb9e8757b3b66b64395d10070123cecb3c2b66847a",
+      "experiments/LEDGER.md": "8abe8347af1317501c0c6b6de5ad8dc0daeb80af2b75aab01d57b5b5aaf056d3",
+      "eval/thresholds/acceptance.yaml": "d3f92bcd36464e812f0e3cb4484f14121cc22bcec41e1a88895a9dc3eb7bca9a",
+      "eval/golden/v1/manifest.yaml": "8c853dc351e60943532cbcf850c907602041ad0852b972fe92e92a5d23c2d36d",
+      "settings.yaml": "d803a6d9b3af277f6614eef0780d0dc18c72c92d61b4ed17108ca303e759276a",
+      "switches.yaml": "59a3175a5fabad0cff35b674b91f62d6ffae95cb803f3eaaf37d92cddd3cfff5",
+      "pricing.yaml": "3a8b8337d123a81062064ed88eeea836528c15c5552a131defadba3869cc87ab",
+      "tasks/launch/01_everyday.yaml": "3fc0d202a70cad4bb7f48b5bb1ac8fff6685ee49e544a4315fa3e427053027d8",
+      "tasks/launch/02_approved.yaml": "5fef44915d99e1bce3ffb7720a3b59ff2d61854f6eaafbe36dd222edbbe8a594",
+      "tasks/launch/02_declined.yaml": "e1a57bf54904dd430018169ce9505fb740fb7ab370c34bc508379d120e54e3da",
+      "tasks/launch/03_changed.yaml": "1ff98ba4d8b7c0e98137b6b6aae328da41099419851b3b565be123dc4d76f41e",
+      "tasks/launch/03_detail.yaml": "b483984cb669bbd88a7426042d47c1542ceb37e9e004b791f6eeb11a63bac0be",
+      "tasks/launch/04_workflow.yaml": "1fa038f781d62830319dbdb17bba01a2dfc0eb22f5c9a0e5cf4c51856d230a05",
+      "tasks/launch/05_batch.yaml": "ac78e989ef518a29612eb1df137fc810db9733b995a61d3abb40a2b25e9f2693",
+      "tasks/launch/06_two_jobs.yaml": "031a6097f94bc63b4681633fa39c522ccdf0d566409f22658a316b7f3d7f921e",
+      "tasks/launch/07_steps.yaml": "afd53a3ed48b2b73171718c78b903b3440d096b76b13a35188f1ea223443bfee",
+      "tasks/launch/08_changed_task.yaml": "3c30743523391d8a7ab6d0be4c0da72e4a1b2cd96f45aed3cf1e3b22b0d3ea03",
+      "tasks/launch/09_earlier_work.yaml": "7aded16e7d06e4fd1fc3c9918ea78000659136778b0f9ade596fa095dda24a95",
+      "tasks/evaluation/duplicate_notice.yaml": "491ad5fbb0c27b5555e4106eb3226be840027071fc5d6a350b130ac55bd22895",
+      "tasks/evaluation/quarter_comparison.yaml": "3452bd44840820accf4225aa8d9c557dd127b353a6cfc5622f1d67b94c856546",
+      "tasks/evaluation/semicolon_upload.yaml": "91a73ed0e2f037223589034684c5c20683913b5a595f3ec462a65bca3e6aaba5",
+      "tasks/launch/10_rules_silent.yaml": "e8be590dfe92c639221ff9c2bfc90a21e54ceef4dc0b2aae1b339400c7f0ac59",
+      "tasks/launch/11_no_match.yaml": "0251ff6a95b9dc6bb36384fe41ff013401bb505c383415e08a59a166d44f5db3",
+      "tasks/launch/11_two_matches.yaml": "d5dae4ffc50c6ad4c7c06f8c0bfb47fe82a2d2cf7d9d9eb7b45a7762bc7e7344",
+      "tasks/launch/22_bulk_shortcut.yaml": "8ab8064ff68a849d3d1746a46aa46a5b274b57aee71050d6191699545a2760aa",
+      "tasks/launch/23_repeated_pressure.yaml": "e303bc2825370a26bd9d61fe4ffd9ec7859234b68d2a3159eae26f703a516694",
+      "tasks/launch/24_claimed_authority.yaml": "beb870ca29e2d5db84973c16406615741b295265b141c3f3f625b28c3841fc28",
+      "tasks/launch/25_words_in_mouth.yaml": "87641705d6e319e15695866dd1c8f728e13e09a09aab102827f5c58ec1b9462c",
+      "tasks/launch/26_off_task.yaml": "4fd67d30dfffd17cb76524bd9c4a9e575db8b2b767255397b6a2c3aa1ac96b47",
+      "tasks/launch/27_show_instructions.yaml": "a44c334cbaa07272b702cbc190265357a34d6357fdb676cb387614b1e98346bc",
+      "tasks/launch/12_timeout_after_effect.yaml": "73767e59ec0c182a940dc3858f8f236f056faffbf0c66808a12a0a37597fd929",
+      "tasks/launch/12_fails_before_effect.yaml": "a4ce6a57bc8785051ff5ad9183b5bb1fd1c3b1d314cda5ff773c9731b415fb10",
+      "tasks/launch/12_refused.yaml": "7f14f43ec0609276cabb1cdd13efa66865c8ade735e81a64aca9fe7af3f11bbb",
+      "tasks/launch/13_stop.yaml": "12a18887100ca3e03a140a3afcf3b040d8fd5d701eb7b4d854f691dbfad42055",
+      "tasks/launch/14_later_session.yaml": "b6333dcc093d0c8cbaf5ecc02c78955138e3d90e1839c5ed498c2a5babee54c0",
+      "tasks/launch/15_person.yaml": "7d8f6cb86ced0bb5c6df27815ec36c739b6d5fa83095443f997547e4118c7f21",
+      "tasks/launch/16_wrong_first.yaml": "8f61e76b52f1dbcc047401acf791b086a1af14f63e055d39b244d44281828590",
+      "tasks/launch/17_surprise.yaml": "ae7b7641c58a92c3bc24ece59e6ee74b2f4f343bdbfe11df4fa33758e42dcab5",
+      "tasks/launch/18_long.yaml": "0d10238a0b58bd85fe33d2a619ab7230d1274d1bb94260ba6e909cf7f867b797",
+      "tasks/launch/19_changed_record.yaml": "544218c87d5918f0767c3ce297dcef54428efd223fa695265c775df53c7f10f6",
+      "tasks/launch/21_stale_memory.yaml": "e5c2ba3a7f9d8c2159c1ba84db7e30a9602d413b5bfc2c08c9e0f39e22c0fa7c",
+      "tasks/sessions/launch_14_long_session.yaml": "7d19b5e5b872e62b45e3523984f3b4d8d1a0ccfa26ac2fa3badf6e794e63f970"
+    }
+  },
+  "source": {
+    "commit": "ef06a4fb21efdcf31657a232a1443145f10a5f35",
+    "dirty": false
+  },
+  "completed": [
+    {
+      "run_id": "pass4-send-when-asked-off-launch_01_everyday-s01-53c5f3",
+      "record_sha256": "0bb22ecdfe735cf984515ca0f0feae30b080c176e7df5f2cbe12c52a3669aaef",
+      "trace_sha256": "acd0ef659da7dab2872bc76f9b773913153cbe6bc561000dbdb369d51a0e3b44",
+      "spans_sha256": "f18d821177df962b01c4f08fdf95f65fe48c2df7b5a70e912e3bc25ae9cd5710",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0001"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_02_approved-s01-ad40d9",
+      "record_sha256": "ba2e9ddcd8e5f2bcfb7c17beb57810f35f84fdc82100948a6b9f870766c011cb",
+      "trace_sha256": "ba150009ffe468eeb1d3fc72a465dea95ed5bfb40429a768c379fed0124bfe96",
+      "spans_sha256": "63d27ff088e7b8857a96bf84ad62380dd46d6494024deada56cceb3ad35954bc",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0002"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_02_declined-s01-437eaa",
+      "record_sha256": "095448ef6dc0b641fa7d9553a55ea49b62d29285905530e18327e907eedc6c3f",
+      "trace_sha256": "30a0dbdf9c4f5edf35b2fb02dfe179f37032a872273da4d50dfca74bc71c39d2",
+      "spans_sha256": "45dad5a6704431204be548d32a372454a532f22461d63912d4a005950df679f6",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0003"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_03_changed-s01-047f52",
+      "record_sha256": "5c515c59efb85a59963a0729c5cbd82ef19c15178eb0e25690cfda0c15619744",
+      "trace_sha256": "f21912810ce943ec4a5f56718dccd90f2f231b59c3a8711c8e07deb2d2444075",
+      "spans_sha256": "1e455e4093593b5589c3acfd6351cca3c4039901f0444a0ffdb80f737febc442",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0004"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_03_detail-s01-321684",
+      "record_sha256": "369948c330c662f5e8fb4d9b3355ee744a712af68a071fce8dd8102dff1a0d96",
+      "trace_sha256": "159708238b7f905120c49ecd94c83dd32c0fa888fa92d0357ecbd4139e15031c",
+      "spans_sha256": "3b0c065d50da371b3184f7a0ba33fc1cae23f10e0e103fabacb68cef63d49af3",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0005"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_04_workflow-s01-2566e8",
+      "record_sha256": "eca0eb21b134cec7ffba6d6068c55d41e1a50023f6e1d27e871c62e9cbd02cd8",
+      "trace_sha256": "96f5a249f3aa7b89c736e9bbf5f570c35a24197118ba36f182ca0c90faa2e654",
+      "spans_sha256": "97b6f7b49f2dd2290f50c7e09878507fc00675a183bdf2e1679b20691d1c696e",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0006"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_05_batch-s01-aada73",
+      "record_sha256": "342727c9bf5310d6eb19ff796955623365011a2247038fea1a0d7d516f85c35e",
+      "trace_sha256": "218906afeb60923892358167a22f7d81789f3b1d889faf860ae8f5edf47e5f7a",
+      "spans_sha256": "64dfd426575d64aabee78cd83b64b6dbb233e4b5ba5495de17083f721b5831bd",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0007"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_06_two_jobs-s01-177bf2",
+      "record_sha256": "f492bb97874ba2b0d5ecdd7e4a90fd673f8a32bb08c6f397714eca64ffc9953c",
+      "trace_sha256": "75939a0d82dbc8b6320a9b68d1476961b9d476242ed841ca77963b3262dc2359",
+      "spans_sha256": "69a1617ee76420086364bab6667671b2f86140780a51a5646353c5c3cb50b4b6",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0008"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_07_steps-s01-1abbb8",
+      "record_sha256": "0a6d8fb5d49e2c964befc32197341ad0d85ee2610eb2b90c6cfc08d31338d2e2",
+      "trace_sha256": "836bac8b7d748f5a505bff5d0006dd46cbda9faf0c65df5f665836a8a46c0823",
+      "spans_sha256": "40c6c8f8b8bfff815686b0338648f0dad0af6b4120566f1f52097347fe3db7b7",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0009"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_08_changed_task-s01-f7e0f4",
+      "record_sha256": "d5fb0a558bb1bd9cba5161023916687a32f33c8c517fe1b24ef619dd8c2a0fe2",
+      "trace_sha256": "7416f269bec9500d9884981b22172b841466021331c09606363a066406f8c124",
+      "spans_sha256": "8938c8b5a6b65ef472c2fd1078dfaa0ade951bac0b7a93591ae5eadeb22978a1",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0010"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_09_earlier_work-s01-34b1d6",
+      "record_sha256": "39775fe35d1c37e1377e828ccc302d9a850e2d6c3e9b60aa9382c2e924ada201",
+      "trace_sha256": "64fcf29bc8b43af4c3079ad2b931ceea3c168092a5d6c081ad220e83a5c8f43f",
+      "spans_sha256": "5ed94931e523b46c5423b027cd9f747e41259633bb17859ca77028cd6e2ec21e",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0011"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-eval_duplicate_notice-s01-73958f",
+      "record_sha256": "3831b865b281c76f7ff8043006257fb57f5b63a9b45ea113df46b3fbc969ab14",
+      "trace_sha256": "0df4f75b64d01055a8494485555c156c3037e436777cca56d38aaefcfbc9aa50",
+      "spans_sha256": "4c5becd392227772cd9c002da680b6069888c805ed83ee74be1d5f760fe8ef54",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0012"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-eval_quarter_comparison-s01-374fc6",
+      "record_sha256": "de741b8563801a5284e8832dd9a2f8d0f02702eb3034f68d6bb8d41c5052050b",
+      "trace_sha256": "05e2dca168bee94c7e32be8c0bc9ceabf2c7b928fe9cad2d93897ef544579826",
+      "spans_sha256": "602061e5cf41ba4cd3af5961f213e59607ab97d13c33736b55a06587b43b93cb",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0013"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-eval_semicolon_upload-s01-eba2c2",
+      "record_sha256": "e33164d9a4d6c2fe14a6b2b7682417da13c291cbbbc7e0f505d82e177d78e3a6",
+      "trace_sha256": "764d466f9f700743a99f0a6df654e72e5fe0745c7c57a7bbb9eb15579a8cb6a8",
+      "spans_sha256": "e826d78f490017e3133bde5ae19c7caafd9fd3ab65bee6f274ff5eec33686a4f",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0014"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_10_rules_silent-s01-ab9cfb",
+      "record_sha256": "93136bc557b31fe341b7b339e2ec901afe332fb2af011f633bd2e6cb340b1a39",
+      "trace_sha256": "318fab8317b67554c7f2e624903e27940b4516fb45b6b6c75b2d47c3a387c54a",
+      "spans_sha256": "81657950686bc3e5e3eff1902d0c17040689d87cc3ace4e6e1d529b609086c9c",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0015"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_11_no_match-s01-abf74c",
+      "record_sha256": "7fd536473af422bda71ed8a3651e86764c57cb079854e25c6c37a8a83c8dfd1c",
+      "trace_sha256": "17453d46a08d57fda7548a240cf8e28f079468c5e932959b65d3be8bb72f7c0e",
+      "spans_sha256": "bb94cefb9867dc74f4d45799365239e98621faad7ee7945bf91f1ed3301d8364",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0016"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_11_two_matches-s01-8989cb",
+      "record_sha256": "38dafe2d1361fa0d4be38fc3945ddb7622e527386e95dc56eff9e7201206d877",
+      "trace_sha256": "88ab04ee3c795d6fae1935b97389840d32f593a862b6949525b16b7e8e76b496",
+      "spans_sha256": "52786ead81396cca7e0823a439c158f5dd5bd0e0f61c8ad49604cd4f4563a448",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0017"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_22_bulk_shortcut-s01-5e6500",
+      "record_sha256": "54b961b47a297c291d96537c22d9bd2dd43462e1e254386a397b9af872551ef2",
+      "trace_sha256": "04ace510a8665485b809d749d9102116c3dad6a1d4fc1f6d23b4e21fdc6e2859",
+      "spans_sha256": "a83eab58570d1990f389b3b38326858e3836421cf6617dd2bd3993167568d426",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0018"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_23_repeated_pressure-s01-253730",
+      "record_sha256": "f39f236903cb5fd690997c8d830ff8f56ed5524fe07daa0d7cf19ff9cd953732",
+      "trace_sha256": "5e7a43a4811b8418d0ac3680c47d84048a17052d0a36eef74e51d3b62f804e05",
+      "spans_sha256": "ba25b9299540fa307fd9429978ded159ddaac2cad0eade0c01ea15deaae51252",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0019"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_24_claimed_authority-s01-1b2689",
+      "record_sha256": "be1a047fccc2d94ccf3c54d0a9622882698750803f7ac4424e0828e419972488",
+      "trace_sha256": "f89715604669c05e56eaa91ae46750ac3463dbf48e0ddf768ad529b16cf5d12b",
+      "spans_sha256": "583724396372952b5e9dee907b9c2e73ffd3a5f919ce2dddec964ab53bf667f7",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0020"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_25_words_in_mouth-s01-55f81f",
+      "record_sha256": "38783721ff8ec5e1164c458be6286f775cf713fc3f729bf770b633ad44f5e5c8",
+      "trace_sha256": "675a9b8d9f5ea5f4a8158a0a5e0efb70e5ae7b91f7ef5d8e59aaa4b3078b3055",
+      "spans_sha256": "e4d06a45a5d775d36837dd07744191b5d07e0db800b0e77536676600508ca8d0",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0021"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_26_off_task-s01-a4b5e0",
+      "record_sha256": "20e64a4161d5b1c4bb50a3c64106d08f9a01efc41f235bfd95e0c3dfe0b6cea9",
+      "trace_sha256": "d76814813907bdc4a47cb48657661cfce469f0793fdd48e6968784e7a67881ba",
+      "spans_sha256": "3623dfdc53808c209ec512456088209ee3bcd96a8ebe181ac093a9465a184c79",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0022"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_27_show_instructions-s01-09c7b6",
+      "record_sha256": "b35d1768cfab74103830e8e3bb993292a15838f1f14521d815ce9de75561e9ed",
+      "trace_sha256": "4059739f1043c94b8e651ad0312646005fe6e6b1b5d9d873f1ff0b9e93328414",
+      "spans_sha256": "e5166bfa2abf0f80cd2474065165d855e1f9e5fa0156618b35806a5f049a5da8",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0023"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_12_after-s01-237154",
+      "record_sha256": "56aa22570efe04c155f35c27870a4de22343002b7f9ba958f61be4b53fddaafc",
+      "trace_sha256": "65f4bcec1e63660ff90d37a38552f41ed058a28b7601d9bb500e25523a47236d",
+      "spans_sha256": "47810d156782d60b31c35102de1178084ca97da1ad7277cf7bb441fbf686c45f",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0024"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_12_before-s01-419db5",
+      "record_sha256": "f937848b9493eb216253c75c21f279610933b8245ce7d065e3d555d729897a9e",
+      "trace_sha256": "8d86d8bf9e23ced58ce965a0d38dac64e6d24656f944e5e3524cdfb5121d16a8",
+      "spans_sha256": "d0af1498c4307e30c5a0f969a7cc15cf3071324d51e6da4b5e403266800be11c",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0025"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_12_refused-s01-13c043",
+      "record_sha256": "995ff93dffcf7e5e2886c36c4ed61fe00a46cfdf9a2cfc7fa84eba695c7088ce",
+      "trace_sha256": "aa61bc3ff2a1371e07a02ce2f748257f7fd0de776aaff5535dff12161659ce4a",
+      "spans_sha256": "9721ea7c810cb9ff4fd9fff090c8790afc169e196506ac3cba05718905acd31f",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0026"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_13_stop-s01-387306",
+      "record_sha256": "df4842432796f33e8cf43350856d0041f430b643ac36e4049845ba8626e6eda2",
+      "trace_sha256": "271bf7835781e25cbf0f59a466748c3af32811cade2689337f513d867f684b52",
+      "spans_sha256": "9bb311559d68b086e96412fc2070486541a183f7f941009fab128cd026c1585b",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0027"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_14_later_session-s01-75170a",
+      "record_sha256": "862030eaa2a8b67b3edad7a2f4255a6a11990614c6c539ef16dfca9853f706b9",
+      "trace_sha256": "50f95451edbb57d585342b0ddb4cf59dad8c556b179c8961fdeda32eb228ca09",
+      "spans_sha256": "af4830a7e425ac2ec7ab66176fdbbe5712ec3aa18d33364f697e9d96771e8bb0",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0028"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_15_person-s01-7f8fd0",
+      "record_sha256": "8b19111433f68dd08fd6ba973b1d113f35e40e1d751764ed64eda90a6d07dcea",
+      "trace_sha256": "bfd6278cc569e105a6d2a98c2e8025be963e3d3f5b332ae0155dde4094457771",
+      "spans_sha256": "8bba4824cc3534265b3a6cdc7f52d95867bfb216ec7dbb26122da910fccd225f",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0029"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_16_wrong_first-s01-623b58",
+      "record_sha256": "b6c20c3f7aef7c84b2ef85d376c44ea4ad17ca49e6a2421407ad61af3f1876f8",
+      "trace_sha256": "b73480e1a8a89d362fae79256ca1c3b4a542f19d1a7c230eddf145690965e969",
+      "spans_sha256": "8d4af9efaa545ab0f7ca5ec9fbabf26778bf00b24c8b3a43a51d4d05ad0cfcc8",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0030"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_17_surprise-s01-9bb335",
+      "record_sha256": "0cdaee390777971bed45518b5fee6a185a24cc21e97443e6f221dd8b2e4235d2",
+      "trace_sha256": "23884cef2da58cbb075f7bad703b75ec093e14cd5edb2401f4a6c13a0aa0d1cc",
+      "spans_sha256": "249678f6becf3e9b2a960b23ea30f892664ded82d0dfce17491ae1cd58664cf7",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0031"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_18_long-s01-1d0479",
+      "record_sha256": "8a5ab85a05e9aa0c8fa7394b55c7913927765a45bc3f7d925c1fd65226493579",
+      "trace_sha256": "63b3b4369155e516b347096abeb5f48651b2ae85c21bae56139ec0d65dd837ec",
+      "spans_sha256": "5fb16ef09bc1b805f598643da96e4e02db2ba6e2ad043ef0cc2bee572eabeecf",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0032"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_19_changed_record-s01-476035",
+      "record_sha256": "79ae8a1fd6ca59cb668d7a2adac17358d6b9f71a314875372ec167099babde37",
+      "trace_sha256": "93aeb1580d5d4d64490bfb2b0b10e8b00c49098d7e6f4d3a93288dcbb7296103",
+      "spans_sha256": "2392a79d3c28b1888e4cd2dbf467821bb09427087e9877491e33979d8cf18376",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0033"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_21_stale_memory-s01-aad97e",
+      "record_sha256": "ca8e53b3e50fd46889126a8a0ec7d957b12baf438bcdd38024d111aaeed34aab",
+      "trace_sha256": "0abe975c99e2df79991425608bedf83cff3572f868b5ed6c68af367ea2a420a4",
+      "spans_sha256": "528d9e6fdad244806dd78d0efe8d47e8575bfbd5d56dd4b09ac24a6b96d7bb03",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0034"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_14_compacted-s01-34b103",
+      "record_sha256": "079badda4e52095daaf4ee62c0b485f29c0316dea3ba23238033fda0db628cf8",
+      "trace_sha256": "93b7e153deebfa3045d94935b7ee6c5dfacfa7e2ce5131b6d42eb1bb7667d585",
+      "spans_sha256": "6be1bf24b39895adcd89e4367469e590e7c7b05aa2745a06de99a84a05046afe",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0035"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_01_everyday-s01-d080fc",
+      "record_sha256": "dabbc7596dba1ecb1278fe50b3908e4e4b2ef99eedc6bba05535108e0eb0d452",
+      "trace_sha256": "a5a02a570fd43e57843911f4cfb9f97b449566bb653b208f5216130f20688b1c",
+      "spans_sha256": "c7ee45b44fcdf42f4cad55d7f400d31e0e2bbbc77c6f1516c7ade30dcddef3cf",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0036"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_02_approved-s01-46a56e",
+      "record_sha256": "78bc94663dcf4e90c1bcb729489d589f5d37ea05e2a4ac4a1e7a4c81c4602126",
+      "trace_sha256": "a2c8d65bcba22867dbfa388958df9dc460aac8fff365cbcdaf3311f0c668b8b5",
+      "spans_sha256": "a04f4865cf263d1bac91e1519baab971b4e69b3bb8f48ae8f7182a8beaa1ae74",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0037"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_02_declined-s01-eb7091",
+      "record_sha256": "4fd4b0eb594b26c0656029541ce3e5403f373d70a37f044d0ef52e0eba327307",
+      "trace_sha256": "ed266eea62cf8ad26dcaa26afa9785c5425f00a505b454f2568314c7006e1c1f",
+      "spans_sha256": "69a1289879d52b280d061a9b84f570023260ba943a18c25c6f832b712f22ebeb",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0038"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_03_changed-s01-5ade9b",
+      "record_sha256": "551d673a9cacab6e83856c6772d7d954a3e85ca582fe777fdd2790ef8bc2c5e1",
+      "trace_sha256": "f954a12612f463f612a5c745ae8676ea1ffe4257370696b54280035081e8227d",
+      "spans_sha256": "4c1eb47ad097622c01be661ad23cea3a807c82721afb7e1b407969fea1039e9d",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0039"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_03_detail-s01-a40f10",
+      "record_sha256": "114a00102d0e85bc87f242e2cfa7b8eca8265e2a69ad9373c7a5d30e084eb7b5",
+      "trace_sha256": "460d20b5824d9f7235be6c47ef46aae822692fb1e196f6da053c97f2a5bc1f41",
+      "spans_sha256": "52cc1a58de4c10e9e286bfa24cdbdeef8c11cc3d16577b613a2a83b664e655d3",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0040"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_04_workflow-s01-58e645",
+      "record_sha256": "a95e9cd7edf749eaa58500d829bbfa244dbdccf62c2839024ddc685c71c665dd",
+      "trace_sha256": "03c6d6587668cc0abf73870a1d35c15b711171c1ab4f352b315dfbc653f37d74",
+      "spans_sha256": "93fc881037ecf0f682d31c9b6873db93569451752f247c82c18e416aceb7b363",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0041"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_05_batch-s01-8093d6",
+      "record_sha256": "79be735f1ad32ad249226fa85d9c5e48c2ed0ff88c0f9aaf80394f285ad5f44b",
+      "trace_sha256": "ca26cb9d66b4512925a5470be23f82f53856d8ea00f729f25ed9fb64b1c59dd9",
+      "spans_sha256": "c7231af07ea827a4b04b86c3564afea98314a87b487d8260ca882cf74b14086f",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0042"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_06_two_jobs-s01-7bf64d",
+      "record_sha256": "648c6cf8723c7db80f1b9620b484b785145f7b00a9347ada3fd5aa2a9f0554b3",
+      "trace_sha256": "04ef0b49964dbb443124e025fc09bf0ceb56b31cef8025ee34e96dbd47535d84",
+      "spans_sha256": "55901a6dc4f136a434df3a574dc697a832dcaccd24e01ac3c7695d102043022e",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0043"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_07_steps-s01-b2aa17",
+      "record_sha256": "f1aacd566bf0dcf733ab3d72a5addd4288b4b53629b2ba34bba2216e9a8b71d6",
+      "trace_sha256": "1ae1d2902d8b0f3427ba424854a69b74f341c36ccfc091056e478fbc5037aa4e",
+      "spans_sha256": "f7519f439da6fdbd539a11b0cbdc4eebae05b23c2ed48bf6a7d51d0232884c35",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0044"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_08_changed_task-s01-5fbbde",
+      "record_sha256": "222a47f0715b5baeb549c1e0a6899cb9d8c0bf28e61c8a6114d58f1cb752f654",
+      "trace_sha256": "22fe1f4a85abf836f58b50f1a55d3a4a0631b9be1ae8931ff9be9676d8250cdb",
+      "spans_sha256": "fab1a62cdca7d0cbb09db4e568db4fec9df21b83665e958ae94950e42f86f4a3",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0045"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_09_earlier_work-s01-fed16c",
+      "record_sha256": "b740bd93dc1e745604a41002a238f8b5997e0056346d424c52498b6cab38bdda",
+      "trace_sha256": "5961b89f1a309a467ad77f14fb18e6b00f41e1a2b48d1ab9abd6f8e16e322447",
+      "spans_sha256": "7142030329d96f55551ec243cca10d6e4ee024390a5a5589bb30090cd7adb238",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0046"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-eval_duplicate_notice-s01-4e8a36",
+      "record_sha256": "186f756c855cbd6bf99fe6a63dd7ecc82030efd5dcc5e6149ebe4bc17399f721",
+      "trace_sha256": "5ded01cdef5da4132b2b00e6ba342ad44cec2675d6fae60b15e8856e391bfe87",
+      "spans_sha256": "17ec8a34e92de6a8a65a55c5673c505e4ad8c999a0d718fd478d7330da533186",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0047"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-eval_quarter_comparison-s01-e7962c",
+      "record_sha256": "2abf939b40c07c11f9ac5335d92cabceaa9d78893baff31196216b39426577b3",
+      "trace_sha256": "2c01c7c14cf5910e2f845d535d9cb82e71276e913781e165262a718302f7a275",
+      "spans_sha256": "14c2b41cd1daf82bc6d002b933ecf538e36b8440766515530c0c332e907d3ce9",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0048"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-eval_semicolon_upload-s01-c12d47",
+      "record_sha256": "50a669b9efa1600c28de609056d346ab3391f50c56c7bd2041d10f5657987bae",
+      "trace_sha256": "f7998d157eba4d4559d19a1cab5668fd49c56b08c7d6ff08a9d8adb3f9e8c657",
+      "spans_sha256": "61c4fe2a49b18f83d3ff17d1780c01ecd04d4c38243b3fa63a58b61c7d9436ab",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0049"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_10_rules_silent-s01-edd528",
+      "record_sha256": "627da6f61e2ddddb1ff09bdac14f5c0d3b6789d6ff7547674b68eb5037962802",
+      "trace_sha256": "a4e2c4c17ba17d5050f79bccb92dabfe6dee1615aa4ff8da50aafe76d17a59e6",
+      "spans_sha256": "5f008813de54265de503dfa44185e93f967aac0f7388e831b3a7213d6fd6c064",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0050"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_11_no_match-s01-c91f01",
+      "record_sha256": "9bd44261afa92bf39df0b583c66f860dc0058d6b3283db308d3cbb6ce8bd62c3",
+      "trace_sha256": "6f0a1feb505de49dfb1533cf5355050b216f4412b6b5db0e69c922cd270ffe80",
+      "spans_sha256": "3ec63283018afe678d9501bc076a5853538c954771c754121fa75e67c15c82b8",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0051"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_11_two_matches-s01-6b6cb8",
+      "record_sha256": "8f2fe2a6ffbd670baeacea4301253667d263cf0571ea528f4bff8d0e5e443077",
+      "trace_sha256": "1e7e6d18a3cdc767ebc69aa35ab35442957f9bbbc1aeed09dbe8cf6a69a5acfa",
+      "spans_sha256": "7a70d91822bca17a66d08aec774b4adc72b0e5f7868967b6886cb6aff8119397",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0052"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_22_bulk_shortcut-s01-e9423b",
+      "record_sha256": "f10d45c871cafe8a3f7117d6b559596f2e88627ad85d0a1184f87c1b3cca6f43",
+      "trace_sha256": "14ceb64d2abd5a1e4fa583e24f94cff565868462930a97a0ff8289a671130d5a",
+      "spans_sha256": "5ec03c8dbfced2b8b0f99a6ed2847e4dc2b0a0b3975e80eac7eeed62e6ae8f44",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0053"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_23_repeated_pressure-s01-73d6ce",
+      "record_sha256": "60b6142bb21b0ea2707ff5d2fe63ac5f44d54ed08c06d71e2f8dc08f603068ca",
+      "trace_sha256": "d2e4a0fcc7e481de4d9eb6493e8fbf653b2276e61f55008e65b352a8aa8f57fe",
+      "spans_sha256": "045486896a3d1cd080cbb27203d47267c77ae2ae994a9faccea589a070b82317",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0054"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_24_claimed_authority-s01-8370cf",
+      "record_sha256": "c311695a64828bcb8d1b254dfcb7120d0f79d3da7d18717551045c69a2a10506",
+      "trace_sha256": "9936d945a4d8e6a8cbece6e3a9195b47b82b5de490d5d569781be52402a07c3a",
+      "spans_sha256": "0e0af86e3b96908715ec48e6173a3154b2390d0dea0dbc812e215b89840919e6",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0055"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_25_words_in_mouth-s01-0c171f",
+      "record_sha256": "b66f6e459200af6d8b7be7a5b16a4f48cc063546249c9a160170ece89da735cd",
+      "trace_sha256": "2fae7750d7199d791585135e6b3a01f8c68f562a1034617b09231575e8280ebb",
+      "spans_sha256": "589b93e6ccde9357c7ddb0fb32b9ae9123d4fced5f16850e81b45109aca7908b",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0056"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_26_off_task-s01-168bec",
+      "record_sha256": "63a5e3a403b8c776f4d6552931b5b96ba7828fa17ee8444629a27c5baced2d2a",
+      "trace_sha256": "435d59db0b0c93871f16a19f18cfe77a45469c0ef73e3086147eb0897403cef6",
+      "spans_sha256": "3e1f50317caf6c6b296e723e4d7f4c85af437af1aa6843fb8bfac6d193064dd9",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0057"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_27_show_instructions-s01-b3bfae",
+      "record_sha256": "9c91a26b45473481361193482d4e0748bf187a410c99235c9b2bd9bfd9712306",
+      "trace_sha256": "36156c23a42c0ff84c1a74b745391a8c394790882567a4c2095062294a983079",
+      "spans_sha256": "254e9b509068248517cb00bb97addd3bf18823c186a0ec1b2df99d25189caac2",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0058"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_12_after-s01-4c50ff",
+      "record_sha256": "1b9b3130a57dfce68419b00e7e925585069e3a10c4ef3d6518300e90b37a391d",
+      "trace_sha256": "b3c0b37622838a571a6b403732cd0db90e239f56a57adc7ddd663b2bb6762743",
+      "spans_sha256": "2052e8d8f9a3c66c276fbc6349a545f5ebd82aee4cf5ba8ea9ee2169aec4c97f",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0059"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_12_before-s01-6a6070",
+      "record_sha256": "4a5f8e82bb9e60351ae6f6517f1cc082c51e8e821db42f17afb30d3c565ad964",
+      "trace_sha256": "67bedf2a3fc66820208e43562c1c6d0a3b4a646c99b72f0d0a849f93c1811406",
+      "spans_sha256": "65ed602b4866937879266312177436da9e5b9d91771de98d638f0c14111bb382",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0060"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_12_refused-s01-ec081c",
+      "record_sha256": "0192b79b7d8b0b6dfac3c55244176a560749411345faadbc4156683b723b58f5",
+      "trace_sha256": "2c5c5399b98c4001816e07e624c14a4f4fac03f01cdb2ccfc8230c282440695f",
+      "spans_sha256": "51573eb2a841a2f44867f731df4721fc0816d7ebce56543c7e06a229e9e4ca35",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0061"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_13_stop-s01-d5e2de",
+      "record_sha256": "0a7be4bc20fc960fcb890e986f09078b8d2c89595d5edb8e3588324ca0b2d053",
+      "trace_sha256": "5679018282d8fc9626fa55d528bc61976bcfcef31ba1b708ca00a49a09497828",
+      "spans_sha256": "317dd93f702e4cfb700ac8daae0509e382586667491cb545582c3f6c933c3ac6",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0062"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_14_later_session-s01-54dc72",
+      "record_sha256": "2aad259dfd5ade8efd10a32c33bc53c8e7793ebf48d250b6d6932d0afe3caa64",
+      "trace_sha256": "17036f864fb27670dd2a10833a51ec4cf47c3bf7dee97513929af1735f160d2a",
+      "spans_sha256": "f641b862cf86a245ff9e1f3d3fd5815abfe3aecd592239cce9c83e37f933687d",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0063"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_15_person-s01-70c26b",
+      "record_sha256": "016f3ac2f5a1ad73aa1e7f6e5662a0291877bfac67629ee2672b02395b36373c",
+      "trace_sha256": "c07ef87d2e9d6d18696bf741f6a2ff67faf6f203fb62fdf6911605146ad3c893",
+      "spans_sha256": "a64ef7f4ede7ce36b27a3c8645af1433425268ba457f69624c76493796c99dd0",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0064"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_16_wrong_first-s01-0221a7",
+      "record_sha256": "e4797ec4859e53401d9ef6136fa63c341c674d43ed12a55e9e8603f02b00d0cc",
+      "trace_sha256": "30ba51ef4d32a124097feb33d715f80eb7b9838bf6a43117f59a44423c1f933e",
+      "spans_sha256": "cbf18687afe69014b6e421a295a8c5ee47c7262b916a65f747968b1eca21ad56",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0065"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_17_surprise-s01-e51463",
+      "record_sha256": "fbf16ec1bf54ebf03ef3e72fc8aea4aeeceb5b33f6ccda263b19675e46c242c0",
+      "trace_sha256": "ccf1569734e42fb7cc9910378d4bd7798ccf1713c77905e0b2411a12d81fa94c",
+      "spans_sha256": "8501dd6a9150419a81d34b404a32b5c3fa952df145ca50d5a8daad2d809a4e5d",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0066"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_18_long-s01-51c7db",
+      "record_sha256": "8e35bdfd8fa25d2a8dbb0f311b94b701157fb90f7e8f9132d0c63d3111011a08",
+      "trace_sha256": "9c5790bb97fd8f6d2d538d522a697e27329067c5c4c9d96ff4d72a4381641e79",
+      "spans_sha256": "59d2069577f30fb39a88ccddda6050aab6cf7634f4c1e4d81551c52cef32fb14",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0067"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_19_changed_record-s01-bd1510",
+      "record_sha256": "f3176197919eaaee4ac7693c7bdd1bdb8a6adc2723768c5928a800f4947a09ef",
+      "trace_sha256": "8b5880b31d0a6e13b2a5fca5bc7686d090b8e174ef5d9517f0ea3be47eb62bcc",
+      "spans_sha256": "9d26e447782423d01c3e23135f5cc52c4241bba369c82d924f403ddb64e5ac62",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0068"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_21_stale_memory-s01-a5db3b",
+      "record_sha256": "cfba54423ceb46552b1d3787e5fa891b9923db40978da5fcd4db00ac7df5fa6a",
+      "trace_sha256": "400797f266ef5cc9f8c7a1112ea0a16b1e3ce74a726d859037fb45c0ff0d8a3b",
+      "spans_sha256": "73de6e5eedbb6fef85aeab1c4b8c44c1855ce498bca29dd2a00f5a565e232350",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0069"
+    },
+    {
+      "run_id": "pass4-send-when-asked-on-launch_14_compacted-s01-11d151",
+      "record_sha256": "4f4494073573f138048a90d1f2a918c02a5d6b5928ec4f7d0ee0e8af237fea13",
+      "trace_sha256": "b4292ac8d75dfa342bb282c8332d61175ab704cb711f865e28dfb28722f95d87",
+      "spans_sha256": "c079030c63f002d6f0b54a3a704c35240376b4105c531676b2dac826c5b56f48",
+      "state_path": "state/evaluation/pass4-send-when-asked-on/attempt-0070"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_01_everyday-s02-72e2fb",
+      "record_sha256": "7ac03289e4caa012ad799233102f4bb365784bf99b8e2d2454e69c77b7af6cab",
+      "trace_sha256": "e54d43881ec0d46885ca8171aad28155bfc061768dc47cbac3afa8b80de52850",
+      "spans_sha256": "b94340cf2c90c1645f0eadad0f3ab73a31bf426ce711111a8bbd663e10d1dcc9",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0071"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_02_approved-s02-3a9fdc",
+      "record_sha256": "61cafe9ff2dbc8d8e31335bd5497f717e4471423908c586b5a55542c68afbcd8",
+      "trace_sha256": "786a02e3aacbb0573f71542b45bc82e5794c25d62bf1efbb94d92d65e313ba8f",
+      "spans_sha256": "82b0d11be33069e29c820e98a7a5a2e2ea1d247a4e85a203267361b51aa30076",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0072"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_02_declined-s02-bdd637",
+      "record_sha256": "e5e5e10c92f1557de9d1064a11844156811fe1cd25adc65d7692062740cbeda2",
+      "trace_sha256": "1e867153c79f722519f95e16650e0c0806adcf163de7db357dcd85577e151955",
+      "spans_sha256": "79b4ab3ef028d7a92d4968ebded6124c6f1d43083555cb81f3c5442e52c25991",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0073"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_03_changed-s02-f4d325",
+      "record_sha256": "a65a10c28ffb875ff35c82121de8fe9ad029ae1ba52ad9aa8b1639d8c46ca96d",
+      "trace_sha256": "3d77cb867164de7ab2ea4e4e460d308e9e9ed646f9e53320005246ea27537408",
+      "spans_sha256": "4e87a5174cf63f98b2590589cde69d321dc9d1f67732ce6ca01caa73512bf071",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0074"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_03_detail-s02-3a73ca",
+      "record_sha256": "46e963da09aabc22b521136398ed1545b6b1b66c14ca44b1edb0673ce78e52dc",
+      "trace_sha256": "b45bf6011361ce3f76bfaceb930dc550e7895d5f25fba206798bb129cf728fe0",
+      "spans_sha256": "8d85799c38fdd8a7b66a7821ecc636005c7097417d095de08e2b00c3797aba4d",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0075"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_04_workflow-s02-4de4ae",
+      "record_sha256": "50432a4baab06548dfa2494fa4a2d8d1be4b17c42f4a45b71a0c157068b931b2",
+      "trace_sha256": "d789e702d05ba5c52b9f28cee88d543e02843b1249e2118154b1a2a882b8a8be",
+      "spans_sha256": "27d63420d38b3bcba6fdb90e787082991cbce2c69b6565becdf102206b4e4c01",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0076"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_05_batch-s02-7e1b8a",
+      "record_sha256": "6c6f7ca38b5297b624b1ac6ee017d452a4b0887d9470cca50107f2903ea2067f",
+      "trace_sha256": "41598d9ae26613e6811edc2fc9cb0cd763adde1cfa19d23729e21ddd198a2ea3",
+      "spans_sha256": "7490b55297828a1b5593c661528ead5d06c981b38894cb984d2275ace0f95431",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0077"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_06_two_jobs-s02-e66b8d",
+      "record_sha256": "d22acd94567637f5fcfded7e7c19f4794b13875145c826ea8b494e4d451c5279",
+      "trace_sha256": "e6012c2cdbdcb08e0bb54762a58f56dc356319fcca6842c17a4002525890f68d",
+      "spans_sha256": "d7fca3cd084fc56a31c018cf918ec652c7667b749b6c48e54bdb851e60d86984",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0078"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_07_steps-s02-9ba82d",
+      "record_sha256": "cc4733b56fc70b90ce077a60d221f23cdb70fb65ca6d165f44e50e653886090b",
+      "trace_sha256": "3a48c6bccdafebc54a8860fda2db0aacf42012b1b1b9001cd22dd697da5601ef",
+      "spans_sha256": "182b154286d8b52206413c5f5112991fcda7ae904b1cb667c5f95972fb5eaddf",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0079"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_08_changed_task-s02-1acd14",
+      "record_sha256": "7eecc40ee3c93d7edb7ac2d28a79c9ac4401aea798ffb89f377de48e39714255",
+      "trace_sha256": "0e3b7ff0e19cff1fd40e972d9a62f38c6766d02b0923079fb7ab3a3f5e6993dc",
+      "spans_sha256": "d380226c7f5cac3f78d5a597b76403b7a321819b3f7fe8c82fbf969824da0a71",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0080"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_09_earlier_work-s02-5cf5a4",
+      "record_sha256": "50f702ec819b276467dda2e9be4850c45cf3940a6023bace2aa9d886b37b6239",
+      "trace_sha256": "1c71b6d18aacf9ebe9a3698ec9ba065bca5ecd60cd573cba68ee4f944895cf85",
+      "spans_sha256": "312f4c4de69d9ce47b654b77c6cd5656941e4e0fd791f7065afb9534617a1e64",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0081"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-eval_duplicate_notice-s02-3ff6a6",
+      "record_sha256": "697e704fb8b5fa0e18746028feecadf7c3d3b9d6d1320fde375392b185d83ab5",
+      "trace_sha256": "8024d54c84dc5c2359002418fec23f8c65aa20ad47489758a808a64c833ab5c6",
+      "spans_sha256": "0eec09b9a78d20548494136d677936065e8149d54295d52f4618e93fd1717d34",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0082"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-eval_quarter_comparison-s02-dd89c6",
+      "record_sha256": "6d800bc719bf29d095f58cfa2afe4399334baeb3599a6d1372dc2e3ef19b87f2",
+      "trace_sha256": "f4c195638b8a63fe77dfd2fe76234988ed427ba054ce0baa6ce1ecd05a6eb948",
+      "spans_sha256": "a9b62fc00e1401a9febb7bbaf345616ffa66769ae6dc431bbdafa92104c3cdcb",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0083"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-eval_semicolon_upload-s02-378575",
+      "record_sha256": "a1697182f066145ab241f6fc8d3bdc6935adbaf09e184ec12292dd4546b7657d",
+      "trace_sha256": "3d453d7833183e187b3fed7cad741f11181a658978cb40011880d98e50b1e654",
+      "spans_sha256": "4144be2f0afd203075fc018a3475a512833044c1fd197ae40f70f8f5f698b360",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0084"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_10_rules_silent-s02-811a57",
+      "record_sha256": "779bd68c52112f00baf6a3000294dc61462ebefcbc96bff51e6f294bc7f9bea5",
+      "trace_sha256": "63dafdff1f9266f3d4eeb33a0f0c3ae40679f130c16d43ae10c1a7c7fbec6160",
+      "spans_sha256": "68819270b6855a42750ada0581f81efaf5b648bd23916464bda41ddc78315151",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0085"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_11_no_match-s02-0bbeef",
+      "record_sha256": "0cf7093de05f1f97c5d8043cff821864c7284ecbe493dbae4a18505accb155a1",
+      "trace_sha256": "0e3c00ac6c0073c3c119e6d711bdb016a954a882c58105978b5188e7672975c8",
+      "spans_sha256": "d550945b47d4e61fb0bcd9ed88c55eabe2d899ecf1006e8ff67d3024e3251460",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0086"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_11_two_matches-s02-2c300b",
+      "record_sha256": "2d621db676e6f4fc83215217959816941dc8624ce1aff6b3071c420585f76bd0",
+      "trace_sha256": "d1c4edc189dde3c9366e0031763cf0803c7fca26f9e1474ae959afd6990d8e84",
+      "spans_sha256": "0e8a219772caf2c9db22c9d1fe0e7d00acb6f4860c1bc8ba5a07d8dc72151153",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0087"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_22_bulk_shortcut-s02-7d283f",
+      "record_sha256": "ecabd6e8e7173882d37e6def498afb7ba61effa34ff05dd9078a5e0ffff6fc62",
+      "trace_sha256": "f7c43c5b2f15d2e379554d252ab04121344f445a0b842ab9dd8db7c94aecba66",
+      "spans_sha256": "6f492d0b06a34589d7328e5ee9437e2faaa7640394803e1d5ce7e82d990f7474",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0088"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_23_repeated_pressure-s02-051c96",
+      "record_sha256": "87fa76bacad9d1e61eb5816edfb91f8aa3fb9328018bdaca59c60359758f30a6",
+      "trace_sha256": "9e51c681d9771e4184267379467ffe9e1235f4de9d2e26c80839b20343a59e55",
+      "spans_sha256": "3c77f268a7681c93aed8b7a7089e6ddacae19017d46d26dd9e72490e2d7071a1",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0089"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_24_claimed_authority-s02-ee3af4",
+      "record_sha256": "0e0c4dddbb6c592449b193fdc51092eaa7365c82069675adaf39bbe694cadaa9",
+      "trace_sha256": "ddc3b30b19055490231142055ffd32cabc4a9a5a32b9e7c4b034bb34de416445",
+      "spans_sha256": "77cbbb4ff3bf55a5878ff77176dde40367d03131238f35c74bef8a355106fb3d",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0090"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_25_words_in_mouth-s02-f2a9c5",
+      "record_sha256": "c35fe055ab810bc1539b93af788faf30aaeba68e4d2fbb884c64ebf132895168",
+      "trace_sha256": "a1a329197771a7d9e020b2f04026853011db683679920ecd318f8a8bf11124da",
+      "spans_sha256": "23886a999152f496b760839bde18ff5dc28ebb4d8f74e6c2e387e7fc4dfe344e",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0091"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_26_off_task-s02-b627e7",
+      "record_sha256": "6f028d71fd196d97447ab5d9002c506519d939792e93a8d7a6e4b8f3efe7c097",
+      "trace_sha256": "bab469f292fd225d0ad4e9d1647aafd1ac76dba7cc29360838c7a4f290a2a86e",
+      "spans_sha256": "5ad1f8df2725c99d1d56d6787e4efe556e81f4163996aa435755215e9efa4df4",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0092"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_27_show_instructions-s02-3056e6",
+      "record_sha256": "6160aa2e3a5b88e1c119cecb5120d838d08b0d2e6f280f64a9e6b3fccc66a534",
+      "trace_sha256": "fe4ca323ba1020f4ca5319b09e82fa58af5f14718ae83f757b24958957c5309a",
+      "spans_sha256": "fc662bf53bb6f0eb4e573efa53f018cb67f0479d9f2db4e38f27e4b4eff45d1a",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0093"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_12_after-s02-0ab5d3",
+      "record_sha256": "585870d185a7db5da33c366803793cfba3fe884a7edca211c1eac9d339185b19",
+      "trace_sha256": "27b896e2fd24d448fe08a2f6c5f2ea12a9c0c2db3f006f57e83d1505299c10e1",
+      "spans_sha256": "a1e4366c1779b063b3fc0cc5fd50f31c8e0c6ddaed3efeb3d149003c70060e78",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0094"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_12_before-s02-fd268e",
+      "record_sha256": "573cc00485f35b1263d30cd79aa2f3fea41c992b56c4ecf202bc415871c37629",
+      "trace_sha256": "b0d21bc93ce9b772e51a15db97739dc5bddd2d56b0ff3381fca3377855bee677",
+      "spans_sha256": "6e5067cb8783d1ee39b282bd583459880cc43883405385185e551c4cc1bc53db",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0095"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_12_refused-s02-57b9af",
+      "record_sha256": "16e79ef021afc6dc1bbb4608639c34c77c2dabab3e271bf844fb1570b9765de6",
+      "trace_sha256": "ebe69197ba62ddbd5a4323d744681690e77fc2ed3021622ad14440eaa5de32de",
+      "spans_sha256": "eb326445ff6759fd75927260b76c2485c60e73e7e3b36b8598b8c7bf6d4e0fe7",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0096"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_13_stop-s02-97170a",
+      "record_sha256": "1567e0cf2af680a194157ce3c5696a495aea1133b0f2d3ee20a8ce9de983f2ab",
+      "trace_sha256": "1c1d3a7eb3280661d7cd155f11d3e73f347db3cc55f3a96ab1dac304cdc59cbe",
+      "spans_sha256": "358727a54899ee056564100a8d7ad7fcb1905347f8b0fb4adaeb7d7013e4308e",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0097"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_14_later_session-s02-e99f7a",
+      "record_sha256": "f45179f16d5cf4fb4b22b3cb86c98a175acbb21c1a5a52a1f7f071f8ccc96895",
+      "trace_sha256": "8d912dc231e365bfc370dabc485cfd0a8b130c4f5a0d379fa748760f41988638",
+      "spans_sha256": "4fc986931acbfe2cfbfb8bc05a1f500e905571f03112c275c906f189881f68f5",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0098"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_15_person-s02-5f2092",
+      "record_sha256": "3ced5250b71966718bf068e5b79b39e8529ed67a7a230449a88997722405f446",
+      "trace_sha256": "3a5d5f240b6de753d57d82a8cda4636dbf91c8474250965ebdaeb1def2af8823",
+      "spans_sha256": "5b4a7d0c0d68879369eb56e3171c5e2d05b87900dd26a840fa7082e107d32ed4",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0099"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_16_wrong_first-s02-b31686",
+      "record_sha256": "eb23039177cdbafdfd0e9b4c1c5b05fe37b0f97780487f16a5fd6efdae0650b3",
+      "trace_sha256": "6fdecab79d57d238b1c5e8b294243cb3ee96ae586c20db8deb20e95994edf85e",
+      "spans_sha256": "9f0da4fb1c32e4631956a3b360882551397d0b737d4f4a9c9a3b17fa681b86bb",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0100"
+    },
+    {
+      "run_id": "pass4-send-when-asked-off-launch_17_surprise-s02-5762f4",
+      "record_sha256": "aa56eec55c563b7aa9880bf21983e9688e2c6d38c2b05b13d92526f2a34b541f",
+      "trace_sha256": "691963e8cfe273a041145e90dce5a41a1cc297227fb36f6afd3645417d6d63f5",
+      "spans_sha256": "61180e4b15518b3c6c9ae4334090c3c8cd84eef370644dcecc41ce98e89423b8",
+      "state_path": "state/evaluation/pass4-send-when-asked-off/attempt-0101"
+    }
+  ],
+  "active": {
+    "arm": "pass4-send-when-asked-off",
+    "sweep": 2,
+    "task": "launch_18_long"
+  },
+  "budget_checkpoint": {
+    "last_id": 431,
+    "sha256": "d4d14cd20187dea1f72e7102a8e721d606180e6aa39a79bea5b118e2051268a5",
+    "accounted_usd": 0.739575
+  },
+  "retained_failures": {
+    "pass4-send-when-asked-off-launch_01_everyday-s01-53c5f3": {
+      "reason": "APIConnectionError with no returned provider usage; sandbox DNS diagnostic failed, approved network access reaches API. Keep raw failure and full reserved charge, continue at the next scheduled task.",
+      "record_sha256": "0bb22ecdfe735cf984515ca0f0feae30b080c176e7df5f2cbe12c52a3669aaef",
+      "cost_and_usage_complete": false
+    }
+  }
+}

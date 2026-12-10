@@ -1,0 +1,22 @@
+{
+  "reason": "Preserved interrupted measurement; collector could not retain a successful grounded check followed by an API timeout. Restart only after the focused fix, on one clean build.",
+  "source": {
+    "commit": "ef06a4fb21efdcf31657a232a1443145f10a5f35",
+    "dirty": false
+  },
+  "completed_prefix": 101,
+  "active": {
+    "arm": "pass4-send-when-asked-off",
+    "sweep": 2,
+    "task": "launch_18_long"
+  },
+  "receipt_sha256": "8b73462abfc040e41ec9c0419a900dc54f1482088ad4bc686af2980c075219b3",
+  "relocations": {
+    "results/pass4-send-when-asked-off": "results/discarded/pass4-timeout-after-effect-20261209/pass4-send-when-asked-off",
+    "state/evaluation/pass4-send-when-asked-off": "state/evaluation/archived-pass4-timeout-20261209/pass4-send-when-asked-off",
+    "results/pass4-send-when-asked-on": "results/discarded/pass4-timeout-after-effect-20261209/pass4-send-when-asked-on",
+    "state/evaluation/pass4-send-when-asked-on": "state/evaluation/archived-pass4-timeout-20261209/pass4-send-when-asked-on",
+    "results/pass4-runner.json": "results/discarded/pass4-timeout-after-effect-20261209/pass4-runner.json"
+  },
+  "raw_bytes": "Original record, trace and receipt bytes preserved. Relative paths in those originals resolve through this map; this is not a completed or resumable experiment."
+}
