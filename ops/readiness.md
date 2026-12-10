@@ -1,7 +1,7 @@
 # The eight readiness rows (Part 3, task 8; slide 57)
 
 *Written 2026-12-09 by claudea (C5); kept by myron from 2026-12-10 (final plan, M3). The standard for evidence is
-"someone other than its owner confirmed it". Rows 1–5 were confirmed by myron on 2026-12-10; rows 6–8 read failing until the
+"someone other than its owner confirmed it". Rows 1–5 were confirmed by myron on 2026-12-10, and row 8 by claudea (security half) and myron (operations half) the same day; rows 6–7 read failing until the
 person in "Confirmed by" runs the row's check below and signs with their name and the date. Rows 1–5 are
 claudea's, so myron confirms them; rows 6 and 7 wait on the drill's outside witness; row 8 has two halves, each
 confirmed by the other person.*
@@ -15,7 +15,7 @@ confirmed by the other person.*
 | 5 | A release artifact with one identifier | `observability/release.py`; [release.md](release.md); `ReleaseTest` | claudea | myron, 2026-12-10 (ran the check at `41ba689a`) | passing |
 | 6 | A rollback path that has been exercised | Rehearsed 2026-12-09 ([drill.md](drill.md)); the drill itself has not run | claudea | [outside witness at the drill: name, date] | failing: drill not run |
 | 7 | A kill switch outside the agent | `observability/killswitch.py`, hook first; rehearsed ([drill.md](drill.md)) | claudea | [outside witness at the drill: name, date] | failing: drill not run |
-| 8 | An incident runbook with the purge step, and an on-call owner | [runbook.md](runbook.md), with the memory purge; security on-call **myron, agreed 2026-12-10**; operations on-call **claudea, agreed 2026-12-10** | myron (security), claudea (operations) | security half: claudea, 2026-12-10 (read the on-call line and the purge step, checked `sandbox.memory.delete` exists, `tests.test_memory` OK, at `0953871c`); operations half: [myron: name, date] | failing: operations half not yet confirmed by myron |
+| 8 | An incident runbook with the purge step, and an on-call owner | [runbook.md](runbook.md), with the memory purge; security on-call **myron, agreed 2026-12-10**; operations on-call **claudea, agreed 2026-12-10** | myron (security), claudea (operations) | security half: claudea, 2026-12-10 (read the on-call line and the purge step, checked `sandbox.memory.delete` exists, `tests.test_memory` OK, at `0953871c`); operations half: myron, 2026-12-10 (read the operations on-call line in runbook.md; `python -m observability --help` lists the runbook's `kill`, `rollback`, `release`, `spend`, `spans` and `alerts` commands; `kill status` not engaged; `python -m observability spend` runs; `tests.test_hook_register tests.test_observability` 48 tests OK, at `fd9f5640`, Windows) | passing |
 
 ## Confirmation checklist (prepared 2026-12-10 by myron's session; not a confirmation)
 
