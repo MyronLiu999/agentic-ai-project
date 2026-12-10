@@ -16,6 +16,10 @@ scenario runner and has not been included. Agree the final integration before re
 - README identifies the pinned model, incomplete sweep-cost range and two-person
   completion ownership. Original contributions and disclosure text remain intact.
 
+Verification: **970 offline tests**, four structure checks, exact clean-checkout
+setup and six HTTP-200 page checks passed. See the [receipt](../experiments/evidence/ab-final-preparation/verification.json).
+No paid calls or video takes were made.
+
 ## Ab's recording preparation
 
 Own chapters **1–19 and 21**, including all **26 task variants** below. Follow the

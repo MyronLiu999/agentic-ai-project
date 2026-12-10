@@ -18,6 +18,17 @@ The browser request-form work is separate and is not included in this branch.
 Agree the integrated build before recording; no final-build freeze is claimed while
 that decision and shared human work remain outstanding.
 
+## Verification of Ab's preparation
+
+The branch passed **970 offline tests**, all four structure checks and saved-evidence
+recomputation. A fresh detached checkout of `8172dbd1` installed all 46 measured
+packages, reproduced the new summary byte-for-byte, and served home, console,
+threads, approvals, traces and operations pages with HTTP 200. The scripted test
+servers stopped; no paid calls were made. Later commits only add documentation
+and verification evidence. [Verification receipt](../experiments/evidence/ab-final-preparation/verification.json).
+All 26 Ab recording previews validate without creating takes. This verifies setup
+and offline behavior; it does not complete the live/human requirements below.
+
 ## Previously verified recording build
 
 `recording-ready-20261210` identifies the locally verified demonstration candidate.

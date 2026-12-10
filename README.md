@@ -12,9 +12,13 @@ $0.075 cached input per million tokens, recorded in pricing.yaml on 2026-12-08),
 
 `make setup` installs `requirements.lock`, the exact 46-package runtime used by the
 corrected comparison. Direct dependency intent remains in `requirements.txt`.
-Dependency changes require a new verified setup before recording; after rolling back
-a changed lock, rerun setup before restarting the app. Python 3.11 is the minimum
-required by this pinned dependency set.
+Dependency changes require a new verified setup before recording. If a restored
+release includes a lock, rerun `make setup` before restarting. A rollback to an older
+release from before the lock was introduced removes `requirements.lock`; restore
+its historical dependencies with `python3 -m venv .venv` and
+`.venv/bin/python -m pip install -r requirements.txt` instead. Those older manifests
+were unpinned, so this does not reproduce an exact measured runtime. Current builds
+require the lock. Python 3.11 is the minimum required by this pinned dependency set.
 
 For a key saved in the Git-ignored `.env`, use `python scripts/with_env.py` before
 the Python command; `.env` is not loaded automatically. See the
@@ -82,7 +86,7 @@ The table above preserves implementation credit. For the remaining submission wo
 
 | Work | Current completion owner |
 |---|---|
-| Evaluation write-up, partial evidence, report §§1/2/5, Appendices A/C assembly, integration and submission | Ab |
+| Evaluation write-up, partial evidence, report §§1/2/5, Appendices A/B/C assembly, integration and submission | Ab |
 | Security and operations verification, report §§3/4/6/7 and Appendices D/E, operations inputs to A | Myron |
 | Video chapters 1–19 and 21 | Ab (26 task variants) |
 | Video chapter 20 and 22–32; final full-suite chapter | Myron |
