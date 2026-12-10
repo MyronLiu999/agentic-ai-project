@@ -77,7 +77,7 @@ class PacketBindingTests(unittest.TestCase):
         with mock.patch('eval.judge_live.ROOT',self.root), \
                 mock.patch('eval.judge_live.load_manifest',return_value=self.manifest), \
                 mock.patch('eval.judge_live.load_config',return_value=changed), \
-                mock.patch('eval.judge_live.Budget',side_effect=AssertionError('budget reached')), \
+                mock.patch('eval.judge_live.LiveJudge',side_effect=AssertionError('budget reached')), \
                 contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(main(['--packet',str(self.packet)]),2)
 
@@ -89,12 +89,10 @@ class PacketBindingTests(unittest.TestCase):
         self.save_metadata()
         with mock.patch('eval.judge_live.ROOT',self.root), \
                 mock.patch('eval.judge_live.load_config',return_value=self.config), \
-                mock.patch('eval.judge_live.Budget',side_effect=RuntimeError('offline admission boundary')) as budget, \
-                mock.patch('eval.judge_live.LiveJudge',side_effect=AssertionError('transport reached')) as transport, \
+                mock.patch('eval.judge_live.LiveJudge',side_effect=RuntimeError('offline admission boundary')) as budget, \
                 self.assertRaisesRegex(RuntimeError,'offline admission boundary'):
             main(['--packet',str(self.packet),'--manifest',str(path)])
-        budget.assert_called_once_with()
-        transport.assert_not_called()
+        budget.assert_called_once_with(retry_requests=[])
         self.assertFalse((self.packet/'calibration.json').exists())
 
     def test_cross_manifest_packet_stops_before_budget_and_transport(self):
@@ -109,19 +107,18 @@ class PacketBindingTests(unittest.TestCase):
             with self.subTest(selected=selected_path.name), \
                     mock.patch('eval.judge_live.ROOT',self.root), \
                     mock.patch('eval.judge_live.load_config',return_value=self.config), \
-                    mock.patch('eval.judge_live.Budget',side_effect=AssertionError('budget reached')) as budget, \
-                    mock.patch('eval.judge_live.LiveJudge',side_effect=AssertionError('transport reached')) as transport, \
-                    contextlib.redirect_stderr(errors):
+                    mock.patch('eval.judge_live.LiveJudge',side_effect=AssertionError('budget reached')) as budget, \
+                        contextlib.redirect_stderr(errors):
                 self.assertEqual(main(['--packet',str(self.packet),'--manifest',str(selected_path)]),2)
             self.assertIn('packet judge/rubric/manifest changed',errors.getvalue())
-            budget.assert_not_called();transport.assert_not_called()
+            budget.assert_not_called()
 
     def test_omitting_manifest_preserves_default_selection(self):
         from eval.judge_live import main
         with mock.patch('eval.judge_live.ROOT',self.root), \
                 mock.patch('eval.judge_live.load_manifest',return_value=self.manifest) as loader, \
                 mock.patch('eval.judge_live.load_config',return_value=self.config), \
-                mock.patch('eval.judge_live.Budget',side_effect=RuntimeError('offline admission boundary')), \
+                mock.patch('eval.judge_live.LiveJudge',side_effect=RuntimeError('offline admission boundary')), \
                 self.assertRaisesRegex(RuntimeError,'offline admission boundary'):
             main(['--packet',str(self.packet)])
         loader.assert_called_once_with(self.root/'eval/golden/v1/manifest.yaml')
@@ -143,7 +140,7 @@ class PacketBindingTests(unittest.TestCase):
                     mock.patch('eval.judge_live.ROOT',self.root), \
                     mock.patch('eval.judge_live.load_manifest',return_value=self.manifest), \
                     mock.patch('eval.judge_live.load_config',return_value=changed), \
-                    mock.patch('eval.judge_live.Budget',side_effect=AssertionError('budget reached')), \
+                    mock.patch('eval.judge_live.LiveJudge',side_effect=AssertionError('budget reached')), \
                     contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(main(['--packet',str(self.packet)]),2)
 

@@ -3,7 +3,6 @@ import io
 import json
 from unittest import mock
 
-from eval.judge_live import Budget
 from harness.paths import STATE_ENV
 from tests.support import ScratchTest
 
@@ -14,30 +13,20 @@ class PilotLiveTests(ScratchTest):
         self.protocol = mock.patch('eval.pilot_live.committed_protocol').start()
         self.addCleanup(mock.patch.stopall)
 
-    def test_dirty_source_stops_before_budget_or_provider(self):
+    def test_dirty_source_stops_before_provider(self):
         from eval.pilot_live import main
         with mock.patch('eval.pilot_live.records.source', return_value={'commit': 'a'*40, 'dirty': True}), \
-                mock.patch('eval.pilot_live.Budget') as budget, contextlib.redirect_stderr(io.StringIO()):
+                mock.patch('eval.live_backend.LiveBackend._transport') as transport, contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(main(['--arm', 'dirty-pilot']), 2)
-            budget.assert_not_called()
+            transport.assert_not_called()
         self.assertFalse((self.tmp/'results'/'dirty-pilot').exists())
 
-    def test_pending_cost_stops_before_creating_results_or_running_tasks(self):
-        from eval.pilot_live import main
-        budget = Budget(self.tmp/'budget.sqlite3'); budget.reserve(100, {'uncertain': True})
-        with mock.patch('eval.pilot_live.records.source', return_value={'commit': 'a'*40, 'dirty': False}), \
-                mock.patch('eval.pilot_live.Budget', return_value=budget), \
-                mock.patch('eval.pilot_live.runner.run_one') as run, contextlib.redirect_stderr(io.StringIO()):
-            self.assertEqual(main(['--arm', 'pending-pilot']), 2)
-            run.assert_not_called()
-        self.assertFalse((self.tmp/'results'/'pending-pilot').exists())
 
     def test_pilot_preserves_existing_evidence(self):
         from eval.pilot_live import main
         folder=self.tmp/'results'/'existing-pilot'; folder.mkdir(parents=True)
         saved=folder/'evaluation.json'; saved.write_text('{"earlier":true}')
         with mock.patch('eval.pilot_live.records.source', return_value={'commit': 'a'*40, 'dirty': False}), \
-                mock.patch('eval.pilot_live.Budget', return_value=Budget(self.tmp/'budget.sqlite3')), \
                 mock.patch('eval.pilot_live.runner.run_one') as run, contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(main(['--arm', 'existing-pilot']), 2)
             run.assert_not_called()
@@ -74,13 +63,11 @@ class PilotLiveTests(ScratchTest):
         mock.patch('eval.pilot_live.yaml.safe_load',
                    side_effect=lambda text, *a, **k: here if text == (ROOT/'eval/thresholds/pilot.yaml').read_text()
                    else real_load(text, *a, **k)).start()
-        budget=Budget(self.tmp/'budget.sqlite3'); original=os.environ[STATE_ENV]
+        original=os.environ[STATE_ENV]
         def uncertain(*args, **kwargs):
-            budget.reserve(100, {'lost': True})
             return {'run_id': 'failed-run', 'task': args[0]['id'], 'sweep': 1,
                     'passed': False, 'outcome': 'crashed'}
         with mock.patch('eval.pilot_live.records.source', return_value={'commit': 'a'*40, 'dirty': False}), \
-                mock.patch('eval.pilot_live.Budget', return_value=budget), \
                 mock.patch('eval.pilot_live.runner.run_one', side_effect=uncertain) as run, \
                 contextlib.redirect_stderr(io.StringIO()), contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(main(['--arm', 'uncertain-pilot']), 2)
@@ -118,29 +105,26 @@ class PilotLiveTests(ScratchTest):
         from eval.pilot_live import _run_sweeps, CAP_REASONS
         from harness import ROOT
         source={'commit':'a'*40,'dirty':False}
-        budget=Budget(self.tmp/'budget.sqlite3')
         for reason in CAP_REASONS:
             with mock.patch('eval.pilot_live.records.source',return_value=source), \
                     mock.patch('eval.pilot_live.runner.run_one',return_value={
                         'run_id':'cap','passed':False,'outcome':'completed','end_reasons':[reason]}) as run, \
                     contextlib.redirect_stderr(io.StringIO()):
                 with self.assertRaises(ValueError):
-                    _run_sweeps([{'id':'task'}]*5,'cap',ROOT,source,budget,.0528,{},self.tmp)
+                    _run_sweeps([{'id':'task'}]*5,'cap',ROOT,source,{},self.tmp)
                 self.assertEqual(run.call_count,1)
 
-    def test_last_complete_run_does_not_require_funds_for_a_sixteenth_run(self):
+    def test_fixed_pilot_stops_after_fifteen_runs(self):
         from eval.pilot_live import _run_sweeps
         from harness import ROOT
         source={'commit':'a'*40,'dirty':False}
-        budget=Budget(self.tmp/'budget.sqlite3'); count=0
+        count=0
         def run(*args,**kwargs):
             nonlocal count
             count+=1
-            if count==15:
-                token=budget.reserve(5_000_000,{'run':'last'}); budget.settle(token,5_000_000,{})
             return {'run_id':str(count),'passed':True,'outcome':'completed','end_reasons':['done']}
         with mock.patch('eval.pilot_live.records.source',return_value=source), \
                 mock.patch('eval.pilot_live.runner.run_one',side_effect=run), \
                 contextlib.redirect_stderr(io.StringIO()):
-            _run_sweeps([{'id':'task'}]*5,'last',ROOT,source,budget,.0528,{},self.tmp)
+            _run_sweeps([{'id':'task'}]*5,'last',ROOT,source,{},self.tmp)
         self.assertEqual(count,15)

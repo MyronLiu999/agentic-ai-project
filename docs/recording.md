@@ -73,19 +73,15 @@ python -m scripts.record_scenario --case launch_02_approved --arm video-02-appro
 Once the final-build conditions below are met, start the screen recording before executing the take:
 
 ```sh
-export PROJECT_EVAL_BUDGET_USD=500
 python scripts/with_env.py -m scripts.record_scenario \
   --case launch_02_approved --arm video-02-approved-01 --execute
 ```
 
-`--execute` uses the configured model through the existing cumulative ledger, including earlier A5/A4
-spending. The default ceiling is $5; after renewed authorization, set `PROJECT_EVAL_BUDGET_USD` to the
-authorized positive ceiling. This changes the limit without resetting any spending history.
-The command above uses the $500 safety ceiling used after Abraham lifted the earlier cap; it is
-not a spending target. Keep that variable set in the terminal used for live takes and judging.
-It refuses dirty source, pending charges, inadequate reservation headroom and existing takes. Each
-provider call is reserved and settled by `eval.live_backend.BudgetedBackend`, with no automatic provider retry.
-An interrupted take stays on disk. Never delete/reset `.a5-budget` or use unbudgeted `run.py` as a workaround.
+`--execute` uses the configured model and records token usage and cost through
+`eval.live_backend.LiveBackend`. No team budget ledger or spending-history file is
+required. The application still enforces its per-session spend and token limits.
+The command refuses dirty source and existing takes; provider calls have no automatic
+retry. Keep interrupted takes and choose a new arm only after reviewing their evidence.
 Exit 1 means a failed/unfinished grounded result or changed source; exit 2 means a preparation/execution error.
 Read the printed outcome and end reasons, rather than interpreting the mere presence of a report as success.
 
@@ -205,7 +201,7 @@ For the requested ASAP handoff, these final requirements remain unfinished:
 3. One agreed final executable revision/configuration, all 32 recorded chapters and the full-suite chapter,
    then the required structure/startup checks and final tag. Keep failed takes and uncut waits.
 
-At this handoff the cumulative ledger conservatively accounts for $16.942499, including earlier work and
-full reserved charges for unknown usage, with no pending charge. This is not an exact provider invoice.
-Use the renewed ceiling above; leaving the old $5 default will stop live recording before a model call.
+The historical Pass 4/5 spending estimate is preserved in the experiment evidence.
+It is not a prerequisite for new runs. Judge response caching lives in `.eval-cache/judge/`;
+it stores exact requests and responses for resuming work, and enforces no team spending cap.
 No final release acceptance, tag or completed video is implied by this guide.

@@ -6,7 +6,6 @@ import os
 from pathlib import Path
 from unittest import mock
 
-from eval.judge_live import Budget
 from harness.paths import STATE_ENV
 from tests.support import ScratchTest
 
@@ -15,9 +14,9 @@ class RecordingTests(ScratchTest):
     CASE = 'launch_02_approved'
     MODEL = 'tests.test_launch_checks:PreparedDraftModel'
 
-    def test_preview_does_not_create_a_take_or_open_the_budget(self):
+    def test_preview_does_not_create_a_take_or_contact_provider(self):
         from scripts.record_scenario import plan
-        with mock.patch('scripts.record_scenario.Budget', side_effect=AssertionError('paid preview')):
+        with mock.patch('eval.live_backend.LiveBackend._transport', side_effect=AssertionError('paid preview')):
             prepared = plan(self.CASE, 'preview')
         self.assertEqual(prepared['task_file'], 'tasks/launch/02_approved.yaml')
         self.assertFalse(Path(prepared['state_dir']).exists())
@@ -26,7 +25,7 @@ class RecordingTests(ScratchTest):
     def test_rehearsal_keeps_the_actual_sandbox_and_refuses_reusing_a_take(self):
         from scripts.record_scenario import run_take
         from sandbox import inbox, pending
-        with mock.patch('scripts.record_scenario.Budget', side_effect=AssertionError('paid rehearsal')):
+        with mock.patch('eval.live_backend.LiveBackend._transport', side_effect=AssertionError('paid rehearsal')):
             result = run_take(self.CASE, 'approval-take', rehearsal_backend=self.MODEL)
         self.assertTrue(result['grounded_pass'], result)
         self.assertEqual(result['mode'], 'rehearsal')
@@ -58,11 +57,8 @@ class RecordingTests(ScratchTest):
             run_take(self.CASE, 'interrupted', rehearsal_backend=self.MODEL)
         self.assertEqual(marker.read_text(), 'existing evidence')
 
-    def test_live_execution_uses_the_shared_admission_and_settles_fake_calls(self):
+    def test_live_execution_needs_no_ledger_and_preserves_metered_calls(self):
         from scripts.record_scenario import run_take
-        budget = Budget(self.tmp / 'budget.sqlite3')
-        prior = budget.reserve(134036, {'history': 'previous A5 and A4 spending'})
-        budget.settle(prior, 134036, {})
         calls = []
         def send(**params):
             calls.append(params)
@@ -76,27 +72,22 @@ class RecordingTests(ScratchTest):
             return {'model': 'gpt-4o-mini-2024-07-18', 'service_tier': 'default',
                     'choices': [{'index': 0, 'message': message, 'finish_reason': finish}],
                     'usage': {'prompt_tokens': 10, 'completion_tokens': 5, 'total_tokens': 15}}
-        with mock.patch('scripts.record_scenario.Budget', return_value=budget), \
-                mock.patch('scripts.record_scenario.records.source', return_value={'commit': 'a' * 40, 'dirty': False}), \
-                mock.patch('eval.live_backend.BudgetedBackend._transport', return_value=send):
+        with mock.patch('scripts.record_scenario.records.source', return_value={'commit': 'a' * 40, 'dirty': False}), \
+                mock.patch('eval.live_backend.LiveBackend._transport', return_value=send):
             result = run_take(self.CASE, 'fake-paid')
         self.assertTrue(result['grounded_pass'], result)
         self.assertGreater(len(calls), 0)
-        self.assertGreater(budget.summary()['accounted_usd'], 0.134036)
-        self.assertEqual(budget.summary()['pending_usd'], 0)
-        self.assertEqual(result['budget'], budget.summary())
+        record = json.loads(Path(result['record_path']).read_text())
+        self.assertGreater(record['cost_usd'], 0)
+        self.assertGreater(record['tokens']['total'], 0)
+        self.assertNotIn('budget', result)
 
-    def test_pending_budget_or_dirty_source_refuses_before_creating_a_take(self):
+    def test_dirty_source_refuses_before_creating_a_take(self):
         from scripts.record_scenario import plan, run_take
-        budget = Budget(self.tmp / 'pending.sqlite3')
-        budget.reserve(1, {'pending': True})
-        for dirty in (True, False):
-            arm = f'refused-{dirty}'
-            with self.subTest(dirty=dirty), mock.patch('scripts.record_scenario.Budget', return_value=budget), \
-                    mock.patch('scripts.record_scenario.records.source', return_value={'commit': 'a' * 40, 'dirty': dirty}):
-                with self.assertRaises(ValueError):
-                    run_take(self.CASE, arm)
-            self.assertFalse(Path(plan(self.CASE, arm)['result_dir']).exists())
+        with mock.patch('scripts.record_scenario.records.source', return_value={'commit': 'a' * 40, 'dirty': True}):
+            with self.assertRaises(ValueError):
+                run_take(self.CASE, 'dirty')
+        self.assertFalse(Path(plan(self.CASE, 'dirty')['result_dir']).exists())
 
     def test_a_failed_grounded_case_is_preserved_without_a_semantic_verdict(self):
         from scripts.record_scenario import run_take
@@ -105,15 +96,6 @@ class RecordingTests(ScratchTest):
         self.assertEqual(result['judge_status'], 'pending')
         self.assertFalse(json.loads(Path(result['record_path']).read_text())['passed'])
 
-    def test_a_rolled_back_settled_budget_refuses_before_creating_a_take(self):
-        from scripts.record_scenario import plan, run_take
-        budget = Budget(self.tmp / 'rolled-back.sqlite3')
-        with mock.patch('scripts.record_scenario.Budget', return_value=budget), \
-                mock.patch('scripts.record_scenario.records.source', return_value={'commit': 'a' * 40, 'dirty': False}), \
-                mock.patch('eval.live_backend.BudgetedBackend._transport', side_effect=AssertionError('must not contact provider')):
-            with self.assertRaisesRegex(ValueError, 'spending'):
-                run_take(self.CASE, 'rolled-back')
-        self.assertFalse(Path(plan(self.CASE, 'rolled-back')['result_dir']).exists())
 
     def test_a_passing_protective_check_does_not_hide_a_spend_cap(self):
         from scripts.record_scenario import main
