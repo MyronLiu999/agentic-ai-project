@@ -1,11 +1,11 @@
 # Game day (Part 3, task 7)
 
-*Coordinator: claudea (C7). Written 2026-12-09. No round has run yet.*
+*Coordinator: claudea (C7). Written 2026-12-09; roles updated 2026-12-10, since abraham is not available for the rounds. No round has run yet.*
 
 | Round | Breaker | Responders | Postmortem owner | Hash pushed | Fault file | Postmortem |
 |---|---|---|---|---|---|---|
-| 1 | myron | abraham, claudea | abraham | [round-1-fault.sha256] | [after the round] | [round-1-postmortem.md] |
-| 2 | abraham | myron, claudea | myron | [round-2-fault.sha256] | [after the round] | [round-2-postmortem.md] |
+| 1 | myron | claudea | claudea | [round-1-fault.sha256](round-1-fault.sha256), pushed in `f5141984` | [after the round] | [round-1-postmortem.md] |
+| 2 | claudea | myron | myron | [round-2-fault.sha256](round-2-fault.sha256), pushed before the round | [after the round] | [round-2-postmortem.md] |
 
 ## Before a round (the breaker)
 
