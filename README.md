@@ -61,7 +61,10 @@ evidence and for the final runs.*
 
 ### Scenario video chapters
 
-Video: `[claudea: link]`. Recorded on the build tagged `final`.
+Start with the [recording commands and app-evidence guide](docs/recording.md). It covers every variant,
+isolated per-take sandboxes, free rehearsals, budgeted live runs, and the required restart/security tests.
+
+Video: pending. Record on the agreed build tagged `final`, then add the link, timestamps and actual results.
 
 | # | Scenario | Type | Time | Test tasks / tests | Result |
 |---|---|---|---|---|---|
