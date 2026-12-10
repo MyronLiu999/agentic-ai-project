@@ -444,6 +444,22 @@ def write_ledger(path: Path, step: dict, arm: str, result: dict | None, outcome:
                 f"{outcome} | {judge} | {time.strftime('%Y-%m-%d %H:%M')} |\n")
 
 
+def pick_port(wanted: int) -> int:
+    """The take's page server port: 8001 if it is free, else any free port. A frozen server left by an
+    earlier run can hold 8001 without answering, so test by binding, not by asking it for a page."""
+    import socket
+    with socket.socket() as s:
+        try:
+            s.bind(("127.0.0.1", wanted))
+            return wanted
+        except OSError:
+            pass
+    from scripts.app_driver import _free_port
+    port = _free_port()
+    say(f"{DIM}Port {wanted} is taken (maybe a server left from an earlier run); the take's app uses port {port}.{RESET}")
+    return port
+
+
 def preflight(practice: bool, steps: list[dict]) -> None:
     source = records.source(ROOT)
     say(f"Build {str(source.get('commit'))[:10]} · {'clean' if source.get('dirty') is False else 'UNCOMMITTED CODE'}")
@@ -452,11 +468,8 @@ def preflight(practice: bool, steps: list[dict]) -> None:
         raise SystemExit(f"{RED}Commit the code first: live takes refuse uncommitted source.{RESET}")
     if live and not os.environ.get("OPENAI_API_KEY"):
         raise SystemExit(f"{RED}No API key: export OPENAI_API_KEY in this shell, or create .env and start with python scripts/with_env.py -m scripts.record_video ...{RESET}")
-    try:
-        urllib.request.urlopen(f"http://127.0.0.1:{PORT}/", timeout=0.5)
-        raise SystemExit(f"{RED}Port {PORT} is already in use. Stop that server first (Ctrl-C in its terminal).{RESET}")
-    except OSError:
-        pass
+    global PORT
+    PORT = pick_port(PORT)
     if practice:
         say(f"{RED}{BOLD}PRACTICE: a free fake model. Not evidence; don't use these clips.{RESET}")
 
