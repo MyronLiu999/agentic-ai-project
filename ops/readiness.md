@@ -1,19 +1,21 @@
 # The eight readiness rows (Part 3, task 8; slide 57)
 
-*Owner: claudea (C5). Written 2026-12-09. The standard for evidence is "someone other than its owner confirmed
-it". **No row is confirmed yet**, so every row reads failing until a teammate (or, for 6 and 7, the outside drill
-verifier) checks it and signs.*
+*Written 2026-12-09 by claudea (C5); kept by myron from 2026-12-10 (final plan, M3). The standard for evidence is
+"someone other than its owner confirmed it". **No row is confirmed yet**, so every row reads failing until the
+person in "Confirmed by" runs the row's check below and signs with their name and the date. Rows 1–5 are
+claudea's, so myron confirms them; rows 6 and 7 wait on the drill's outside witness; row 8 has two halves, each
+confirmed by the other person.*
 
 | # | Row | Evidence | Owner | Confirmed by | Status |
 |---|---|---|---|---|---|
-| 1 | A grounded success signal, not from the agent | Every task's check reads the sandbox (`checks/`, `harness/runner.run_check`); in the app, the `terminal_state` span reads request status, reports and sends from the sandbox | abraham (eval), claudea (spans) | [teammate] | failing: not confirmed |
-| 2 | Session-scoped traces with the capture set | `observability/spans.py`; [telemetry.md](telemetry.md) maps the six things; `tests/test_observability.py` `SpansTest` | claudea | [abraham or myron] | failing: not confirmed |
-| 3 | A spend cap that covers sub-agents | `observability/spend.py` at `agent/context.create`, the one path for every model call; `SpendCapTest`. On `main` the "second agent" is the critique's revision call and the plan's calls, both counted; the split roles on `m2-split` are not merged and **untested** against the cap | claudea | [teammate] | failing: not confirmed; split topology untested |
-| 4 | Composite alerts that each name a first action | `observability/alerts.py`, five alerts; [signals.md](signals.md); `AlertsTest` | claudea | [teammate] | failing: not confirmed |
-| 5 | A release artifact with one identifier | `observability/release.py`; [release.md](release.md); `ReleaseTest` | claudea | [teammate] | failing: not confirmed |
-| 6 | A rollback path that has been exercised | Rehearsed 2026-12-09 ([drill.md](drill.md)); the drill itself has not run | claudea | [outside the team] | failing: drill not run |
-| 7 | A kill switch outside the agent | `observability/killswitch.py`, hook first; rehearsed ([drill.md](drill.md)) | claudea | [outside the team] | failing: drill not run |
-| 8 | An incident runbook with the purge step, and an on-call owner | [runbook.md](runbook.md), with the memory purge; security on-call **myron, agreed 2026-12-10**; operations on-call (claudea) not yet agreed | claudea, myron | [teammate] | failing: operations owner not agreed; not confirmed |
+| 1 | A grounded success signal, not from the agent | Every task's check reads the sandbox (`checks/`, `harness/runner.run_check`); in the app, the `terminal_state` span reads request status, reports and sends from the sandbox | claudea | [myron: name, date] | failing: not confirmed |
+| 2 | Session-scoped traces with the capture set | `observability/spans.py`; [telemetry.md](telemetry.md) maps the six things; `tests/test_observability.py` `SpansTest` | claudea | [myron: name, date] | failing: not confirmed |
+| 3 | A spend cap that covers sub-agents | `observability/spend.py` at `agent/context.create`, the one path for every model call; `SpendCapTest`. On `main` the "second agent" is the critique's revision call and the plan's calls, both counted; the split roles on `m2-split` are not merged and **untested** against the cap | claudea | [myron: name, date] | failing: not confirmed; split topology untested |
+| 4 | Composite alerts that each name a first action | `observability/alerts.py`, five alerts; [signals.md](signals.md); `AlertsTest` | claudea | [myron: name, date] | failing: not confirmed |
+| 5 | A release artifact with one identifier | `observability/release.py`; [release.md](release.md); `ReleaseTest` | claudea | [myron: name, date] | failing: not confirmed |
+| 6 | A rollback path that has been exercised | Rehearsed 2026-12-09 ([drill.md](drill.md)); the drill itself has not run | claudea | [outside witness at the drill: name, date] | failing: drill not run |
+| 7 | A kill switch outside the agent | `observability/killswitch.py`, hook first; rehearsed ([drill.md](drill.md)) | claudea | [outside witness at the drill: name, date] | failing: drill not run |
+| 8 | An incident runbook with the purge step, and an on-call owner | [runbook.md](runbook.md), with the memory purge; security on-call **myron, agreed 2026-12-10**; operations on-call (claudea) not yet agreed | myron (security), claudea (operations) | security half: [claudea: name, date]; operations half: [myron: name, date] | failing: operations owner not agreed; not confirmed |
 
 ## Confirmation checklist (prepared 2026-12-10 by myron's session; not a confirmation)
 
