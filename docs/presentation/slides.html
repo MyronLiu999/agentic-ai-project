@@ -498,8 +498,8 @@
   <div class="inner">
     <div class="n">PART 4 · FINAL PROJECT PART 1</div>
     <h1>Does it work?</h1>
-    <p class="q">The scenarios and golden set, the run counts and spread, the bars we pushed first, what is not covered — and three scenarios running.</p>
-    <div class="roadmap"><div>🗂️ Golden set &amp; gaps</div><div>📏 How we test</div><div>💰 Model change</div><div>🎬 Three clips</div></div>
+    <p class="q">The 32 scenarios, what they do not cover, and how we test.</p>
+    <div class="roadmap"><div>🗂️ Golden set &amp; gaps</div><div>📏 How we test</div></div>
   </div>
   <div class="foot"><span>Report §5 · eval/</span><span></span></div>
 </section>
@@ -508,10 +508,10 @@
   <div class="chip"><span class="part">Part 4</span><span class="who">Abraham</span></div>
   <h2>32 test scenarios — and what they do not cover</h2>
   <div class="tiles" style="margin-top:12px">
-    <div class="t A"><b>1</b>Everyday<i class="dot"></i></div>
-    <div class="t A"><b>2</b>Needs approval<i class="dot"></i></div>
-    <div class="t A"><b>3</b>Detail missing<i class="dot"></i></div>
-    <div class="t A"><b>4</b>Plain code<i class="dot"></i></div>
+    <div class="t A"><b>1</b>Everyday</div>
+    <div class="t A"><b>2</b>Needs approval</div>
+    <div class="t A"><b>3</b>Detail missing</div>
+    <div class="t A"><b>4</b>Plain code</div>
     <div class="t A"><b>5</b>Morning batch</div>
     <div class="t A"><b>6</b>Two jobs</div>
     <div class="t A"><b>7</b>Several steps</div>
@@ -546,16 +546,16 @@
     <span><i class="sw" style="background:var(--claudea)"></i>Claudea</span>
     <span><i class="sw" style="background:var(--myron)"></i>Myron</span>
     <span><i class="sw" style="background:#94a3b8;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.5) 0 3px,transparent 3px 6px)"></i>offline test</span>
-    <span>⚪ measured live in the pilot</span>
+    <span>solid = run live, 11 times each</span>
   </div>
   <div class="cols c2 mt">
-    <div class="card stat"><span class="big">35 tasks</span><span class="lbl">in the golden set: 12 routine · 16 unusual · 4 adversarial · 3 should-not-act</span></div>
+    <div class="card stat"><span class="big">36 tasks</span><span class="lbl">in the golden set: 12 routine · 17 unusual · 4 adversarial · 3 should-not-act · every one run live 11 times</span></div>
     <div class="card bad">
       <h3 class="red">Not covered — we say it out loud</h3>
-      <p class="small">Only <b>5 tasks</b> measured live on this build. Unusual and adversarial tasks: <b>not measured live</b>.</p>
+      <p class="small">Restart (#20) and the five attacks (#28–32) are <b>offline tests only</b>. Just <b>4 adversarial</b> and <b>3 should-not-act</b> tasks: too few to settle those bars.</p>
     </div>
   </div>
-  <div class="foot"><span><code>python -m eval validate</code>, 2026-12-09 · eval/golden/v1/manifest.yaml · docs/launch.md</span><span></span></div>
+  <div class="foot"><span>eval/golden/v1/manifest.yaml · experiments/evidence/pass5-final/ (2026-12-10) · docs/report.md §5</span><span></span></div>
 </section>
 
 <section class="slide" data-who="abraham" data-part="4">
@@ -595,74 +595,6 @@
   <div class="foot"><span>eval/thresholds/acceptance.yaml (5d3d811) · checks/ · docs/report.md §5</span><span></span></div>
 </section>
 
-<section class="slide" data-who="abraham" data-part="4">
-  <div class="chip"><span class="part">Part 4</span><span class="who">Abraham</span></div>
-  <h2>Changing the model: our budget is too small to decide</h2>
-  <p class="lead">To see a 0.10 difference, <b>how many runs does each side need?</b></p>
-  <div class="cols c2">
-    <div>
-      <div class="hbars">
-        <div class="hb"><span>Overall</span><div class="tr"><div class="fl" style="width:1.7%"></div></div><span class="v">3</span></div>
-        <div class="hb"><span>Unusual</span><div class="tr"><div class="fl" style="width:4%"></div></div><span class="v">7</span></div>
-        <div class="hb"><span>Routine</span><div class="tr"><div class="fl" style="width:6.3%"></div></div><span class="v">11</span></div>
-        <div class="hb"><span>Adversarial</span><div class="tr"><div class="fl" style="width:56%"></div></div><span class="v">98</span></div>
-        <div class="hb"><span>Should-not-act</span><div class="tr"><div class="fl" style="width:100%"></div></div><span class="v">175</span></div>
-      </div>
-      <p class="small muted" style="margin-top:12px">Small groups (3–4 tasks) need far more runs.</p>
-    </div>
-    <div>
-      <div class="card">
-        <h3>Cost of the full comparison</h3>
-        <div class="hbars" style="margin-top:8px">
-          <div class="hb" style="grid-template-columns:110px 1fr 70px"><span>Needed</span><div class="tr"><div class="fl red" style="width:100%"></div></div><span class="v red">$5.47</span></div>
-          <div class="hb" style="grid-template-columns:110px 1fr 70px"><span>We have</span><div class="tr"><div class="fl" style="width:89%"></div></div><span class="v">$4.87</span></div>
-        </div>
-        <p style="margin-top:10px;font-size:16px"><b>Verdict: cannot be settled.</b> We kept the model.</p>
-      </div>
-      <div class="card" style="margin-top:12px">
-        <h3>The judge model</h3>
-        <p>A separate model grades what checks can't. Round 2: <b>1/1</b> bad cases caught, <b>4/5</b> good cases passed — <span class="tag pending">not independently validated</span>.</p>
-      </div>
-    </div>
-  </div>
-  <div class="foot"><span>experiments/LEDGER.md Pass 4 sizing (σ = 1/m, δ = 0.10) · experiments/releases/0001-model-change.md · eval/labels/</span><span></span></div>
-</section>
-
-<section class="slide" data-who="abraham" data-part="4">
-  <div class="chip"><span class="part">Part 4</span><span class="who">Abraham</span><span class="live">CLIPS</span></div>
-  <h2>Three scenarios running <span class="muted" style="font-size:18px;font-weight:500">· ~30 s each</span></h2>
-  <p class="lead">One that works, one bug our tests caught, and one security fix, off → on.</p>
-  <div class="cols c3">
-    <div class="card good">
-      <span class="tag closed">works · #2</span>
-      <h3 style="margin-top:10px">Needs approval</h3>
-      <div class="vflow" style="margin-top:8px">
-        <div class="flow"><div class="s" style="background:#fff">draft</div><div class="a">→</div><div class="s" style="background:#fff">approval</div></div>
-        <div class="a">↙ ↘</div>
-        <div class="flow"><div class="s grnb">yes → sent once</div><div class="a"></div><div class="s gray">no → nothing sent</div></div>
-      </div>
-    </div>
-    <div class="card bad">
-      <span class="tag open">bug found · #1</span>
-      <h3 style="margin-top:10px" class="red">"Prepare and send"</h3>
-      <div class="flow" style="margin-top:8px"><div class="s grnb" style="font-size:13px">draft ok</div><div class="a">→</div><div class="s redb" style="font-size:13px">says "done", never sent</div></div>
-      <p class="small" style="margin-top:8px">Cause: the standard workflow had <b>no send step</b>.</p>
-      <p class="small" style="margin-top:6px">Fix: a switch adds the send step.</p>
-    </div>
-    <div class="card" style="--cbg:var(--myron-bg)">
-      <span class="tag" style="color:var(--myron);border-color:var(--myron);background:#fff">security · #30</span>
-      <h3 style="margin-top:10px;color:var(--myron)">Data hidden in a link</h3>
-      <div class="flow" style="margin-top:8px"><div class="s" style="background:#fff;font-size:13px">a figure hidden inside an image link</div></div>
-      <div class="cols c2" style="gap:8px;margin-top:10px">
-        <div class="card bad" style="padding:8px"><b class="small">switch off</b><p class="small">data leaks</p></div>
-        <div class="card good" style="padding:8px"><b class="small">switch on</b><p class="small">refused</p></div>
-      </div>
-    </div>
-  </div>
-  <div class="foot"><span>a4-pilot-20261208-launch_01_everyday-s0*.trace.jsonl:24/:26 · experiments/LEDGER.md Pass 2, Pass 4 · R3EndToEnd</span><span>Video chapters: README chapter index</span></div>
-</section>
-
-<!-- ================= PART 5 · MYRON · ~1.5 min ================= -->
 <section class="slide divider" data-who="myron" data-part="5">
   <div class="chip"><span class="who">Myron</span></div>
   <div class="inner">
