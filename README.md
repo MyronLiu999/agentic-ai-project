@@ -46,8 +46,8 @@ Six of those sweeps have unknown full usage, so this is neither a complete bill 
 a guarantee for future runs; judging is additional. See the [recomputed evidence](experiments/evidence/ab-final-preparation/summary.json).
 Both comparison runners are stopped; the [stop report](experiments/releases/0004-user-stop.md)
 preserves the 175-sweep plan, failures and incomplete evidence. **December 10, evening:** the
-team lifted the stop on paid calls for the scenario video's live takes and their judging only;
-the comparison runners stay stopped.
+team lifted the stop on paid calls for the scenario video's live takes and their judging, and for the
+two game-day rounds' traffic; the comparison runners stay stopped.
 
 | Built | Where in the code | Evidence |
 |---|---|---|
