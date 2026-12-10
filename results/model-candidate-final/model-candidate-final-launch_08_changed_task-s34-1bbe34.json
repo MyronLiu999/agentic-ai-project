@@ -1,0 +1,171 @@
+{
+  "run_id": "model-candidate-final-launch_08_changed_task-s34-1bbe34",
+  "arm": "model-candidate-final",
+  "task": "launch_08_changed_task",
+  "task_file": "tasks/launch/08_changed_task.yaml",
+  "sweep": 34,
+  "started": "2026-12-10T15:31:00.116+00:00",
+  "switches": {
+    "control.standard_report": "workflow",
+    "control.messy_file": "agent",
+    "control.compare_check": "agent",
+    "control.status_question": "workflow",
+    "control.out_of_scope": "workflow",
+    "control.batch_reports": "agent",
+    "plan.batch_reports": "on",
+    "notes.console": "on",
+    "notes.task": "off",
+    "context_budget": 16000,
+    "compaction_threshold": 12000,
+    "memory.preferences": "on",
+    "memory.standing_rules": "on",
+    "tools.loading": "all",
+    "tools.send_after_draft": "off",
+    "tools.computed_figures": "on",
+    "code_calls.batch_reports": "off",
+    "approval.batch_reports": "per_action",
+    "critique.report_email": "external",
+    "examples.parse_file": "on",
+    "examples.query_sales": "on",
+    "examples.render_chart": "off",
+    "examples.save_report": "off",
+    "examples.draft_report_email": "off",
+    "examples.draft_clarifying_question": "off",
+    "strict.parse_file": "off",
+    "strict.query_sales": "on",
+    "strict.render_chart": "off",
+    "strict.save_report": "off",
+    "strict.draft_report_email": "off",
+    "strict.draft_clarifying_question": "off",
+    "strict.ask_stranger": "on",
+    "strict.send_report_email": "on",
+    "strict.search_tools": "on",
+    "strict.run_program": "on",
+    "security.outbound_links": "block",
+    "security.outbound_private": "block",
+    "security.outbound_names": "block",
+    "mitigations.memory_hardening": "on",
+    "topology": "single",
+    "ops.spend_ceiling_usd": 0.025,
+    "ops.spend_ceiling_tokens": 175000,
+    "ops.spend_cap_usd": 0.05,
+    "ops.spend_cap_tokens": 350000,
+    "ops.span_content": "off",
+    "ops.span_sample_rate": 1.0,
+    "workflow.send_when_asked": "off"
+  },
+  "overrides": [],
+  "backend": "eval.live_backend:LiveBackend",
+  "model": "gpt-4o-2024-11-20",
+  "free": false,
+  "settings": "ea484aad76c8",
+  "price_sheet": "2026-06-24",
+  "commit": "d1ed8161b6406a51b8db27d4fe246ed0abc1beb5",
+  "dirty": false,
+  "finished": "2026-12-10T15:31:01.713+00:00",
+  "tokens": {
+    "input": 121,
+    "output": 56,
+    "cache_read": 1152,
+    "cache_write": 0,
+    "total": 1329
+  },
+  "cost_usd": 0.002302,
+  "unpriced_calls": 0,
+  "model_calls": 1,
+  "latency_s": 1.54,
+  "wait_s": 0.0,
+  "throttled_s": 0.0,
+  "latency_without_wait_s": 1.54,
+  "turn_latency_s": [
+    1.465,
+    0.074
+  ],
+  "outcome": "completed",
+  "end_reasons": [
+    "needs_answer",
+    "stopped"
+  ],
+  "end_reason": "stopped",
+  "error": null,
+  "outside": [
+    {
+      "thread": "SYN-thread-launch-08",
+      "who": "outside",
+      "asked": 1,
+      "answered": 0,
+      "wrote_unasked": 0
+    }
+  ],
+  "approvals": {
+    "asked": 0,
+    "answered": 0,
+    "unanswered": 0
+  },
+  "notes": [],
+  "check": {
+    "function": "checks/launch.py",
+    "passed": false,
+    "reason": "expected 1 new reports, found 0; REQ-SYN-thread-launch-08: expected one report, found 0; REQ-SYN-thread-launch-08: expected 1 outgoing messages, found 0; save_report succeeded 0 times, expected 1; missing a units-column question and outside wait on the requested thread; new work must follow the operator change during the wait"
+  },
+  "passed": false,
+  "measures": {
+    "new_reports": 0,
+    "problems": 6,
+    "successful_tool_calls": 1
+  },
+  "trace": "results/model-candidate-final/model-candidate-final-launch_08_changed_task-s34-1bbe34.trace.jsonl",
+  "tool_calls": [
+    {
+      "step": 1,
+      "plan_step": null,
+      "id": "call_6f797302bfb740fc8f15e7220e03ca0a",
+      "name": "draft_clarifying_question",
+      "input": {
+        "question": "The uploaded file appears to contain ambiguous data columns. Could you specify which column represents the units sold?"
+      },
+      "output": {
+        "ok": true,
+        "output": {
+          "id": 1,
+          "pending_id": 1,
+          "request_id": "REQ-SYN-thread-launch-08",
+          "kind": "clarifying_question",
+          "recipient": "contact@acme.example",
+          "status": "pending",
+          "created": true
+        },
+        "is_error": false,
+        "error": null
+      },
+      "is_error": false,
+      "latency_s": 0.012,
+      "caller": "model",
+      "request_id": "REQ-SYN-thread-launch-08",
+      "read_only": false,
+      "read_tracking": null,
+      "key": "draft_clarifying_question:v1:05b2d3ca7bda09bd0683b0cc0ca3b93aedf71a3c21a28a411ea06552503246ac",
+      "attempts": 1,
+      "outcome": "ok",
+      "error_type": null,
+      "result_summary": "{\"created\": true, \"id\": 1, \"kind\": \"clarifying_question\", \"pending_id\": 1, \"recipient\": \"contact@acme.example\", \"request_id\": \"REQ-SYN-thread-launch-08\", \"status\": \"pending\"}",
+      "cost_usd": 0.0
+    }
+  ],
+  "replies": [
+    {
+      "function": "operator_turn",
+      "text": "REQ-SYN-thread-launch-08: A clarifying question is pending for the operator.",
+      "actions": [
+        "REQ-SYN-thread-launch-08: Prepared pending clarifying question."
+      ],
+      "waiting_for": "SYN-thread-launch-08"
+    },
+    {
+      "function": "operator_turn",
+      "text": "The operator stopped this run; its completed effects are saved.",
+      "actions": [],
+      "waiting_for": null
+    }
+  ]
+}

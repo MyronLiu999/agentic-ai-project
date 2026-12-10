@@ -9,13 +9,14 @@ from __future__ import annotations
 import re
 import secrets
 import base64
+import sqlite3
 
 from fastapi import APIRouter, Form, HTTPException, Request
 from fastapi.responses import RedirectResponse, Response
 
 import channel
 from app import templates
-from sandbox import charts, db, email_packages, files, inbox, pending, reports, sales
+from sandbox import charts, db, email_packages, files, inbox, pending, reports, sales, scenarios
 
 router = APIRouter()
 
@@ -31,6 +32,46 @@ def home(request: Request):
     return templates.TemplateResponse(request, "home.html", {
         "page": "home", "requests": requests, "pending": waiting, "counts": counts,
         "names": {r["id"]: r["distributor_name"] for r in requests}})
+
+
+def _scenario_form(request: Request, preset: str, values: dict | None = None, error: str | None = None,
+                   status_code: int = 400):
+    choices = scenarios.presets()
+    selected = next((p for p in choices if p["id"] == preset), None)
+    if values is None:
+        values = selected or {"distributor_id": "SYN-DIST-001", "period": "2026Q3", "question": "",
+                              "file_name": "quarter.csv", "csv_text": "sku,units_sold\n"}
+        if selected is None and preset != "custom":
+            error = "Choose one of the listed scenarios or Custom request."
+    with db.connect() as conn:
+        distributors = [dict(r) for r in conn.execute(
+            "SELECT id, name, contact_email FROM distributors ORDER BY id")]
+    return templates.TemplateResponse(request, "scenario.html", {
+        "page": "home", "presets": choices, "preset": preset, "values": values,
+        "distributors": distributors, "error": error,
+    }, status_code=status_code if error else 200)
+
+
+@router.get("/scenarios/new")
+def new_scenario(request: Request, preset: str = "01_standard_q3"):
+    return _scenario_form(request, preset)
+
+
+@router.post("/scenarios/new")
+def create_scenario(request: Request, distributor_id: str = Form(""), period: str = Form(""),
+                    question: str = Form(""), file_name: str = Form(""), csv_text: str = Form(""),
+                    preset: str = Form("custom")):
+    values = {"distributor_id": distributor_id, "period": period, "question": question,
+              "file_name": file_name, "csv_text": csv_text}
+    try:
+        rid = scenarios.create_request(**values)
+    except ValueError as exc:
+        return _scenario_form(request, preset, values, str(exc))
+    except (OSError, sqlite3.Error):
+        return _scenario_form(request, preset, values,
+                              "The request could not be saved. Your inputs are kept below; check local storage before retrying.",
+                              status_code=503)
+    return RedirectResponse(f"/requests/{rid}", status_code=303)
 
 
 @router.get("/requests/{rid}")

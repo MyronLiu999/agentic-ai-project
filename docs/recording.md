@@ -3,6 +3,11 @@
 This is the operating guide for the final project's 32 scenario chapters and the last full-suite chapter.
 It does not replace the report or claim that the model, judge, or improvement passes have been accepted.
 
+**December 10 stop decision:** Abraham stopped both comparison runners early and
+prohibited new paid calls. The commands below remain reference instructions; do not
+execute live takes or judging under this stop. Saved evidence can be viewed offline.
+See the [partial comparison and unresolved criteria](../experiments/releases/0004-user-stop.md).
+
 December 10 release preparation: the team budget ledger is removed. Live takes need
 only the configured API key and a clean committed build. The session spend cap stays
 in place. The release judge uses `eval/labels/release` and its frozen calibration:
@@ -13,6 +18,15 @@ Pass 4 retains `workflow.send_when_asked=off`; Pass 5 retains
 actual result, including failures. [Launch remains no-go](launch.md) until the remaining
 measurement and human operations requirements are resolved. If executable code, model
 or switches change after a take, record that take again on the final build.
+
+## Two-person recording split
+
+Ab owns chapters 1–19 and 21 (26 task variants); Myron owns chapter 20,
+chapters 22–32 and the final full-suite chapter. [Ab's handoff](abraham-final-handoff.md)
+contains exact safe previews. Both must record the same agreed code, model and
+switch settings; combine the chapters in order without editing within a run.
+These offline previews use the existing runner and make no model calls. The merged
+build also includes the browser scenario form; see README for its walkthrough.
 
 ## Prepare the machine
 

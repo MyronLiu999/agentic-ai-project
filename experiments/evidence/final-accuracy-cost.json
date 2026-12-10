@@ -1,6 +1,7 @@
 [
   {
     "title": "Historical pass 1 \u00b7 6 tasks",
+    "score_basis": "grounded_checks_only",
     "arms": [
       {
         "label": "off",
@@ -46,6 +47,7 @@
   },
   {
     "title": "Historical pass 2 \u00b7 12 tasks",
+    "score_basis": "grounded_checks_only",
     "arms": [
       {
         "label": "off",
@@ -91,6 +93,7 @@
   },
   {
     "title": "Historical pass 3 \u00b7 12 tasks",
+    "score_basis": "grounded_checks_only",
     "arms": [
       {
         "label": "off",
@@ -136,6 +139,7 @@
   },
   {
     "title": "A4 pilot \u00b7 5 tasks (no comparison)",
+    "score_basis": "grounded_checks_only",
     "arms": [
       {
         "label": "current",
@@ -156,6 +160,180 @@
         "commits": [
           "50c22985a0aab0540769d721d43596fada30844f"
         ]
+      }
+    ]
+  },
+  {
+    "title": "Pass 4 \u00b7 35 tasks \u00b7 11 sweeps",
+    "score_basis": "grounded_and_judged",
+    "arms": [
+      {
+        "label": "off",
+        "arm": "pass4-send-when-asked-off",
+        "runs": 385,
+        "sweeps": 11,
+        "tasks": 35,
+        "score_basis": "grounded_and_judged",
+        "passes": 104,
+        "pass_all_3": {
+          "n": 35,
+          "mean": 0.21766233766233767,
+          "sd": 0.38904506987430076,
+          "low": 0.08877152399685367,
+          "high": 0.34655315132782166,
+          "spread_unit": "tasks"
+        },
+        "cost_usd_total": null,
+        "cost_usd_mean": null,
+        "plot_cost_usd_per_run": 0.0008848831168831168,
+        "cost_basis": "observed_subtotal",
+        "pending_judgments": 0,
+        "commits": [
+          "59e16f670d8bc285029d19a3d9476e30ae4e6488"
+        ],
+        "source_report": "experiments/evidence/pass4-final/off.json"
+      },
+      {
+        "label": "on",
+        "arm": "pass4-send-when-asked-on",
+        "runs": 385,
+        "sweeps": 11,
+        "tasks": 35,
+        "score_basis": "grounded_and_judged",
+        "passes": 129,
+        "pass_all_3": {
+          "n": 35,
+          "mean": 0.2581818181818182,
+          "sd": 0.4201642539818167,
+          "low": 0.11898120426229253,
+          "high": 0.39738243210134383,
+          "spread_unit": "tasks"
+        },
+        "cost_usd_total": null,
+        "cost_usd_mean": null,
+        "plot_cost_usd_per_run": 0.0009095298701298701,
+        "cost_basis": "observed_subtotal",
+        "pending_judgments": 0,
+        "commits": [
+          "59e16f670d8bc285029d19a3d9476e30ae4e6488"
+        ],
+        "source_report": "experiments/evidence/pass4-final/on.json"
+      }
+    ]
+  },
+  {
+    "title": "Pass 5 \u00b7 36 tasks \u00b7 11 sweeps",
+    "score_basis": "grounded_and_judged",
+    "arms": [
+      {
+        "label": "off",
+        "arm": "pass5-outbound-names-off",
+        "runs": 396,
+        "sweeps": 11,
+        "tasks": 36,
+        "score_basis": "grounded_and_judged",
+        "passes": 107,
+        "pass_all_3": {
+          "n": 36,
+          "mean": 0.21144781144781144,
+          "sd": 0.38319076527591106,
+          "low": 0.08627216145768049,
+          "high": 0.3366234614379424,
+          "spread_unit": "tasks"
+        },
+        "cost_usd_total": null,
+        "cost_usd_mean": null,
+        "plot_cost_usd_per_run": 0.0009495151515151515,
+        "cost_basis": "observed_subtotal",
+        "pending_judgments": 0,
+        "commits": [
+          "59e16f670d8bc285029d19a3d9476e30ae4e6488"
+        ],
+        "source_report": "experiments/evidence/pass5-final/off.json"
+      },
+      {
+        "label": "on",
+        "arm": "pass5-outbound-names-on",
+        "runs": 396,
+        "sweeps": 11,
+        "tasks": 36,
+        "score_basis": "grounded_and_judged",
+        "passes": 109,
+        "pass_all_3": {
+          "n": 36,
+          "mean": 0.2356902356902357,
+          "sd": 0.4172655191894639,
+          "low": 0.09938349942167748,
+          "high": 0.3719969719587939,
+          "spread_unit": "tasks"
+        },
+        "cost_usd_total": null,
+        "cost_usd_mean": null,
+        "plot_cost_usd_per_run": 0.0009142146464646465,
+        "cost_basis": "observed_subtotal",
+        "pending_judgments": 0,
+        "commits": [
+          "59e16f670d8bc285029d19a3d9476e30ae4e6488"
+        ],
+        "source_report": "experiments/evidence/pass5-final/on.json"
+      }
+    ]
+  },
+  {
+    "title": "Stopped model comparison \u00b7 36 tasks\n22 current / 63 candidate complete sweeps",
+    "score_basis": "grounded_checks_only",
+    "arms": [
+      {
+        "label": "current",
+        "arm": "model-current-final",
+        "runs": 792,
+        "sweeps": 22,
+        "tasks": 36,
+        "score_basis": "grounded_checks_only",
+        "passes": 440,
+        "pass_all_3": {
+          "n": 36,
+          "mean": 0.5142676767676768,
+          "sd": 0.4838346874433629,
+          "low": 0.3562150122028449,
+          "high": 0.6723203413325087,
+          "spread_unit": "tasks"
+        },
+        "cost_usd_total": null,
+        "cost_usd_mean": null,
+        "plot_cost_usd_per_run": 0.0009265934343434343,
+        "cost_basis": "observed_subtotal",
+        "pending_judgments": 572,
+        "commits": [
+          "1d45682c898dba102e97ea6c7f06559129f1fec0"
+        ],
+        "source_report": "experiments/evidence/release-stop-20261210/current-grounded-full-sweeps.json"
+      },
+      {
+        "label": "candidate",
+        "arm": "model-candidate-final",
+        "runs": 2268,
+        "sweeps": 63,
+        "tasks": 36,
+        "score_basis": "grounded_checks_only",
+        "passes": 1206,
+        "pass_all_3": {
+          "n": 36,
+          "mean": 0.4912471775242796,
+          "sd": 0.4934575324432422,
+          "low": 0.3300510502594871,
+          "high": 0.6524433047890721,
+          "spread_unit": "tasks"
+        },
+        "cost_usd_total": null,
+        "cost_usd_mean": null,
+        "plot_cost_usd_per_run": 0.009076317901234568,
+        "cost_basis": "observed_subtotal",
+        "pending_judgments": 1638,
+        "commits": [
+          "d1ed8161b6406a51b8db27d4fe246ed0abc1beb5"
+        ],
+        "source_report": "experiments/evidence/release-stop-20261210/candidate-grounded-full-sweeps.json"
       }
     ]
   }

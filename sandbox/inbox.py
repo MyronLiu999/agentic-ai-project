@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from contextlib import contextmanager
+
 from sandbox import db
 from sandbox.stamp import current
 
@@ -19,6 +21,18 @@ def add(thread_id: str, distributor_id: str, contact_email: str, question: str,
                      (rid, thread_id, distributor_id, contact_email, question, file_name, period, db.NOW,
                       stamp or current()))
     return rid
+
+
+@contextmanager
+def create(thread_id: str, distributor_id: str, contact_email: str, question: str,
+           file_name: str, period: str, stamp: str):
+    """Reserve a fresh ID; publish the request only when its input writes succeed."""
+    rid = request_id(thread_id)
+    with db.connect() as conn:
+        conn.execute("INSERT INTO requests (id, thread_id, distributor_id, contact_email, question, "
+                     "file_name, period, status, created_at, stamp) VALUES (?, ?, ?, ?, ?, ?, ?, 'new', ?, ?)",
+                     (rid, thread_id, distributor_id, contact_email, question, file_name, period, db.NOW, stamp))
+        yield rid
 
 
 def get(rid: str) -> dict | None:

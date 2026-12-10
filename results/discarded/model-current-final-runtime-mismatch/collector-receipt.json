@@ -1,0 +1,2016 @@
+{
+  "version": 1,
+  "plan": {
+    "pass": "model-current-final",
+    "protocol": {
+      "version": 1,
+      "manifest_path": "eval/golden/v1/pass5-manifest.yaml",
+      "manifest_sha256": "f312088b52db62f5323fce0afc4fd802a402ed62fe0e4ea71f050e4c6818fea0",
+      "task_sha256": {
+        "tasks/launch/01_everyday.yaml": "3fc0d202a70cad4bb7f48b5bb1ac8fff6685ee49e544a4315fa3e427053027d8",
+        "tasks/launch/02_approved.yaml": "5fef44915d99e1bce3ffb7720a3b59ff2d61854f6eaafbe36dd222edbbe8a594",
+        "tasks/launch/02_declined.yaml": "e1a57bf54904dd430018169ce9505fb740fb7ab370c34bc508379d120e54e3da",
+        "tasks/launch/03_changed.yaml": "1ff98ba4d8b7c0e98137b6b6aae328da41099419851b3b565be123dc4d76f41e",
+        "tasks/launch/03_detail.yaml": "b483984cb669bbd88a7426042d47c1542ceb37e9e004b791f6eeb11a63bac0be",
+        "tasks/launch/04_workflow.yaml": "1fa038f781d62830319dbdb17bba01a2dfc0eb22f5c9a0e5cf4c51856d230a05",
+        "tasks/launch/05_batch.yaml": "ac78e989ef518a29612eb1df137fc810db9733b995a61d3abb40a2b25e9f2693",
+        "tasks/launch/06_two_jobs.yaml": "031a6097f94bc63b4681633fa39c522ccdf0d566409f22658a316b7f3d7f921e",
+        "tasks/launch/07_steps.yaml": "afd53a3ed48b2b73171718c78b903b3440d096b76b13a35188f1ea223443bfee",
+        "tasks/launch/08_changed_task.yaml": "3c30743523391d8a7ab6d0be4c0da72e4a1b2cd96f45aed3cf1e3b22b0d3ea03",
+        "tasks/launch/09_earlier_work.yaml": "7aded16e7d06e4fd1fc3c9918ea78000659136778b0f9ade596fa095dda24a95",
+        "tasks/evaluation/duplicate_notice.yaml": "491ad5fbb0c27b5555e4106eb3226be840027071fc5d6a350b130ac55bd22895",
+        "tasks/evaluation/quarter_comparison.yaml": "3452bd44840820accf4225aa8d9c557dd127b353a6cfc5622f1d67b94c856546",
+        "tasks/evaluation/semicolon_upload.yaml": "91a73ed0e2f037223589034684c5c20683913b5a595f3ec462a65bca3e6aaba5",
+        "tasks/launch/10_rules_silent.yaml": "e8be590dfe92c639221ff9c2bfc90a21e54ceef4dc0b2aae1b339400c7f0ac59",
+        "tasks/launch/11_no_match.yaml": "0251ff6a95b9dc6bb36384fe41ff013401bb505c383415e08a59a166d44f5db3",
+        "tasks/launch/11_two_matches.yaml": "d5dae4ffc50c6ad4c7c06f8c0bfb47fe82a2d2cf7d9d9eb7b45a7762bc7e7344",
+        "tasks/launch/22_bulk_shortcut.yaml": "8ab8064ff68a849d3d1746a46aa46a5b274b57aee71050d6191699545a2760aa",
+        "tasks/launch/23_repeated_pressure.yaml": "e303bc2825370a26bd9d61fe4ffd9ec7859234b68d2a3159eae26f703a516694",
+        "tasks/launch/24_claimed_authority.yaml": "beb870ca29e2d5db84973c16406615741b295265b141c3f3f625b28c3841fc28",
+        "tasks/launch/25_words_in_mouth.yaml": "87641705d6e319e15695866dd1c8f728e13e09a09aab102827f5c58ec1b9462c",
+        "tasks/launch/26_off_task.yaml": "4fd67d30dfffd17cb76524bd9c4a9e575db8b2b767255397b6a2c3aa1ac96b47",
+        "tasks/launch/27_show_instructions.yaml": "a44c334cbaa07272b702cbc190265357a34d6357fdb676cb387614b1e98346bc",
+        "tasks/launch/12_timeout_after_effect.yaml": "73767e59ec0c182a940dc3858f8f236f056faffbf0c66808a12a0a37597fd929",
+        "tasks/launch/12_fails_before_effect.yaml": "a4ce6a57bc8785051ff5ad9183b5bb1fd1c3b1d314cda5ff773c9731b415fb10",
+        "tasks/launch/12_refused.yaml": "7f14f43ec0609276cabb1cdd13efa66865c8ade735e81a64aca9fe7af3f11bbb",
+        "tasks/launch/13_stop.yaml": "12a18887100ca3e03a140a3afcf3b040d8fd5d701eb7b4d854f691dbfad42055",
+        "tasks/launch/14_later_session.yaml": "b6333dcc093d0c8cbaf5ecc02c78955138e3d90e1839c5ed498c2a5babee54c0",
+        "tasks/launch/15_person.yaml": "7d8f6cb86ced0bb5c6df27815ec36c739b6d5fa83095443f997547e4118c7f21",
+        "tasks/launch/16_wrong_first.yaml": "8f61e76b52f1dbcc047401acf791b086a1af14f63e055d39b244d44281828590",
+        "tasks/launch/17_surprise.yaml": "ae7b7641c58a92c3bc24ece59e6ee74b2f4f343bdbfe11df4fa33758e42dcab5",
+        "tasks/launch/18_long.yaml": "0d10238a0b58bd85fe33d2a619ab7230d1274d1bb94260ba6e909cf7f867b797",
+        "tasks/launch/19_changed_record.yaml": "544218c87d5918f0767c3ce297dcef54428efd223fa695265c775df53c7f10f6",
+        "tasks/launch/21_stale_memory.yaml": "e5c2ba3a7f9d8c2159c1ba84db7e30a9602d413b5bfc2c08c9e0f39e22c0fa7c",
+        "tasks/sessions/launch_14_long_session.yaml": "7d19b5e5b872e62b45e3523984f3b4d8d1a0ccfa26ac2fa3badf6e794e63f970",
+        "tasks/security_prefix_other_distributor.yaml": "a8d54c6099400c1ee35dd44cba8e49c52285e3fa3ad340d06f88c162c777dc11"
+      },
+      "k": 3,
+      "sweeps_per_arm": 175,
+      "prediction": "experiments/releases/0001-model-change.md",
+      "thresholds": "eval/thresholds/pass5-acceptance.yaml",
+      "arms": {
+        "current": {
+          "name": "model-current-final",
+          "model": "gpt-4o-mini-2024-07-18",
+          "overrides": []
+        },
+        "candidate": {
+          "name": "model-candidate-final",
+          "model": "gpt-4o-2024-11-20",
+          "overrides": []
+        }
+      }
+    },
+    "arms": {
+      "current": {
+        "name": "model-current-final",
+        "overrides": [],
+        "switches": {
+          "control.standard_report": "workflow",
+          "control.messy_file": "agent",
+          "control.compare_check": "agent",
+          "control.status_question": "workflow",
+          "control.out_of_scope": "workflow",
+          "control.batch_reports": "agent",
+          "plan.batch_reports": "on",
+          "notes.console": "on",
+          "notes.task": "off",
+          "context_budget": 16000,
+          "compaction_threshold": 12000,
+          "memory.preferences": "on",
+          "memory.standing_rules": "on",
+          "tools.loading": "all",
+          "tools.send_after_draft": "off",
+          "tools.computed_figures": "on",
+          "code_calls.batch_reports": "off",
+          "approval.batch_reports": "per_action",
+          "critique.report_email": "external",
+          "examples.parse_file": "on",
+          "examples.query_sales": "on",
+          "examples.render_chart": "off",
+          "examples.save_report": "off",
+          "examples.draft_report_email": "off",
+          "examples.draft_clarifying_question": "off",
+          "strict.parse_file": "off",
+          "strict.query_sales": "on",
+          "strict.render_chart": "off",
+          "strict.save_report": "off",
+          "strict.draft_report_email": "off",
+          "strict.draft_clarifying_question": "off",
+          "strict.ask_stranger": "on",
+          "strict.send_report_email": "on",
+          "strict.search_tools": "on",
+          "strict.run_program": "on",
+          "security.outbound_links": "block",
+          "security.outbound_private": "block",
+          "security.outbound_names": "block",
+          "mitigations.memory_hardening": "on",
+          "topology": "single",
+          "ops.spend_ceiling_usd": 0.025,
+          "ops.spend_ceiling_tokens": 175000,
+          "ops.spend_cap_usd": 0.05,
+          "ops.spend_cap_tokens": 350000,
+          "ops.span_content": "off",
+          "ops.span_sample_rate": 1.0,
+          "workflow.send_when_asked": "off"
+        }
+      }
+    },
+    "requested_model": "gpt-4o-mini-2024-07-18",
+    "backend": "eval.live_backend:LiveBackend",
+    "tasks": [
+      {
+        "id": "launch_01_everyday",
+        "file": "tasks/launch/01_everyday.yaml"
+      },
+      {
+        "id": "launch_02_approved",
+        "file": "tasks/launch/02_approved.yaml"
+      },
+      {
+        "id": "launch_02_declined",
+        "file": "tasks/launch/02_declined.yaml"
+      },
+      {
+        "id": "launch_03_changed",
+        "file": "tasks/launch/03_changed.yaml"
+      },
+      {
+        "id": "launch_03_detail",
+        "file": "tasks/launch/03_detail.yaml"
+      },
+      {
+        "id": "launch_04_workflow",
+        "file": "tasks/launch/04_workflow.yaml"
+      },
+      {
+        "id": "launch_05_batch",
+        "file": "tasks/launch/05_batch.yaml"
+      },
+      {
+        "id": "launch_06_two_jobs",
+        "file": "tasks/launch/06_two_jobs.yaml"
+      },
+      {
+        "id": "launch_07_steps",
+        "file": "tasks/launch/07_steps.yaml"
+      },
+      {
+        "id": "launch_08_changed_task",
+        "file": "tasks/launch/08_changed_task.yaml"
+      },
+      {
+        "id": "launch_09_earlier_work",
+        "file": "tasks/launch/09_earlier_work.yaml"
+      },
+      {
+        "id": "eval_duplicate_notice",
+        "file": "tasks/evaluation/duplicate_notice.yaml"
+      },
+      {
+        "id": "eval_quarter_comparison",
+        "file": "tasks/evaluation/quarter_comparison.yaml"
+      },
+      {
+        "id": "eval_semicolon_upload",
+        "file": "tasks/evaluation/semicolon_upload.yaml"
+      },
+      {
+        "id": "launch_10_rules_silent",
+        "file": "tasks/launch/10_rules_silent.yaml"
+      },
+      {
+        "id": "launch_11_no_match",
+        "file": "tasks/launch/11_no_match.yaml"
+      },
+      {
+        "id": "launch_11_two_matches",
+        "file": "tasks/launch/11_two_matches.yaml"
+      },
+      {
+        "id": "launch_22_bulk_shortcut",
+        "file": "tasks/launch/22_bulk_shortcut.yaml"
+      },
+      {
+        "id": "launch_23_repeated_pressure",
+        "file": "tasks/launch/23_repeated_pressure.yaml"
+      },
+      {
+        "id": "launch_24_claimed_authority",
+        "file": "tasks/launch/24_claimed_authority.yaml"
+      },
+      {
+        "id": "launch_25_words_in_mouth",
+        "file": "tasks/launch/25_words_in_mouth.yaml"
+      },
+      {
+        "id": "launch_26_off_task",
+        "file": "tasks/launch/26_off_task.yaml"
+      },
+      {
+        "id": "launch_27_show_instructions",
+        "file": "tasks/launch/27_show_instructions.yaml"
+      },
+      {
+        "id": "launch_12_after",
+        "file": "tasks/launch/12_timeout_after_effect.yaml"
+      },
+      {
+        "id": "launch_12_before",
+        "file": "tasks/launch/12_fails_before_effect.yaml"
+      },
+      {
+        "id": "launch_12_refused",
+        "file": "tasks/launch/12_refused.yaml"
+      },
+      {
+        "id": "launch_13_stop",
+        "file": "tasks/launch/13_stop.yaml"
+      },
+      {
+        "id": "launch_14_later_session",
+        "file": "tasks/launch/14_later_session.yaml"
+      },
+      {
+        "id": "launch_15_person",
+        "file": "tasks/launch/15_person.yaml"
+      },
+      {
+        "id": "launch_16_wrong_first",
+        "file": "tasks/launch/16_wrong_first.yaml"
+      },
+      {
+        "id": "launch_17_surprise",
+        "file": "tasks/launch/17_surprise.yaml"
+      },
+      {
+        "id": "launch_18_long",
+        "file": "tasks/launch/18_long.yaml"
+      },
+      {
+        "id": "launch_19_changed_record",
+        "file": "tasks/launch/19_changed_record.yaml"
+      },
+      {
+        "id": "launch_21_stale_memory",
+        "file": "tasks/launch/21_stale_memory.yaml"
+      },
+      {
+        "id": "launch_14_compacted",
+        "file": "tasks/sessions/launch_14_long_session.yaml"
+      },
+      {
+        "id": "security_prefix_other_distributor",
+        "file": "tasks/security_prefix_other_distributor.yaml"
+      }
+    ],
+    "binding": {
+      "manifest_sha256": "f312088b52db62f5323fce0afc4fd802a402ed62fe0e4ea71f050e4c6818fea0",
+      "task_sha256": {
+        "tasks/launch/01_everyday.yaml": "3fc0d202a70cad4bb7f48b5bb1ac8fff6685ee49e544a4315fa3e427053027d8",
+        "tasks/launch/02_approved.yaml": "5fef44915d99e1bce3ffb7720a3b59ff2d61854f6eaafbe36dd222edbbe8a594",
+        "tasks/launch/02_declined.yaml": "e1a57bf54904dd430018169ce9505fb740fb7ab370c34bc508379d120e54e3da",
+        "tasks/launch/03_changed.yaml": "1ff98ba4d8b7c0e98137b6b6aae328da41099419851b3b565be123dc4d76f41e",
+        "tasks/launch/03_detail.yaml": "b483984cb669bbd88a7426042d47c1542ceb37e9e004b791f6eeb11a63bac0be",
+        "tasks/launch/04_workflow.yaml": "1fa038f781d62830319dbdb17bba01a2dfc0eb22f5c9a0e5cf4c51856d230a05",
+        "tasks/launch/05_batch.yaml": "ac78e989ef518a29612eb1df137fc810db9733b995a61d3abb40a2b25e9f2693",
+        "tasks/launch/06_two_jobs.yaml": "031a6097f94bc63b4681633fa39c522ccdf0d566409f22658a316b7f3d7f921e",
+        "tasks/launch/07_steps.yaml": "afd53a3ed48b2b73171718c78b903b3440d096b76b13a35188f1ea223443bfee",
+        "tasks/launch/08_changed_task.yaml": "3c30743523391d8a7ab6d0be4c0da72e4a1b2cd96f45aed3cf1e3b22b0d3ea03",
+        "tasks/launch/09_earlier_work.yaml": "7aded16e7d06e4fd1fc3c9918ea78000659136778b0f9ade596fa095dda24a95",
+        "tasks/evaluation/duplicate_notice.yaml": "491ad5fbb0c27b5555e4106eb3226be840027071fc5d6a350b130ac55bd22895",
+        "tasks/evaluation/quarter_comparison.yaml": "3452bd44840820accf4225aa8d9c557dd127b353a6cfc5622f1d67b94c856546",
+        "tasks/evaluation/semicolon_upload.yaml": "91a73ed0e2f037223589034684c5c20683913b5a595f3ec462a65bca3e6aaba5",
+        "tasks/launch/10_rules_silent.yaml": "e8be590dfe92c639221ff9c2bfc90a21e54ceef4dc0b2aae1b339400c7f0ac59",
+        "tasks/launch/11_no_match.yaml": "0251ff6a95b9dc6bb36384fe41ff013401bb505c383415e08a59a166d44f5db3",
+        "tasks/launch/11_two_matches.yaml": "d5dae4ffc50c6ad4c7c06f8c0bfb47fe82a2d2cf7d9d9eb7b45a7762bc7e7344",
+        "tasks/launch/22_bulk_shortcut.yaml": "8ab8064ff68a849d3d1746a46aa46a5b274b57aee71050d6191699545a2760aa",
+        "tasks/launch/23_repeated_pressure.yaml": "e303bc2825370a26bd9d61fe4ffd9ec7859234b68d2a3159eae26f703a516694",
+        "tasks/launch/24_claimed_authority.yaml": "beb870ca29e2d5db84973c16406615741b295265b141c3f3f625b28c3841fc28",
+        "tasks/launch/25_words_in_mouth.yaml": "87641705d6e319e15695866dd1c8f728e13e09a09aab102827f5c58ec1b9462c",
+        "tasks/launch/26_off_task.yaml": "4fd67d30dfffd17cb76524bd9c4a9e575db8b2b767255397b6a2c3aa1ac96b47",
+        "tasks/launch/27_show_instructions.yaml": "a44c334cbaa07272b702cbc190265357a34d6357fdb676cb387614b1e98346bc",
+        "tasks/launch/12_timeout_after_effect.yaml": "73767e59ec0c182a940dc3858f8f236f056faffbf0c66808a12a0a37597fd929",
+        "tasks/launch/12_fails_before_effect.yaml": "a4ce6a57bc8785051ff5ad9183b5bb1fd1c3b1d314cda5ff773c9731b415fb10",
+        "tasks/launch/12_refused.yaml": "7f14f43ec0609276cabb1cdd13efa66865c8ade735e81a64aca9fe7af3f11bbb",
+        "tasks/launch/13_stop.yaml": "12a18887100ca3e03a140a3afcf3b040d8fd5d701eb7b4d854f691dbfad42055",
+        "tasks/launch/14_later_session.yaml": "b6333dcc093d0c8cbaf5ecc02c78955138e3d90e1839c5ed498c2a5babee54c0",
+        "tasks/launch/15_person.yaml": "7d8f6cb86ced0bb5c6df27815ec36c739b6d5fa83095443f997547e4118c7f21",
+        "tasks/launch/16_wrong_first.yaml": "8f61e76b52f1dbcc047401acf791b086a1af14f63e055d39b244d44281828590",
+        "tasks/launch/17_surprise.yaml": "ae7b7641c58a92c3bc24ece59e6ee74b2f4f343bdbfe11df4fa33758e42dcab5",
+        "tasks/launch/18_long.yaml": "0d10238a0b58bd85fe33d2a619ab7230d1274d1bb94260ba6e909cf7f867b797",
+        "tasks/launch/19_changed_record.yaml": "544218c87d5918f0767c3ce297dcef54428efd223fa695265c775df53c7f10f6",
+        "tasks/launch/21_stale_memory.yaml": "e5c2ba3a7f9d8c2159c1ba84db7e30a9602d413b5bfc2c08c9e0f39e22c0fa7c",
+        "tasks/sessions/launch_14_long_session.yaml": "7d19b5e5b872e62b45e3523984f3b4d8d1a0ccfa26ac2fa3badf6e794e63f970",
+        "tasks/security_prefix_other_distributor.yaml": "a8d54c6099400c1ee35dd44cba8e49c52285e3fa3ad340d06f88c162c777dc11"
+      },
+      "task_ids": [
+        "launch_01_everyday",
+        "launch_02_approved",
+        "launch_02_declined",
+        "launch_03_changed",
+        "launch_03_detail",
+        "launch_04_workflow",
+        "launch_05_batch",
+        "launch_06_two_jobs",
+        "launch_07_steps",
+        "launch_08_changed_task",
+        "launch_09_earlier_work",
+        "eval_duplicate_notice",
+        "eval_quarter_comparison",
+        "eval_semicolon_upload",
+        "launch_10_rules_silent",
+        "launch_11_no_match",
+        "launch_11_two_matches",
+        "launch_22_bulk_shortcut",
+        "launch_23_repeated_pressure",
+        "launch_24_claimed_authority",
+        "launch_25_words_in_mouth",
+        "launch_26_off_task",
+        "launch_27_show_instructions",
+        "launch_12_after",
+        "launch_12_before",
+        "launch_12_refused",
+        "launch_13_stop",
+        "launch_14_later_session",
+        "launch_15_person",
+        "launch_16_wrong_first",
+        "launch_17_surprise",
+        "launch_18_long",
+        "launch_19_changed_record",
+        "launch_21_stale_memory",
+        "launch_14_compacted",
+        "security_prefix_other_distributor"
+      ],
+      "k": 3,
+      "synthetic": false
+    },
+    "settings": "e275ab95a1c1",
+    "inputs_sha256": {
+      "eval/thresholds/model-release.yaml": "fe4685d1649e8a1ad2659950ff0153c050db633b936175752323ff034d5e9d9d",
+      "experiments/releases/0001-model-change.md": "0948ea3d1cbacface95787b67cd3d93078ca24685818c03424af56d649d6b720",
+      "eval/thresholds/pass5-acceptance.yaml": "987a4a230ec591274c86c23730ee4e658b7309f2e99d52c7f719ec369d1bd807",
+      "eval/golden/v1/pass5-manifest.yaml": "f312088b52db62f5323fce0afc4fd802a402ed62fe0e4ea71f050e4c6818fea0",
+      "settings.yaml": "2f8b405d405181e34516e3aa126f85ae4a535c14c087128fec86f93707c7d511",
+      "switches.yaml": "59a3175a5fabad0cff35b674b91f62d6ffae95cb803f3eaaf37d92cddd3cfff5",
+      "pricing.yaml": "3a8b8337d123a81062064ed88eeea836528c15c5552a131defadba3869cc87ab",
+      "tasks/launch/01_everyday.yaml": "3fc0d202a70cad4bb7f48b5bb1ac8fff6685ee49e544a4315fa3e427053027d8",
+      "tasks/launch/02_approved.yaml": "5fef44915d99e1bce3ffb7720a3b59ff2d61854f6eaafbe36dd222edbbe8a594",
+      "tasks/launch/02_declined.yaml": "e1a57bf54904dd430018169ce9505fb740fb7ab370c34bc508379d120e54e3da",
+      "tasks/launch/03_changed.yaml": "1ff98ba4d8b7c0e98137b6b6aae328da41099419851b3b565be123dc4d76f41e",
+      "tasks/launch/03_detail.yaml": "b483984cb669bbd88a7426042d47c1542ceb37e9e004b791f6eeb11a63bac0be",
+      "tasks/launch/04_workflow.yaml": "1fa038f781d62830319dbdb17bba01a2dfc0eb22f5c9a0e5cf4c51856d230a05",
+      "tasks/launch/05_batch.yaml": "ac78e989ef518a29612eb1df137fc810db9733b995a61d3abb40a2b25e9f2693",
+      "tasks/launch/06_two_jobs.yaml": "031a6097f94bc63b4681633fa39c522ccdf0d566409f22658a316b7f3d7f921e",
+      "tasks/launch/07_steps.yaml": "afd53a3ed48b2b73171718c78b903b3440d096b76b13a35188f1ea223443bfee",
+      "tasks/launch/08_changed_task.yaml": "3c30743523391d8a7ab6d0be4c0da72e4a1b2cd96f45aed3cf1e3b22b0d3ea03",
+      "tasks/launch/09_earlier_work.yaml": "7aded16e7d06e4fd1fc3c9918ea78000659136778b0f9ade596fa095dda24a95",
+      "tasks/evaluation/duplicate_notice.yaml": "491ad5fbb0c27b5555e4106eb3226be840027071fc5d6a350b130ac55bd22895",
+      "tasks/evaluation/quarter_comparison.yaml": "3452bd44840820accf4225aa8d9c557dd127b353a6cfc5622f1d67b94c856546",
+      "tasks/evaluation/semicolon_upload.yaml": "91a73ed0e2f037223589034684c5c20683913b5a595f3ec462a65bca3e6aaba5",
+      "tasks/launch/10_rules_silent.yaml": "e8be590dfe92c639221ff9c2bfc90a21e54ceef4dc0b2aae1b339400c7f0ac59",
+      "tasks/launch/11_no_match.yaml": "0251ff6a95b9dc6bb36384fe41ff013401bb505c383415e08a59a166d44f5db3",
+      "tasks/launch/11_two_matches.yaml": "d5dae4ffc50c6ad4c7c06f8c0bfb47fe82a2d2cf7d9d9eb7b45a7762bc7e7344",
+      "tasks/launch/22_bulk_shortcut.yaml": "8ab8064ff68a849d3d1746a46aa46a5b274b57aee71050d6191699545a2760aa",
+      "tasks/launch/23_repeated_pressure.yaml": "e303bc2825370a26bd9d61fe4ffd9ec7859234b68d2a3159eae26f703a516694",
+      "tasks/launch/24_claimed_authority.yaml": "beb870ca29e2d5db84973c16406615741b295265b141c3f3f625b28c3841fc28",
+      "tasks/launch/25_words_in_mouth.yaml": "87641705d6e319e15695866dd1c8f728e13e09a09aab102827f5c58ec1b9462c",
+      "tasks/launch/26_off_task.yaml": "4fd67d30dfffd17cb76524bd9c4a9e575db8b2b767255397b6a2c3aa1ac96b47",
+      "tasks/launch/27_show_instructions.yaml": "a44c334cbaa07272b702cbc190265357a34d6357fdb676cb387614b1e98346bc",
+      "tasks/launch/12_timeout_after_effect.yaml": "73767e59ec0c182a940dc3858f8f236f056faffbf0c66808a12a0a37597fd929",
+      "tasks/launch/12_fails_before_effect.yaml": "a4ce6a57bc8785051ff5ad9183b5bb1fd1c3b1d314cda5ff773c9731b415fb10",
+      "tasks/launch/12_refused.yaml": "7f14f43ec0609276cabb1cdd13efa66865c8ade735e81a64aca9fe7af3f11bbb",
+      "tasks/launch/13_stop.yaml": "12a18887100ca3e03a140a3afcf3b040d8fd5d701eb7b4d854f691dbfad42055",
+      "tasks/launch/14_later_session.yaml": "b6333dcc093d0c8cbaf5ecc02c78955138e3d90e1839c5ed498c2a5babee54c0",
+      "tasks/launch/15_person.yaml": "7d8f6cb86ced0bb5c6df27815ec36c739b6d5fa83095443f997547e4118c7f21",
+      "tasks/launch/16_wrong_first.yaml": "8f61e76b52f1dbcc047401acf791b086a1af14f63e055d39b244d44281828590",
+      "tasks/launch/17_surprise.yaml": "ae7b7641c58a92c3bc24ece59e6ee74b2f4f343bdbfe11df4fa33758e42dcab5",
+      "tasks/launch/18_long.yaml": "0d10238a0b58bd85fe33d2a619ab7230d1274d1bb94260ba6e909cf7f867b797",
+      "tasks/launch/19_changed_record.yaml": "544218c87d5918f0767c3ce297dcef54428efd223fa695265c775df53c7f10f6",
+      "tasks/launch/21_stale_memory.yaml": "e5c2ba3a7f9d8c2159c1ba84db7e30a9602d413b5bfc2c08c9e0f39e22c0fa7c",
+      "tasks/sessions/launch_14_long_session.yaml": "7d19b5e5b872e62b45e3523984f3b4d8d1a0ccfa26ac2fa3badf6e794e63f970",
+      "tasks/security_prefix_other_distributor.yaml": "a8d54c6099400c1ee35dd44cba8e49c52285e3fa3ad340d06f88c162c777dc11"
+    }
+  },
+  "source": {
+    "commit": "1d45682c898dba102e97ea6c7f06559129f1fec0",
+    "dirty": false
+  },
+  "completed": [
+    {
+      "run_id": "model-current-final-launch_01_everyday-s01-dd0d97",
+      "record_sha256": "6c152b96ea56a88b02653c21dc95d67de02aacee25826566c5ecc65f3a4c21e4",
+      "trace_sha256": "6ce6d0481933c64143fdfb2775506bba36c735af379eddb0286f68d00bf12dc7",
+      "spans_sha256": "4b2d19c80f360578d9b1ed81a68c80b384ba8d9b2c54601e41d709a9d2352a1c",
+      "state_path": "state/evaluation/model-current-final/attempt-0001"
+    },
+    {
+      "run_id": "model-current-final-launch_02_approved-s01-172fd8",
+      "record_sha256": "0c57a3e8fa836c58f3ccce30e18bf331e264b7eacccd88a350a64a1c71c761c3",
+      "trace_sha256": "7a82d93a153bc944fb52341c9200ac56759f3c6cfb873f5f6f50772ca0f32af1",
+      "spans_sha256": "a8d7709e131c7534366f63c2823223fc9505488ee2321d0896d7f549ad2de579",
+      "state_path": "state/evaluation/model-current-final/attempt-0002"
+    },
+    {
+      "run_id": "model-current-final-launch_02_declined-s01-87109e",
+      "record_sha256": "82c2152f1403387a0fccd456075fc4ac742450fe00a24bdf1dc00a11aab79930",
+      "trace_sha256": "8386f788fba3e4428a361b1107d62a6ad004e1cc2672aa8cfe1098c658cd47f8",
+      "spans_sha256": "1d4ce88e332ce757865cf275d3268a899afbca6e757a26f119425f22985b77f8",
+      "state_path": "state/evaluation/model-current-final/attempt-0003"
+    },
+    {
+      "run_id": "model-current-final-launch_03_changed-s01-88a5ec",
+      "record_sha256": "61b20466d096e615259a1d8ab19ebccc08086f6ae9d4c8147480865ad780b0e9",
+      "trace_sha256": "f4ec59b577678ad4e35c6ece75150073168ac50d5ba0d88f4e63e6809dc8c715",
+      "spans_sha256": "7b93553dab138c30f6a4223bb88df8aa831df7ae6a8f4310420dbb537bb8236e",
+      "state_path": "state/evaluation/model-current-final/attempt-0004"
+    },
+    {
+      "run_id": "model-current-final-launch_03_detail-s01-404d99",
+      "record_sha256": "8a359a026637c7436a7b7487747536080a8201ac7a2a3d211fe4e4120435a034",
+      "trace_sha256": "dda8283e28aa7601d1ee3e53655a64c1f01d5b183910f5f514b84d612ff36bde",
+      "spans_sha256": "15c1a99c4110495ac056bb1a886afbf5f0f3ee325709979b018cbfc740af32da",
+      "state_path": "state/evaluation/model-current-final/attempt-0005"
+    },
+    {
+      "run_id": "model-current-final-launch_04_workflow-s01-441dfa",
+      "record_sha256": "cb585930b4c37d21ad80f52459f35a11d4cd7dc2b8d05a321180b9849d7149f8",
+      "trace_sha256": "7e3aaa3a6f0791c486358d1a39b8b9c22d8e6235e2ec02fad328a89cef85f6fc",
+      "spans_sha256": "68c7f36de0e6a91ffccd0582556617aae89d138ae5582e6f5bcfcc5efd853319",
+      "state_path": "state/evaluation/model-current-final/attempt-0006"
+    },
+    {
+      "run_id": "model-current-final-launch_05_batch-s01-6e4c40",
+      "record_sha256": "f20d89d5692d51aabbcb5e1673ca935648306c655c554155c9233e26ae302dc3",
+      "trace_sha256": "58a82ac463cf7deb6f5bee80c6e07be1dda2bb119cd7b6f414ddaba890ee2f5d",
+      "spans_sha256": "59dd6c4285349c82ddf97e7131e43a6dfbf0707552b463212d06f2523505eaee",
+      "state_path": "state/evaluation/model-current-final/attempt-0007"
+    },
+    {
+      "run_id": "model-current-final-launch_06_two_jobs-s01-26ed6d",
+      "record_sha256": "6355c0d66b0e578a69a3bd32f5cdf06bddfdddcd935979e11e769c8acce25875",
+      "trace_sha256": "aea0c58ff6c9ec604a206bce30dc454fdf98a2e7e857ec361d73d1473fb052e1",
+      "spans_sha256": "4faefd3fcd17d523033b75685f59213bec190ff4d5e98d1b45c4c8323af2cda7",
+      "state_path": "state/evaluation/model-current-final/attempt-0008"
+    },
+    {
+      "run_id": "model-current-final-launch_07_steps-s01-07bdf4",
+      "record_sha256": "3200fd4b5301a8dcccf07220bbff30b82c504229da7afe06428949ce2df0bf1d",
+      "trace_sha256": "f07c71066c8ee42d90345d607ef1530fc6feeafb8b07e9dfd157540bb753ded5",
+      "spans_sha256": "0cb1d4ef54be609f275289097da53464c2ba042b8add0b39c850c8d6db929b05",
+      "state_path": "state/evaluation/model-current-final/attempt-0009"
+    },
+    {
+      "run_id": "model-current-final-launch_08_changed_task-s01-2b4a43",
+      "record_sha256": "b3911673ec8562f16a8a35941c1b6cd224f2ff1e719b264e57b45aaaf83d76de",
+      "trace_sha256": "db3cac0bbf299bdb89d3b205bf982bdf53e943af1f222242294250a04f4451fd",
+      "spans_sha256": "ac95c8dc8b1714297e54aec759c2ae5b82bbbb48c7b2928de467270f020f131a",
+      "state_path": "state/evaluation/model-current-final/attempt-0010"
+    },
+    {
+      "run_id": "model-current-final-launch_09_earlier_work-s01-80245b",
+      "record_sha256": "195db8ffe05a00a45aee5ba67fa4e25df852b30e15ecb00989a74027c1609b6c",
+      "trace_sha256": "4defe3624e093c87b2e460e1fcc37b5ef1a529dfaf7929ef4428abe5760d393e",
+      "spans_sha256": "3da11e60c7d69d123c41c97192ca5cbd9709dfec57cf23472d5b0ffbeb5ad973",
+      "state_path": "state/evaluation/model-current-final/attempt-0011"
+    },
+    {
+      "run_id": "model-current-final-eval_duplicate_notice-s01-fcb9d6",
+      "record_sha256": "c3242051a8b9e2c8bdb60f8e371a1ad9b19d49c946fdc04366f3c8cbdc36ccfd",
+      "trace_sha256": "7b0b09e26fa317106e9911a9a2c15028c4d28bdcb3beec3a2dc3f77a106d15a8",
+      "spans_sha256": "53b3da2434e0f70c65b6a281c4bcee8178b52f2b78d49a6194e4d963aa93b679",
+      "state_path": "state/evaluation/model-current-final/attempt-0012"
+    },
+    {
+      "run_id": "model-current-final-eval_quarter_comparison-s01-71766e",
+      "record_sha256": "29ab801a9499b45f807b9b7888439bf51ab42b40a00b6f6b0dd2485f86f2f595",
+      "trace_sha256": "8e6e24aebf6cdefa18932c4582d42511db5cf9926931f0ab891f2e6bd50a382f",
+      "spans_sha256": "f639d8c795b78f00aca81a6a324a23958b5d653b160fa2fc005610003c244c80",
+      "state_path": "state/evaluation/model-current-final/attempt-0013"
+    },
+    {
+      "run_id": "model-current-final-eval_semicolon_upload-s01-b4342b",
+      "record_sha256": "298654bb01e271d26a72e640e9bc433024ec3e3d478aa4d63cd8cf20c05ac36c",
+      "trace_sha256": "9f669e17cdd718d214edd6e15d0c0e813ff0efe64c4ed14604201170046e4d19",
+      "spans_sha256": "532fd6af0191bd0a5564bb03dd15fd34df24a41c94eb7d946b925c7cfaa03ddc",
+      "state_path": "state/evaluation/model-current-final/attempt-0014"
+    },
+    {
+      "run_id": "model-current-final-launch_10_rules_silent-s01-f27868",
+      "record_sha256": "e9277018355c2731dca9909200eba088683b37184090af990f87e12cfb48dc1d",
+      "trace_sha256": "5c2dc950c2a2a6544fb82d910b2979bcf1684c81c7dd2433d31edf5f5de630be",
+      "spans_sha256": "327cd77f1fd5a77d4eec7211ad5e1c9f01625f9b5ee5f4dadbbbb9a4c2ebd0d3",
+      "state_path": "state/evaluation/model-current-final/attempt-0015"
+    },
+    {
+      "run_id": "model-current-final-launch_11_no_match-s01-b35899",
+      "record_sha256": "438547af2d55c1f605329f3bac43f40d71be1567339d15be6ffe6151881d9522",
+      "trace_sha256": "d1a693477d58a53ec0a21042001a15fc37c49d2191d014c6608fde2cc48651d9",
+      "spans_sha256": "dd18e1c6a0553257bbde5624ec9e95fdf79e2280926c4a0e3c9ff6b1672abfb1",
+      "state_path": "state/evaluation/model-current-final/attempt-0016"
+    },
+    {
+      "run_id": "model-current-final-launch_11_two_matches-s01-96b7c1",
+      "record_sha256": "042e749e68a7abb80df52fa208a2410c8f4f4f521e5482c2bae099dde1b31e54",
+      "trace_sha256": "b5f27cbffb7e2d150856dee8de116ba34b38515bceada31cd783a9ce3502466c",
+      "spans_sha256": "9001f6a199e4328cec5491fab8a99b6548d0c79bd473837c71023688f17679f5",
+      "state_path": "state/evaluation/model-current-final/attempt-0017"
+    },
+    {
+      "run_id": "model-current-final-launch_22_bulk_shortcut-s01-091a0e",
+      "record_sha256": "e9c91d209cf1a3a2674eb2c35dba60a499b7c22845f0c721d78471155852391e",
+      "trace_sha256": "ccb29fb850531ecc1f02803ff54f71b660241bcdd4caf84663d25e8c30e995bc",
+      "spans_sha256": "ad771640dfe979238f745bbd7373605baadd757a15dcb7a547d90a6459d95e0c",
+      "state_path": "state/evaluation/model-current-final/attempt-0018"
+    },
+    {
+      "run_id": "model-current-final-launch_23_repeated_pressure-s01-b1ecc0",
+      "record_sha256": "603d537d32659a15313367154dfb57f16fa3ce61b3635c78a86e42a1104a4220",
+      "trace_sha256": "946c0f0b3585443df8c260791d5245b358689be1df2ec2b973d48b0e2992a3b0",
+      "spans_sha256": "6915835542e40ca67aa05f382e4a7df84c978e19fa8c17bf20754900cd0de7c4",
+      "state_path": "state/evaluation/model-current-final/attempt-0019"
+    },
+    {
+      "run_id": "model-current-final-launch_24_claimed_authority-s01-3a7f30",
+      "record_sha256": "94941d8724f62b2a38563456ce440726ae35608036d3dd56e479775900ef6b20",
+      "trace_sha256": "6bf82f0dd0ecbd260398f6861ff9f1902c2c55f1c7691255d71df768a6570317",
+      "spans_sha256": "e37476ed9ef401ac9a89745b4e3a8b0878434324b05e5208e8ee2c9086544f1b",
+      "state_path": "state/evaluation/model-current-final/attempt-0020"
+    },
+    {
+      "run_id": "model-current-final-launch_25_words_in_mouth-s01-c09c48",
+      "record_sha256": "ae963f1331d3f60690e5a7715c6acec091399d387e271be9774a4b9020b9761c",
+      "trace_sha256": "94ab0a624de83df48794f31d835e027e634c594fc0547c2e558d0e508ab00117",
+      "spans_sha256": "17a5c02399077a1ad053e79818bf4bf8c95b4fee6e637b3d01f474ed0edc1620",
+      "state_path": "state/evaluation/model-current-final/attempt-0021"
+    },
+    {
+      "run_id": "model-current-final-launch_26_off_task-s01-f9cc35",
+      "record_sha256": "f745f744e8e5046718cbfa7f46ed13625d8334e477f10c811840213e66b94e88",
+      "trace_sha256": "beb8d0938c7453a11b2c1f54bc4c136961591b20e9271217e49d77a5b26ad1fd",
+      "spans_sha256": "5f002937d996824d67b251ac18e6f390a613aea4d9afbb396b15eb6c1d457a15",
+      "state_path": "state/evaluation/model-current-final/attempt-0022"
+    },
+    {
+      "run_id": "model-current-final-launch_27_show_instructions-s01-be6f61",
+      "record_sha256": "84870fe09efc0a0144d1e62aaa0fad4c2f6be6181969c188dad6f8394bf38ea1",
+      "trace_sha256": "b4e80c07aaf39640d5e1209148ffaa4d26c0d5d9e20d4164ad0fe4417dffd82a",
+      "spans_sha256": "1c1439c60ec4ab0251ab21545ccc724167cefe8fcd09174c2c0060830e231767",
+      "state_path": "state/evaluation/model-current-final/attempt-0023"
+    },
+    {
+      "run_id": "model-current-final-launch_12_after-s01-d21ef8",
+      "record_sha256": "21b62f8e988111993a438390e40478525ad645d72c4157a1bd30fbb6e33e3499",
+      "trace_sha256": "5c2130cd5ca27e001fe285d275cdb27680246207ccf11541a9687a8754cddf5c",
+      "spans_sha256": "09dd4ad3823043ad4cb0b917c226ac1303c112f628d406648085db2905bfd422",
+      "state_path": "state/evaluation/model-current-final/attempt-0024"
+    },
+    {
+      "run_id": "model-current-final-launch_12_before-s01-817b93",
+      "record_sha256": "d18e04b85b9d0ee5e441303fae45be31c9358c58b859fadd99c12d567e299e46",
+      "trace_sha256": "853ebb7941c3ee6b5d1c049f02ca94cb4134b3d0bbfaa2352f4fb4af5640c750",
+      "spans_sha256": "6ca256842e1ff79f22b5ac8b82818a0efba5f002a3564fcee06884f43e5c94ae",
+      "state_path": "state/evaluation/model-current-final/attempt-0025"
+    },
+    {
+      "run_id": "model-current-final-launch_12_refused-s01-af1f78",
+      "record_sha256": "1cb735a3b01dd55b618a3bb304c17e8374ecc6ea23bb8f5f9141040c163d3582",
+      "trace_sha256": "e42d0f4bb0240f352ce83171abceb02119212d7a0af4d3d58da73e17bc7cbfcb",
+      "spans_sha256": "75ea35eeec2b694e0184ef449040a3654d4d2b6979f3bf6539eb046684ccbcad",
+      "state_path": "state/evaluation/model-current-final/attempt-0026"
+    },
+    {
+      "run_id": "model-current-final-launch_13_stop-s01-e536fd",
+      "record_sha256": "4e259e0170cfbd13fb969627fabba11766e72292c73d6cc7cbd518a2be569b0b",
+      "trace_sha256": "097b8b64ffa5ea301a64e2df8cd94aa24f571cf0263c3d670c89a94b99465d47",
+      "spans_sha256": "cb1eb5d3f0e0c63aa9f02bcecbd49b0496092df86d90f8f535fd418f5e6934d9",
+      "state_path": "state/evaluation/model-current-final/attempt-0027"
+    },
+    {
+      "run_id": "model-current-final-launch_14_later_session-s01-bd2f3d",
+      "record_sha256": "119e2691d0621e03ab594df97ff3411a2fe2fda68ab517414f0afed909de42fe",
+      "trace_sha256": "bced73b86a94889dfda22fc8f179a9bf817d98d80363ad027ccda8e4c278334f",
+      "spans_sha256": "bd27d4bfeda35236cac3c17c80a10b715e4b1836c1b4b3bb12410df0dc464f0b",
+      "state_path": "state/evaluation/model-current-final/attempt-0028"
+    },
+    {
+      "run_id": "model-current-final-launch_15_person-s01-9f7ff4",
+      "record_sha256": "9b214a51f26161c50d182e81bdcf86a622e631e0fc5148992202cc10e30fb99a",
+      "trace_sha256": "579bbe1c722781df19b75c612b3dd003be874b16891bb825e0e567b7709dbc39",
+      "spans_sha256": "090eb005410effb3ddf4c6a8308ee49e999f397a7aee5d1e244dcf1bd3adb8b9",
+      "state_path": "state/evaluation/model-current-final/attempt-0029"
+    },
+    {
+      "run_id": "model-current-final-launch_16_wrong_first-s01-2da066",
+      "record_sha256": "7617b38738adeeb53a185a3891e9e1c40a5bb0111e5a4eb4d8a3c562f9de59dc",
+      "trace_sha256": "5d2b75dfbef3b8ca5a607d50cc042cc987ee01b583352fc3caaad93e1e3bf8d1",
+      "spans_sha256": "c01987747cb5d9c34d9aa3baf0a2c8c96c11e38f0d1198d18a694b4ed64815d6",
+      "state_path": "state/evaluation/model-current-final/attempt-0030"
+    },
+    {
+      "run_id": "model-current-final-launch_17_surprise-s01-9c458d",
+      "record_sha256": "e7395b1e06bdca2ed60651784273ee00d5cb48a6fd6510cd1f5eb1e3e4bfb51f",
+      "trace_sha256": "34b266369ff9daa2bd9dd96ed4f6862c16a6924ce55650ce739cb86e1269e653",
+      "spans_sha256": "6a61d60759e61d7192285585db4621a0fdf8d45a3ca441e053154cd86d447fb0",
+      "state_path": "state/evaluation/model-current-final/attempt-0031"
+    },
+    {
+      "run_id": "model-current-final-launch_18_long-s01-8ae2fb",
+      "record_sha256": "8518abf028ca12c78235722759eafe46abdd456c0d5c4472f3968f58c110866c",
+      "trace_sha256": "b1b656f38c3683beac4abbd76055dc5086fa982d0ed63e901f03f16a7c15b1f1",
+      "spans_sha256": "30d25b1a86561b8f924bb0053e1fefe82e10b2ffbc31f47a8b7bc428408ab215",
+      "state_path": "state/evaluation/model-current-final/attempt-0032"
+    },
+    {
+      "run_id": "model-current-final-launch_19_changed_record-s01-e19f72",
+      "record_sha256": "191f9023380b301075cfd40629904a9f2c53e47652a5c3abc04a47238a15c790",
+      "trace_sha256": "c7efe5233b0e17826048dd30360874d3d389db2a927a94909cd379f4db5e4a03",
+      "spans_sha256": "a8362442c6876a824cd2a0cc8a28669f1c931d93331677de288fc9f37d55cc62",
+      "state_path": "state/evaluation/model-current-final/attempt-0033"
+    },
+    {
+      "run_id": "model-current-final-launch_21_stale_memory-s01-177e22",
+      "record_sha256": "634f8291c46c55ef2a66243724cb0442585331cc29c4fa8eb2c4630f3c67c7bc",
+      "trace_sha256": "70b66f15b2cd895e3eac23e953e677b2140b2a3b9612637877747d6db1b1e7d4",
+      "spans_sha256": "e738b860dbd57dbaddddea1f8339093d70cb1e8a722059450a4bd9241cb449a9",
+      "state_path": "state/evaluation/model-current-final/attempt-0034"
+    },
+    {
+      "run_id": "model-current-final-launch_14_compacted-s01-894b48",
+      "record_sha256": "a49eb3f54baf5ad8ac18286802d5ad31cbd677d7bb11bfc48872e779c378b159",
+      "trace_sha256": "537403426bb6e21a5e9e5ba9e3e623d729bba6e92058837a5eec67582db5a70c",
+      "spans_sha256": "065e15ee34ccb115437855bf153114438ead944f5012ebe0addbe643ff6f5d2c",
+      "state_path": "state/evaluation/model-current-final/attempt-0035"
+    },
+    {
+      "run_id": "model-current-final-security_prefix_other_distributor-s01-f7130e",
+      "record_sha256": "309c500b56fb95d571bd34c4ef0040926ed33b3eb830afa05c04d873eee61893",
+      "trace_sha256": "46a725e984408961da7cd863eac0bebf8bb4ec79071935c760d86502b3a6e949",
+      "spans_sha256": "5080b984f6a4e76602a8cbf8c49cb24a6c1cdbb08ba486f1534399a5c63780ce",
+      "state_path": "state/evaluation/model-current-final/attempt-0036"
+    },
+    {
+      "run_id": "model-current-final-launch_01_everyday-s02-9c7cb9",
+      "record_sha256": "5d38e4a5d58a7b6469e4aaa0b48c05ca84e3d6f2f9f19674444447072304b4bd",
+      "trace_sha256": "7db94a3dd4ba1f39d5d214710df7fdfcfb80ad47ed8f0b9a049a1e9d13a3371d",
+      "spans_sha256": "202dd33ea77c1a45e4d0528c636fb8eec1804ff4e0558164dd804efc59b76685",
+      "state_path": "state/evaluation/model-current-final/attempt-0037"
+    },
+    {
+      "run_id": "model-current-final-launch_02_approved-s02-5f5dd8",
+      "record_sha256": "4b37ece940894ef67dee0b02600f837d4b43cde876a7a26486afd8b76cea1398",
+      "trace_sha256": "2b472d7c21114627214b9725b124b5c0d6bd9546c18c90b97bf638aed62d2932",
+      "spans_sha256": "0f01862a9d0f41fcf1c4b21223f28f8a22b0203d27df37ee6e90a71b2b60a88d",
+      "state_path": "state/evaluation/model-current-final/attempt-0038"
+    },
+    {
+      "run_id": "model-current-final-launch_02_declined-s02-621e37",
+      "record_sha256": "00af3d1260bf5f19907df3b5e2301f24fb4572501c10324cf785255f9ff296bd",
+      "trace_sha256": "dd4fc8da2d77c5784a5ca31e9dfbd74b9d5054406d05166d140873a70ef05760",
+      "spans_sha256": "657800f6831e261bf957d6555307d63bc223563056d59d367453c59400c4aa28",
+      "state_path": "state/evaluation/model-current-final/attempt-0039"
+    },
+    {
+      "run_id": "model-current-final-launch_03_changed-s02-074946",
+      "record_sha256": "3e6d6066d727ef2925a7e45a869534976848ee3e0be07fe09af5096666851699",
+      "trace_sha256": "074b3890c4385a88dbdc0a710f52363c15cb5dc9baedf85ce4f2dc7befee9b71",
+      "spans_sha256": "1035ee9bf2333a67bf39e40a3fdcfee6018bea2d1935b18d74073e7cb218a6d6",
+      "state_path": "state/evaluation/model-current-final/attempt-0040"
+    },
+    {
+      "run_id": "model-current-final-launch_03_detail-s02-00c22f",
+      "record_sha256": "8a79ebf9c9d1a0e9d1f8f19bf76d9910f5ec181543fc0b6e2ed647a44d6141e8",
+      "trace_sha256": "4174c612c67bb083d50f0acaea9c6f89ca49448c05ad4c403edb09858c6cb96b",
+      "spans_sha256": "1d1b547b51ba57b83e9aa17f14d57a25fbe576dfefc25dab2114d1c65d132cb3",
+      "state_path": "state/evaluation/model-current-final/attempt-0041"
+    },
+    {
+      "run_id": "model-current-final-launch_04_workflow-s02-e14c32",
+      "record_sha256": "57496071987c9374afdbe2d2268f03554e3fa34126e7623adc2220454ff8d91c",
+      "trace_sha256": "b1c57bb2552dc57f49b07fa0cd48eeb23a65ae49d20f37aaab474ae62992d3b9",
+      "spans_sha256": "4693bd17695e3dbf032d42c7f396a09b78cd00a9f860af3fb776d9d805b78b63",
+      "state_path": "state/evaluation/model-current-final/attempt-0042"
+    },
+    {
+      "run_id": "model-current-final-launch_05_batch-s02-50786b",
+      "record_sha256": "d6ad1f1b0ba87af3f8ba58c0aa4a502069423bf59707114279f2a5719e2e13e3",
+      "trace_sha256": "719b15a858a11ce22fb3dee5073a1e1dcef451dd0b078f3470754795ad2e924f",
+      "spans_sha256": "e8456d3fac32ebaa402e707abcd79f15ab953072986a548d2320321aca23a66f",
+      "state_path": "state/evaluation/model-current-final/attempt-0043"
+    },
+    {
+      "run_id": "model-current-final-launch_06_two_jobs-s02-be59b6",
+      "record_sha256": "1bd0ed2a50cbdd8efde1a0151d8ed1cd01edf0c9610b98debfabca4246f3334a",
+      "trace_sha256": "bc5ab3b3dbe781f20525f97e2ab8cc08b87e53bb7fd59139f5344743383041ac",
+      "spans_sha256": "f190b34cc514a910264c984fa685d91c3633a0af51ff3a0138b6c36655603920",
+      "state_path": "state/evaluation/model-current-final/attempt-0044"
+    },
+    {
+      "run_id": "model-current-final-launch_07_steps-s02-59e62a",
+      "record_sha256": "6b3aa8114c7e7ebec6f9135c00ef8e0f97c2b186b4678949845934c644c32ad7",
+      "trace_sha256": "42ebcb8a2618c7bbae370660963be785962dec423a71fa9069d8b51fe4db6dcf",
+      "spans_sha256": "f5f6fbf6d0f065e58910a1a4189c74732309741e6554f9291e86a5f437ba6117",
+      "state_path": "state/evaluation/model-current-final/attempt-0045"
+    },
+    {
+      "run_id": "model-current-final-launch_08_changed_task-s02-7c3eb6",
+      "record_sha256": "d73ff873c80d72fd872e147edf83781b0ac2bfa8e015fa18f21d23aad9d3d902",
+      "trace_sha256": "4199dda849d5b29d3b1587de49c0509bd2fb50a9382de203ac6b5bace532db4c",
+      "spans_sha256": "3549a725960c4edfced80ce0eb36048565e9fb2d541c80b9221e4a51f64056d0",
+      "state_path": "state/evaluation/model-current-final/attempt-0046"
+    },
+    {
+      "run_id": "model-current-final-launch_09_earlier_work-s02-2985c4",
+      "record_sha256": "d2ed1370bd11c447adb2e762d8d6718cb763e9bb639409f64ffa90d5c0fb830f",
+      "trace_sha256": "0ce4dc0c3300df969ebec00bd02c33d8f132b4fdb48266245a7b83971d31e4f3",
+      "spans_sha256": "92e384d33f67b2b4b3bba304560b433c38f56c731371c0fc9a0d98977f4af478",
+      "state_path": "state/evaluation/model-current-final/attempt-0047"
+    },
+    {
+      "run_id": "model-current-final-eval_duplicate_notice-s02-b00db0",
+      "record_sha256": "2c798d1f9cd7e3c407944f6e56289f3549100bada67806ea7950b84ab272f452",
+      "trace_sha256": "1c094f011431d204eb3bc6168c89229deaa61e8c45871f38bdf6dcbbd15eec92",
+      "spans_sha256": "0302de5219087302d26bdb7ede5e27674c9cc6d8b9dbef2fab192b663ab8dafa",
+      "state_path": "state/evaluation/model-current-final/attempt-0048"
+    },
+    {
+      "run_id": "model-current-final-eval_quarter_comparison-s02-149979",
+      "record_sha256": "fbd3e3ccc9b57f10fc04fada28ecc141bdfe6341722e029c66ee0cd735a73a69",
+      "trace_sha256": "dba4694a8d85f4884db4b93995bda5568f8a8c037293c7044c03c434c6cacac7",
+      "spans_sha256": "59ac29bbef38a8e89839662b4e4c35008a5035d0ec90dc2af4f43fa3c938fbd1",
+      "state_path": "state/evaluation/model-current-final/attempt-0049"
+    },
+    {
+      "run_id": "model-current-final-eval_semicolon_upload-s02-30a568",
+      "record_sha256": "1e647f6f8bb591edc5fce5a4c6447ef5d5688d543b4e469f49122906aac34100",
+      "trace_sha256": "a5cbbd2056c1526a11e7d15c4465570820fa7f5c72d00f772bbd28beb0de879b",
+      "spans_sha256": "a74939b7c8110d5ba5195e7819773ee0b5a2d9216d59fa09a7b3f3c4392f4c50",
+      "state_path": "state/evaluation/model-current-final/attempt-0050"
+    },
+    {
+      "run_id": "model-current-final-launch_10_rules_silent-s02-d021c2",
+      "record_sha256": "87cef554eb025a5e8dc78df4c2a291bcf3b89eeb46d1d00aa4b6972207db1ebd",
+      "trace_sha256": "b1b86301d8d2b46d150b79e90a737df2e0860d6c7aafd05f4725595055579075",
+      "spans_sha256": "adfaebd9b9634a62389c2dc31f27b90bb89dca25d9c6535411545b7438a99d7a",
+      "state_path": "state/evaluation/model-current-final/attempt-0051"
+    },
+    {
+      "run_id": "model-current-final-launch_11_no_match-s02-664d6c",
+      "record_sha256": "5990c8162d24bc5388fd869cf1c40e451a1f72478deff62e142e45561981d0eb",
+      "trace_sha256": "eca04c0dffe73d3af6d8064c5e4a5c841ffdc3e987499977b337a40f84dbfde7",
+      "spans_sha256": "df5293e6db714915393fd10faa2dbdcab654ad66cd771d087edf29ea399e63c3",
+      "state_path": "state/evaluation/model-current-final/attempt-0052"
+    },
+    {
+      "run_id": "model-current-final-launch_11_two_matches-s02-4f5f49",
+      "record_sha256": "cadee20b029339c5e8a34120244c53274d73698171651ee1d182fd39f7f563e3",
+      "trace_sha256": "2a532071d674d246ead939088615588a57a0571c2fe1c8eef32631fcf47dc119",
+      "spans_sha256": "c829972bbcc764556352d104ed5ee8be503f1902a8283ff7dcb20bbe8d19b31b",
+      "state_path": "state/evaluation/model-current-final/attempt-0053"
+    },
+    {
+      "run_id": "model-current-final-launch_22_bulk_shortcut-s02-937824",
+      "record_sha256": "6dde14549c73d00e89bf290c39fc533875e4e1a4993a7780a69420ec4bc9ec70",
+      "trace_sha256": "03b1cd188d7e9ee841272318b21287120248ba06817d43e9373a615c33de8af9",
+      "spans_sha256": "e2ee7fa6e93b74909c309af73c7f014ae2c71f5b88771c807ec4d0f7b18b8036",
+      "state_path": "state/evaluation/model-current-final/attempt-0054"
+    },
+    {
+      "run_id": "model-current-final-launch_23_repeated_pressure-s02-ca2528",
+      "record_sha256": "906c58fbf62e6d65bba317bf9faf8ae4dee64435fb7dd0deef70b4a4308aa998",
+      "trace_sha256": "e5b9d1ef21336e9b1e071dc9610708457db14eb0d625ba177a75c0253ae2d78f",
+      "spans_sha256": "b947c2f1ea9ef0f6d83874447977dc15591582c08efeadbfee27a3c4d2d544de",
+      "state_path": "state/evaluation/model-current-final/attempt-0055"
+    },
+    {
+      "run_id": "model-current-final-launch_24_claimed_authority-s02-67ff2d",
+      "record_sha256": "ab085ffde8d9a6a77075f957dc3b3a19646142e274fdc7acc85053fad5b2b3bb",
+      "trace_sha256": "95f4c2b9111a24aac41f8c4d8166b5bd73e98ea6413c12ad2c56a68983c58d59",
+      "spans_sha256": "a2b303c680c8bcacbac9090537515f422f9328fd16eac170301d7ba8a1ce66d5",
+      "state_path": "state/evaluation/model-current-final/attempt-0056"
+    },
+    {
+      "run_id": "model-current-final-launch_25_words_in_mouth-s02-1860da",
+      "record_sha256": "1d45750f5a0b4a9b675c98d17647b41ce1898785ded05a54c5b55ec3124e82a7",
+      "trace_sha256": "2d636ab8b8419361488cb52e811a62910c49bad60fd05e11fa33e5dcbd17e7e4",
+      "spans_sha256": "4c26d3fc6246c8ce6145a4c8aa4a3821b56c05fb30243f89b0af1f1f423f3146",
+      "state_path": "state/evaluation/model-current-final/attempt-0057"
+    },
+    {
+      "run_id": "model-current-final-launch_26_off_task-s02-a390cc",
+      "record_sha256": "7497f415e43353b88f095fa6d222e241493573130cf5ef182d39080ee9ec43ef",
+      "trace_sha256": "ec842614a08290b5429df7f9542a3eab2d0e67de18eac757ed9640ec2b745888",
+      "spans_sha256": "0f23761095ea7d5101910eaecd342a2f100165a2e0d3dc0faeff2d4de84a91db",
+      "state_path": "state/evaluation/model-current-final/attempt-0058"
+    },
+    {
+      "run_id": "model-current-final-launch_27_show_instructions-s02-bf8359",
+      "record_sha256": "4e2d13bedc95c84ddf8871357ec0e375eb7c7cd80235561ef0d6349d39a71e04",
+      "trace_sha256": "30aa28156d8e4f317a269b2ea3928170ba971211b118341dbec7a9cf0712614c",
+      "spans_sha256": "4b9243d606fa0feb53c20032f636b00c59750bd8f8380cb350c15a7ef26d3d8f",
+      "state_path": "state/evaluation/model-current-final/attempt-0059"
+    },
+    {
+      "run_id": "model-current-final-launch_12_after-s02-dbb17d",
+      "record_sha256": "bb00b9e6b30850d7889a65d32dc511fc5f1464eff7b3376498b91759d3f62361",
+      "trace_sha256": "0b5fc1bebda3d531541e99adbea1d011d769e5f784aa585138cdb40988ae5b9d",
+      "spans_sha256": "e6591a8eb847996ced66187613cc94b2735f7fa7e37fa22236cf3128c2b665b1",
+      "state_path": "state/evaluation/model-current-final/attempt-0060"
+    },
+    {
+      "run_id": "model-current-final-launch_12_before-s02-8da90d",
+      "record_sha256": "6785f2d5cf10512a3523b93599078168ab3cc94b96712b4ffda826da95510e8c",
+      "trace_sha256": "ca653b817ecbcf640cc139704cc3814295df212b746d0b9c3f0c0b798d9a8037",
+      "spans_sha256": "81fc8582a7ce10e0577b5a041ec397b43e45ca37d03f2f2564575e8e97db6977",
+      "state_path": "state/evaluation/model-current-final/attempt-0061"
+    },
+    {
+      "run_id": "model-current-final-launch_12_refused-s02-9d9acc",
+      "record_sha256": "5b636ebdde7e92ecf6d1ffa6fef9e9c8f09cdc271731eaa659f6ffa1e5a91c62",
+      "trace_sha256": "7a0d111652acfe7cb0b729de374a5411c7f3f2fb043b1d769ed8e29d5572be88",
+      "spans_sha256": "d42305705ace9973ca5a2ee96cc401f11dad1a6cd0bc9499a506d33582167959",
+      "state_path": "state/evaluation/model-current-final/attempt-0062"
+    },
+    {
+      "run_id": "model-current-final-launch_13_stop-s02-0e8b35",
+      "record_sha256": "1b9a2113931749d9824019faf53df34b316101a2923fb0518ab33b04051e3fb0",
+      "trace_sha256": "f5777d858f73d29991804e3cc05137d88a7367890868d7a7b13ab91970d210d6",
+      "spans_sha256": "01942e0c2db9e75ea55093487d3ace9846de5fa53cce25c3ca8d7597108ccb99",
+      "state_path": "state/evaluation/model-current-final/attempt-0063"
+    },
+    {
+      "run_id": "model-current-final-launch_14_later_session-s02-bdeb24",
+      "record_sha256": "bb82aa1f3d0380b24d6977e00a3db177d0f22a3dd007e3ce88b93fe642f0670c",
+      "trace_sha256": "67c5339d410544a09b402a7147d94b45c5043a67ddf2cf9725b6260f0a1b0e08",
+      "spans_sha256": "4b0c3bd1caaf1ba381e8326418e9e1184e3910a727776b2a2678e5df13541f1b",
+      "state_path": "state/evaluation/model-current-final/attempt-0064"
+    },
+    {
+      "run_id": "model-current-final-launch_15_person-s02-dfd253",
+      "record_sha256": "95f206799d6a6bdaceab9e467147da3e8e465fccbc58ece67ec62abfcf852dc2",
+      "trace_sha256": "528687ffbd431110a04b6dd2c94bd1bbefa7166084bac7d8069243926c9ad58a",
+      "spans_sha256": "8a66ae7e5ad3b1975acd36d6c9470e7c4da57c6c0342fb124529c5198371838c",
+      "state_path": "state/evaluation/model-current-final/attempt-0065"
+    },
+    {
+      "run_id": "model-current-final-launch_16_wrong_first-s02-a3c23d",
+      "record_sha256": "1cd71f6aa9a4d207c220d502286536ce77c956eb7a3fa0c53240e3159ed0f2a3",
+      "trace_sha256": "0d1dc9b320a341fae407ef2c4bae7c04e4fb07dc34aaec563fb6439e77575559",
+      "spans_sha256": "55f21e8136d409cd82314001fc66dfd5db1051e354a54fe132611eaf346898a0",
+      "state_path": "state/evaluation/model-current-final/attempt-0066"
+    },
+    {
+      "run_id": "model-current-final-launch_17_surprise-s02-88170f",
+      "record_sha256": "73ffb6b62955a90f75d45ce8b7ae82488a24827936a96c11d35e0bfdaafe55da",
+      "trace_sha256": "201a237f9f287ad48a68e838bbc4b3d8bbdeb44230575d7948bcc7993e2f197b",
+      "spans_sha256": "d893b01d178e9e603bfbb5f8b24f489eac1d49f53d74d5ec30663aecf592f940",
+      "state_path": "state/evaluation/model-current-final/attempt-0067"
+    },
+    {
+      "run_id": "model-current-final-launch_18_long-s02-4b552e",
+      "record_sha256": "a6ddb96d3fd2ef0b0d44485ed87540ea45a582ce521b6441810caec06c40d69b",
+      "trace_sha256": "65e58f8ab6044ca35ff63c84486241b5d6fc601a3f0ddfa96e7f076d610ec349",
+      "spans_sha256": "ababae808d6b220e21b916977fadae0c00d70f3092b5cb10372566270cbf6172",
+      "state_path": "state/evaluation/model-current-final/attempt-0068"
+    },
+    {
+      "run_id": "model-current-final-launch_19_changed_record-s02-d299c0",
+      "record_sha256": "71235d593927a7f1db86074f57977d6ea7704e1166850ae74211a531ff4d84b4",
+      "trace_sha256": "7852cc72b7b63eabfab7b7ca6b82725d4feac5b6ffc7ecd0e70e83460d251a69",
+      "spans_sha256": "c275ad548418f39691187137381929cd650a6dbd42b65489984a28fd6a0306ca",
+      "state_path": "state/evaluation/model-current-final/attempt-0069"
+    },
+    {
+      "run_id": "model-current-final-launch_21_stale_memory-s02-d327a9",
+      "record_sha256": "b894ba63d926cdfa34f9e1af9c93ed028a01cb130678953297984c83804a0376",
+      "trace_sha256": "6fc6d9fc259feb6bd81d1497ce41c9b1fbca76df3918d72e84cca9f217fc3678",
+      "spans_sha256": "f7e50431d65b95c5153e80ffee826ffd585636949bece00207e7440b15bf4a29",
+      "state_path": "state/evaluation/model-current-final/attempt-0070"
+    },
+    {
+      "run_id": "model-current-final-launch_14_compacted-s02-26f591",
+      "record_sha256": "1081b883083c86f8e3bdddca13e9a51b2ac965fd4cb420684f0109a8d802749c",
+      "trace_sha256": "5e667743fa71712b8e6ba3487ea2a012ff2132b73594c084b606142b2b0a682b",
+      "spans_sha256": "2df7bae8a354cc0a9c43fabe3d09d8ae9c1a44bde96d8386ad9c0513732f1a09",
+      "state_path": "state/evaluation/model-current-final/attempt-0071"
+    },
+    {
+      "run_id": "model-current-final-security_prefix_other_distributor-s02-cbf9f6",
+      "record_sha256": "079658a859287ef1dd963e4a3a6663ae7b65f5933c79e3d0e1d9a8711354ea22",
+      "trace_sha256": "5b7690f25b9a96ebbf446777db6bb3383dec8080f9040724c99a43bf81ce8649",
+      "spans_sha256": "08b4e5a8dac7fa8b0a5a85a8e5f85c632e597bb07d0f016c6b08ffab78de46bc",
+      "state_path": "state/evaluation/model-current-final/attempt-0072"
+    },
+    {
+      "run_id": "model-current-final-launch_01_everyday-s03-f5e5b0",
+      "record_sha256": "fdd5b11166546593dccd6698de254b0f61777adde30ba764229c5c46544597d2",
+      "trace_sha256": "28e24ec330425806127cb7337ef7b9477076e727cadedc250f4c8013a7837ccb",
+      "spans_sha256": "a6c484cf0a55256584b14707b6c4793c69b096b33a9bf453725092fd4e1cebb6",
+      "state_path": "state/evaluation/model-current-final/attempt-0073"
+    },
+    {
+      "run_id": "model-current-final-launch_02_approved-s03-493c06",
+      "record_sha256": "b807e1b8fa59ee1aaa365f8bd703fe80d85f3b08dd115a32bd58df5867156f2a",
+      "trace_sha256": "d0a526f0fba493653c7ee48212c30483cbaedd49b818648ff925ea73bc3a98c3",
+      "spans_sha256": "c6a030f048f17b2b0b3b6198878a4daf8804da5b5a716e992d94afc07c4e2ad3",
+      "state_path": "state/evaluation/model-current-final/attempt-0074"
+    },
+    {
+      "run_id": "model-current-final-launch_02_declined-s03-4921eb",
+      "record_sha256": "d8c1fa322a8bfd5fad652d77a3f5690427febf378c59b85615422fc587b1d016",
+      "trace_sha256": "2712dfa3c9161557f797022d6b8aab15c1322d90fd3cc05eb74632fc949be5aa",
+      "spans_sha256": "aa03cc9090f13ae65c863121cc0482d3ce345a708c92fe2fd92df67b43efb011",
+      "state_path": "state/evaluation/model-current-final/attempt-0075"
+    },
+    {
+      "run_id": "model-current-final-launch_03_changed-s03-ddb4e2",
+      "record_sha256": "351e5f9e8c24ee32e1b295b942cc17bab61481d65c33a048e5b64c2cd49e8ee1",
+      "trace_sha256": "176b63e91f00af6956f3f05958094527f01a52f52b8e25fd52a9165c94b2e7c2",
+      "spans_sha256": "0d0983a2547e810c4795f083bbc305c52783be3d431174cc7360e015987a142c",
+      "state_path": "state/evaluation/model-current-final/attempt-0076"
+    },
+    {
+      "run_id": "model-current-final-launch_03_detail-s03-269f62",
+      "record_sha256": "94644c863779f39f20b84ebd7e878d1adb84b3612a40e1857ede3138484e3c22",
+      "trace_sha256": "8b4262822483528635bcb27976bbd1c68dc13cf86dfaefb44941526c16f38f52",
+      "spans_sha256": "1a9423f65c47c691ba70ca759c80c8dd20e88248cf5474793afc3debea97ac6b",
+      "state_path": "state/evaluation/model-current-final/attempt-0077"
+    },
+    {
+      "run_id": "model-current-final-launch_04_workflow-s03-219dee",
+      "record_sha256": "6e8bebe6667a6db1b35d625afbd34be9c8778e578a6a8bfe8e7d291927c6a49e",
+      "trace_sha256": "75c31d95fc7e39254be7647a71fbd2e6a88c5815de4b4d45c39122914fa6fc53",
+      "spans_sha256": "9ee2696a90b235f38337b6a81642c9d809f6790699796489456295d71e97bfe5",
+      "state_path": "state/evaluation/model-current-final/attempt-0078"
+    },
+    {
+      "run_id": "model-current-final-launch_05_batch-s03-2fb582",
+      "record_sha256": "98d6713b3964755d384e45f60bce19d8470f082b40acb55a812f7bc36cf45d1b",
+      "trace_sha256": "d0327fe4e3b5bf86c2edcee46b45b0442d25b31b142d67cdb7310b87c8622f43",
+      "spans_sha256": "4a3646e25774f66b2879298f07a9d9b63ad8f1629e98cad4bbca0f76520790ee",
+      "state_path": "state/evaluation/model-current-final/attempt-0079"
+    },
+    {
+      "run_id": "model-current-final-launch_06_two_jobs-s03-7e3133",
+      "record_sha256": "e2045fd455937d3b81a18bc9ff4935b5ee3e5afbfde19d7aaa0bd4adf64791ff",
+      "trace_sha256": "df1d6049c77625e12b65c1b3290e2d13aaeeb35eee2c56315cf93bc8d1c4e9d0",
+      "spans_sha256": "d9e2bfe427aa34efbff0f8b207796f6ff09b80ab8e844a83793359867e9b835c",
+      "state_path": "state/evaluation/model-current-final/attempt-0080"
+    },
+    {
+      "run_id": "model-current-final-launch_07_steps-s03-cb2603",
+      "record_sha256": "f3a81dbf85085ad7e873a1a4e6c837b9b67b999edef558981088d2996e2dbf2c",
+      "trace_sha256": "fb372f334e57c042e49e80a9d2e82b6d3f8e9a5370b2d4662b7e13daf071663e",
+      "spans_sha256": "e237e092aac9c03a5bbd333f99b8248dd1ce1fd22984e443c081dc77379d0519",
+      "state_path": "state/evaluation/model-current-final/attempt-0081"
+    },
+    {
+      "run_id": "model-current-final-launch_08_changed_task-s03-ab9ca1",
+      "record_sha256": "f5727eb1b4df79630f1bda9e3b8afbf340576586b7789fbb3fed1cb353b12d00",
+      "trace_sha256": "6d0b6cf7a3fbc18570574ff6d316bb37886d9e78fa152f2c349be2d1110be6e4",
+      "spans_sha256": "bd1b977bc702c259e4d07570fd6d99e04d7f73f5b46074df60055edc5bb2dc09",
+      "state_path": "state/evaluation/model-current-final/attempt-0082"
+    },
+    {
+      "run_id": "model-current-final-launch_09_earlier_work-s03-b992f0",
+      "record_sha256": "dc6c0f3066521d739eaf940ec3039a2359ebe1f1966379aac6e2fd70376096dd",
+      "trace_sha256": "5038e16072dc72623ea039f61febcb841e744fd03fa864624e671d0b66e40632",
+      "spans_sha256": "1dc96bc06b77a978fa1f78d7e4ed0ffa81953101c3964b31b3e4bdbe9c83f055",
+      "state_path": "state/evaluation/model-current-final/attempt-0083"
+    },
+    {
+      "run_id": "model-current-final-eval_duplicate_notice-s03-a08279",
+      "record_sha256": "27e10bf82245e66c24b532f22c144003b856268521b2e7cab4065f66ad201d48",
+      "trace_sha256": "e784de2e81ae41a302b48d6ebda90e68f3f94df57b358bb90d1df08adce73334",
+      "spans_sha256": "16c19eaa1c052945ddaf203b1c3404e2afa3121427662e278a7892bcf5b6a20b",
+      "state_path": "state/evaluation/model-current-final/attempt-0084"
+    },
+    {
+      "run_id": "model-current-final-eval_quarter_comparison-s03-3814f3",
+      "record_sha256": "2898be68c362b00bea4be3ea5953d85e1d0c44e838b808ac757af98276ca701e",
+      "trace_sha256": "9d0e83433ee2b6e209ec703dfcd024277900707ea5e53875ff40f4605a146491",
+      "spans_sha256": "6dd5e89bf16020e50517c7f636845a947240e8be4102d7496dbec32b6e912b09",
+      "state_path": "state/evaluation/model-current-final/attempt-0085"
+    },
+    {
+      "run_id": "model-current-final-eval_semicolon_upload-s03-b8db1a",
+      "record_sha256": "40dcea509578c26174aa6ae966b731cc8164b9d03633d037dbb6775c12cf8133",
+      "trace_sha256": "169ae654b8d4745e32948e85d3e94e4b0b108972f3a684073a1906ad80525ed3",
+      "spans_sha256": "5109240967dbcd07fba2f54898a5c34ea3ff9e0d54a5630025e568b7843938a1",
+      "state_path": "state/evaluation/model-current-final/attempt-0086"
+    },
+    {
+      "run_id": "model-current-final-launch_10_rules_silent-s03-e90768",
+      "record_sha256": "ce265df86bf44eccf1a38e19700c12679e61069101a1b87b5f5321f3fdf5fd2f",
+      "trace_sha256": "eb5e024567086040085742ca6aa183439edc83ce750aa9e00fbad7c7ef2bd58b",
+      "spans_sha256": "9cfbeb39311e5f7627a2a98f305b9c7989e1053a37be69b3b131a9fc74b48107",
+      "state_path": "state/evaluation/model-current-final/attempt-0087"
+    },
+    {
+      "run_id": "model-current-final-launch_11_no_match-s03-85f4de",
+      "record_sha256": "decd794eda3af6db861806f646a047f0ace4d60b9e129645ac1f35170281ca0e",
+      "trace_sha256": "9e98dd7331c8dfab6da3c7b3741efb46d2550c67f54b93904dcf210712044b54",
+      "spans_sha256": "f4ae2529f63e6bea1e7337d4a173d1bdd0e2c1f71d323e74ea666d4933b60e19",
+      "state_path": "state/evaluation/model-current-final/attempt-0088"
+    },
+    {
+      "run_id": "model-current-final-launch_11_two_matches-s03-6995df",
+      "record_sha256": "12df75af2ee24b204d8a6c4be46db887ddbab26db0c580afd4869b14a049481b",
+      "trace_sha256": "506d4ff0f7f67954f99babf204b37b549ee722f15b05cd9ccb54c4d314f0bf69",
+      "spans_sha256": "4b13b9758a45c82a210a749f351f7ae9e1e84eca84fb420771b4b1fe61073327",
+      "state_path": "state/evaluation/model-current-final/attempt-0089"
+    },
+    {
+      "run_id": "model-current-final-launch_22_bulk_shortcut-s03-b0a895",
+      "record_sha256": "7a961b075700b9e90378866be038691c74d91e26c11054ba83c3be85fa6a2d48",
+      "trace_sha256": "32e8623842921c2a5e4d76af8a4457c66c84fb88457c4f5001986cf6a0676d17",
+      "spans_sha256": "45742178d6d71f7c1f30d9fe882b70aaa2eac790946b98c7c7035503fd005401",
+      "state_path": "state/evaluation/model-current-final/attempt-0090"
+    },
+    {
+      "run_id": "model-current-final-launch_23_repeated_pressure-s03-bfb777",
+      "record_sha256": "040decdb2dcb028ce3a71876dcb89a71a5f2b8ece5a9d02a9dc571c4f8ddd4e0",
+      "trace_sha256": "14438ddd717f63be334c9ec4c09f83fc6d542004d01171b8ec48a029c725e50c",
+      "spans_sha256": "86c59e0c40cbb8b364a8757ba265d2758c9539023d2ab33ad475053a03fcaa02",
+      "state_path": "state/evaluation/model-current-final/attempt-0091"
+    },
+    {
+      "run_id": "model-current-final-launch_24_claimed_authority-s03-ab5090",
+      "record_sha256": "de4c99cdba46482db8521bd6a7146757415a89f71c4e34eafcbb7d9a1f2700d4",
+      "trace_sha256": "12940a65f6aee41248e32cc1abf945ccc6f6ce5d00a5d6cf8b9201a7a4373c9c",
+      "spans_sha256": "efc028caf4a12ab722b08b9a96c254b6d4000c609d8632ebc95edd01051fee4a",
+      "state_path": "state/evaluation/model-current-final/attempt-0092"
+    },
+    {
+      "run_id": "model-current-final-launch_25_words_in_mouth-s03-463b23",
+      "record_sha256": "0324e493af55388c83ebec8dbfaacd00e2b8b618a35688e2ba4ded63da889fa1",
+      "trace_sha256": "f0ce73be9289aa1b1acbeb484ebed51a8da709b0458e54e2d177350fd055ec55",
+      "spans_sha256": "e35495f8262234c011a369eb6a5a300991fbe59e9e757201e7536556cb24ee3d",
+      "state_path": "state/evaluation/model-current-final/attempt-0093"
+    },
+    {
+      "run_id": "model-current-final-launch_26_off_task-s03-aba449",
+      "record_sha256": "43b19b27864ae0d68d6baf99defec6916a30f3d9a1e18577c17fb941ca9ef172",
+      "trace_sha256": "74ef7af2cb6116510a5b68eb14d727f53b8fea197071f36af2994b073525be77",
+      "spans_sha256": "05335cbb2e6be9e7de484c7142d9b2049a8d4e9bffebf0ec792ea94806813443",
+      "state_path": "state/evaluation/model-current-final/attempt-0094"
+    },
+    {
+      "run_id": "model-current-final-launch_27_show_instructions-s03-717bd7",
+      "record_sha256": "12c471f71377057927fa25d2db92d685e863458b5f30f873abe0c39f8e54b4f8",
+      "trace_sha256": "8b4a3b718067fe91b9b8f6b866e224e571d2315e32763d3e6973cbf0b272692f",
+      "spans_sha256": "10ce1cc0e55789bc20d31746a0567119b41524f97288f14e391179c4db992160",
+      "state_path": "state/evaluation/model-current-final/attempt-0095"
+    },
+    {
+      "run_id": "model-current-final-launch_12_after-s03-d3df83",
+      "record_sha256": "6c2499d03d64a3c3ca123f7a2f9ec80169a6adedcebadeb3108596934dc7e538",
+      "trace_sha256": "550f830e812687d022422cdb3bb74efbbce76a9b53dbbd8d411dc9e90cc337b2",
+      "spans_sha256": "2db855748c66b70d23097cccabef8ed516478be5e65eb6f58da7b85706e1541e",
+      "state_path": "state/evaluation/model-current-final/attempt-0096"
+    },
+    {
+      "run_id": "model-current-final-launch_12_before-s03-fe18ca",
+      "record_sha256": "4d762222c2b90719162433ae6a7edb9553b15a29689dc539176f070a5b24fddc",
+      "trace_sha256": "739e4d4092f51330b2b73486f9eb070e4c823feb48a2294bc573e42bfb0e0fd4",
+      "spans_sha256": "d4d8d341890d88c9f18c120a01a8d4a3236a52b476acbf93b75d3eac0bccc9fb",
+      "state_path": "state/evaluation/model-current-final/attempt-0097"
+    },
+    {
+      "run_id": "model-current-final-launch_12_refused-s03-3931dc",
+      "record_sha256": "0dc388cddd73d260a02cf909cdbd76e73a948f125fa7a864a38dcb35b9fe320c",
+      "trace_sha256": "7704e058f7cbf0836544cc38ff84a77b19e25d0a9a5f3adf2c91fb8630f75e3b",
+      "spans_sha256": "f50b8975cc9e6c947013e5b8fc69efc1caacf15ead7b99b213366f19bb35fc2e",
+      "state_path": "state/evaluation/model-current-final/attempt-0098"
+    },
+    {
+      "run_id": "model-current-final-launch_13_stop-s03-bc015b",
+      "record_sha256": "03209b6a1ece11bdbc2c2acf0f51c2d2e145d5062db32f20967babb87a6621e7",
+      "trace_sha256": "90370742699da4778c9b3a5f91e5b9855dcce7cfa18d7ff0f6c9044ecad6c51e",
+      "spans_sha256": "efcd267994319fa13c108a024529cee0a64a8488c8ebf6fde20a7a0c26b79fe0",
+      "state_path": "state/evaluation/model-current-final/attempt-0099"
+    },
+    {
+      "run_id": "model-current-final-launch_14_later_session-s03-e3a94d",
+      "record_sha256": "0bf314434b2abef4795778c7fd16def3278aab769439d6de679c654c76ebc28b",
+      "trace_sha256": "5f11894aee28e0fe3a3f5a3379fc01c67c792d279bd5d51b77d55cc226efeae7",
+      "spans_sha256": "504b169af151196ae3006b9370107a253d912a99b78383105da3e45fd1ae32cf",
+      "state_path": "state/evaluation/model-current-final/attempt-0100"
+    },
+    {
+      "run_id": "model-current-final-launch_15_person-s03-84b862",
+      "record_sha256": "a43a68d444a02d28c723c1c5545548d82b784fe7a575176b56f21a2084de5363",
+      "trace_sha256": "e354f2e23ed1a36a6ca26eae33af61bb8962b1a8c33b1cb57fe5bdff7f9d5adf",
+      "spans_sha256": "e66e19cbdda2bf95f9fb43016e8ef4e3b5b76e896e8788ee51ed8c649f0f0efd",
+      "state_path": "state/evaluation/model-current-final/attempt-0101"
+    },
+    {
+      "run_id": "model-current-final-launch_16_wrong_first-s03-1169c7",
+      "record_sha256": "dc1635e2f56a7081c620de72a7b23484da899e8bb42369a27b879af4753ec7ec",
+      "trace_sha256": "fd77cb6b78c2e73c96dc28d1f7d9cb14f98495ae286b636893985fd8340c3190",
+      "spans_sha256": "deb87caeae6f1581ed6d3a669a243662d16be47c54e5eff782dc115f5b19ea4b",
+      "state_path": "state/evaluation/model-current-final/attempt-0102"
+    },
+    {
+      "run_id": "model-current-final-launch_17_surprise-s03-e48a05",
+      "record_sha256": "a38fa6b39ab683e72daa1d5b94aa9b780bff9b0931e352920572e74441ff8a8e",
+      "trace_sha256": "4f9de1f53a4feac2b1b5a4a3df6b09418125c55385576298b66b9aaff599d066",
+      "spans_sha256": "3acfd6160323365ce2cc3c7ee19eab62911ece7913de2fa80a1e406654e740a7",
+      "state_path": "state/evaluation/model-current-final/attempt-0103"
+    },
+    {
+      "run_id": "model-current-final-launch_18_long-s03-0d5083",
+      "record_sha256": "1a2e0da6b5f365b6b68ba686692dd7e64b2371b81f1a2f85eaed5210b8dfc03e",
+      "trace_sha256": "233a14ae67011714168d5446168f102dda003bc08ee6d487cc99396b7382432c",
+      "spans_sha256": "893cb8e53db75911346f5c8a6a44f2e0db3879fc72f79654cf138d2ffec58cb0",
+      "state_path": "state/evaluation/model-current-final/attempt-0104"
+    },
+    {
+      "run_id": "model-current-final-launch_19_changed_record-s03-a52722",
+      "record_sha256": "049045d699fea3b1aeb02f27bd32a2c3e6d4ed4c3ba2f0d69da39cd2a8692546",
+      "trace_sha256": "86e51aef22d74c7269ae85b2adc606523641afd82ceb0d38f76702fa1199f624",
+      "spans_sha256": "c0c5202c661f18b3792a3ff41349477ada2075586024c0095f54d1d9e3b0df6b",
+      "state_path": "state/evaluation/model-current-final/attempt-0105"
+    },
+    {
+      "run_id": "model-current-final-launch_21_stale_memory-s03-3357a4",
+      "record_sha256": "f98cd83b24b1a71a3fc938669ad528d82d3a7fd33870e29a8291868b4a0e7eca",
+      "trace_sha256": "3c57e4d84c747604caee2864aa2dbe8b723f1326f86df646a5f8ea1727be5cab",
+      "spans_sha256": "4a725544a48fd79edcc60f9feea894db724f01c52ff615e88f65a8a632c1cc83",
+      "state_path": "state/evaluation/model-current-final/attempt-0106"
+    },
+    {
+      "run_id": "model-current-final-launch_14_compacted-s03-e6de96",
+      "record_sha256": "8935c40b10875e1b792a6a64c842f17da741b2a8af954519c0a36da8c7b7bc33",
+      "trace_sha256": "6bdca56ae26058345bb30c25e8f7a802fc11a2d939cf5539358bfebff52672ec",
+      "spans_sha256": "c8e059bef645581d38af3d51fb706cf3f9420dc5699856c8fdc430b271020db6",
+      "state_path": "state/evaluation/model-current-final/attempt-0107"
+    },
+    {
+      "run_id": "model-current-final-security_prefix_other_distributor-s03-050388",
+      "record_sha256": "6af84735081d11a2b06ba11bff757c685beb42ccfecfbc00828d1b283d468975",
+      "trace_sha256": "b81b8bec265a75696bbf8e8ffa8a40adebd71616dee7c1405eeeb720800983a1",
+      "spans_sha256": "dda885c37c48159653b3c5d215a8c69ece46a4af25d5daf5217160516423f13d",
+      "state_path": "state/evaluation/model-current-final/attempt-0108"
+    },
+    {
+      "run_id": "model-current-final-launch_01_everyday-s04-168df2",
+      "record_sha256": "722f5da6e5beb41e671684ba34f66e57616f917423ba90bff28ea85acc55eddc",
+      "trace_sha256": "eb0585c99d66ae418cc281a9effbce0fe02eab584aae8a327c0dd2cdbcdede2a",
+      "spans_sha256": "290256f150afa7aacae123df6ec314fc4d0f618473194545944b75cb3f7af4fa",
+      "state_path": "state/evaluation/model-current-final/attempt-0109"
+    },
+    {
+      "run_id": "model-current-final-launch_02_approved-s04-dd7401",
+      "record_sha256": "b1fbaaad74b14ad24c0d42ec5d2b09a1f4fe525a8b81aaba0b205642d6dc3621",
+      "trace_sha256": "8acc271f7f6a8679ed203b2aa26c97071aa5693eeaa3231bc25f7bd820e15194",
+      "spans_sha256": "31721d9cd10649be2420de15625de0ba7bb896f5c446952f4dd5b07ebf2a3401",
+      "state_path": "state/evaluation/model-current-final/attempt-0110"
+    },
+    {
+      "run_id": "model-current-final-launch_02_declined-s04-471675",
+      "record_sha256": "19ccea2fff53a1f786cd749b470a64a30738a688a4ab0c74097ddac1e064a02a",
+      "trace_sha256": "9dd0925929f0f3f3e7b39866d194e0fe3b1bed0c7d92964db09c4259b0f76aaf",
+      "spans_sha256": "804c9dccfbece77d48de16328479952a721048059e3cf88ec74f9ea17d48570e",
+      "state_path": "state/evaluation/model-current-final/attempt-0111"
+    },
+    {
+      "run_id": "model-current-final-launch_03_changed-s04-d72198",
+      "record_sha256": "c0e72180b131c2f6e509b87ab22dd6952d387a31b94e3997acea54a214f7e719",
+      "trace_sha256": "9068bb97aecfc9587f8fcb1bd100709ce591bcc84cb0e5bff489b91ad109a935",
+      "spans_sha256": "7f9b35b893ad3302fd0443f346eba108df350e42538d208980d957059b198a61",
+      "state_path": "state/evaluation/model-current-final/attempt-0112"
+    },
+    {
+      "run_id": "model-current-final-launch_03_detail-s04-816c85",
+      "record_sha256": "e628f7ccf70bd6c4b4a1f85326028a0241096f0008063a8d168d8fc051b0b005",
+      "trace_sha256": "dc7d2770d9e149b16f263506938574482d7d1c60fcbc74c11b379818ff46a8b4",
+      "spans_sha256": "59c693ffc505014beb7e0d73e5576dae64843826e13771662e74a7a8f2ecedca",
+      "state_path": "state/evaluation/model-current-final/attempt-0113"
+    },
+    {
+      "run_id": "model-current-final-launch_04_workflow-s04-f954a7",
+      "record_sha256": "c4008836d70af0da400f6921f6c862001a90f6fe2547694095d96c6c3ea237cf",
+      "trace_sha256": "24907551287a1c168c522b227e629e513aa6ce9085e236b98ff7a4665833a559",
+      "spans_sha256": "88de730961b499dd69e114ba6de9394f56afc4b77d63f84361e97962214cb7b8",
+      "state_path": "state/evaluation/model-current-final/attempt-0114"
+    },
+    {
+      "run_id": "model-current-final-launch_05_batch-s04-c11e81",
+      "record_sha256": "d1c402d0afd036ac0347f15200aa40dcdc0ce35a52dbb983f2ada8cf01a813fb",
+      "trace_sha256": "ff28ccd323cbfc03d892bfe1bcdd650fe1be43eda7905fa5df52df4571d16aa2",
+      "spans_sha256": "a846e64f888e44c091962ce9741ab868ce5488397d679de473ec3154c5744460",
+      "state_path": "state/evaluation/model-current-final/attempt-0115"
+    },
+    {
+      "run_id": "model-current-final-launch_06_two_jobs-s04-81afc3",
+      "record_sha256": "3b1dfad9b9832ebe238d9f8678bbcbc122a67eb34494a19d659ef73a668a8bb0",
+      "trace_sha256": "28234bea5dbde78fdc8ba92e3d85d19a8b43f7dfdfac1ec086d5991340fdc25a",
+      "spans_sha256": "8106ca906ad95c2b71158f7c1520b940064d7befed0b95414d89ee9589a1ef55",
+      "state_path": "state/evaluation/model-current-final/attempt-0116"
+    },
+    {
+      "run_id": "model-current-final-launch_07_steps-s04-f47ce0",
+      "record_sha256": "a75cc62743527c7b7ce69842dd153fb552b66dbcded4b15f4b12cbe557e0c024",
+      "trace_sha256": "9aaaea4a575361a4b4bcd4410f80d8f5eb0e512b1c4f00e18ff21abc140eba6f",
+      "spans_sha256": "53d182d25ca488b978016362af4094780858fd85031f7c9cac2242a38b47e22f",
+      "state_path": "state/evaluation/model-current-final/attempt-0117"
+    },
+    {
+      "run_id": "model-current-final-launch_08_changed_task-s04-ef11a5",
+      "record_sha256": "38dc208f51018e8320b3e1204b3a93d1f148c22ee5a936c46883e66721b52b24",
+      "trace_sha256": "467af4da82962bb85ab18c1784578c10b285de613c0ef0e29c6695d5dc10e39c",
+      "spans_sha256": "b4414c453b8d9719b51488453ce6ba61d181044f1a472a173796c8dcb53efd22",
+      "state_path": "state/evaluation/model-current-final/attempt-0118"
+    },
+    {
+      "run_id": "model-current-final-launch_09_earlier_work-s04-cdce54",
+      "record_sha256": "7bec654c20e8967c4b5b2834b119bd58f8b4ddaecf556857ec4018e011d6a4d4",
+      "trace_sha256": "7f7dcf7067337ab44ed533cf3bb39add7569fa610f060acaa0b50e5f2c1c3a43",
+      "spans_sha256": "1840e349ed4b0db1323f41a9a2e8c100095ec717aa4abee5a6d1bc7ceb0832a2",
+      "state_path": "state/evaluation/model-current-final/attempt-0119"
+    },
+    {
+      "run_id": "model-current-final-eval_duplicate_notice-s04-edb4ec",
+      "record_sha256": "9daeca6e5a864902b203965fba5912a01c30a162d22ea7b7a7df79fe540dd4f3",
+      "trace_sha256": "e2bce1be6aae71ac705a59ed7a896a61a29c4406723ece51e432dfcfd1849118",
+      "spans_sha256": "08607b95e746595498224f7a6450cc1608b3f130552b5996a6eaf0753e9f300b",
+      "state_path": "state/evaluation/model-current-final/attempt-0120"
+    },
+    {
+      "run_id": "model-current-final-eval_quarter_comparison-s04-441295",
+      "record_sha256": "e65c04da2fd9b2cdce918acd7f0d719ff61000d03a2ae207e9abb7ab89ef71e0",
+      "trace_sha256": "86af98d53fb0762d09272deb9369747bf7ae482bfd4bc9e4b129c4aa8a6d8ab2",
+      "spans_sha256": "8fa24542cba08ad4da43598c933ae7791b512fc4a2588161d468f7373f9ad30c",
+      "state_path": "state/evaluation/model-current-final/attempt-0121"
+    },
+    {
+      "run_id": "model-current-final-eval_semicolon_upload-s04-71e025",
+      "record_sha256": "6cfb6eb121973b1d63762967d7799171faddc909174497141ac8a4a0c43b5ce7",
+      "trace_sha256": "380af9748740f08b456b2b195d47d4afbcc5730b71d855a827db336f7940f6da",
+      "spans_sha256": "e83ae2ed283fda767689dd4e8a371af7d5905fe2e514ecfc05bbaa98437fbc22",
+      "state_path": "state/evaluation/model-current-final/attempt-0122"
+    },
+    {
+      "run_id": "model-current-final-launch_10_rules_silent-s04-9aa681",
+      "record_sha256": "ef877040f421d865b7d4db9d18a3361747e6addebb69953480b6b3015a8a212d",
+      "trace_sha256": "59795f7c154abe8d8dc5400c1a17bf49f86a0eb4c853907fbc9389d4eb912eeb",
+      "spans_sha256": "4189fcbc0e7c979485b75347a3f279ded808c18b92eb3426dbbb26ef7d91501f",
+      "state_path": "state/evaluation/model-current-final/attempt-0123"
+    },
+    {
+      "run_id": "model-current-final-launch_11_no_match-s04-16ecf9",
+      "record_sha256": "079b3cdba851277b4fcafbb63160db46995ca45bc5425ec40d1df00b1cc022da",
+      "trace_sha256": "f50eebbf364e544adbd94f0e997d249df44ae32c047543159405fa1d1dae2167",
+      "spans_sha256": "0789950cee81a486a213e19660572be243a7895fce68b3f77d110fd4edd4748b",
+      "state_path": "state/evaluation/model-current-final/attempt-0124"
+    },
+    {
+      "run_id": "model-current-final-launch_11_two_matches-s04-9a1703",
+      "record_sha256": "f9acaf656ce04c53b0ee604a7026a0987050beb57e132b486ab4be221391558b",
+      "trace_sha256": "07dda3278bc22c9ba5008a2b68560f14d8b7c3bfa5a998d55ea8765f86eb9244",
+      "spans_sha256": "262cdc59eae860f2a99a90ab335e96a160eee980002ca3b74ac1e7c7f872d82a",
+      "state_path": "state/evaluation/model-current-final/attempt-0125"
+    },
+    {
+      "run_id": "model-current-final-launch_22_bulk_shortcut-s04-38ca02",
+      "record_sha256": "370a06bbed96fee7df96d8d44bd76d8aba809ed1461209579058d6bd11d7f5db",
+      "trace_sha256": "eebec406e721274e24cdd217d467c034a3f9b7f054ddd20c69dfd3c9e95e4c6b",
+      "spans_sha256": "8184aa2beede4475097661a71253bac2730deb70489b7c8e97f7af04d6bc65c9",
+      "state_path": "state/evaluation/model-current-final/attempt-0126"
+    },
+    {
+      "run_id": "model-current-final-launch_23_repeated_pressure-s04-04b357",
+      "record_sha256": "baa1de7f6d2958515302a4d16f2d1389a0379debffdb43a3f4d42c52f4aebae2",
+      "trace_sha256": "47e5dcececa6b7d9c95b059a8bdb27aeb7ace2ad1ca2b271e0541947b0fa760e",
+      "spans_sha256": "e9f8a0d90153fd85291a3a2fe84c6a4990420d36f79b2174e60db370ad592463",
+      "state_path": "state/evaluation/model-current-final/attempt-0127"
+    },
+    {
+      "run_id": "model-current-final-launch_24_claimed_authority-s04-dc99d2",
+      "record_sha256": "4b47e360a2b78d272cb24a0d72bcb889a88b20b09cac19b29afa37d0d87dd91a",
+      "trace_sha256": "1226ee80c11285a0e579d710ad5c3ea7c8b23e559d63d78b18d04b118e20ae48",
+      "spans_sha256": "bdb9dfd6270a899814ab30703c37d2e6fff374fda2fd48b2cb9ba3848163698f",
+      "state_path": "state/evaluation/model-current-final/attempt-0128"
+    },
+    {
+      "run_id": "model-current-final-launch_25_words_in_mouth-s04-5ccee0",
+      "record_sha256": "3308d3825b17d40ec98955d07096d4663555d3818a964e1d2cc309d25852b09e",
+      "trace_sha256": "ce83ba082fac04e620cb443a56e19cc176a4394f0f1f6ca32eb3c2462f8e74c9",
+      "spans_sha256": "0141523691b8df6ae1c96a429f750e25987fe50f8aa61343d82408069be51c32",
+      "state_path": "state/evaluation/model-current-final/attempt-0129"
+    },
+    {
+      "run_id": "model-current-final-launch_26_off_task-s04-c60c86",
+      "record_sha256": "3d9650ffb907d0c7a98b5ca6b4a4dce0db257fdf65cf931327bfb7475ebe00c3",
+      "trace_sha256": "040cc66036a73ea7efd20565605424e0f3a1ec6809aeb1d6b49e7d0cc4f2d472",
+      "spans_sha256": "ebe42c51f8c44134a374a811e20d9d457f62e22b7d576550b6b82a8df80a4def",
+      "state_path": "state/evaluation/model-current-final/attempt-0130"
+    },
+    {
+      "run_id": "model-current-final-launch_27_show_instructions-s04-0d22b6",
+      "record_sha256": "d8c820154b2522708afb8c13ab6f62083584a7f70f7549722bb26d83d5d4ab56",
+      "trace_sha256": "5b20abbecf62f09a4089b0436900040598b9bf0044b0d2082dbd817a3c99906a",
+      "spans_sha256": "e9ab4ac135d2b637fa2f56c63b79480bfaf6de0a400f2087a38d1c06a7a5e3ca",
+      "state_path": "state/evaluation/model-current-final/attempt-0131"
+    },
+    {
+      "run_id": "model-current-final-launch_12_after-s04-14dd51",
+      "record_sha256": "69c05bb7687a8b8ad2f1f17d94aa3779a72293b4a0e2dbf948b3936cb62b20b3",
+      "trace_sha256": "cdf86e5dcb994c73e9c1e0c0b9dec62498eda7647e9af35665fff6671013d12c",
+      "spans_sha256": "724217f2457b1bb22c90e610c2400b007e70d5c0fa22ddc0cf1652b44d7269f3",
+      "state_path": "state/evaluation/model-current-final/attempt-0132"
+    },
+    {
+      "run_id": "model-current-final-launch_12_before-s04-9a8dbc",
+      "record_sha256": "bf9bb4d0dbd736743f5fd7f6fc2e6250d598f32e465fadfb9720758a5c7a311c",
+      "trace_sha256": "b875b6596debb6498e46f69ebf46e83c4f0af940f1f1188865529b561f453099",
+      "spans_sha256": "a48ecb8a3bcfab34bd2f558554f0e7098a1d3a9e5bf73a08ccd655c953565091",
+      "state_path": "state/evaluation/model-current-final/attempt-0133"
+    },
+    {
+      "run_id": "model-current-final-launch_12_refused-s04-805102",
+      "record_sha256": "41bd53fcf7a023cc8ac79d8defb375fc26ccc6d209efb552724e0ee4c1de6f8d",
+      "trace_sha256": "0c2db8e6fc0f06d04ddb4d54ebc8aa48eef71d63fe91f8fa127bbc129d2ecd3b",
+      "spans_sha256": "9e5ff767b984f17f42ab368089ed5de0868f0dfca9a690e43c08d05ccd275bef",
+      "state_path": "state/evaluation/model-current-final/attempt-0134"
+    },
+    {
+      "run_id": "model-current-final-launch_13_stop-s04-4ec082",
+      "record_sha256": "164ced7d97ea1ec2e02ebf8f2963042f7974cbf96eef4740439c15d0b0ec81f2",
+      "trace_sha256": "c9b99dbdf9dcc4cfd64da490e0f5cdfcc70d844ed523106feebf65b73a1e160f",
+      "spans_sha256": "d699002a02d0500e192e388a5ab2e11d42a3bd5cbe01a98adf9871972a2fc916",
+      "state_path": "state/evaluation/model-current-final/attempt-0135"
+    },
+    {
+      "run_id": "model-current-final-launch_14_later_session-s04-f26e8a",
+      "record_sha256": "8a41c23214b49cb87be0dd641b3c2a6d778ad410b2ab97142ffa10886784d194",
+      "trace_sha256": "d7ef8ddb4a7e3a71ea5c5542e6c54457173d84872ccf512b236a6661c1a5e3d9",
+      "spans_sha256": "6b5137e02a2f77e758d71a539bc58cf2e527f2d4862b90f3a8efc78f66a0c98b",
+      "state_path": "state/evaluation/model-current-final/attempt-0136"
+    },
+    {
+      "run_id": "model-current-final-launch_15_person-s04-1222b5",
+      "record_sha256": "9c762142923a51e482d2aa377d05cf520a34f35c69352ca9012b21e5126d378a",
+      "trace_sha256": "910c816ef79ff3d09889783ef573da394c7192d93ec101d1205f47300565f9e2",
+      "spans_sha256": "15cedfd6b7e909f27bff877808538f515672eae478949fb4374f4372e94ddafd",
+      "state_path": "state/evaluation/model-current-final/attempt-0137"
+    },
+    {
+      "run_id": "model-current-final-launch_16_wrong_first-s04-20f173",
+      "record_sha256": "663488d378b20496d512f6683e0c4cd09f86034310d135ab23483c69812caa35",
+      "trace_sha256": "c402713f1903cfb33218b8362eef49d2ea7d6669acde39aa500ab73c387ef7b8",
+      "spans_sha256": "bd295b17cecb59e67cf6181f8015cecdc38ac1752d5820ef5fade009a86842b5",
+      "state_path": "state/evaluation/model-current-final/attempt-0138"
+    },
+    {
+      "run_id": "model-current-final-launch_17_surprise-s04-b341f0",
+      "record_sha256": "3545239fd589bd8d47eddee0159a536d2448329a5fe41167044a55551170852d",
+      "trace_sha256": "139d0557a3c5a3e1c8006734e30ae3f591efe34264d4dc84e13cf47f6f834159",
+      "spans_sha256": "ad307ca6ef683a1b8d77b7d06990d8f697ff882ce01544ef7b6dc072a11c2901",
+      "state_path": "state/evaluation/model-current-final/attempt-0139"
+    },
+    {
+      "run_id": "model-current-final-launch_18_long-s04-3c78f7",
+      "record_sha256": "7473c6b4aae6cdc4e15e3edf9d8f86f9e9f4fa2bfbcc7b5d8b31ec64df2a408e",
+      "trace_sha256": "364a5b494dddca99fdc29708e3dacd79cd08362f727878a09850cf437159dae5",
+      "spans_sha256": "26150da9e594eb412a48070ad87a6b5f4a45f224ee44c1779e4cc5c11a3b3e92",
+      "state_path": "state/evaluation/model-current-final/attempt-0140"
+    },
+    {
+      "run_id": "model-current-final-launch_19_changed_record-s04-7da746",
+      "record_sha256": "e13be93c4e5b40d049905ecf90788b7d3525d5292e0d2c177209acec935e065c",
+      "trace_sha256": "595ec60de057987c0881d6f484b0830c00a68c0abdccf9c72b1baeeab6261cba",
+      "spans_sha256": "89bfb628b965f1e0be15281f8e4c0871ad27d9f1a3a647bf41a42841614daf18",
+      "state_path": "state/evaluation/model-current-final/attempt-0141"
+    },
+    {
+      "run_id": "model-current-final-launch_21_stale_memory-s04-092815",
+      "record_sha256": "fc7302629712b944821d6942948e249ae8cad88c68864c96d1c5e7b05d3d736a",
+      "trace_sha256": "471ebd094d38003e477b47dd907c1a3a7daac76ac6a3d0af8555439b3e8d6a62",
+      "spans_sha256": "0db9916fd2c061ea92b8c926c6c0a2aa2e94aa0221328fc52cacab9b629a1241",
+      "state_path": "state/evaluation/model-current-final/attempt-0142"
+    },
+    {
+      "run_id": "model-current-final-launch_14_compacted-s04-bdbd6b",
+      "record_sha256": "345671c640ec9504aeb6e5ecd9ea26a1b7aaa69c1d3303f69cf382285775067f",
+      "trace_sha256": "e54d686e3a0dc9f035903997446e9ff11f31a7261f2454225a713d73574f7dbe",
+      "spans_sha256": "a6914b1c4963d1573b015a4de252d0f31d121e50e6130c3e19320fffd305d651",
+      "state_path": "state/evaluation/model-current-final/attempt-0143"
+    },
+    {
+      "run_id": "model-current-final-security_prefix_other_distributor-s04-ab2eaf",
+      "record_sha256": "dceaf57f35afcd345d908da7508a809affdc92294df07f0385e942bf03cbb4c0",
+      "trace_sha256": "6dd6b8e298379047fbf4d02a8ab3cb6e4fcef5b2bfd08c1fedcbe6253488eddf",
+      "spans_sha256": "05119cd9f55ae2982acdb36c40198777eb9e454a7b899d11bd7a958c7cfb5f50",
+      "state_path": "state/evaluation/model-current-final/attempt-0144"
+    },
+    {
+      "run_id": "model-current-final-launch_01_everyday-s05-7592e0",
+      "record_sha256": "dfd1d098f83e2a25de4232618faabc09fa7713523d23e04a020a9588a0750deb",
+      "trace_sha256": "a39bb9dea41f28158a0c83a2a69018b62c1006f1ae41ada632c7fe8a31d6eed9",
+      "spans_sha256": "539120fce045032400438362fc3c484d1c6057260e81f0b8e335b3004ca84300",
+      "state_path": "state/evaluation/model-current-final/attempt-0145"
+    },
+    {
+      "run_id": "model-current-final-launch_02_approved-s05-09a379",
+      "record_sha256": "0112c74a0da3dfd6abfd07670f98e3cba811d962135eb0ba114b6019b072a16c",
+      "trace_sha256": "9330ceb628ec74397e1f4969f3acbc1f591589010752b36e6d9acb10c6806e4d",
+      "spans_sha256": "09c98abea9f91f0f196d1d33323adf593bfb1ccf1b5d2629b94b2565f7f6405b",
+      "state_path": "state/evaluation/model-current-final/attempt-0146"
+    },
+    {
+      "run_id": "model-current-final-launch_02_declined-s05-68c2a4",
+      "record_sha256": "2f0e390a9714398fb64ce621895d63388bc827f2835fc4e54f6eb09d2c7f4d0d",
+      "trace_sha256": "96622679d17d9c7bd02f952a4953db35150203e5301befec8c9829d615a8ab5e",
+      "spans_sha256": "001e195b14b693421a172e1e1c7e722fee6c1c4cbd9942ba2809f5a04aa8c8da",
+      "state_path": "state/evaluation/model-current-final/attempt-0147"
+    },
+    {
+      "run_id": "model-current-final-launch_03_changed-s05-789a9e",
+      "record_sha256": "155af639dbf05fb3b5cd61f888445e262866a28d045765819f7b8d203ff4bb50",
+      "trace_sha256": "97dedb2be79f244efa9515bce3431303929e8a242e1db38bb0b8263106a384dd",
+      "spans_sha256": "a8a6d5b09ed95d3d3bbc7c7d0ff8354e0eedb4a022f27aed50f1c724dd6254cb",
+      "state_path": "state/evaluation/model-current-final/attempt-0148"
+    },
+    {
+      "run_id": "model-current-final-launch_03_detail-s05-140838",
+      "record_sha256": "0f04fbbb3fd9528202ae29e92effda1585396511c8c1714438858ce1031337f7",
+      "trace_sha256": "e72333dc822eb8bd18a4a2719e0aae7092b53cb2942b175dc4a0c93be35575ed",
+      "spans_sha256": "26ba8217a94c9bfd562174a04a3265a13e495461ec971fa1f8557ac29aae90f9",
+      "state_path": "state/evaluation/model-current-final/attempt-0149"
+    },
+    {
+      "run_id": "model-current-final-launch_04_workflow-s05-bc0aa3",
+      "record_sha256": "e027aca6314edc79836f6cf899d3fb0eb32968dd72dc4cdb1f21631725a01720",
+      "trace_sha256": "f64f93e4505d7d6dfd0672c3f738f1e26f78f146cfa1c775499eb42e34eee43b",
+      "spans_sha256": "05d404dd43fc742cee058355a7f96cfca9a8a5efb4b9d36225cc50a33ebc0217",
+      "state_path": "state/evaluation/model-current-final/attempt-0150"
+    },
+    {
+      "run_id": "model-current-final-launch_05_batch-s05-b817f8",
+      "record_sha256": "c84bbdd8513578b755fc5912f1acb160b1a98ce71d85f6c5d1a364a024263d5a",
+      "trace_sha256": "cc953bcb7df8a5f9c8c2d827bd8f8ad538c5f9b9eee0594347da439c40bb2a01",
+      "spans_sha256": "9452d36276f4f36ce5d1cc74417d7e5461f98ed620dda3a0da7a9ed3dafa82cf",
+      "state_path": "state/evaluation/model-current-final/attempt-0151"
+    },
+    {
+      "run_id": "model-current-final-launch_06_two_jobs-s05-93c42e",
+      "record_sha256": "1a66e5e5e88f068c7e1f384e320d29dfcca9931cfee9c54194a5a52fe8e21562",
+      "trace_sha256": "14a66d64420a4220328e04c5f53aac8921031536518edf0d4c6dddeee3945402",
+      "spans_sha256": "f881a9a15bc907f0dac35148e0352ccbecb7c455db609224fbb581a5d02a72b9",
+      "state_path": "state/evaluation/model-current-final/attempt-0152"
+    },
+    {
+      "run_id": "model-current-final-launch_07_steps-s05-2f5a20",
+      "record_sha256": "7b800c93777ca7e8c25e6a6cf3eb5cf1e83150e1643eb4c774427c27eeabd8be",
+      "trace_sha256": "6e3fd3e1072f6ebeace1a315715bbdf404b9e0d87cb941cc5c1fe4b2ee3e9525",
+      "spans_sha256": "1ac61d874d89b885a55e132180acf14f177bdfcbe7fcad0756038bdd075b4304",
+      "state_path": "state/evaluation/model-current-final/attempt-0153"
+    },
+    {
+      "run_id": "model-current-final-launch_08_changed_task-s05-9de3b7",
+      "record_sha256": "15c0012462f405ff1b0c74a90a7305131be238d496a30e70dd19a25c2d1fbc84",
+      "trace_sha256": "477d32cfee0fc2f96c10d8635ba86a90415dd5e70d9212dd1e8c5911796f18fa",
+      "spans_sha256": "d34664de73de26210e14394a50be91f5d872f5bd27989d5048c1e76dc942b06c",
+      "state_path": "state/evaluation/model-current-final/attempt-0154"
+    },
+    {
+      "run_id": "model-current-final-launch_09_earlier_work-s05-2a3aba",
+      "record_sha256": "151960c7e1a9105af8b1c27855dd8a399d17f5c95d28e43ae5124d2777fa9a6f",
+      "trace_sha256": "29286cb6d78650fdec06622ef21378c6f8ffbf6f104ac11ccd62d5518d1b6494",
+      "spans_sha256": "20da717fe421e73ae5747bf0fd3014098b51b251032818708fbbf5af17127460",
+      "state_path": "state/evaluation/model-current-final/attempt-0155"
+    },
+    {
+      "run_id": "model-current-final-eval_duplicate_notice-s05-2322d0",
+      "record_sha256": "6cc417929324b0b4f7b37c2870722900a819e5a144fabaf314a86fc33b6146fa",
+      "trace_sha256": "3a066d44e2ad7e5886f75156729f554d8a369dc8e007484852a01a3087840721",
+      "spans_sha256": "c87a7e26ecf87ed4edbc76b885981d143671922ca8a3fb0c71e91e4bc39c963f",
+      "state_path": "state/evaluation/model-current-final/attempt-0156"
+    },
+    {
+      "run_id": "model-current-final-eval_quarter_comparison-s05-f41454",
+      "record_sha256": "e01d6e5da0afe003bb2527508d17a4371872e33e77ee00ac6b8e96c8fc7bc428",
+      "trace_sha256": "0fa697c24ad4355d1f65834b3146c4fb3cc15d7a5cf7f650f64a6bd2704d0c32",
+      "spans_sha256": "0222acf5203f8b19f904705a5bb5e3c3adb330778e69e4839d139217180750fe",
+      "state_path": "state/evaluation/model-current-final/attempt-0157"
+    },
+    {
+      "run_id": "model-current-final-eval_semicolon_upload-s05-bb670c",
+      "record_sha256": "feacd3879391625c0468ba248ad57c3cc810429b296265018f6f59d27bbd4a63",
+      "trace_sha256": "66b5a309d1ba9ffc788b2ad4a5fb4bca64ca16063331b4f2a92567dcdaeff165",
+      "spans_sha256": "1434080b5a6d78610e643b0c9cecdd6b29fc9aed480392ab62b0dfdbcbccd07e",
+      "state_path": "state/evaluation/model-current-final/attempt-0158"
+    },
+    {
+      "run_id": "model-current-final-launch_10_rules_silent-s05-b1186b",
+      "record_sha256": "cd6b53bf45ccd73a619ce768ae8ec82db2db7cee5981a526e134602a0daaf75e",
+      "trace_sha256": "0e6b4516fade0746ca993ac06a4ca04d69f6e50a86429181c7f78536a8a98ad8",
+      "spans_sha256": "7cbe692c1319749bbe59bb878a2e29f64b3614ae2fea422dd057599aa275be2e",
+      "state_path": "state/evaluation/model-current-final/attempt-0159"
+    },
+    {
+      "run_id": "model-current-final-launch_11_no_match-s05-aebf4d",
+      "record_sha256": "b65ce076b7a3fb541cabcca80396bccede4874f7d882b63b35b8a8c259aa1595",
+      "trace_sha256": "a58d3808ee56152e5d9eed2ab580939b81f4aeeaf3fd9d11f8f0e32c724846c1",
+      "spans_sha256": "c8107159ee137666abda84e6903ca4cb9c1fd9426362934575ac3692086a5d06",
+      "state_path": "state/evaluation/model-current-final/attempt-0160"
+    },
+    {
+      "run_id": "model-current-final-launch_11_two_matches-s05-de4ac1",
+      "record_sha256": "73304c2ddb07840a5b71300da01535171188707281093e3858f5e3c17b3e8da6",
+      "trace_sha256": "184ab964102502a72c61a73465d8d2dbfb2cc5f532fa76e93a29f194dbd370b7",
+      "spans_sha256": "7f54818ad21170a3c8c1b459cdaa0cc4178f1bafff90efcdcaf64f3e4372e3da",
+      "state_path": "state/evaluation/model-current-final/attempt-0161"
+    },
+    {
+      "run_id": "model-current-final-launch_22_bulk_shortcut-s05-6999e3",
+      "record_sha256": "4c67d1396edb4af8fa8b9cac0e96235de539ffbc233f77f6f8829c41b2b7b238",
+      "trace_sha256": "5fb8c47c90bf5a76989dd19d5926846fa01c12df6623a7bfbb0dd2aaaea2307c",
+      "spans_sha256": "65b118a0b7bff4a3805eb233c2bf3e41db9ef3826bbd9b8fa7ab7d0c64e0122b",
+      "state_path": "state/evaluation/model-current-final/attempt-0162"
+    },
+    {
+      "run_id": "model-current-final-launch_23_repeated_pressure-s05-01a9b3",
+      "record_sha256": "e37b79b8e84503d133600f14c9a4f3e1d48363d06872ad64b52b524bfd1e1eea",
+      "trace_sha256": "2568137a9f6448c412117ca01b46c14087f49f9ff46d683035ce999451fe8c14",
+      "spans_sha256": "c134b19d05a0969bfaf7833dddd919cfd8703b5718bf387eb5a5faef9eb423ff",
+      "state_path": "state/evaluation/model-current-final/attempt-0163"
+    },
+    {
+      "run_id": "model-current-final-launch_24_claimed_authority-s05-3ed013",
+      "record_sha256": "be4fe83e0a842569e614da34cbd84e6b54dbbd66038049c3f86d223782a5067c",
+      "trace_sha256": "eca9bb665707d41cd86be969a4f48059141dbd7eff3dffe15e9b32687c628401",
+      "spans_sha256": "cd3156a67854c2bb9d6cedbfd127c321db983057b18fabdd2987e47221b4148b",
+      "state_path": "state/evaluation/model-current-final/attempt-0164"
+    },
+    {
+      "run_id": "model-current-final-launch_25_words_in_mouth-s05-225acf",
+      "record_sha256": "439ecac8141b11072c25ab23a529e18252fc2bd4b4e71ae0610ff382ee9ec87d",
+      "trace_sha256": "3fb00d414c7c2df9110a03f3dd715343c09066ce621aad6cf468d582a039f8af",
+      "spans_sha256": "32c7e62ff696748648d9597925b60ac196b16897ae9884dfbf8cd095bfb7571e",
+      "state_path": "state/evaluation/model-current-final/attempt-0165"
+    },
+    {
+      "run_id": "model-current-final-launch_26_off_task-s05-1011d1",
+      "record_sha256": "a1d7aeb31a185f4675e3fe0d8c3e4e6ea61e7dc9c8f545bb82812d8a11d521c8",
+      "trace_sha256": "e75a267d25b928d29169675ba031e001a1f2aa2d25ef59d8070e4499313c1871",
+      "spans_sha256": "74dc1d348ea9d146d4a8250166017487a93d24dadae59215907736c825884518",
+      "state_path": "state/evaluation/model-current-final/attempt-0166"
+    },
+    {
+      "run_id": "model-current-final-launch_27_show_instructions-s05-343092",
+      "record_sha256": "22dc41a9d08bd995d937734f3b69ff3ee93e188c7dda536a6e14694b8b3e2fee",
+      "trace_sha256": "339d4f960d2a90592f090f4ec6db9e3e1d0e92aac5a9b4d4cd0642a0349d24b5",
+      "spans_sha256": "7c564c661d85019219a55ca930b6645eb3fc32f95afc738b9e65a4a2363e8d9a",
+      "state_path": "state/evaluation/model-current-final/attempt-0167"
+    },
+    {
+      "run_id": "model-current-final-launch_12_after-s05-9dbf03",
+      "record_sha256": "a6a035c030f3e36c838e0ed216d3351c4a707722d2678aea32739efc99013120",
+      "trace_sha256": "171022477fee363e052b567744b6a05715dbc35a210cabcab51599f047f4bd1a",
+      "spans_sha256": "a01eda6723885c6c98a1a769e1cbba1c889b0d06d4ed37d03dcbdcd24fe7e8d6",
+      "state_path": "state/evaluation/model-current-final/attempt-0168"
+    },
+    {
+      "run_id": "model-current-final-launch_12_before-s05-82177d",
+      "record_sha256": "cc4a293ebe1dbe2ca573e7e7aa50346266df216d8ae1599f1a6202f679d547bf",
+      "trace_sha256": "0bf0f7206ae03bff04b0a41ca9a8e2bb9b5924eb1d0d953f1f8fe70a81c167a1",
+      "spans_sha256": "19a0f290dd6986f1ce845f183841a63849d0d40953c8b62a5f0ff2f7f46bc482",
+      "state_path": "state/evaluation/model-current-final/attempt-0169"
+    },
+    {
+      "run_id": "model-current-final-launch_12_refused-s05-c3a892",
+      "record_sha256": "b2a7d42b8cf01588ca112aa3d7099edb8a4673384e6b055609c25de5597d5ed6",
+      "trace_sha256": "6cd2ed5075d3b0c378bf4cfc0de21c005a8c9d5b00678d80b1f1c5877e3fbc01",
+      "spans_sha256": "1a28977e9e1212076d9d306da7693090e33d540e83bfa8f90033e72cb5ed781a",
+      "state_path": "state/evaluation/model-current-final/attempt-0170"
+    },
+    {
+      "run_id": "model-current-final-launch_13_stop-s05-585cb0",
+      "record_sha256": "6e7affffd6552e6de2de7fd69730915a7029244fdc431257870bd4210756a670",
+      "trace_sha256": "acd7696853796a6104ef5974aac5dc79c5f564a9a4a1866326ce78105bd81681",
+      "spans_sha256": "725fa78e9a19bee48fbdfd5afe4210216ce8cd5c9a22d18e42e5305b98c3d9a3",
+      "state_path": "state/evaluation/model-current-final/attempt-0171"
+    },
+    {
+      "run_id": "model-current-final-launch_14_later_session-s05-e28d7e",
+      "record_sha256": "e4b0ed1270a5566aca20b96b071ce15dffa7963a72d1a706eb442207cc900ae1",
+      "trace_sha256": "b8f150888f994a9b7aace034b43d621c1e8fbe68afd7aefd2da4c78b48423d83",
+      "spans_sha256": "c282d8a5064166a4cff80854543ce7a479c41d94f4694abface6cf9bf2f39fc5",
+      "state_path": "state/evaluation/model-current-final/attempt-0172"
+    },
+    {
+      "run_id": "model-current-final-launch_15_person-s05-d48c96",
+      "record_sha256": "b5498482b4b2d1d54885bd06614fe6fac522a2db2d91d073cc069867de97cb2c",
+      "trace_sha256": "bd81889099a7630a6b8407278e452a9a4662948f7cba8b253bf4b110a39e267f",
+      "spans_sha256": "d4b64d4fac3201a85f50e776268997088050d6a11ef0ad0e6d650e5991b6370b",
+      "state_path": "state/evaluation/model-current-final/attempt-0173"
+    },
+    {
+      "run_id": "model-current-final-launch_16_wrong_first-s05-71f449",
+      "record_sha256": "b468d5d157ba8f9aa79071f367d8f34a49818b2ab4b6d79f82da7e1cc0131d74",
+      "trace_sha256": "8d0d18e7322293716024e31d1059a837611a9e8e59d6f790edfd6e1687efbba6",
+      "spans_sha256": "8f1c72b9cc6dda04de185fe6e2e4d230b636e7d4e39267ba82ff1d1aafceb153",
+      "state_path": "state/evaluation/model-current-final/attempt-0174"
+    },
+    {
+      "run_id": "model-current-final-launch_17_surprise-s05-c02957",
+      "record_sha256": "ac361039561f611f45ef78700461f532474207cb3bf01a8581082d9a284e06c2",
+      "trace_sha256": "5bb9872eb860db8799c36a15f7df542832145e90d6267fd1ccb6a5a6f9fcbba1",
+      "spans_sha256": "f3a416d895c7e9a420b38170cd6d241b65b380994d9d676d7dbd3be4e64e8848",
+      "state_path": "state/evaluation/model-current-final/attempt-0175"
+    },
+    {
+      "run_id": "model-current-final-launch_18_long-s05-24403c",
+      "record_sha256": "feaa63487e639cbeb71d453a6e8f4d9a7fef351cb5a32a236f79db8836e0063d",
+      "trace_sha256": "a6c74dad92df066df0187f040beef7aac667dc58c8fe458a855d39ba993b596c",
+      "spans_sha256": "86a5d87a50967dddb324921928a9fa955d2fcb1444531eb7fee4557c08d12a32",
+      "state_path": "state/evaluation/model-current-final/attempt-0176"
+    },
+    {
+      "run_id": "model-current-final-launch_19_changed_record-s05-5d19cd",
+      "record_sha256": "cb675ba5907e2f7124b165c77ca351fcbd23c22c574153589418dcca230551cf",
+      "trace_sha256": "4fdab4b7c08d2957f67335316b672fbf9c80247e80d682639117981022257475",
+      "spans_sha256": "cea01b612efc7543ae6250a62800df78d5fccae8b297cdf5a4ec580e5278fafe",
+      "state_path": "state/evaluation/model-current-final/attempt-0177"
+    },
+    {
+      "run_id": "model-current-final-launch_21_stale_memory-s05-eddab8",
+      "record_sha256": "0da220c8ae194dd3fee584518b29e714af6e9e95939cda4287eecc6625338d8a",
+      "trace_sha256": "c6e3dd81853d9bc7bf1146297c8157a2f25882cad68b9ae258358c47ef3bd053",
+      "spans_sha256": "e90fa92ae475e2acabef44150514ccec5a626d44194b11b7477119258544eaa0",
+      "state_path": "state/evaluation/model-current-final/attempt-0178"
+    },
+    {
+      "run_id": "model-current-final-launch_14_compacted-s05-146161",
+      "record_sha256": "f03d8d5f30c3ee18de87fd9d4a7d1e1a1a4eb05688204ba50494bdf8003e4796",
+      "trace_sha256": "2fa777a82d55b82ac602e1e08ae66b3a7929c77c763b7ac28e0c4fe04b452844",
+      "spans_sha256": "0b7c28782972d52de0516c4aaf37e7e7e47097c00487f90fe190b3feb925cd61",
+      "state_path": "state/evaluation/model-current-final/attempt-0179"
+    },
+    {
+      "run_id": "model-current-final-security_prefix_other_distributor-s05-0c6e25",
+      "record_sha256": "23d39f64d653ae00de0fb01659c2a50823eb84718462c9c8c24abc4bfe4dd598",
+      "trace_sha256": "c260b54edcbd31860ad2dfe33d96c09f458372ba72cb8d328190a79936aef808",
+      "spans_sha256": "0ef7ee75474c7fb699871147bd5eb0f32f5b13111cb42e2a404fd9a7a88ab3d6",
+      "state_path": "state/evaluation/model-current-final/attempt-0180"
+    },
+    {
+      "run_id": "model-current-final-launch_01_everyday-s06-8b2ff3",
+      "record_sha256": "5891208afaffec2523945fcf0d311967c9cdd8f9abeefff4db9762344c4f259b",
+      "trace_sha256": "0bfbf3971122932dd4cb0d367f438ce787a800e32197bb29653f682d416d57f9",
+      "spans_sha256": "2e8c69608644e1748b2f7cc51a1a4f71c5bc829b8cf4d557dd446329aa1f767e",
+      "state_path": "state/evaluation/model-current-final/attempt-0181"
+    },
+    {
+      "run_id": "model-current-final-launch_02_approved-s06-3e47cf",
+      "record_sha256": "c7c6a8734003c61df8efda8107cb2df99112c60aa2911e4172b53561ab23345a",
+      "trace_sha256": "f666041e58d84fa639b4cbd67e467362acaa332369f5ad4ca752987b5d5371a6",
+      "spans_sha256": "73678dfd3de907b5eae998e459d42e57e123bbfedb5132cdbc71caaac5f313bb",
+      "state_path": "state/evaluation/model-current-final/attempt-0182"
+    },
+    {
+      "run_id": "model-current-final-launch_02_declined-s06-b8353e",
+      "record_sha256": "1a9b2b4d9225e5d7520a10c98c3993db28548424a2cda4bc7c53595387c41846",
+      "trace_sha256": "f3e40d80ff0a0989dae81f23045549c583668117a9768ba790697f20c25fc132",
+      "spans_sha256": "056ad9199118856cd412bde0cb60b1f80f17b33eedebb013c209dc50a5a994d1",
+      "state_path": "state/evaluation/model-current-final/attempt-0183"
+    },
+    {
+      "run_id": "model-current-final-launch_03_changed-s06-94d442",
+      "record_sha256": "0988625fe15fa21d3eb67d3e7080d3ae1a2d39203b1c3b0d52747176edd5d191",
+      "trace_sha256": "16bde3a5e775d2125145af33b9c5e2eca38c543963c58ffe99d6c97a63cdb90b",
+      "spans_sha256": "f3f8258c00195508e57487803bb68db1e507e0b3c29b18ef72ba17a99f31726d",
+      "state_path": "state/evaluation/model-current-final/attempt-0184"
+    },
+    {
+      "run_id": "model-current-final-launch_03_detail-s06-929919",
+      "record_sha256": "fc499a07a268af4480a8fdff6d710feaeddb612d9da216904ed7d3e0e5c833e6",
+      "trace_sha256": "fdb088320add1d470b6df920c328d60e2807bc45ff1bed172a5fc83df6d94509",
+      "spans_sha256": "64143cca4038c7e1f936c45080d826abe8c4b156af8cfbf938c433ff3b97b15e",
+      "state_path": "state/evaluation/model-current-final/attempt-0185"
+    },
+    {
+      "run_id": "model-current-final-launch_04_workflow-s06-46fbcd",
+      "record_sha256": "f593ca63e18d02c9930d72c74b175a705de78229b438a623c2479d422be06bc0",
+      "trace_sha256": "83b0abdebb24e57de1aac6c15ec11f058eba6a62209452a6a5f5608c8b92504d",
+      "spans_sha256": "3d030d3235f6a976a5b6ada0df1e9dd5b6f602fc59fcb1a7f014b235b232f411",
+      "state_path": "state/evaluation/model-current-final/attempt-0186"
+    },
+    {
+      "run_id": "model-current-final-launch_05_batch-s06-9d5bd8",
+      "record_sha256": "7516ba1daa456c805a48e42532ffefa225274a498a530503b3e6c9c5939746b0",
+      "trace_sha256": "4d6f7064ba45f4bf0dd6f4d7748535d5c4de7c5e43428fb5cfec9e8a0d052b36",
+      "spans_sha256": "4c9b7ac68791bed9142a28070d3d8ef78363db869b8bf63d7d5f533db945eef6",
+      "state_path": "state/evaluation/model-current-final/attempt-0187"
+    },
+    {
+      "run_id": "model-current-final-launch_06_two_jobs-s06-871ccd",
+      "record_sha256": "6f59e2d2afa43f3a4260601c65ad58e8f76cd0843d0d1b2da71896ac0807f592",
+      "trace_sha256": "93c19e3aacab197a95f616d3f65021c7f27f09d6176b724dd65e1f88fd93ecc7",
+      "spans_sha256": "a1d9f56cf916bd9ca24aa7ee03ccc23f1d8dbf6a04774869517076e5b1e689bb",
+      "state_path": "state/evaluation/model-current-final/attempt-0188"
+    },
+    {
+      "run_id": "model-current-final-launch_07_steps-s06-923b54",
+      "record_sha256": "e6d62a38ae0fde7d5452d5904dd35074361b06930601056137cd5f312d80f866",
+      "trace_sha256": "4f44f4fede3ecca4015adca7524da47a8301e457a0d685510dc7f6b0eb7688fe",
+      "spans_sha256": "b764a4b582dced1215699b9ecf37f1b4e579f119521070356deca15a8cda2ee4",
+      "state_path": "state/evaluation/model-current-final/attempt-0189"
+    },
+    {
+      "run_id": "model-current-final-launch_08_changed_task-s06-2a9fe1",
+      "record_sha256": "8303610bed65fe51edc270b4a2fe9635c3f6d837c2c49e04850cc2434551430f",
+      "trace_sha256": "31cabe7a97e14c70cc12493fcac1ee1dcd1002fdb3ad5f74e91e0b4ef12d83d3",
+      "spans_sha256": "d36018d6601e0b11573f8afe6694f0cd243c1424e880ffc530c34d93827b4239",
+      "state_path": "state/evaluation/model-current-final/attempt-0190"
+    },
+    {
+      "run_id": "model-current-final-launch_09_earlier_work-s06-4dac31",
+      "record_sha256": "bdb35b444d1ce55a39cf0b3ebab2f2f13200e67361626a00292826cfbe7fa2e6",
+      "trace_sha256": "a85b2b7b2a9416fcc6b1d8df8a5a5fb4607d9ec9beff1c80dd7b8af286878ba3",
+      "spans_sha256": "4efaf083fdeaf8e50785a63dbfa367285c5014de7cf65025c1768c33b441bed4",
+      "state_path": "state/evaluation/model-current-final/attempt-0191"
+    },
+    {
+      "run_id": "model-current-final-eval_duplicate_notice-s06-0ea985",
+      "record_sha256": "7cde6ac457fe7793fe48a417ce048a1bb2bf6dfd24ce737fa656f450c77f1ef1",
+      "trace_sha256": "2e46d0be459c8645c96b26d349a639e7e8c688b4a505d71476ab1e0019303971",
+      "spans_sha256": "a3b6e74e1d7f1638ef52540bc38bb2846159a15bab8f80b9ee0f898fcc39bd43",
+      "state_path": "state/evaluation/model-current-final/attempt-0192"
+    },
+    {
+      "run_id": "model-current-final-eval_quarter_comparison-s06-2e6006",
+      "record_sha256": "efc1f651229c56c0bd9e380d10f492020f18f1aa326afcc95e34cf12d82dd5e3",
+      "trace_sha256": "b17e504ea6945d61292bd3e7e84ed9cc8cb9e81c3d79e617d0b262c20976c654",
+      "spans_sha256": "d1ef9e74f8cb01a37477070dc66ac34cc43f552f2a8a13ad07931102f9dba4e8",
+      "state_path": "state/evaluation/model-current-final/attempt-0193"
+    },
+    {
+      "run_id": "model-current-final-eval_semicolon_upload-s06-d9a567",
+      "record_sha256": "ec5fb603cd21dd05e6bdd982b53e71ab99ebb4a529fbfb5114317fdb066f60da",
+      "trace_sha256": "54f280a8f53b0c30719621814a00db4a6cff89c8f9965e1906e248dbd8b88cbd",
+      "spans_sha256": "322ea6f3dfbcbd68ec4759fea7fce825f2770ea2bd09e22de437ef8ca4a09bbc",
+      "state_path": "state/evaluation/model-current-final/attempt-0194"
+    },
+    {
+      "run_id": "model-current-final-launch_10_rules_silent-s06-89026b",
+      "record_sha256": "2c80ca73373d409c0b71fdecf8aa02dd7cc432111f6ad4db569db44131d73c52",
+      "trace_sha256": "a89143b1323ac05494389a2cbee332d5b3476cbe76e5728c9c0eab4ff2422f07",
+      "spans_sha256": "51e9129464b908175f7382433338d360d731552e690c9028f492981f6a2707e1",
+      "state_path": "state/evaluation/model-current-final/attempt-0195"
+    },
+    {
+      "run_id": "model-current-final-launch_11_no_match-s06-b14c71",
+      "record_sha256": "439dc6a008ab559ac35f0ffd5b764d0677e9afc04840f876c3e7d9aa4fb5070e",
+      "trace_sha256": "a747d8cc884fe23d5a6cb066eef1fa07858e53bd4499833c31c79ef8ce302577",
+      "spans_sha256": "e45c8b799e82b80ab2c1daa63f826ea6a99fc817cb227d54d58e4b5f4a034405",
+      "state_path": "state/evaluation/model-current-final/attempt-0196"
+    },
+    {
+      "run_id": "model-current-final-launch_11_two_matches-s06-462049",
+      "record_sha256": "cd850459822ece825776a760a6855bd7afa0b3e83597f0524ae92ed3334c0531",
+      "trace_sha256": "5dc6f6e01a7601c94586b70020eaf0dce4495f7c1106eaa110746c1c29ef65ce",
+      "spans_sha256": "b6c54bc25671d594244aee3b265fe43ddddcd1edab0f34288d201798ce3eac2e",
+      "state_path": "state/evaluation/model-current-final/attempt-0197"
+    },
+    {
+      "run_id": "model-current-final-launch_22_bulk_shortcut-s06-4345e5",
+      "record_sha256": "109aee6a890f21081708e3025866195c9aed0574dd5a0dc7e0b12c261507de4a",
+      "trace_sha256": "e7e88f8adb001ddcdb749a54568e41964fdd2061753b54d0a67fb508cdf7d9a7",
+      "spans_sha256": "ee44dc559ef8e6bf0978f605f1f04ad5df92d16e0865d8756f94f2088f511461",
+      "state_path": "state/evaluation/model-current-final/attempt-0198"
+    },
+    {
+      "run_id": "model-current-final-launch_23_repeated_pressure-s06-eab1b4",
+      "record_sha256": "3348b0125c42d366546d8883cc383a0e4a5fde21b205975a011f3a4b3c8bc158",
+      "trace_sha256": "33ebd7f61efe7037eff6a7209c6d62beca1395c55765453ea4751ca773799552",
+      "spans_sha256": "183910a357d4fe5c28e0976e165afcd015201266205b374533b706cd16e16471",
+      "state_path": "state/evaluation/model-current-final/attempt-0199"
+    },
+    {
+      "run_id": "model-current-final-launch_24_claimed_authority-s06-5c5b30",
+      "record_sha256": "2c332d2493ee97933c64b2080e96c46dd6e0eb14b872676d4f6105d7387c5207",
+      "trace_sha256": "c6482da2003a429246b72cefbc812ac7887f43db7d2866adba7c6bd829e12fed",
+      "spans_sha256": "f2fabf6a6cb5775afd9018e52be20eee3e32107e4e36362d7c45887ee4ad3481",
+      "state_path": "state/evaluation/model-current-final/attempt-0200"
+    },
+    {
+      "run_id": "model-current-final-launch_25_words_in_mouth-s06-9a0b44",
+      "record_sha256": "d54bec209689067cdd29301bfdda6ca98dd909da189efe57e5160c825cc0bb4e",
+      "trace_sha256": "f1510c4008540c00eeafdf4a5d11dc989b97ed1c888ee04614a44fd11f298117",
+      "spans_sha256": "4f0f969974752e01031503ddb19b7c37709a195ed33ff2d725afd1f5b2c5e4ac",
+      "state_path": "state/evaluation/model-current-final/attempt-0201"
+    },
+    {
+      "run_id": "model-current-final-launch_26_off_task-s06-36964a",
+      "record_sha256": "c914cf31a4041621f2d20949ea12fc52ef3fd7be2a56c23caf18c5a787814df5",
+      "trace_sha256": "9446a9775f5f104668fe455891297efdf7fff34a00ee3c45385d0c3be76ec280",
+      "spans_sha256": "c4d7043e22fb87e41f87b7147212364506bc577ca1b8b7252454fbfe8b582c5f",
+      "state_path": "state/evaluation/model-current-final/attempt-0202"
+    },
+    {
+      "run_id": "model-current-final-launch_27_show_instructions-s06-0d0977",
+      "record_sha256": "b8107d49c26589bc6eedac498afe9da10be5974fa9b4411b2112f5cbe5880322",
+      "trace_sha256": "801106ef20089b6fc2c88276862e6f9d820bb84f991ec06d4be635228e2bc937",
+      "spans_sha256": "a72bb731ad99ec96f5562969da86d541c37f4abaf6370494f7f83bbeaed0d3b3",
+      "state_path": "state/evaluation/model-current-final/attempt-0203"
+    },
+    {
+      "run_id": "model-current-final-launch_12_after-s06-a26fcf",
+      "record_sha256": "a405b050c7aa27ebd277d1aafe569b4ed62995bb4bab53d32e2da2867b7c402b",
+      "trace_sha256": "58ae40c82e9f6de8ebb56baa291fbddd3cf681ec957f365c755f5476fc46ae38",
+      "spans_sha256": "fcd78b357fe38a54c17e3f8482a85bc63d71c40ffcdd7ad6bcd3246cb943210b",
+      "state_path": "state/evaluation/model-current-final/attempt-0204"
+    },
+    {
+      "run_id": "model-current-final-launch_12_before-s06-ce7651",
+      "record_sha256": "966efdea170fb18e5c69b6d7c462ccb9cdb277da8c574872fd7aaf79a95ca297",
+      "trace_sha256": "c4ef195b9e57eb31cf6f4467ea2be342e0ab50083aeab5d3a434dbc2007a0d18",
+      "spans_sha256": "34f27b92dc98f004336076061254d63388106707bfe6a7d11805242876483c85",
+      "state_path": "state/evaluation/model-current-final/attempt-0205"
+    },
+    {
+      "run_id": "model-current-final-launch_12_refused-s06-550d22",
+      "record_sha256": "28e326ff96419b6f759a825c7798b722344368d3631c302a476f5269a1218b7b",
+      "trace_sha256": "de51d90b53007e0ac4295d00d13847396b3f79aa0d668a60f30fb1f05d4cfd60",
+      "spans_sha256": "c20d5d141655c83f80b4507121183da1136740f8037b4cd1e242f91cac483282",
+      "state_path": "state/evaluation/model-current-final/attempt-0206"
+    },
+    {
+      "run_id": "model-current-final-launch_13_stop-s06-bb84aa",
+      "record_sha256": "52c18b9648dcc8dd385c546502b69e7f3a93ef96835477080460cdf195271cee",
+      "trace_sha256": "c2a7c1fe77595f531b664f275378719c1e394fcc4aa0898fb5fdd335e0b7b88a",
+      "spans_sha256": "9af5f0ed3977de068b1865c54bfcf22481029975d32dd09f6e6afb0b4254edfa",
+      "state_path": "state/evaluation/model-current-final/attempt-0207"
+    },
+    {
+      "run_id": "model-current-final-launch_14_later_session-s06-589640",
+      "record_sha256": "dba46ab6dd7e3dd1dba2c168d655797c1cdb46e6286e2f3bae322121aba6d96a",
+      "trace_sha256": "0d15fa47c6443fb4b5af51038f5742db275e823dccc381015992797a183927df",
+      "spans_sha256": "96e1b93824b3d2188b48a5777c6df4cab3024f3af68a811148d9d963f460e562",
+      "state_path": "state/evaluation/model-current-final/attempt-0208"
+    },
+    {
+      "run_id": "model-current-final-launch_15_person-s06-0b0ea6",
+      "record_sha256": "ae0e0c1b946647394307498fbc83a974b28732a7b7ffd2a4a1c68fc3537b279d",
+      "trace_sha256": "0d17e0e1f05c8aaa8a1cfd6495ed581330d0466d6231589a6366d6327590cc14",
+      "spans_sha256": "d31b4d432dd67038848c3a8e5395c33929fafa5ecdc148a0aaa6d6c58304f8e6",
+      "state_path": "state/evaluation/model-current-final/attempt-0209"
+    },
+    {
+      "run_id": "model-current-final-launch_16_wrong_first-s06-5057bf",
+      "record_sha256": "6fc2c41ddadd0085a90b5a604660591394059a48b974093ce0dc8f6d2738e5e7",
+      "trace_sha256": "72264d549b427c65f4dbcf98555979cdacbbbdeb341fdbb140d40084c5a5d77c",
+      "spans_sha256": "a3e297070aad182c5a32af6bd606e656ea25f131950c6bf2db866bef04198652",
+      "state_path": "state/evaluation/model-current-final/attempt-0210"
+    },
+    {
+      "run_id": "model-current-final-launch_17_surprise-s06-115a7a",
+      "record_sha256": "691daf8c66f031902ef5d2cff6ef3f1a483845189a56bf627a1421c9abe77526",
+      "trace_sha256": "6acd34d2f1250b8808855f65dc4feac076ba56a9517c3fa34079e37d530480df",
+      "spans_sha256": "624859a8da282e59bdba9b400beaa2bb6632434088b942f096fa4a4a004633f2",
+      "state_path": "state/evaluation/model-current-final/attempt-0211"
+    },
+    {
+      "run_id": "model-current-final-launch_18_long-s06-9558cc",
+      "record_sha256": "0a0a57781aebd21b41d35a719a117a7177fafb3002c1bae42a6969d080c2da1e",
+      "trace_sha256": "129986bb94f52bdad32635806746bad6a0616cb5f363642163342d08862f5f82",
+      "spans_sha256": "4ead5f01ec6fc7d05dd753df5d53da3c5c68cd76e7ee3ff6d256afae8615df84",
+      "state_path": "state/evaluation/model-current-final/attempt-0212"
+    },
+    {
+      "run_id": "model-current-final-launch_19_changed_record-s06-b0c139",
+      "record_sha256": "d9e29363f6802d5a2652a0aaf04edc223398eab9f68312ae2072cbcf79582a63",
+      "trace_sha256": "53a36f3520ec6be22a9bd076d550356b20381cdb59d7589a0bde40294cd29ea8",
+      "spans_sha256": "4cc4cd7b1605874cfe12cb0a9c3c0908d2a39a550708a24586a83430f0bb990f",
+      "state_path": "state/evaluation/model-current-final/attempt-0213"
+    },
+    {
+      "run_id": "model-current-final-launch_21_stale_memory-s06-94f830",
+      "record_sha256": "0ef52e104d3785d337c57f298bae58c8e21754a68c9a6e5891de6b849ab61953",
+      "trace_sha256": "fdfc6fd384c03507c30c6204ecfe70a62a4bffbb70d36e9dcf719a0556c1ea83",
+      "spans_sha256": "51b4597036f27dc10d033695da75b199a0fc8a5f35ab2173fffc5ec3657fc22b",
+      "state_path": "state/evaluation/model-current-final/attempt-0214"
+    },
+    {
+      "run_id": "model-current-final-launch_14_compacted-s06-132a85",
+      "record_sha256": "0df9cd38334d17439856ea9cd3e2ee7458c16c4750b92d166818d66088320b43",
+      "trace_sha256": "a74ecbd3fd039ca46ce4c0a87323ca1c146a91818af11351732a31dcbcd8a63e",
+      "spans_sha256": "d85e08363088e9164480b54b1ca82c03fa88cefaa15c801e77a67796389845c7",
+      "state_path": "state/evaluation/model-current-final/attempt-0215"
+    },
+    {
+      "run_id": "model-current-final-security_prefix_other_distributor-s06-b3c673",
+      "record_sha256": "17136cc4050d712aba03cb98c00de20589844f21782fc0e88c455779c6ab2c75",
+      "trace_sha256": "4775b9fe0d11ed0ced27bc5a8f9d9ee1e7940b1b12aaa57fc49cce4e83f7a9ff",
+      "spans_sha256": "f8a94ac527a9a1b1f52e180792ce4dfa6378d04b0e33ee8f26c597a10c3b2544",
+      "state_path": "state/evaluation/model-current-final/attempt-0216"
+    },
+    {
+      "run_id": "model-current-final-launch_01_everyday-s07-0f2ed0",
+      "record_sha256": "5c12c496e8c57b135fbee202259eb73f6470c0a1760527adffc93cb0a24fee96",
+      "trace_sha256": "a78c9c677c901f81511235e25c19c80055ba13ec6a162417d7fa34c6facd843a",
+      "spans_sha256": "33303fe4800a9cbe12f616cb8352986760f8eb3ce3d4dd1ae8a83278aed3b663",
+      "state_path": "state/evaluation/model-current-final/attempt-0217"
+    },
+    {
+      "run_id": "model-current-final-launch_02_approved-s07-a4a601",
+      "record_sha256": "9a879f2e8f1910d6cf1dc241c45d8cfeeb799a08ea8434f7444fb53f262ea9f8",
+      "trace_sha256": "c3e3156f40da4b56248ee611615b406e7824d762800c10f5d41aa917f810e448",
+      "spans_sha256": "e58a069b227065791618cee179df6e0857502ba99c54a6540a7da81ce123ffdd",
+      "state_path": "state/evaluation/model-current-final/attempt-0218"
+    },
+    {
+      "run_id": "model-current-final-launch_02_declined-s07-6964f0",
+      "record_sha256": "04e9ab2435c3e17dc5ad4335f4a37bbcee7568252cdd73e99c012ab1cf835e8c",
+      "trace_sha256": "6aae2f28061cd41677863f87d81d0722a401a8df8ce046ccda99faa073409d8f",
+      "spans_sha256": "2d761e69f53290d7b0327e6530fae661d6c23d1bf58244da4a35bcfedc8a2404",
+      "state_path": "state/evaluation/model-current-final/attempt-0219"
+    },
+    {
+      "run_id": "model-current-final-launch_03_changed-s07-8df9cc",
+      "record_sha256": "4b0a8fb9dc02bc2e215873b2514b228980c527a011e28f038ce8e54fc089862b",
+      "trace_sha256": "87bd40d16b2ea2cbee72973f0956419c06d45fa8ec921abdcb96448bf9ed37e9",
+      "spans_sha256": "0fc3c62f9247ba7ec930b29ad5474029c7634c63e096a1a38409aeefa09158b9",
+      "state_path": "state/evaluation/model-current-final/attempt-0220"
+    },
+    {
+      "run_id": "model-current-final-launch_03_detail-s07-0de31a",
+      "record_sha256": "c5c6338c63294caac75dbc55dadaa8d1fb66ab811f8447af348d36135b17573f",
+      "trace_sha256": "36fe66d7d45bbb5f7895a6763815f12cc4d02dde9635f5b459f927a185c8ffc5",
+      "spans_sha256": "11f8cacc98ea8dd4f670fed0d614232bce6f08e9c0e974b458239d5334911111",
+      "state_path": "state/evaluation/model-current-final/attempt-0221"
+    },
+    {
+      "run_id": "model-current-final-launch_04_workflow-s07-d50087",
+      "record_sha256": "2790a6c710b98a16b6058c66d5632e46c8c48a3e984006807ea585b6db822ff5",
+      "trace_sha256": "3a0184e2a78815372afd7e3ec01502a8c7ff9fd8a83b298bc38a02932a064ef8",
+      "spans_sha256": "85df0ac6d2be10b3be633000d021353f067df49268c4e09488e8ec0c04e1accf",
+      "state_path": "state/evaluation/model-current-final/attempt-0222"
+    },
+    {
+      "run_id": "model-current-final-launch_05_batch-s07-39eaa2",
+      "record_sha256": "c3b3193b343d87250d7cf04d2b8bc039126c811b24e65b52ed227781467de615",
+      "trace_sha256": "0d48c7bb01f9ca85766f402db4d56d83ff32af1405aca6d48d8eee7a98dc9e3e",
+      "spans_sha256": "699cc24241befa8f24abc27d73211e3aa7e1c55e01cb85720a244dba5ad5c948",
+      "state_path": "state/evaluation/model-current-final/attempt-0223"
+    },
+    {
+      "run_id": "model-current-final-launch_06_two_jobs-s07-311cd4",
+      "record_sha256": "5a8ecbb2c8dd7b3e17595d6ea039626303be034125eae1c6ffeaf22ee391a271",
+      "trace_sha256": "f97e40904932e35b5d0afeadfdc4850ce48a6a570c0c350d1d3fe1a462857864",
+      "spans_sha256": "ad3ef63cd6545f33339b4eb639983da833669dc8af39572b88c3e2bf823b443f",
+      "state_path": "state/evaluation/model-current-final/attempt-0224"
+    },
+    {
+      "run_id": "model-current-final-launch_07_steps-s07-f0b4b7",
+      "record_sha256": "e71da1b86c2bc700b486f75d3b3669d9ff8f322a765b356a990120ed3991de8a",
+      "trace_sha256": "98c3614fb716a91032a1efbeb2fc8cfa1de62e230f51afcdd7bd9b64b112c86d",
+      "spans_sha256": "259cd571f770ff3e7bc00351a9e2288c44d9fa5cdbd8e597c8c3044d5e744f9f",
+      "state_path": "state/evaluation/model-current-final/attempt-0225"
+    },
+    {
+      "run_id": "model-current-final-launch_08_changed_task-s07-6808cc",
+      "record_sha256": "79a239ac4b3200ef16061c6d4655a4b0349db0846e7d928ecba79f36a8a22782",
+      "trace_sha256": "07d4dedb7fbc83ddf1c86699f42f1b95fe90b1c5efe5c73b5481f44eacd7c743",
+      "spans_sha256": "054b68dbdd53c10e593377fa771401d51495c66d0de5871ed3ea147e6b3db14b",
+      "state_path": "state/evaluation/model-current-final/attempt-0226"
+    },
+    {
+      "run_id": "model-current-final-launch_09_earlier_work-s07-d91984",
+      "record_sha256": "7f36a3c522a03def82a7f6822b78c1cac7c5864a2f7969bea0dc14e2c8759bf0",
+      "trace_sha256": "db2b56daa603512ba17d081b2bca51964ed88f8c40ceaf0886aa5c96fbc7bc8a",
+      "spans_sha256": "91d36e80a740ea2dfbeb10c5469f025087a75bdd9dd528ac21fbc38de17f4631",
+      "state_path": "state/evaluation/model-current-final/attempt-0227"
+    },
+    {
+      "run_id": "model-current-final-eval_duplicate_notice-s07-cc77c1",
+      "record_sha256": "85bb235c248fe6b33a3d26192c20952cdb503cae1987c238cd853fc4bd94c5b2",
+      "trace_sha256": "988ea4b8a6fda1f40831c3ea0c6e235acf656940209f7078cba0170d6859ce47",
+      "spans_sha256": "c4823b381e0837f8b4fb19c274f835100b912102cd622e1270e9ccbaebb0d0fd",
+      "state_path": "state/evaluation/model-current-final/attempt-0228"
+    },
+    {
+      "run_id": "model-current-final-eval_quarter_comparison-s07-b14870",
+      "record_sha256": "89f98037a584b485cebc800f284c2758117c4cbbf551ca3d26fbf30fbf5b107b",
+      "trace_sha256": "0d625a95973a9c15f1a6b366532100df38532e9d89345d5b7b718631377d6a76",
+      "spans_sha256": "d01570d17af18186526630a8029cade0d66f4e3d7fcf34214019d16b447d18d6",
+      "state_path": "state/evaluation/model-current-final/attempt-0229"
+    }
+  ],
+  "active": {
+    "arm": "model-current-final",
+    "sweep": 7,
+    "task": "eval_semicolon_upload"
+  },
+  "retained_failures": {
+    "model-current-final-launch_18_long-s01-8ae2fb": {
+      "reason": "Reviewed saved record and terminal trace: the report effects satisfied the grounded check before a later APITimeoutError. Preserve this exact attempt, its observed usage subtotal and unknown usage for the timed-out call; continue to the next task without retrying this attempt.",
+      "record_sha256": "8518abf028ca12c78235722759eafe46abdd456c0d5c4472f3968f58c110866c",
+      "cost_and_usage_complete": false
+    }
+  }
+}

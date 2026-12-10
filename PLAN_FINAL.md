@@ -16,9 +16,14 @@ The shared budget ledger is removed, while session caps and usage remain. The re
 judge has fixed validation with TPR .50 and TNR 1.00. Editable labels are separated
 from their preserved provenance. See [submission status](docs/submission.md),
 [recording commands](docs/recording.md), and the [evaluation guide](eval/README.md).
-The model comparison, consequential earlier-pass rerun, final sweeps, human operations
-confirmations and actual video still require evidence. Historical progress entries
-below describe their dates; they are not current execution instructions.
+The published model comparison was stopped early by Abraham: 807 current-model runs
+(22 full sweeps plus 15 tasks) and 2,275 candidate runs (63 full sweeps plus 7 tasks),
+plus one interrupted attempt per arm. The original 175-sweep plan remains unchanged.
+The [stop report](experiments/releases/0004-user-stop.md) separates automated checks
+from 2,225 outstanding semantic judgments. No new paid calls are authorized. Unresolved
+release criteria, the consequential earlier-pass rerun and final sweeps **cannot be
+settled at this budget**. Human operations confirmations and the actual video still
+require evidence. Historical progress entries below are not current instructions.
 
 The handout header shows December 10, 2026. Its submission instructions separately require
 the `final` build and scenario video **the day before presentations**, and the `report` tag

@@ -785,8 +785,13 @@ def observe(step, args, output):
     if name == "save_report":
         record = next((r for r in reports.for_request(rid) if type(output.get("report_id")) is int
                        and r["id"] == output["report_id"]), None)
-        return bool(record and record["kind"] == args["kind"] and record["body"] == args["body"]
-                    and json.loads(record["figures_json"]) == args["figures"])
+        expected = [args]
+        if runtime.switch("tools.computed_figures") == "on":
+            from agent import reporting
+            expected.append(reporting.prepare_report(request, args))
+        return bool(record and record["kind"] == args["kind"] and any(
+            record["body"] == candidate["body"] and json.loads(record["figures_json"]) == candidate["figures"]
+            for candidate in expected))
     if name == "ask_stranger":
         import channel
         return any(message.id == output.get("message_id") and message.sender == "agent"

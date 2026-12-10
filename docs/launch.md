@@ -4,14 +4,23 @@ Updated December 10, 2026. The application is available for demonstration and
 recording; production acceptance is not established. Implementation checks and
 synthetic security tests do not substitute for final live reliability measurements.
 
+Abraham stopped both model-comparison runners on December 10 and prohibited new paid
+calls. The original 175-sweep-per-model design remains unchanged. The saved comparison
+has 807 current-model runs (22 full sweeps plus 15 tasks) and 2,275 candidate runs
+(63 full sweeps plus 7 tasks), with one additional interrupted attempt per arm.
+See the [stop report](../experiments/releases/0004-user-stop.md) for all failures,
+unjudged cases, preserved excluded attempts, and criteria that **cannot be settled at
+this budget**. Current mini remains the default under the published fallback, without
+claiming that the incomplete comparison selected or accepted it.
+
 | Requirement | Evidence now | Still required |
 |---|---|---|
 | Dataset | 36 tasks, all 32 launch variants, four strata; scenario 20 has two restart tests | Preserve the frozen dataset during final measurements |
 | New improvement passes | Pass 4: 770 attempts; Pass 5: 792; records, traces, spans and judgments retained | Do not treat the 11-sweep designs as meeting the longer acceptance sizing |
 | Judge | Release version: 7/8 agreement, TPR .50, TNR 1.00; fixed 2/2/8 split | Preserve disagreement and small/familiar-sample limitations; judge each required final take |
-| Model selection | Current mini retained; next-size candidate and protocols prepared | Publish protocols, measure both clean model-only arms and apply the gate |
-| Earlier consequential pass | Computed figures on; historical effect and prospective rerun documented | Collect the published rerun and reconcile its verdict with the historical one |
-| Final build | Recording helper, persistent take state, calibrated judging, usage records | Final bulk evaluation on the selected executable/model/switch configuration |
+| Model selection | Protocols published; partial comparison stopped by Abraham; current mini retained by fallback | Combined reliability, improvement and complete cost P99 cannot be settled at this budget; current has six observed turns over 60 seconds |
+| Earlier consequential pass | Computed figures on; historical effect and published rerun documented | Rerun not started; cannot be settled at this budget |
+| Final build | Recording helper, persistent take state, calibrated judging, usage records | Separate final bulk evaluation not started; cannot be settled at this budget |
 | Operations | Release IDs, session spend cap, alerts, rollback, kill switch, replay and runbook implemented | Team readiness signatures, outside-team drill confirmation and two actual game days |
 | Submission | Report, code map and 32-chapter command guide | Record the uncut video and full tests; add actual timestamps/link, publish final tag; report tag after presentation |
 

@@ -1,0 +1,11 @@
+{
+  "archive": "state/evaluation/release-current-checkout-20261210.tar.gz",
+  "sha256": "0e2fa779b7dd7ede910e0deccc1bc461f88198895d4153fb0c9ba1797c197f26",
+  "compressed_bytes": 135322412,
+  "files_verified_against_original": 46085,
+  "uncompressed_file_bytes": 1016076350,
+  "tar_generated_macos_metadata_entries": 50931,
+  "originals_preserved": true,
+  "candidate_state": "state/evaluation/model-candidate-final",
+  "candidate_originals_preserved_in_main": true
+}

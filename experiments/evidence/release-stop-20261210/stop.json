@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "requested_by": "Abraham",
+  "reason": "User chose to stop both model-comparison runners early and prohibited any new paid calls.",
+  "original_plan": "eval/thresholds/model-release.yaml",
+  "planned_sweeps_per_arm": 175,
+  "planned_runs_per_arm": 6300,
+  "tasks_per_sweep": 36,
+  "signal": "SIGINT",
+  "process_ids": {
+    "current": {
+      "launcher": 7297,
+      "runner": 7298,
+      "exec_session": 34847
+    },
+    "candidate": {
+      "launcher": 95691,
+      "runner": 95692,
+      "exec_session": 86467
+    }
+  },
+  "confirmation": {
+    "verified_by_utc": "2026-12-10T16:23:02.157337+00:00",
+    "both_exec_sessions_exited": true,
+    "both_exec_exit_codes": 254,
+    "ps_selected_pids_returned_no_processes": true,
+    "both_logs_end_in": "KeyboardInterrupt"
+  },
+  "new_paid_calls_after_stop": 0,
+  "active_attempt_policy": "Keep raw partial traces, spans and state. No invented final run record, verdict, usage, or retry. In-flight provider billing may be unknown.",
+  "original_current_checkout": "/private/tmp/agentic-release-check.UTs5Fi",
+  "preservation": "Current results are byte-identically copied to the main workspace, including the interrupted trace/spans. Originals remain in both checkouts. The earlier runtime-mismatched collection remains excluded and preserved."
+}

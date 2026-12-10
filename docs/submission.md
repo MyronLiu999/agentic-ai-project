@@ -1,7 +1,9 @@
 # Final submission preparation
 
-Updated December 10, 2026. Work is on `main`; no push is implied by local commits or
-tags. Use [recording.md](recording.md) for the scenario commands and code walkthrough.
+Updated December 10, 2026. Ab's preparation from `ab-final-submission` is merged
+locally into `main`, alongside the browser scenario form and recovery updates.
+Nothing was pushed by this merge. Use [recording.md](recording.md) for the scenario
+commands and code walkthrough.
 [launch.md](launch.md) separates a usable demonstration from a production no-go.
 
 Completed locally: shared budget enforcement removed; clean-checkout judge response
@@ -9,7 +11,35 @@ cache and frozen calibration; labels separated from provenance; 36-task dataset
 bindings; Pass 4/5 records and results; final measurement protocols. The report has
 seven sections and Appendices A–E. AI disclosure content is left for the team.
 
-## Verified recording build
+## Current two-person handoff
+
+Use [Ab's handoff](abraham-final-handoff.md) for the 26 safe preview commands,
+completion ownership and final assembly checklist. The dependency lock and Python
+3.11 requirement prevent the package drift seen in the excluded comparison.
+The integrated build includes the browser scenario form and recovery updates from
+`5f0966b2`. Agree the build to record; integration does not complete the outstanding
+measurements or shared human work, and no final-build freeze is claimed.
+
+## Local merge verification
+
+The combined build ran **987 offline tests: 21 failures and 3 errors**. All reported
+failures and errors were reproduced by running the same 20 test methods on the
+pre-merge main revision `5f0966b2`; they are not introduced by Ab's merge. All four
+structure checks pass. The existing failures still need investigation before the
+combined build can be described as fully passing. No paid calls were made.
+
+## Verification of Ab's preparation
+
+The branch passed **970 offline tests**, all four structure checks and saved-evidence
+recomputation. A fresh detached checkout of `8172dbd1` installed all 46 measured
+packages, reproduced the new summary byte-for-byte, and served home, console,
+threads, approvals, traces and operations pages with HTTP 200. The scripted test
+servers stopped; no paid calls were made. These checks describe Ab's preparation
+before the browser/recovery integration. [Pre-merge verification receipt](../experiments/evidence/ab-final-preparation/verification.json).
+All 26 Ab recording previews validate without creating takes. This verifies setup
+and offline behavior; it does not complete the live/human requirements below.
+
+## Previously verified recording build
 
 `recording-ready-20261210` identifies the locally verified demonstration candidate.
 The final check ran 966 offline tests successfully; all four structure checks passed.
@@ -30,15 +60,19 @@ development check, not new human validation or a replacement for measured scores
 Approval-held clarification cases still need semantic review. The saved evidence
 retains one rejected malformed response and its explicit retry.
 
-The `final` tag is reserved for the selected build after the remaining measurements;
-`report` is due after the presentation. No remote publication has been performed in
-this cleanup. Your AI disclosure sections remain for you to finish.
+The `final` tag is not created; `report` is due after the presentation. The protocols
+were published to main before collection (receipt at `959e812`). Abraham then chose
+to stop both comparison runners early and prohibited new paid calls. The original
+175-sweep design remains visible, with 22 complete current-model sweeps and 63 complete
+candidate sweeps plus saved partial sweeps. See the [stop report](../experiments/releases/0004-user-stop.md).
+Unresolved release criteria **cannot be settled at this budget**. Subsequent results
+and documentation have not been pushed. Your AI disclosure sections remain for you to finish.
 
 Before the final hand-in:
 
-- Publish the prepared measurement protocols before collecting their arms. The
-  model comparison, consequential earlier-pass rerun and final sweeps are not
-  replaced by the recording rehearsal.
+- Keep the published protocols and partial comparison visible. The unjudged model
+  comparison, unstarted consequential earlier-pass rerun and final sweeps are not
+  replaced by the recording rehearsal. No new paid calls are authorized.
 - Perform both actual game days and the independently witnessed rollback/kill
   drill. Fill `ops/readiness.md` with real confirmations.
 - Record all 32 ordered scenario chapters and the final full-suite chapter. Keep

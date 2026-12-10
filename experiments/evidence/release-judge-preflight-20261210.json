@@ -1,0 +1,21 @@
+{
+  "purpose": "Offline input preflight only, not arm completeness or measured judgments",
+  "arms": [
+    {
+      "arm": "model-current-final",
+      "completed_records_checked_for_calibration_overlap": 427,
+      "first_sweep_records_prepared": 36,
+      "frozen_calibration_and_input_preflight": "passed",
+      "new_model_calls": 0,
+      "verdicts_generated": 0
+    },
+    {
+      "arm": "model-candidate-final",
+      "completed_records_checked_for_calibration_overlap": 1433,
+      "first_sweep_records_prepared": 36,
+      "frozen_calibration_and_input_preflight": "passed",
+      "new_model_calls": 0,
+      "verdicts_generated": 0
+    }
+  ]
+}
