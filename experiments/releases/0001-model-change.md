@@ -25,10 +25,13 @@ arithmetic and the caveat that transferring the small pooled pilot to unobserved
 strata is an assumption. Each attempt gets a fresh sandbox and recorded actual
 model identity. Keep failures, interrupted attempts and unknown usage visible.
 
-The pinned judge is validated against the recorded, retrospectively user-attested
-labels (8 test cases, TPR=1, TNR=1). Same familiar corpus and limited rationale
-reliability apply to both arms; the model comparison does not validate the judge
-again or turn these eight cases into a larger holdout.
+Use the frozen release judge (`eval/labels/release/calibration.json`, judge version
+`26993acb211bbcb8fe26dd27cc6d275362a3b25faa6e57ad851db54c82a31e20`).
+It matched 7/8 recorded, retrospectively user-attested test decisions: TPR=.50,
+TNR=1.00. The same familiar corpus and documented semantic limitations apply to
+both arms; the model comparison does not validate the judge again or turn these
+eight cases into a larger holdout. Retain the current model if the comparison does
+not establish an admissible improvement.
 
 ## Predictions, before either arm
 
