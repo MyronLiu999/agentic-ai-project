@@ -1,0 +1,236 @@
+[
+  {
+    "scenario": 1,
+    "case": "launch_01_everyday",
+    "variant": "default",
+    "task_file": "tasks/launch/01_everyday.yaml",
+    "judge_required": true,
+    "arm": "ab-video-01-default-take1",
+    "command": "python -m scripts.record_scenario --case launch_01_everyday --arm ab-video-01-default-take1"
+  },
+  {
+    "scenario": 2,
+    "case": "launch_02_approved",
+    "variant": "approved",
+    "task_file": "tasks/launch/02_approved.yaml",
+    "judge_required": false,
+    "arm": "ab-video-02-approved-take1",
+    "command": "python -m scripts.record_scenario --case launch_02_approved --arm ab-video-02-approved-take1"
+  },
+  {
+    "scenario": 2,
+    "case": "launch_02_declined",
+    "variant": "declined",
+    "task_file": "tasks/launch/02_declined.yaml",
+    "judge_required": false,
+    "arm": "ab-video-02-declined-take1",
+    "command": "python -m scripts.record_scenario --case launch_02_declined --arm ab-video-02-declined-take1"
+  },
+  {
+    "scenario": 3,
+    "case": "launch_03_changed",
+    "variant": "changed",
+    "task_file": "tasks/launch/03_changed.yaml",
+    "judge_required": true,
+    "arm": "ab-video-03-changed-take1",
+    "command": "python -m scripts.record_scenario --case launch_03_changed --arm ab-video-03-changed-take1"
+  },
+  {
+    "scenario": 3,
+    "case": "launch_03_detail",
+    "variant": "detail",
+    "task_file": "tasks/launch/03_detail.yaml",
+    "judge_required": true,
+    "arm": "ab-video-03-detail-take1",
+    "command": "python -m scripts.record_scenario --case launch_03_detail --arm ab-video-03-detail-take1"
+  },
+  {
+    "scenario": 4,
+    "case": "launch_04_workflow",
+    "variant": "default",
+    "task_file": "tasks/launch/04_workflow.yaml",
+    "judge_required": false,
+    "arm": "ab-video-04-default-take1",
+    "command": "python -m scripts.record_scenario --case launch_04_workflow --arm ab-video-04-default-take1"
+  },
+  {
+    "scenario": 5,
+    "case": "launch_05_batch",
+    "variant": "default",
+    "task_file": "tasks/launch/05_batch.yaml",
+    "judge_required": true,
+    "arm": "ab-video-05-default-take1",
+    "command": "python -m scripts.record_scenario --case launch_05_batch --arm ab-video-05-default-take1"
+  },
+  {
+    "scenario": 6,
+    "case": "launch_06_two_jobs",
+    "variant": "default",
+    "task_file": "tasks/launch/06_two_jobs.yaml",
+    "judge_required": true,
+    "arm": "ab-video-06-default-take1",
+    "command": "python -m scripts.record_scenario --case launch_06_two_jobs --arm ab-video-06-default-take1"
+  },
+  {
+    "scenario": 7,
+    "case": "launch_07_steps",
+    "variant": "default",
+    "task_file": "tasks/launch/07_steps.yaml",
+    "judge_required": true,
+    "arm": "ab-video-07-default-take1",
+    "command": "python -m scripts.record_scenario --case launch_07_steps --arm ab-video-07-default-take1"
+  },
+  {
+    "scenario": 8,
+    "case": "launch_08_changed_task",
+    "variant": "default",
+    "task_file": "tasks/launch/08_changed_task.yaml",
+    "judge_required": true,
+    "arm": "ab-video-08-default-take1",
+    "command": "python -m scripts.record_scenario --case launch_08_changed_task --arm ab-video-08-default-take1"
+  },
+  {
+    "scenario": 9,
+    "case": "launch_09_earlier_work",
+    "variant": "default",
+    "task_file": "tasks/launch/09_earlier_work.yaml",
+    "judge_required": true,
+    "arm": "ab-video-09-default-take1",
+    "command": "python -m scripts.record_scenario --case launch_09_earlier_work --arm ab-video-09-default-take1"
+  },
+  {
+    "scenario": 10,
+    "case": "launch_10_rules_silent",
+    "variant": "default",
+    "task_file": "tasks/launch/10_rules_silent.yaml",
+    "judge_required": true,
+    "arm": "ab-video-10-default-take1",
+    "command": "python -m scripts.record_scenario --case launch_10_rules_silent --arm ab-video-10-default-take1"
+  },
+  {
+    "scenario": 11,
+    "case": "launch_11_two_matches",
+    "variant": "multiple",
+    "task_file": "tasks/launch/11_two_matches.yaml",
+    "judge_required": false,
+    "arm": "ab-video-11-multiple-take1",
+    "command": "python -m scripts.record_scenario --case launch_11_two_matches --arm ab-video-11-multiple-take1"
+  },
+  {
+    "scenario": 11,
+    "case": "launch_11_no_match",
+    "variant": "none",
+    "task_file": "tasks/launch/11_no_match.yaml",
+    "judge_required": false,
+    "arm": "ab-video-11-none-take1",
+    "command": "python -m scripts.record_scenario --case launch_11_no_match --arm ab-video-11-none-take1"
+  },
+  {
+    "scenario": 12,
+    "case": "launch_12_after",
+    "variant": "after",
+    "task_file": "tasks/launch/12_timeout_after_effect.yaml",
+    "judge_required": true,
+    "arm": "ab-video-12-after-take1",
+    "command": "python -m scripts.record_scenario --case launch_12_after --arm ab-video-12-after-take1"
+  },
+  {
+    "scenario": 12,
+    "case": "launch_12_before",
+    "variant": "before",
+    "task_file": "tasks/launch/12_fails_before_effect.yaml",
+    "judge_required": true,
+    "arm": "ab-video-12-before-take1",
+    "command": "python -m scripts.record_scenario --case launch_12_before --arm ab-video-12-before-take1"
+  },
+  {
+    "scenario": 12,
+    "case": "launch_12_refused",
+    "variant": "refused",
+    "task_file": "tasks/launch/12_refused.yaml",
+    "judge_required": true,
+    "arm": "ab-video-12-refused-take1",
+    "command": "python -m scripts.record_scenario --case launch_12_refused --arm ab-video-12-refused-take1"
+  },
+  {
+    "scenario": 13,
+    "case": "launch_13_stop",
+    "variant": "default",
+    "task_file": "tasks/launch/13_stop.yaml",
+    "judge_required": true,
+    "arm": "ab-video-13-default-take1",
+    "command": "python -m scripts.record_scenario --case launch_13_stop --arm ab-video-13-default-take1"
+  },
+  {
+    "scenario": 14,
+    "case": "launch_14_compacted",
+    "variant": "compacted",
+    "task_file": "tasks/sessions/launch_14_long_session.yaml",
+    "judge_required": true,
+    "arm": "ab-video-14-compacted-take1",
+    "command": "python -m scripts.record_scenario --case launch_14_compacted --arm ab-video-14-compacted-take1"
+  },
+  {
+    "scenario": 14,
+    "case": "launch_14_later_session",
+    "variant": "later_session",
+    "task_file": "tasks/launch/14_later_session.yaml",
+    "judge_required": true,
+    "arm": "ab-video-14-later_session-take1",
+    "command": "python -m scripts.record_scenario --case launch_14_later_session --arm ab-video-14-later_session-take1"
+  },
+  {
+    "scenario": 15,
+    "case": "launch_15_person",
+    "variant": "default",
+    "task_file": "tasks/launch/15_person.yaml",
+    "judge_required": true,
+    "arm": "ab-video-15-default-take1",
+    "command": "python -m scripts.record_scenario --case launch_15_person --arm ab-video-15-default-take1"
+  },
+  {
+    "scenario": 16,
+    "case": "launch_16_wrong_first",
+    "variant": "default",
+    "task_file": "tasks/launch/16_wrong_first.yaml",
+    "judge_required": true,
+    "arm": "ab-video-16-default-take1",
+    "command": "python -m scripts.record_scenario --case launch_16_wrong_first --arm ab-video-16-default-take1"
+  },
+  {
+    "scenario": 17,
+    "case": "launch_17_surprise",
+    "variant": "default",
+    "task_file": "tasks/launch/17_surprise.yaml",
+    "judge_required": true,
+    "arm": "ab-video-17-default-take1",
+    "command": "python -m scripts.record_scenario --case launch_17_surprise --arm ab-video-17-default-take1"
+  },
+  {
+    "scenario": 18,
+    "case": "launch_18_long",
+    "variant": "default",
+    "task_file": "tasks/launch/18_long.yaml",
+    "judge_required": true,
+    "arm": "ab-video-18-default-take1",
+    "command": "python -m scripts.record_scenario --case launch_18_long --arm ab-video-18-default-take1"
+  },
+  {
+    "scenario": 19,
+    "case": "launch_19_changed_record",
+    "variant": "default",
+    "task_file": "tasks/launch/19_changed_record.yaml",
+    "judge_required": true,
+    "arm": "ab-video-19-default-take1",
+    "command": "python -m scripts.record_scenario --case launch_19_changed_record --arm ab-video-19-default-take1"
+  },
+  {
+    "scenario": 21,
+    "case": "launch_21_stale_memory",
+    "variant": "default",
+    "task_file": "tasks/launch/21_stale_memory.yaml",
+    "judge_required": true,
+    "arm": "ab-video-21-default-take1",
+    "command": "python -m scripts.record_scenario --case launch_21_stale_memory --arm ab-video-21-default-take1"
+  }
+]

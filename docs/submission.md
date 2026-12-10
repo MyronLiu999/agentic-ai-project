@@ -1,7 +1,7 @@
 # Final submission preparation
 
-Updated December 10, 2026. Work is on `main`; no push is implied by local commits or
-tags. Use [recording.md](recording.md) for the scenario commands and code walkthrough.
+Updated December 10, 2026. Ab's offline preparation is on `ab-final-submission`,
+based on main `a84620b`; no push is implied by local commits or tags. Use [recording.md](recording.md) for the scenario commands and code walkthrough.
 [launch.md](launch.md) separates a usable demonstration from a production no-go.
 
 Completed locally: shared budget enforcement removed; clean-checkout judge response
@@ -9,7 +9,16 @@ cache and frozen calibration; labels separated from provenance; 36-task dataset
 bindings; Pass 4/5 records and results; final measurement protocols. The report has
 seven sections and Appendices A–E. AI disclosure content is left for the team.
 
-## Verified recording build
+## Current two-person handoff
+
+Use [Ab's handoff](abraham-final-handoff.md) for the 26 safe preview commands,
+completion ownership and final assembly checklist. The dependency lock and Python
+3.11 requirement prevent the package drift seen in the excluded comparison.
+The browser request-form work is separate and is not included in this branch.
+Agree the integrated build before recording; no final-build freeze is claimed while
+that decision and shared human work remain outstanding.
+
+## Previously verified recording build
 
 `recording-ready-20261210` identifies the locally verified demonstration candidate.
 The final check ran 966 offline tests successfully; all four structure checks passed.

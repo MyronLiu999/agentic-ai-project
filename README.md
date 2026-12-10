@@ -5,10 +5,16 @@ do this quarter?"). The system decodes the file, sets it against the sales datab
 chart, and drafts the covering email as a **pending record**: the analyst sends it from the product page.
 Agent sends require the operator approval and policy checks for that request. All data is synthetic (`SYN-` IDs).
 
-**Requirements:** Python 3.10 or later, git and make; nothing else (no Docker).
-**Model:** OpenAI `gpt-4o-mini` (`settings.yaml`; price line in `pricing.yaml`: $0.15 input, $0.60 output,
-$0.075 cached input per million tokens, read 2026-10-27), held fixed within each arm. Set the key in your shell:
+**Requirements:** Python 3.11 or later, git and make; nothing else (no Docker).
+**Model:** OpenAI `gpt-4o-mini-2024-07-18` (`settings.yaml`; price line in `pricing.yaml`: $0.15 input, $0.60 output,
+$0.075 cached input per million tokens, recorded in pricing.yaml on 2026-12-08), held fixed within each arm. Set the key in your shell:
 `export OPENAI_API_KEY=...`
+
+`make setup` installs `requirements.lock`, the exact 46-package runtime used by the
+corrected comparison. Direct dependency intent remains in `requirements.txt`.
+Dependency changes require a new verified setup before recording; after rolling back
+a changed lock, rerun setup before restarting the app. Python 3.11 is the minimum
+required by this pinned dependency set.
 
 For a key saved in the Git-ignored `.env`, use `python scripts/with_env.py` before
 the Python command; `.env` is not loaded automatically. See the
@@ -25,10 +31,18 @@ make check          # the structure checks: one path, switches recorded, tasks v
 
 Updated December 10. Start with [submission status](docs/submission.md),
 [recording instructions](docs/recording.md) and [the launch decision](docs/launch.md).
-The current model is `gpt-4o-mini`; no next-size model winner is claimed.
+The current model is `gpt-4o-mini-2024-07-18`; no next-size model winner is claimed.
 Pass 4 and Pass 5 contain 1,562 measured attempts. Costs include incomplete-usage
 runs, so their observed subtotals must not be presented as complete sweep prices.
 
+
+**Expected sweep cost:** as a planning proxy, 22 completed 36-task current-model
+sweeps recorded a mean **subtotal of $0.033357**, range **$0.028311–$0.039265**.
+Six of those sweeps have unknown full usage, so this is neither a complete bill nor
+a guarantee for future runs; judging is additional. See the [recomputed evidence](experiments/evidence/ab-final-preparation/summary.json).
+Both comparison runners are stopped. **No new paid calls are authorized**, including
+live video takes and judging. The [stop report](experiments/releases/0004-user-stop.md)
+preserves the 175-sweep plan, failures and incomplete evidence.
 
 | Built | Where in the code | Evidence |
 |---|---|---|
@@ -61,6 +75,24 @@ runs, so their observed subtotals must not be presented as complete sweep prices
 | Report: §3, §4, §6, Appendices D and E | myron |
 | Report: §2, §7, Appendix B, editing | claudea |
 | Launch scenarios | 1–9 abraham; 10, 11, 22–32 myron; 12–21 claudea |
+
+### Completion ownership: Ab and Myron
+
+The table above preserves implementation credit. For the remaining submission work:
+
+| Work | Current completion owner |
+|---|---|
+| Evaluation write-up, partial evidence, report §§1/2/5, Appendices A/C assembly, integration and submission | Ab |
+| Security and operations verification, report §§3/4/6/7 and Appendices D/E, operations inputs to A | Myron |
+| Video chapters 1–19 and 21 | Ab (26 task variants) |
+| Video chapter 20 and 22–32; final full-suite chapter | Myron |
+| Game day round 1 | Myron breaks; Ab responds and writes the postmortem |
+| Game day round 2 | Ab breaks; Myron responds and writes the postmortem |
+| Final README/video assembly and authorized final-tag publication | Ab, after both handoffs |
+
+[Ab's current handoff](docs/abraham-final-handoff.md) lists the exact safe preview
+commands and shared blockers. This assignment does not replace actual confirmations,
+recordings or the outside-team drill witness.
 
 ### Scenario video chapters
 
@@ -201,7 +233,7 @@ pages say what it states), and keep the guide below it.
 
 ## What you need
 
-- Python 3.10 or later, `git` and `make`.
+- Python 3.11 or later, `git` and `make`.
 - A model that supports tool calling, and its API key, as in the assignments.
   Never commit the key.
 
