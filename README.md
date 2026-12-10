@@ -61,8 +61,8 @@ evidence and for the final runs.*
 
 ### Scenario video chapters
 
-Start with the [recording commands and app-evidence guide](docs/recording.md). It covers every variant,
-isolated per-take sandboxes, free rehearsals, budgeted live runs, and the required restart/security tests.
+Start with the [scenario video script](docs/video-script.md): what to say, type and click in every chapter,
+one sandbox per take, free rehearsals, live takes with `run.py`, and the required restart/security tests.
 
 Video: pending. Record on the agreed build tagged `final`, then add the link, timestamps and actual results.
 

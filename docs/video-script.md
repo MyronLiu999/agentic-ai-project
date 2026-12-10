@@ -1,9 +1,7 @@
 # Scenario video script, step by step, with voice-over
 
 Live takes run with plain `run.py` and **your own key** (from your shell), without the `.a5-budget` ledger or
-`scripts/record_scenario.py`. Each take still gets its own sandbox folder and a look-only viewer, as in
-[the recording guide](recording.md). That guide's chapter list and evidence notes still apply. Tell the team
-you're recording this way, since it differs from that guide.
+`scripts/record_scenario.py`. Each take gets its own sandbox folder and a look-only viewer.
 
 **How to read this:** 🗣️ = say this out loud. ⌨️ = type this in the terminal and press Enter.
 🖱️ = click this in the browser. 👉 = point at this with your mouse.
