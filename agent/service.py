@@ -296,6 +296,20 @@ def _saved_comparisons(ids, quarter):
     return "\n".join(lines)
 
 
+def recover_standard_report(session_id: str, request_id: str, operator_text: str, error: str,
+                            actions: list[str], *, registry=None, clarify_units=False) -> Reply:
+    """Continue validation failures through the existing agent, without ending the workflow's run."""
+    trace = runtime.trace(session_id)
+    trace.progress("The uploaded file needs further review. Switching to the analyst to resolve the missing facts.")
+    trace.event(events.ROUTE, use_case="messy_file", path="agent", how="fingerprint",
+                request_ids=[request_id], reason=events.UNKNOWN_LAYOUT)
+    result = loop.run(session_id, request_id, operator_text or f"Handle {request_id}.",
+                      registry=registry, file_validation_error=error, clarify_units=clarify_units)
+    reply = _agent_reply(request_id, result)
+    reply.actions = actions + reply.actions
+    return reply
+
+
 def _agent_reply(request_id: str, result: loop.LoopResult) -> Reply:
     """Only recorded effects justify request state; model prose never marks it done."""
     text = result.text
