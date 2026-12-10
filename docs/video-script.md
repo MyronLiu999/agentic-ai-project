@@ -75,6 +75,8 @@ python scripts/with_env.py -m scripts.record_video --person claudea     # chapte
 python scripts/with_env.py -m scripts.record_video --person myron       # chapters 15–32, then make test and make check
 ```
 
+   If your key is exported in your shell (`echo ${OPENAI_API_KEY:+set}` prints `set`) and there is no `.env`,
+   leave out `scripts/with_env.py`: `python -m scripts.record_video --person claudea`.
 5. When it says **Done**, stop recording. Then commit your evidence (see [After recording](#after-recording)).
 
 ## Lines you say every time

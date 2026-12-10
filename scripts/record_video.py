@@ -263,7 +263,7 @@ def preflight(practice: bool, steps: list[dict]) -> None:
     if live and source.get("dirty") is not False:
         raise SystemExit(f"{RED}Commit the code first: live takes refuse uncommitted source.{RESET}")
     if live and not os.environ.get("OPENAI_API_KEY"):
-        raise SystemExit(f"{RED}No API key: start this with python scripts/with_env.py -m scripts.record_video ...{RESET}")
+        raise SystemExit(f"{RED}No API key: export OPENAI_API_KEY in this shell, or create .env and start with python scripts/with_env.py -m scripts.record_video ...{RESET}")
     try:
         urllib.request.urlopen(f"http://127.0.0.1:{PORT}/", timeout=0.5)
         raise SystemExit(f"{RED}Port {PORT} is already in use. Stop that server first (Ctrl-C in its terminal).{RESET}")
