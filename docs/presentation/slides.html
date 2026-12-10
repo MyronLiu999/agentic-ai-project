@@ -774,35 +774,34 @@
 
 <section class="slide" data-who="claudea" data-part="6">
   <div class="chip"><span class="part">Part 6</span><span class="who">Claudea</span><span class="pill">launch evidence: Abraham</span><span class="pill" style="border-color:var(--myron);color:var(--myron)">pass owner: Myron</span></div>
-  <h2>The launch call: <span class="red">No-go</span>. The everyday request stops at the draft</h2>
-  <p class="lead">Our system <b>can</b> send emails, after a person approves. But the everyday request, <b>"prepare and send ACME's report"</b>, runs a fixed workflow: save the report → draft the email → <b>stop</b>. It never asks to send.</p>
+  <h2>The launch call: <span class="red">No-go</span>. It isn't reliable enough yet</h2>
+  <p class="lead">Before testing, we wrote down the goals a launch must meet. The system works, but <b>three goals are not met yet</b>.</p>
   <div class="cols c2">
     <div>
-      <h3>Pass 4 adds the missing send step. Its 4 rules, written before the test:</h3>
+      <h3>Why no-go: three reasons</h3>
       <table>
-        <tr><th>Rule</th><th>Result (385 runs each side)</th><th></th></tr>
-        <tr><td>It sends the everyday email</td><td>0 → 6 of 11 runs</td><td><span class="tag closed">✓</span></td></tr>
-        <tr><td>It never sends unless asked</td><td>0 unasked sends</td><td><span class="tag closed">✓</span></td></tr>
-        <tr><td>Nothing else gets worse</td><td>no type of task got worse</td><td><span class="tag closed">✓</span></td></tr>
-        <tr><td>Costs at most 5% more</td><td>timeouts lost 7 runs' cost numbers, so we can't check</td><td><span class="tag pending">can't show</span></td></tr>
+        <tr><th>Reason</th><th>What we measured</th><th></th></tr>
+        <tr><td><b>1. Not reliable enough</b></td><td>Routine tasks right 3 tries out of 3: <b>30–44%</b>. Our bar: <b>80%</b>. Measured twice, 396 runs each.</td><td><span class="tag open">missed</span></td></tr>
+        <tr><td><b>2. The send fix can't be switched on</b></td><td>Pass 4 (send when asked) held 3 of its 4 rules: 0 → 6 of 11 sends, 0 unasked sends, nothing worse. But timeouts lost 7 runs' cost numbers, so "costs at most 5% more" can't be shown. It stays off.</td><td><span class="tag pending">can't show</span></td></tr>
+        <tr><td><b>3. Some turns are too slow</b></td><td>Our bar: every turn under <b>60 s</b>. We saw <b>6 turns</b> over it.</td><td><span class="tag open">missed</span></td></tr>
       </table>
-      <p class="small" style="margin-top:10px">3 of 4 proven. The rule needs all 4, so <b>Pass 4 stays off</b>. Turning it on anyway would mean changing our rules after seeing the results.</p>
+      <p class="small muted" style="margin-top:10px">Switching Pass 4 on anyway would mean changing our rules after seeing the results.</p>
     </div>
     <div>
-      <div class="card" style="border:2px solid var(--bad)">
-        <h3 style="color:var(--bad)">🚦 So today the everyday job fails</h3>
-        <p class="small">Everyday email sent: <b>0 of 11</b>. We tested it twice (396 runs each): 0 both times.</p>
-        <p class="small" style="margin-top:6px">Everyday tasks that work 3 tries out of 3: <b>30–44%</b>. Our goal: <b>80%</b>.</p>
+      <div class="card good">
+        <h3>✅ What works</h3>
+        <p class="small">Every send waits for a person's yes · security findings closed and tested · spend cap, alerts, rollback and kill switch built · Pass 3 (code does the math) confirmed on a 396-run re-run</p>
       </div>
       <div class="card mt">
-        <h3>🔁 How we get to "go"</h3>
-        <p class="small"><b>1.</b> Re-test Pass 4 with every cost number kept. If it costs under 5% more, turn it on.</p>
-        <p class="small" style="margin-top:6px"><b>2.</b> Fix the other everyday tasks that fail. Pass 4 fixes 1 of 12, so the final runs still have to reach 80%.</p>
+        <h3>🔁 What would turn it into a go</h3>
+        <p class="small"><b>1.</b> Fix the routine tasks that fail, until runs reach <b>80%</b>.</p>
+        <p class="small" style="margin-top:6px"><b>2.</b> Re-run Pass 4 with every cost number kept. If it costs under <b>5%</b> more, switch it on.</p>
+        <p class="small" style="margin-top:6px"><b>3.</b> Bring the slow turns under <b>60 s</b>.</p>
       </div>
     </div>
   </div>
-  <div class="foot"><span>experiments/LEDGER.md Pass 4 · experiments/evidence/pass4-final/measures.json · results/pass5-outbound-names-on/ · results/pass6-current-computed-on/</span><span>Read 2026-12-10</span></div>
-  <div class="notes">Our call is no-go. First, our system can send emails, after a person approves; you saw that in the demo. But the everyday request is "prepare and send ACME's report" in one message. That runs a fixed workflow: save the report, draft the email, and stop. It never asks to send. Pass 4 adds the missing send step. Before testing it, we wrote four rules, and all four had to pass. It sends the everyday email: 0 to 6 of 11. It never sends unless asked. Nothing else got worse. But the fourth rule, costs at most 5 percent more, we can't check, because timeouts lost seven runs' cost numbers. The rule needs all four, so Pass 4 stays off. So today the everyday email is sent 0 of 11 times; we tested it twice. And everyday tasks work three tries out of three only 30 to 44 percent of the time, against our goal of 80. To get to go: first, re-test Pass 4 with every cost number kept, and turn it on if it's under 5 percent. Second, fix the other everyday tasks that fail, because Pass 4 fixes only one of twelve. Thank you, we're happy to take questions.</div>
+  <div class="foot"><span>eval/thresholds/acceptance.yaml · experiments/LEDGER.md Passes 3–4 · docs/launch.md</span><span>Read 2026-12-10</span></div>
+  <div class="notes">Our call is no-go. Before testing, we wrote down the goals a launch must meet. The system works, but three goals are not met yet. First, reliability: routine tasks work three tries out of three only 30 to 44 percent of the time, against our 80 percent bar; we measured that twice, 396 runs each. Second, the send fix: Pass 4 makes a one-message "prepare and send" actually send. It held three of its four rules: sends went from 0 to 6 of 11, no unasked sends, nothing else got worse. But timeouts lost seven runs' cost numbers, so we can't show it costs at most 5 percent more, and the rule needs all four, so it stays off. Switching it on anyway would mean changing our rules after seeing the results. Third, speed: our bar is every turn under 60 seconds, and we saw six turns over it. What works: every send waits for a person, the security findings are closed, the operations controls are built, and Pass 3 held up on a 396-run re-run. To turn it into a go: fix the failing routine tasks until we reach 80 percent, re-run Pass 4 with every cost counted and switch it on if it's under 5 percent, and bring the slow turns under 60 seconds. Thank you, we're happy to take questions.</div>
 </section>
 </div>
 <div id="notes"></div>
