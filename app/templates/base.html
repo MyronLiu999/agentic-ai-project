@@ -75,6 +75,7 @@
     <a href="/threads" class="{{ 'here' if page == 'threads' }}" title="The distributors' email threads. You can also write as a distributor to try a conversation.">Threads</a>
     <a href="/queue" class="{{ 'here' if page == 'queue' }}" title="Work waiting on someone. Used from Milestone 2.">Queue</a>
     <a href="/approvals" class="{{ 'here' if page == 'approvals' }}" title="Actions waiting for your approval. Empty until Milestone 2: for now you send drafts yourself from Requests.">Approvals</a>
+    <a href="/record" class="{{ 'here' if page == 'record' }}" title="Record the scenario video: one button per chapter runs its take or test and shows the result.">Record</a>
     <a href="/ops" class="{{ 'here' if page == 'ops' }}" title="Operations: alerts, the release, rollback, the kill switch and spend per session.">Ops{% if ops_alerts %} ({{ ops_alerts|length }}){% endif %}</a>
   </span>
 </nav>

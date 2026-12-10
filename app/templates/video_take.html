@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}Chapter {{ chapter.number }} · {{ arm }}{% endblock %}
+{% block content %}
+<style>
+  .vp { max-width: 980px; margin: 0 auto; }
+  .vp section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px;
+                margin: 16px 0; box-shadow: var(--shadow); scroll-margin-top: 64px; }
+  .vp section > h2 { margin: 0 0 10px; font-size: 18px; }
+  .vp h3 { margin: 14px 0 6px; font-size: 15px; }
+  .vp pre { white-space: pre-wrap; word-break: break-word; font-size: 13px; margin: 0; background: var(--soft);
+            padding: 10px; border-radius: 8px; }
+  .vp .big { font-size: 24px; font-weight: 700; padding: 12px 16px; border-radius: 10px; margin-bottom: 10px; }
+  .vp .big.pass { color: var(--ok); border: 2px solid var(--ok); }
+  .vp .big.fail { color: var(--error); border: 2px solid var(--error); }
+  .vp .pass { color: var(--ok); } .vp .fail { color: var(--error); }
+  .vp dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; margin: 0; }
+  .vp dt { font-weight: 600; color: var(--muted); } .vp dd { margin: 0; word-break: break-all; }
+  .vp .step { display: grid; grid-template-columns: 150px 1fr; gap: 10px; padding: 5px 0; border-top: 1px solid var(--line); font-size: 14px; }
+  .vp .step .lab { font-weight: 600; } .vp .step.k-tool .lab { color: var(--accent); } .vp .step.k-bad .lab { color: var(--error); }
+  .vp .step.k-user .lab { color: var(--accent); } .vp .step.k-end .lab { color: var(--ok); }
+  .vp .msg { padding: 8px 10px; margin: 6px 0; border-radius: 8px; background: var(--agent); }
+  .vp .msg.outside { background: var(--outside); }
+  .vp .msg .who { font-size: 12px; color: var(--muted); display: block; }
+  .vp table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .vp td, .vp th { border-top: 1px solid var(--line); padding: 5px 6px; text-align: left; vertical-align: top; }
+  .vp .toc { position: sticky; top: 50px; background: var(--bg); padding: 6px 0; z-index: 3; font-size: 13px; }
+  .vp .toc a { margin-right: 10px; }
+</style>
+<div class="vp">
+  <p class="toc"><b>Chapter {{ chapter.number }}</b> ·
+    <a href="#s1">1 Task</a><a href="#s2">2 Result</a><a href="#s3">3 Steps</a><a href="#s4">4 Request</a>
+    <a href="#s5">5 Threads</a><a href="#s6">6 Queue & approvals</a><a href="#s7">7 Judge</a><a href="#s8">Run record</a></p>
+
+  <section id="s0">
+    <h1 style="margin:0 0 6px">Chapter {{ chapter.number }}: {{ chapter.name }} <span class="badge">{{ chapter.type }}</span></h1>
+    <p style="margin:0 0 6px">Test task <b>{{ entry.id }}</b> ({{ entry.variant }}) · take <code>{{ arm }}</code>
+      {% if practice %}· <b class="fail">practice on a free fake model: not evidence</b>{% endif %}</p>
+    <p class="muted" style="margin:0"><b>What our agent should do:</b> {{ chapter.should }}</p>
+  </section>
+
+  <section id="s1">
+    <h2>1. The test task: <code>{{ entry.file }}</code></h2>
+    <pre>{{ task_text }}</pre>
+  </section>
+
+  <section id="s2">
+    <h2>2. The command and the result</h2>
+    <pre>$ {{ command }}</pre>
+    <div class="big {{ 'pass' if take.grounded_pass else 'fail' }}" style="margin-top:12px">Check: {{ 'PASS' if take.grounded_pass else 'FAIL' }}</div>
+    <dl>
+      <dt>What the check read from the sandbox</dt><dd>{{ take.check.reason if take.check is mapping else take.check }}</dd>
+      <dt>Outcome</dt><dd>{{ take.outcome }}{% if take.end_reasons %} · end: {{ take.end_reasons|join(', ') }}{% endif %}</dd>
+      <dt>Run ID</dt><dd><code>{{ take.run_id }}</code></dd>
+      <dt>Saved in</dt><dd><code>{{ take.record_path }}</code></dd>
+      <dt>Model · tokens · cost</dt><dd>{{ record.model }} · {{ (record.tokens or {}).total }} · ${{ "%.6f"|format(record.cost_usd or 0) }} · {{ record.latency_s }} s</dd>
+      <dt>Judge</dt><dd>{% if not take.judge_required %}not required: the check decides this case{% elif take.judgment %}see section 7{% elif practice %}required on a real take{% else %}required: press Enter in the terminal to run it{% endif %}</dd>
+    </dl>
+  </section>
+
+  <section id="s3">
+    <h2>3. What the agent did, step by step (the trace)</h2>
+    <p class="muted" style="margin:0 0 6px">From <code>{{ take.run_id }}.trace.jsonl</code>. The same lines are on <a href="/traces/run/{{ '_free/' if practice }}{{ arm }}/{{ take.run_id }}" target="_blank">Run traces</a>.</p>
+    {% for x in steps %}
+    <div class="step k-{{ x.kind }}"><span class="lab">{{ x.label }}</span><span>{{ x.summary }}</span></div>
+    {% else %}<p class="muted">No trace lines.</p>{% endfor %}
+  </section>
+
+  <section id="s4">
+    <h2>4. The request page{{ 's' if view.requests|length > 1 }} (the take's sandbox)</h2>
+    {% for r in view.requests %}
+      <h3>{{ r.req.id }} · {{ r.req.distributor_id }} · {{ r.req.contact_email }} · {{ r.req.period }} · status <b>{{ r.req.status }}</b></h3>
+      <p style="margin:0 0 6px">{{ r.req.question }}</p>
+      {% if r.upload %}<pre>{{ r.req.file_name }}
+{{ r.upload }}</pre>{% endif %}
+      <h3>Reports ({{ r.reports|length }})</h3>
+      {% for rep in r.reports %}<pre>v{{ rep.version }} · {{ rep.kind }} · {{ rep.stamp }}
+{{ rep.body }}</pre>{% else %}<p class="muted">None saved.</p>{% endfor %}
+      {% for c in r.charts %}<div>{{ c.svg|safe }}</div>{% endfor %}
+      <h3>Emails and questions ({{ r.pending|length }})</h3>
+      {% for p in r.pending %}<pre><b>{{ p.status|upper }}</b> · {{ p.kind }} · to {{ p.recipient }} · {{ p.subject }}
+{{ p.body }}</pre>{% else %}<p class="muted">None.</p>{% endfor %}
+    {% else %}<p class="muted">No request.</p>{% endfor %}
+  </section>
+
+  <section id="s5">
+    <h2>5. Threads: what went out, and what came in</h2>
+    {% for t in view.threads %}
+      <h3>{{ t.thread_id }} · {{ t.messages }} message{{ 's' if t.messages != 1 }}{% if t.waiting_for_outside %} · waiting for the distributor{% endif %}</h3>
+      {% for m in t["items"] %}<div class="msg {{ 'outside' if m.from_outside }}"><span class="who">{{ m.sender }}{% if m.at %} · {{ m.at }}{% endif %}</span>{{ m.text }}</div>{% endfor %}
+    {% else %}<p class="muted">No threads.</p>{% endfor %}
+  </section>
+
+  <section id="s6">
+    <h2>6. Queue and approvals</h2>
+    <h3>Queue ({{ view.queue|length }} waiting)</h3>
+    {% if view.queue %}<table><tr><th>Kind</th><th>ID</th><th>What</th><th>Status</th></tr>
+      {% for i in view.queue %}<tr><td>{{ i.kind }}</td><td>{{ i.id }}</td><td>{{ i.summary }}</td><td>{{ i.status }}</td></tr>{% endfor %}</table>
+    {% else %}<p class="muted">Nothing waiting.</p>{% endif %}
+    <h3>Approvals ({{ view.approvals|length }})</h3>
+    <p class="muted" style="margin:0 0 6px">The test task scripts the analyst's answers (<code>approvals:</code>), so each one here is already decided.</p>
+    {% if view.approvals %}<table><tr><th>ID</th><th>Kind</th><th>Action</th><th>Status</th><th>Put up</th></tr>
+      {% for a in view.approvals %}<tr><td>{{ a.id }}</td><td>{{ a.kind }}</td><td>{{ a.action_class or '' }}</td><td><b>{{ a.status }}</b></td><td>{{ a.put_up_at }}</td></tr>{% endfor %}</table>
+    {% else %}<p class="muted">No approval was asked for.</p>{% endif %}
+    {% for e in view.errors %}<p class="fail">{{ e }}</p>{% endfor %}
+  </section>
+
+  <section id="s7">
+    <h2>7. The judge</h2>
+    {% if not take.judge_required %}<p>Not required: the grounded check decides this case.</p>
+    {% elif take.judgment %}
+      <div class="big {{ 'pass' if take.judgment.passed else 'fail' }}">Judge: {{ 'PASS' if take.judgment.passed else 'FAIL' }}</div>
+      <dl><dt>Reason</dt><dd>{{ take.judgment.reason }}</dd>
+        {% if take.judgment.defects %}<dt>Defects</dt><dd>{{ take.judgment.defects|join(', ') }}</dd>{% endif %}
+        <dt>Saved</dt><dd><code>{{ take.judgment.path }}</code></dd>
+        <dt>Validation</dt><dd>Held-out TPR and TNR: the <code>validation</code> block printed in the terminal.</dd>
+        <dt>Result</dt><dd>A judged case passes only when the check and the judge both pass:
+          <b class="{{ 'pass' if take.grounded_pass and take.judgment.passed else 'fail' }}">{{ 'PASS' if take.grounded_pass and take.judgment.passed else 'FAIL' }}</b></dd></dl>
+    {% elif practice %}<p>Required on a real take; not run on practice takes.</p>
+    {% else %}<p id="judge-wait">Required. Press Enter in the terminal to run it; this section fills in when the verdict is saved.</p>
+      <pre>$ {{ judge_cmd }}</pre>{% endif %}
+  </section>
+
+  <section id="s8">
+    <h2>The run record (results/)</h2>
+    <details><summary>Open the JSON the check and the measures came from</summary><pre>{{ record_json }}</pre></details>
+  </section>
+</div>
+{% if take.judge_required and not take.judgment and not practice %}
+<script>
+(async function poll() {
+  try {
+    const r = await fetch('/video/take/{{ arm }}/judged?practice={{ '1' if practice }}');
+    if ((await r.json()).judged) { location.hash = 's7'; location.reload(); return; }
+  } catch (e) {}
+  setTimeout(poll, 2000);
+})();
+</script>
+{% endif %}
+{% endblock %}
