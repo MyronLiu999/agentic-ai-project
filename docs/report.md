@@ -977,12 +977,16 @@ blocking. Section 5 records the target effects and limitations.
 - **Pass 5 (outbound names):** the outbound scan is the mitigation already enforced outside the model for this
   trifecta leg (Lecture 4), so a send naming another distributor is refused there, whatever wrote the subject.
 - **Pass 6 (computed figures re-run):** Pass 3's verdict came from a three-sweep pilot on a twelve-task set; the
-  re-run tests it on the 36-task launch set at the sized count. `[claudea: Pass 6 verdict from
-  experiments/releases/0002-computed-figures-rerun.md]`
+  re-run tests it on the 36-task launch set at the sized count. Verdict: keep `tools.computed_figures=on`,
+  unsettled for launch ([0002-computed-figures-rerun.md](../experiments/releases/0002-computed-figures-rerun.md)).
 
 **Pass 3's pilot verdict against its re-run:** pilot (3 sweeps, 12 tasks, ledger Pass 3): grounded passes 20 → 25 of
-36, figures-field holds 11 → 0, verdict keep `on`. Re-run (Pass 6, 11 sweeps × 36 tasks per arm):
-`[claudea: grounded and combined passes off → on, holds, and whether the pilot verdict held]`.
+36, figures-field holds 11 → 0, verdict keep `on`. Re-run (Pass 6, 11 sweeps × 36 tasks, 396 runs per arm, read
+2026-12-10 from `0002-computed-figures-rerun.md`): figures-field holds 40 → 0; grounded passes 202 → 229 of 396;
+grounded pass@1 0.510 (0.495–0.525) → 0.578 (0.562–0.594), intervals not overlapping; grounded pass^3 0.483 →
+0.542; no stratum falls; tokens per run 110.9% of off (the 110% condition missed narrowly, on incomplete usage).
+**The pilot verdict held** on the grounded evidence. Neither arm reaches the 0.8 pass^3 bar, so the setting stays
+`on` as the prior verdict, not as a newly proved winner; the judged half of the prediction is still pending.
 
 The [accuracy/cost figure](../experiments/evidence/final-accuracy-cost.png) now has
 separate panels for historical passes 1–3, the five-task pilot, judged Pass 4 (35
@@ -1000,11 +1004,11 @@ pass; differing datasets, judges and score bases prevent comparisons across pane
 
 | Work | Evidence and next action |
 |---|---|
-| Consequential earlier-pass rerun | Computed figures remain on; published rerun was not started and cannot be settled at this budget |
+| Consequential earlier-pass rerun | Done as Pass 6 (396 runs per arm): Pass 3's pilot verdict held on grounded evidence; `tools.computed_figures` stays on, unsettled against the 0.8 bar; judged half pending |
 | New pass 1 | Pass 4 is measured, including target send gain and unknown token-cap condition; retain off |
 | New pass 2 | Pass 5 is measured, including leakage closure and missing-send utility; retain block |
 | Round 1 game day | Myron's fault hash exists. Actual response, revealed fault, measured times and postmortem must come from the exercise |
-| Round 2 game day | Choose a different private fault, publish its hash first, then record actual response and both replay methods |
+| Round 2 game day | Claudea's fault hash is pushed (`85e41a30`). Actual response, revealed fault, measured times, both replay methods and the postmortem must come from the exercise |
 | Model comparison and final sweeps | Protocols published; model comparison stopped early with 2,225 missing judgments; final arm unstarted. Both remain explicitly incomplete under the no-new-paid-calls instruction |
 
 The current [pilot failure locators](../experiments/evidence/a4-pilot-20261208/failures.json)
