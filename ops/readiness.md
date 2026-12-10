@@ -14,3 +14,19 @@ verifier) checks it and signs.*
 | 6 | A rollback path that has been exercised | Rehearsed 2026-12-09 ([drill.md](drill.md)); the drill itself has not run | claudea | [outside the team] | failing: drill not run |
 | 7 | A kill switch outside the agent | `observability/killswitch.py`, hook first; rehearsed ([drill.md](drill.md)) | claudea | [outside the team] | failing: drill not run |
 | 8 | An incident runbook with the purge step, and an on-call owner | [runbook.md](runbook.md), with the memory purge; **no on-call owner has agreed** | claudea, myron | [teammate] | failing: no owner |
+
+## Confirmation checklist (prepared 2026-12-10 by myron's session; not a confirmation)
+
+A confirmer reads the evidence and runs the check themselves, then writes their name and the date in "Confirmed by"
+and sets the status. What was pre-checked on `myron-m3` at `91de1d5` is listed so the confirmer knows what to expect.
+
+| # | Run or read | Pre-check, 2026-12-10 |
+|---|---|---|
+| 1 | `checks/launch*.py` read `sandbox/` tables only; `python -m unittest tests.test_launch_checks tests.test_launch_security_checks` | the security checks' 11 oracle tests passed (planted wrong effects fail) |
+| 2 | `python -m unittest tests.test_observability.SpansTest`; open `/traces/session/<id>` for any session | in the full offline suite run of 2026-12-10 |
+| 3 | `python -m unittest tests.test_observability.SpendCapTest`; `python -m observability spend` | in the full suite; the split topology stays untested, as the row says |
+| 4 | `python -m unittest tests.test_observability.AlertsTest`; `/ops` | in the full suite |
+| 5 | `python -m unittest tests.test_observability.ReleaseTest`; `python -m observability release` | release IDs printed by the drill rehearsal: `rel-ee5164c62de5`, `rel-a3031470ecac` |
+| 6 | the witnessed drill, step 3 ([drill.md](drill.md)) | rehearsal 2: rolled back in 6.8 s; new spans on the earlier release |
+| 7 | the witnessed drill, step 5 | rehearsal 2: run ended `killed` in 1.19 s; the one tool span refused `killed` |
+| 8 | [runbook.md](runbook.md) on-call line; the purge step `sandbox.memory.delete` | needs the owners' yes in the team chat |

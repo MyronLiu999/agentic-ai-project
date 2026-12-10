@@ -43,11 +43,34 @@ Run 2026-12-09, 14:30 UTC, by claudea's Claude Code session, with `ops/drill.sh`
   email. Its release and timing results held, since they are read from spans, but no report was written. So
   `drill.sh` now uses the milestone model, and the run above replaces it.
 
+## Rehearsal 2 (not the drill): the current build on Windows
+
+Run 2026-12-10, 12:07 local (UTC−6), by myron's Claude Code session, with `ops/drill.sh` on a scratch `git archive` of
+`myron-m3` at `91de1d5` (main at `959e812` merged), same scripted milestone model, no key. On Windows the script needs
+`PY` to be a path without spaces (it is unquoted), so a one-line wrapper around `.venv\Scripts\python.exe` was used.
+
+| Step | Result |
+|---|---|
+| 1 | release A `rel-ee5164c62de5`; session `s-20261210-120728-cb45` |
+| 2 | release B `rel-a3031470ecac` (`agent/workflows.py` changed); session `s-20261210-120732-0c06` |
+| 3 | `rolled back rel-a3031470ecac -> rel-ee5164c62de5 changed ['agent/workflows.py']`; **6.8 s** from the command to the next turn's spans, including the restart (Windows; 1.34 s on 2026-12-09) |
+| 4 | `spans query --session s-20261210-120739-0f22` → `rel-ee5164c62de5 … invoke_agent console`: the new spans carry A |
+| 5 | **1.19 s** from the pull to the run's end; session `s-20261210-120744-7a9a`: tool spans `[('parse_file', 'killed')]`, end `['killed']`; the page showed "Kill switch engaged by drill-rehearsal" |
+
+## How myron runs the witnessed drill
+
+1. Book the witness (someone outside the three of us) for 15 minutes; share the screen or sit together.
+2. On a scratch copy of the recording commit (`git archive <commit> | tar -x -C <dir>`), run
+   `bash ops/drill.sh <dir>` (on Windows with `PY` pointing at a Python path without spaces).
+3. Read out each step's line as it prints. Then open the app's `/traces` page for the step-3 and step-5 sessions and
+   let the witness read the release ID on the new spans and the `killed` tool span themselves.
+4. Fill in the table below with the printed times and IDs; the witness writes their name and role.
+
 ## The drill (to fill in when it runs)
 
 | Field | Value |
 |---|---|
-| Date and time | [claudea: when it runs] |
+| Date and time | [myron: when it runs] |
 | Build | [commit and release ID] |
 | Operator who ran it | [name] |
 | Time taken, rollback (command → first span on the earlier release) | [s] |

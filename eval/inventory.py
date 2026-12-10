@@ -19,7 +19,7 @@ def inventory(root: Path):
     failures, issues, seen, sources = [], [], set(), []
     arms = {}
     def relative(path):
-        try: return str(Path(path).resolve().relative_to(root))
+        try: return Path(path).resolve().relative_to(root).as_posix()
         except ValueError: return str(path)
     for path in sorted((root / "results").rglob("*.json")):
         try:

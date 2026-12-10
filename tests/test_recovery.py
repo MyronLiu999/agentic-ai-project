@@ -14,7 +14,7 @@ import sys
 import tempfile
 import unittest
 
-from tests.recovery_mcp import write_json
+from tests.recovery_mcp import KILLED_RETURNCODE, write_json
 from tests.support import ScratchTest, check_run
 
 
@@ -81,7 +81,7 @@ class RecoveryTest(ScratchTest):
                     crashed = _child("crash", spec["task"], run_id, json.dumps(spec["target"]), str(progress),
                                      env=dict(os.environ))
                     row["crash_returncode"] = crashed.returncode
-                    self.assertEqual(crashed.returncode, -signal.SIGKILL,
+                    self.assertEqual(crashed.returncode, KILLED_RETURNCODE,
                                      f"The selected MCP commit did not kill the driver:\n{crashed.stdout}\n{crashed.stderr}")
                     row["before"] = json.loads(progress.with_suffix(".before.json").read_text())
                     self.assertTrue(all(value == 0 for value in row["before"].values()))

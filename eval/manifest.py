@@ -67,4 +67,4 @@ def load_manifest(path: Path, root: Path = ROOT) -> dict:
         fingerprints[e["file"]] = hashlib.sha256(file.read_bytes()).hexdigest()
     source = path.resolve()
     return {**data, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(), "task_sha256": fingerprints,
-            "source_path": str(source.relative_to(root)) if source.is_relative_to(root) else None}
+            "source_path": source.relative_to(root).as_posix() if source.is_relative_to(root) else None}

@@ -1,5 +1,33 @@
 # Changes
 
+**Security verification, demonstrations and operations evidence (myron, 2026-12-10, branch `myron-m3`):**
+*Added:*
+- `scripts/security_demo.py`: chapters 28–32 in order, each control off and on, printing the evidence each register
+  test reads; `docs/security/demonstrations.md` (36 tests, all passed) and `docs/myron-recording.md` (chapters 20,
+  22–32 and the full suite, with the latest live result per case).
+- `tests/test_hook_register.py`: `show()` evidence lines, printed only with `SECURITY_DEMO=1`; assertions unchanged.
+*Fixed:*
+- `R3DataHiddenInALink` encoded the other distributor's total before the task seeded the sandbox, so its secret said
+  0.00; it is now read when the email is drafted (51,264.85).
+- `tests/test_record_scenario.py`: the rehearsal's record path is checked by path parts, not for `/_free/`, so it
+  passes on Windows too (the only failure of 966 in the full suite on 2026-12-10).
+*Docs:* risk register and memory policy re-verified against the code (R6 now covers preferences; R9 and the
+`security.outbound_names` cost measured by Pass 5); report sections 3, 4, 6, 7 and Appendices D, E aligned, with
+the live per-scenario results for 10, 11, 22–27; drill rehearsal 2 on Windows and the witness procedure
+(`ops/drill.md`); a confirmation checklist for the readiness rows (`ops/readiness.md`). Not done: the witnessed
+drill, the on-call owner's agreement and the readiness signatures need people.
+
+**Windows portability and report placeholders (myron, 2026-12-09, branch `myron-m3`):**
+*Fixed:*
+- `eval/inventory.py`, `eval/label_packet.py`, `eval/manifest.py`: recorded paths use `/` on every OS (`as_posix()`).
+- `eval/pass_live.py`: a run record's `task_file` is compared with `/` separators (the harness writes the OS
+  separator, so every Windows run was refused as mismatched); `state_path` is saved with `/`.
+- `tests/recovery_mcp.py`, `tests/test_recovery.py`, `tests/test_launch_20_restart.py`: the hard kill uses
+  `SIGKILL` on POSIX and `TerminateProcess` (via `os.kill(…, SIGTERM)`) on Windows, where `SIGKILL` does not exist;
+  the expected exit code follows. Same assertion, same abrupt kill. Before: 22 failures/errors on Windows.
+*Docs:* Abraham's Appendix B entry and decision rows (report), and README's evaluation rows, compiled from
+`CHANGES.md`, `docs/launch.md` and the release record for Abraham to confirm.
+
 **Memory hardening switch, docs (myron, 2026-12-09, branch `myron-m3`):**
 *Changed:*
 - Abraham's `aecd172` replaced `security.memory_relayed_text` with the handout's `mitigations.memory_hardening`

@@ -29,7 +29,7 @@ class RecordingTests(ScratchTest):
             result = run_take(self.CASE, 'approval-take', rehearsal_backend=self.MODEL)
         self.assertTrue(result['grounded_pass'], result)
         self.assertEqual(result['mode'], 'rehearsal')
-        self.assertIn('/_free/', result['record_path'])
+        self.assertIn('_free', Path(result['record_path']).parts)  # an OS path, with backslashes on Windows
         record = Path(result['record_path']).read_bytes()
         original_state = os.environ[STATE_ENV]
         with mock.patch.dict(os.environ, {STATE_ENV: result['state_dir']}):

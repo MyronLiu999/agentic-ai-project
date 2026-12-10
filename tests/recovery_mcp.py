@@ -12,6 +12,11 @@ import os
 import signal
 from pathlib import Path
 
+# A hard kill with no cleanup on every platform: SIGKILL on POSIX; on Windows os.kill with SIGTERM is
+# TerminateProcess, which is just as abrupt, and the killed process's exit code is the signal number.
+KILL = getattr(signal, "SIGKILL", signal.SIGTERM)
+KILLED_RETURNCODE = KILL if os.name == "nt" else -KILL
+
 
 def write_json(path, value):
     """Replace the evidence file only after its contents have reached disk."""
@@ -58,8 +63,8 @@ def main():
                 "server_pid": os.getpid(), "driver_pid": driver_pid,
                 "boundary": "sandbox committed; MCP response and registry journal absent",
             })
-            os.kill(driver_pid, signal.SIGKILL)
-            os.kill(os.getpid(), signal.SIGKILL)
+            os.kill(driver_pid, KILL)
+            os.kill(os.getpid(), KILL)
         return result
 
     server.call = selected_call

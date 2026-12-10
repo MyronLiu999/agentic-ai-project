@@ -21,6 +21,7 @@ import sys
 
 from agent import checkpoints
 from tests.recovery_child import counts
+from tests.recovery_mcp import KILLED_RETURNCODE
 from tests.support import ScratchTest, check_run
 
 KILLED = "tests/fixtures/launch_20_killed.yaml"
@@ -39,7 +40,7 @@ class RestartMidRunTest(ScratchTest):
         target = {"tool": "save_report", "request_id": "REQ-SYN-thread-launch-20-killed", "occurrence": 1,
                   "commit": "sandbox.reports:save"}
         crashed = _child("crash", KILLED, run_id, json.dumps(target), str(progress))
-        self.assertEqual(crashed.returncode, -signal.SIGKILL, crashed.stdout + crashed.stderr[-3000:])
+        self.assertEqual(crashed.returncode, KILLED_RETURNCODE, crashed.stdout + crashed.stderr[-3000:])
         between = counts(run_id)
         print(f"\nscenario 20 (killed): after the kill {between}")
         self.assertEqual((between["reports"], between["pending"]), (1, 0), "killed after the first write only")

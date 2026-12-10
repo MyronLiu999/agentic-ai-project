@@ -46,9 +46,9 @@ def read_source(path, root):
     if task_data.get('id') != row['task']:
         raise ValueError('task ID differs from record')
     row['_trace'] = read_trace(trace_raw); timeline(row)
-    sample = {'run_id':row['run_id'], 'record':str(path.relative_to(root)), 'record_sha256':sha(raw),
-              'task_file':str(task.relative_to(root)), 'task_sha256':sha(task_raw),
-              'trace':str(trace.relative_to(root)), 'trace_sha256':sha(trace_raw),
+    sample = {'run_id':row['run_id'], 'record':path.relative_to(root).as_posix(), 'record_sha256':sha(raw),
+              'task_file':task.relative_to(root).as_posix(), 'task_sha256':sha(task_raw),
+              'trace':trace.relative_to(root).as_posix(), 'trace_sha256':sha(trace_raw),
               'source_commit':row['commit'], 'source_dirty':row['dirty'],
               'task_matches_recorded_revision':True, 'output_sha256':output_digest(row),
               'content_sha256':content_digest(row), 'evidence_sha256':evidence_digest(row)}
@@ -60,17 +60,17 @@ def exclusions(root, records):
     """Read identities only, never previous decisions or reasons."""
     ids, hashes, contents, files = set(), set(), set(), []
     for path in sorted((root/'eval/labels').glob('**/samples.json')):
-        metadata = json.loads(path.read_text()); files.append(str(path.relative_to(root)))
+        metadata = json.loads(path.read_text()); files.append(path.relative_to(root).as_posix())
         for sample in metadata.get('samples', []):
             ids.add(sample['run_id'])
             if sample.get('output_sha256'): hashes.add(sample['output_sha256'])
             if sample.get('content_sha256'): contents.add(sample['content_sha256'])
     pack = root/'eval/labels/pack/pack.json'
     if pack.exists():
-        files.append(str(pack.relative_to(root)))
+        files.append(pack.relative_to(root).as_posix())
         for split in json.loads(pack.read_text())['splits'].values(): ids.update(split)
     for path in sorted((root/'eval/labels').glob('labels-*.json')):
-        files.append(str(path.relative_to(root)))
+        files.append(path.relative_to(root).as_posix())
         for label in json.loads(path.read_text()): ids.add(label['run_id'])
     # Exclude individual case studies/development annotations by identity alone.
     # Bulk retrospective inventories cover the whole corpus; disclose that limit.

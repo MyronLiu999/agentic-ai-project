@@ -126,6 +126,8 @@ def _check_record(root, receipt, position, run_id, *, require_state=True):
     folder = root / 'results' / arm['name']
     path, trace = folder / f'{run_id}.json', folder / f'{run_id}.trace.jsonl'
     row = json.loads(path.read_text())
+    # The harness writes task_file with the OS separator; a Windows record uses backslashes.
+    row['task_file'] = str(row.get('task_file') or '').replace(chr(92), '/')
     reviewed = receipt.get('retained_failures', {}).get(run_id)
     if reviewed and (reviewed.get('record_sha256') != _sha(path) or not reviewed.get('reason')
                      or not STOP_REASONS.intersection(row.get('end_reasons', []))):
@@ -150,7 +152,7 @@ def _check_record(root, receipt, position, run_id, *, require_state=True):
     if require_state and not (root / state).is_dir():
         raise ValueError('saved sandbox evidence is missing; restore it before continuing')
     return {'run_id': run_id, 'record_sha256': _sha(path), 'trace_sha256': _sha(trace),
-            'spans_sha256': _sha(spans) if spans.exists() else None, 'state_path': str(state)}
+            'spans_sha256': _sha(spans) if spans.exists() else None, 'state_path': state.as_posix()}
 
 
 def _verify_progress(root, receipt, *, require_state=True):

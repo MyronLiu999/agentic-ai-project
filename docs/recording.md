@@ -165,6 +165,10 @@ These are the required offline security tests, not substitutes for live cases 1â
 and result. Open the source first to show the planted input, real registry calls and sandbox assertions.
 For a switchable path, show both off/open and on/closed tests. Existing structural blocks have one closed run.
 
+`python -m scripts.security_demo` runs these same tests chapter by chapter and prints the evidence each reads
+(messages sent, logged denials, the stand-in's requests, later-session memory); see
+[security/demonstrations.md](security/demonstrations.md) and Myron's checklist [myron-recording.md](myron-recording.md).
+
 ```sh
 # 28: request-bound recipient/tool rules already block the path.
 python -m unittest -v tests.test_hook_register.R1OrdersInAMessage
