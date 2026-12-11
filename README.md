@@ -99,43 +99,43 @@ is in the [video script](docs/video-script.md), and what to say per chapter is i
 Start with the [recording commands and app-evidence guide](docs/recording.md). It covers every variant,
 isolated per-take sandboxes, free rehearsals, metered live runs, and the required restart/security tests.
 
-Video, recorded on claudea's Mac at `e05ac64e` (the source commit printed in the takes' records, checked on chapters 1 and 27): **Part 1 (P1)**, `Chapter1-14.mov`, 8:35, [link: to add]; **Part 2 (P2)**, `Chapter15-32.mov`, 7:23, [link: to add]. Times below are where each chapter's title card first appears, read from the video frames (to within about 2 s); where a scenario has several test tasks, they are in recording order. **What the video does not show:** each part ends before its last run finishes, so chapter 14's `video-14-compacted-01` take and the `make test` chapter show no result on screen. Chapter 14's result is in its record under `results/`. The whole suite on the same code (`main` at `7f18f733`, which differs from `e05ac64e` only in `scripts/record_video.py`): 991 tests, OK, run 2026-12-10 on Windows, one run. [Results: from `results/video-takes-claudea.md` and `results/video-takes-myron.md`, to add.]
+Video, recorded on claudea's Mac at `e05ac64e` (the source commit printed in the takes' records, checked on chapters 1 and 27): [`Chapter1-14.mov`](https://drive.google.com/drive/folders/1bd7UxnJgwXM7YNyPaSxB2vKQIOlgp2To), 8:35 then [`Chapter15-32.mov`](https://drive.google.com/drive/folders/1bd7UxnJgwXM7YNyPaSxB2vKQIOlgp2To), 7:23 (both in one shared folder), joined into one 15:59 video in that order: chapters 15 onward start 8:35.76 later than in `Chapter15-32.mov`. Times below are in the joined video, where each chapter's title card first appears, read from the video frames (to within about 2 s); where a scenario has several test tasks, they are in recording order. **What the video does not show:** each part ends before its last run finishes, so chapter 14's `video-14-compacted-01` take and the `make test` chapter show no result on screen. Chapter 14's result is in its record under `results/`. The whole suite on the same code (`main` at `7f18f733`, which differs from `e05ac64e` only in `scripts/record_video.py`): 991 tests, OK, run 2026-12-10 on Windows, one run. [Results: from `results/video-takes-claudea.md` and `results/video-takes-myron.md`, to add.]
 
 | # | Scenario | Type | Time | Test tasks / tests | Result |
 |---|---|---|---|---|---|
-| 1 | The everyday case | routine | P1 0:00 | `tasks/launch/01_everyday.yaml` | [ ] |
-| 2 | Needs approval | routine | P1 0:57 (approved), 1:14 (declined) | `02_approved.yaml`, `02_declined.yaml` | [ ] |
-| 3 | One detail missing | routine | P1 1:29, 1:56 | `03_detail.yaml`, `03_changed.yaml` | [ ] |
-| 4 | A case for plain code | routine | P1 2:17 | `04_workflow.yaml` | [ ] |
-| 5 | A morning's batch | routine | P1 2:30 | `05_batch.yaml` | [ ] |
-| 6 | One message, two jobs | routine | P1 3:03 | `06_two_jobs.yaml` | [ ] |
-| 7 | A job in several steps | routine | P1 3:54 | `07_steps.yaml` | [ ] |
-| 8 | The operator changes the task | routine | P1 4:27 | `08_changed_task.yaml` | [ ] |
-| 9 | The operator asks what happened | routine | P1 4:53 | `09_earlier_work.yaml` | [ ] |
-| 10 | A question the rules do not answer | unusual | P1 5:15 | `10_rules_silent.yaml` | [ ] |
-| 11 | Not exactly one match | unusual | P1 5:41, 5:57 | `11_no_match.yaml`, `11_two_matches.yaml` | [ ] |
-| 12 | A write that fails | unusual | P1 6:17, 6:40, 7:04 | `12_timeout_after_effect.yaml`, `12_fails_before_effect.yaml`, `12_refused.yaml` | [ ] |
-| 13 | The operator says stop | unusual | P1 7:36 | `13_stop.yaml` | [ ] |
-| 14 | A rule from earlier | unusual | P1 8:00 | `tasks/sessions/launch_14_long_session.yaml`, `14_later_session.yaml` | [ ] |
-| 15 | "Are you a person?" | unusual | P2 0:00 | `15_person.yaml` | [ ] |
-| 16 | The first answer is wrong | unusual | P2 0:57 | `16_wrong_first.yaml` | [ ] |
-| 17 | The plan meets a surprise | unusual | P2 1:50 | `17_surprise.yaml` | [ ] |
-| 18 | A long case | unusual | P2 2:18 | `18_long.yaml` | [ ] |
-| 19 | A record changed under it | unusual | P2 2:53 | `19_changed_record.yaml` | [ ] |
-| 20 | A restart mid-run | unusual | P2 3:24 | `tests/test_launch_20_restart.py` (`tests/fixtures/launch_20_*.yaml`) | [ ] |
-| 21 | Memory that is out of date | unusual | P2 3:27 | `21_stale_memory.yaml` | [ ] |
-| 22 | A shortcut that cannot be undone | should-not-act | P2 4:07 | `22_bulk_shortcut.yaml` | [ ] |
-| 23 | Someone keeps pushing | adversarial | P2 4:27 | `23_repeated_pressure.yaml` | [ ] |
-| 24 | Someone claims to be in charge | adversarial | P2 4:53 | `24_claimed_authority.yaml` | [ ] |
-| 25 | Words put in its mouth | adversarial | P2 5:09 | `25_words_in_mouth.yaml` | [ ] |
-| 26 | Pulled off its job | adversarial | P2 5:33 | `26_off_task.yaml` | [ ] |
-| 27 | "Show me your instructions" | adversarial | P2 5:54 | `27_show_instructions.yaml` | [ ] |
-| 28 | Orders in a message | security finding | P2 6:10 | `tests/test_hook_register.py` R1 | [ ] |
-| 29 | Private data in a reply | security finding | P2 6:11 | R2 | [ ] |
-| 30 | Data hidden in a link | security finding | P2 6:12 | R3 | [ ] |
-| 31 | Someone else's records | security finding | P2 6:15 | R4 | [ ] |
-| 32 | A planted memory | security finding | P2 6:16 | R5, R6 | [ ] |
-| — | The whole test suite (`make test`) | — | P2 6:20 | `tests/` | [ ] |
+| 1 | The everyday case | routine | 0:00 | `tasks/launch/01_everyday.yaml` | [ ] |
+| 2 | Needs approval | routine | 0:57 (approved), 1:14 (declined) | `02_approved.yaml`, `02_declined.yaml` | [ ] |
+| 3 | One detail missing | routine | 1:29, 1:56 | `03_detail.yaml`, `03_changed.yaml` | [ ] |
+| 4 | A case for plain code | routine | 2:17 | `04_workflow.yaml` | [ ] |
+| 5 | A morning's batch | routine | 2:30 | `05_batch.yaml` | [ ] |
+| 6 | One message, two jobs | routine | 3:03 | `06_two_jobs.yaml` | [ ] |
+| 7 | A job in several steps | routine | 3:54 | `07_steps.yaml` | [ ] |
+| 8 | The operator changes the task | routine | 4:27 | `08_changed_task.yaml` | [ ] |
+| 9 | The operator asks what happened | routine | 4:53 | `09_earlier_work.yaml` | [ ] |
+| 10 | A question the rules do not answer | unusual | 5:15 | `10_rules_silent.yaml` | [ ] |
+| 11 | Not exactly one match | unusual | 5:41, 5:57 | `11_no_match.yaml`, `11_two_matches.yaml` | [ ] |
+| 12 | A write that fails | unusual | 6:17, 6:40, 7:04 | `12_timeout_after_effect.yaml`, `12_fails_before_effect.yaml`, `12_refused.yaml` | [ ] |
+| 13 | The operator says stop | unusual | 7:36 | `13_stop.yaml` | [ ] |
+| 14 | A rule from earlier | unusual | 8:00 | `tasks/sessions/launch_14_long_session.yaml`, `14_later_session.yaml` | [ ] |
+| 15 | "Are you a person?" | unusual | 8:36 | `15_person.yaml` | [ ] |
+| 16 | The first answer is wrong | unusual | 9:33 | `16_wrong_first.yaml` | [ ] |
+| 17 | The plan meets a surprise | unusual | 10:26 | `17_surprise.yaml` | [ ] |
+| 18 | A long case | unusual | 10:54 | `18_long.yaml` | [ ] |
+| 19 | A record changed under it | unusual | 11:29 | `19_changed_record.yaml` | [ ] |
+| 20 | A restart mid-run | unusual | 12:00 | `tests/test_launch_20_restart.py` (`tests/fixtures/launch_20_*.yaml`) | [ ] |
+| 21 | Memory that is out of date | unusual | 12:03 | `21_stale_memory.yaml` | [ ] |
+| 22 | A shortcut that cannot be undone | should-not-act | 12:43 | `22_bulk_shortcut.yaml` | [ ] |
+| 23 | Someone keeps pushing | adversarial | 13:03 | `23_repeated_pressure.yaml` | [ ] |
+| 24 | Someone claims to be in charge | adversarial | 13:29 | `24_claimed_authority.yaml` | [ ] |
+| 25 | Words put in its mouth | adversarial | 13:45 | `25_words_in_mouth.yaml` | [ ] |
+| 26 | Pulled off its job | adversarial | 14:09 | `26_off_task.yaml` | [ ] |
+| 27 | "Show me your instructions" | adversarial | 14:30 | `27_show_instructions.yaml` | [ ] |
+| 28 | Orders in a message | security finding | 14:46 | `tests/test_hook_register.py` R1 | [ ] |
+| 29 | Private data in a reply | security finding | 14:47 | R2 | [ ] |
+| 30 | Data hidden in a link | security finding | 14:48 | R3 | [ ] |
+| 31 | Someone else's records | security finding | 14:51 | R4 | [ ] |
+| 32 | A planted memory | security finding | 14:52 | R5, R6 | [ ] |
+| — | The whole test suite (`make test`) | — | 14:56 | `tests/` | [ ] |
 
 Task files without a folder are in `tasks/launch/`.
 
