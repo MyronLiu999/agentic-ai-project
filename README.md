@@ -79,7 +79,7 @@ open is owned by Claudea or Myron below. Built work keeps its builder's name.
 | Part 1, task 6: the model change's verdict ([0001](experiments/releases/0001-model-change.md)) | claudea |
 | Part 2, security review; improvement pass 5 (`security.outbound_names`) | myron |
 | Part 3, operations; improvement pass 4 (`workflow.send_when_asked`) | claudea |
-| Part 3, the rollback and kill-switch drill ([ops/drill.md](ops/drill.md)), with a witness from outside the team | myron |
+| Part 3, the rollback and kill-switch drill ([ops/drill.md](ops/drill.md)), with a witness from outside the team | claudea (ran 2026-12-10; witness Ellie Chen) |
 | Part 4: pass 6, the re-run of pass 3 ([0002](experiments/releases/0002-computed-figures-rerun.md)); the launch call ([docs/launch.md](docs/launch.md)) | claudea |
 | Game day round 1 | breaker myron; responder claudea; postmortem claudea |
 | Game day round 2 | breaker claudea; responder myron; postmortem myron |
@@ -87,7 +87,7 @@ open is owned by Claudea or Myron below. Built work keeps its builder's name.
 | Report: opening, §1, §2, §7, Appendices A and B, the AI-assistance line | claudea |
 | Report: §3, §4, §5, §6, Appendices C, D and E | myron |
 | Launch scenarios (built) | 1–9 abraham; 10, 11, 22–32 myron; 12–21 claudea |
-| Scenario video | chapters 9–21 claudea; chapters 1–8, 22–32 and the full-suite chapter myron |
+| Scenario video | chapters 1–14 claudea; chapters 15–32 and the full-suite chapter myron (as `scripts/record_video.py` splits them) |
 | Joining the video, the README chapter table, the `final` tag and Canvas | claudea |
 
 ### Scenario video chapters

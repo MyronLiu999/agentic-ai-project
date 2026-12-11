@@ -1,7 +1,7 @@
 # The rollback and kill-switch drill (Part 3, task 4)
 
-*Owner: claudea (C4). The procedure and a rehearsal, 2026-12-09. **The drill itself has not been run yet.** It
-needs a named operator and a confirmer from outside the team, recorded below.*
+*Owner: claudea (C4). The procedure and a rehearsal, 2026-12-09. **The drill ran on 2026-12-10, witnessed by
+Ellie Chen (claudea's roommate, not on the team)**; see the table at the end.*
 
 ## Procedure
 
@@ -78,7 +78,7 @@ from the script's start to the first turn (19:29:15 to 19:34:09). The cause was 
 stopping the app, the rollback command, the restart and one turn, and these were not timed separately. When the
 witnessed drill runs, allow for a slow first start.
 
-## How myron runs the witnessed drill
+## How the witnessed drill is run (written for myron; claudea ran it on 2026-12-10)
 
 1. Book the witness (someone outside the three of us) for 15 minutes; share the screen or sit together.
 2. On a scratch copy of the recording commit (`git archive <commit> | tar -x -C <dir>`), run
@@ -87,14 +87,15 @@ witnessed drill runs, allow for a slow first start.
    let the witness read the release ID on the new spans and the `killed` tool span themselves.
 4. Fill in the table below with the printed times and IDs; the witness writes their name and role.
 
-## The drill (to fill in when it runs)
+## The drill (run 2026-12-10)
 
 | Field | Value |
 |---|---|
-| Date and time | [myron: when it runs] |
-| Build | [commit and release ID] |
-| Operator who ran it | [name] |
-| Time taken, rollback (command → first span on the earlier release) | [s] |
-| Time taken, kill switch (pull → run ended `killed`) | [s] |
-| Confirmed by (outside the team), from the traces | [name and role; booked at gate 0, `PLAN_FINAL.md` §7] |
-| What they checked | [the spans query output and the `killed` tool span] |
+| Date and time | 2026-12-10, 19:11:49–19:13:50 CST (01:11–01:13 UTC, 12-11) |
+| Build | `10947c34` (a `git archive` scratch copy), on macOS; release A `rel-9905092f906f`, release B `rel-f8f056b4ca31` (`agent/workflows.py` changed); scripted milestone model, no key |
+| Operator who ran it | claudea (with her Claude Code session: `bash ops/drill.sh <copy>`, operator name `claudea`) |
+| Time taken, rollback (command → first span on the earlier release) | **31.94 s**, including the restart (`rolled back rel-f8f056b4ca31 -> rel-9905092f906f changed ['agent/workflows.py']`; session `s-20261210-191327-aa13`). Slower than the rehearsals (1.34 s, 6.8 s) on a heavily loaded machine |
+| Time taken, kill switch (pull → run ended `killed`) | **0.12 s** (session `s-20261210-191333-deb1`: tool spans `[('parse_file', 'killed')]`, end `['killed']`; the page showed "Kill switch engaged by claudea") |
+| Confirmed by (outside the team), from the traces | Ellie Chen (claudea's roommate, not on the team), 2026-12-10, on claudea's laptop |
+| What they checked | On `/traces/session/s-20261210-191327-aa13`: every span carries `rel-9905092f906f`, the earlier release. On `/traces/session/s-20261210-191333-deb1`: the tool call `parse_file · denied` (01:13:33.136 UTC) and the end "killed: the kill switch is engaged; no tool call runs and nothing more was written" (01:13:33.139). Read from the pages, not from the operator's account |
+| Note | A first attempt at 19:06 was discarded: two runs of the script shared one folder and port, so its restarts failed ("address already in use"). The run above was on a fresh copy, alone, with no bind errors in its `serve.log` |
