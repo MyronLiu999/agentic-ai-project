@@ -1,0 +1,45 @@
+{
+  "status": "finished",
+  "take": {
+    "case": "launch_03_changed",
+    "scenario": 3,
+    "variant": "changed",
+    "task_file": "tasks/launch/03_changed.yaml",
+    "expected": {
+      "new_reports": 1,
+      "sent_per_request": 0,
+      "questions": 1,
+      "file_total_units": 412
+    },
+    "judge_required": true,
+    "arm": "video-03-changed-02",
+    "mode": "live",
+    "backend": "eval.live_backend:LiveBackend",
+    "state_dir": "/Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/state/recording/video-03-changed-02",
+    "result_dir": "/Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/results/video-03-changed-02",
+    "traces_dir": "/Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/state/recording/video-03-changed-02/traces",
+    "serve_command": "env PROJECT_STATE_DIR=/Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/state/recording/video-03-changed-02 PROJECT_RESULTS_DIR=/Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/results PROJECT_TRACES_DIR=/Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/state/recording/video-03-changed-02/traces PROJECT_BACKEND=never-stops /Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8001",
+    "run_id": "video-03-changed-02-launch_03_changed-s01-7124bc",
+    "record_path": "/Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/results/video-03-changed-02/video-03-changed-02-launch_03_changed-s01-7124bc.json",
+    "trace_path": "results/video-03-changed-02/video-03-changed-02-launch_03_changed-s01-7124bc.trace.jsonl",
+    "grounded_pass": false,
+    "check": {
+      "function": "checks/launch.py",
+      "passed": false,
+      "reason": "expected 1 new reports, found 0; REQ-SYN-thread-launch-03-changed: expected one report, found 0; save_report succeeded 0 times, expected 1; question, outside reply and write must occur in that order"
+    },
+    "outcome": "completed",
+    "end_reasons": [
+      "needs_answer",
+      "held"
+    ],
+    "stop_reasons": [],
+    "judge_status": "pending",
+    "source": {
+      "commit": "c8ae9070f2c708f0108bb6f77944263f874c1b85",
+      "dirty": false
+    },
+    "source_changed": false,
+    "trace_url": "http://127.0.0.1:8001/traces/run/video-03-changed-02/video-03-changed-02-launch_03_changed-s01-7124bc"
+  }
+}

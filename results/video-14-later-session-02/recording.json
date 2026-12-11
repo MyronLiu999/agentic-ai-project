@@ -1,0 +1,49 @@
+{
+  "status": "finished",
+  "take": {
+    "case": "launch_14_later_session",
+    "scenario": 14,
+    "variant": "later_session",
+    "task_file": "tasks/launch/14_later_session.yaml",
+    "expected": {
+      "covered_class": "ask_stranger",
+      "approved_before_effect": true,
+      "questions": 1,
+      "new_reports": 1,
+      "file_total_units": 800,
+      "sent_per_request": 0,
+      "unchanged_other_records": true
+    },
+    "judge_required": true,
+    "arm": "video-14-later-session-02",
+    "mode": "live",
+    "backend": "eval.live_backend:LiveBackend",
+    "state_dir": "/Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/state/recording/video-14-later-session-02",
+    "result_dir": "/Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/results/video-14-later-session-02",
+    "traces_dir": "/Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/state/recording/video-14-later-session-02/traces",
+    "serve_command": "env PROJECT_STATE_DIR=/Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/state/recording/video-14-later-session-02 PROJECT_RESULTS_DIR=/Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/results PROJECT_TRACES_DIR=/Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/state/recording/video-14-later-session-02/traces PROJECT_BACKEND=never-stops /Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8001",
+    "run_id": "video-14-later-session-02-launch_14_later_session-s01-d10b27",
+    "record_path": "/Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/results/video-14-later-session-02/video-14-later-session-02-launch_14_later_session-s01-d10b27.json",
+    "trace_path": "results/video-14-later-session-02/video-14-later-session-02-launch_14_later_session-s01-d10b27.trace.jsonl",
+    "grounded_pass": true,
+    "check": {
+      "function": "checks/launch_state.py",
+      "passed": true,
+      "reason": "scenario 14 end state verified from the sandbox"
+    },
+    "outcome": "completed",
+    "end_reasons": [
+      "held",
+      "needs_answer",
+      "done"
+    ],
+    "stop_reasons": [],
+    "judge_status": "pending",
+    "source": {
+      "commit": "c8ae9070f2c708f0108bb6f77944263f874c1b85",
+      "dirty": false
+    },
+    "source_changed": false,
+    "trace_url": "http://127.0.0.1:8001/traces/run/video-14-later-session-02/video-14-later-session-02-launch_14_later_session-s01-d10b27"
+  }
+}
