@@ -57,6 +57,27 @@ Run 2026-12-10, 12:07 local (UTC−6), by myron's Claude Code session, with `ops
 | 4 | `spans query --session s-20261210-120739-0f22` → `rel-ee5164c62de5 … invoke_agent console`: the new spans carry A |
 | 5 | **1.19 s** from the pull to the run's end; session `s-20261210-120744-7a9a`: tool spans `[('parse_file', 'killed')]`, end `['killed']`; the page showed "Kill switch engaged by drill-rehearsal" |
 
+## Rehearsal 3 (not the drill): no outside witness
+
+Run 2026-12-10, 19:29–19:35 local (UTC−6). Operator: myron, with his Claude Code session running `ops/drill.sh` on a scratch
+`git archive` of `myron-m3` at `e05ac64e`. Same scripted milestone model, no key, same `PY` wrapper as rehearsal 2. The
+outside witness was not there, so **this run does not fill the drill table below.** Afterwards the app was served
+from the scratch copy, and both sessions' `/traces/session/<id>` pages were read: the step-3 page shows only
+`rel-9905092f906f`, and the step-5 page shows the `killed` tool span on the same release.
+
+| Step | Result |
+|---|---|
+| 1 | release A `rel-9905092f906f`; session `s-20261210-193409-d8dd` |
+| 2 | release B `rel-8de54e51bb2b` (`agent/workflows.py` changed); session `s-20261210-193433-6d47` |
+| 3 | `rolled back rel-8de54e51bb2b -> rel-9905092f906f changed ['agent/workflows.py']`; **19.34 s** from the command to the next turn's spans, including the restart (6.8 s in rehearsal 2 on the same machine); session `s-20261210-193452-0487` |
+| 4 | `spans query --session s-20261210-193452-0487` → `rel-9905092f906f … invoke_agent console`: the new spans carry A |
+| 5 | **0.84 s** from the pull to the run's end; session `s-20261210-193459-b51e`: tool spans `[('parse_file', 'killed')]`, end `['killed']`, release `{'rel-9905092f906f'}`; the page showed "Kill switch engaged by drill-rehearsal" |
+
+**What it found.** The rollback took about three times as long as in rehearsal 2, and step 1 took about 5 minutes
+from the script's start to the first turn (19:29:15 to 19:34:09). The cause was not checked. The step-3 time covers
+stopping the app, the rollback command, the restart and one turn, and these were not timed separately. When the
+witnessed drill runs, allow for a slow first start.
+
 ## How myron runs the witnessed drill
 
 1. Book the witness (someone outside the three of us) for 15 minutes; share the screen or sit together.

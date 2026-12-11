@@ -53,8 +53,8 @@ member's detail.
 
 *Reused code:* no assignment source was copied. The write-key and protocol-error design adapts Myron
 Liu's `MyronLiu999/agentic-ai-assignment3` (see abraham's entry below). Operations code has none from
-Assignments 7–9 (claudea's entry below). [myron: confirm that the security code reuses nothing from
-Assignments 7–9.]
+Assignments 7–9 (claudea's entry below). The security code reuses nothing from
+Assignments 7–9 (myron confirmed, 2026-12-10).
 
 **Security verification, demonstrations and operations evidence (myron, 2026-12-10, branch `myron-m3`):**
 *Added:*
