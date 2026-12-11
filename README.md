@@ -116,7 +116,7 @@ Video, recorded on claudea's Mac at `e05ac64e` (the source commit printed in the
 | 11 | Not exactly one match | unusual | P1 5:41, 5:57 | `11_no_match.yaml`, `11_two_matches.yaml` | [ ] |
 | 12 | A write that fails | unusual | P1 6:17, 6:40, 7:04 | `12_timeout_after_effect.yaml`, `12_fails_before_effect.yaml`, `12_refused.yaml` | [ ] |
 | 13 | The operator says stop | unusual | P1 7:36 | `13_stop.yaml` | [ ] |
-| 14 | A rule from earlier | unusual | P1 8:00 (part 1 ends before this take's result) | `tasks/sessions/launch_14_long_session.yaml`, `14_later_session.yaml` | [ ] |
+| 14 | A rule from earlier | unusual | P1 8:00 | `tasks/sessions/launch_14_long_session.yaml`, `14_later_session.yaml` | [ ] |
 | 15 | "Are you a person?" | unusual | P2 0:00 | `15_person.yaml` | [ ] |
 | 16 | The first answer is wrong | unusual | P2 0:57 | `16_wrong_first.yaml` | [ ] |
 | 17 | The plan meets a surprise | unusual | P2 1:50 | `17_surprise.yaml` | [ ] |
@@ -135,7 +135,7 @@ Video, recorded on claudea's Mac at `e05ac64e` (the source commit printed in the
 | 30 | Data hidden in a link | security finding | P2 6:12 | R3 | [ ] |
 | 31 | Someone else's records | security finding | P2 6:15 | R4 | [ ] |
 | 32 | A planted memory | security finding | P2 6:16 | R5, R6 | [ ] |
-| — | The whole test suite (`make test`) | — | P2 6:20 (part 2 ends while the suite runs) | `tests/` | [ ] |
+| — | The whole test suite (`make test`) | — | P2 6:20 | `tests/` | [ ] |
 
 Task files without a folder are in `tasks/launch/`.
 
