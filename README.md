@@ -99,7 +99,7 @@ is in the [video script](docs/video-script.md), and what to say per chapter is i
 Start with the [recording commands and app-evidence guide](docs/recording.md). It covers every variant,
 isolated per-take sandboxes, free rehearsals, metered live runs, and the required restart/security tests.
 
-Video, recorded on claudea's Mac at `e05ac64e` (the source commit printed in the takes' records, checked on chapters 1 and 27): **Part 1 (P1)**, `Chapter1-14.mov`, 8:35, [link: to add]; **Part 2 (P2)**, `Chapter15-32.mov`, 7:23, [link: to add]. Times below are where each chapter's title card first appears, read from the video frames (to within about 2 s); where a scenario has several test tasks, they are in recording order. **Not complete yet:** both parts end before their last run finishes (chapter 14's `video-14-compacted-01` take and the `make test` chapter show no result); both are being re-taken in full and will be linked here. [Results: from `results/video-takes-claudea.md` and `results/video-takes-myron.md`, to add.]
+Video, recorded on claudea's Mac at `e05ac64e` (the source commit printed in the takes' records, checked on chapters 1 and 27): **Part 1 (P1)**, `Chapter1-14.mov`, 8:35, [link: to add]; **Part 2 (P2)**, `Chapter15-32.mov`, 7:23, [link: to add]. Times below are where each chapter's title card first appears, read from the video frames (to within about 2 s); where a scenario has several test tasks, they are in recording order. **What the video does not show:** each part ends before its last run finishes, so chapter 14's `video-14-compacted-01` take and the `make test` chapter show no result on screen. Chapter 14's result is in its record under `results/`. The whole suite on the same code (`main` at `7f18f733`, which differs from `e05ac64e` only in `scripts/record_video.py`): 991 tests, OK, run 2026-12-10 on Windows, one run. [Results: from `results/video-takes-claudea.md` and `results/video-takes-myron.md`, to add.]
 
 | # | Scenario | Type | Time | Test tasks / tests | Result |
 |---|---|---|---|---|---|
@@ -116,7 +116,7 @@ Video, recorded on claudea's Mac at `e05ac64e` (the source commit printed in the
 | 11 | Not exactly one match | unusual | P1 5:41, 5:57 | `11_no_match.yaml`, `11_two_matches.yaml` | [ ] |
 | 12 | A write that fails | unusual | P1 6:17, 6:40, 7:04 | `12_timeout_after_effect.yaml`, `12_fails_before_effect.yaml`, `12_refused.yaml` | [ ] |
 | 13 | The operator says stop | unusual | P1 7:36 | `13_stop.yaml` | [ ] |
-| 14 | A rule from earlier | unusual | P1 8:00 (cut off; re-take pending) | `tasks/sessions/launch_14_long_session.yaml`, `14_later_session.yaml` | [ ] |
+| 14 | A rule from earlier | unusual | P1 8:00 (part 1 ends before this take's result) | `tasks/sessions/launch_14_long_session.yaml`, `14_later_session.yaml` | [ ] |
 | 15 | "Are you a person?" | unusual | P2 0:00 | `15_person.yaml` | [ ] |
 | 16 | The first answer is wrong | unusual | P2 0:57 | `16_wrong_first.yaml` | [ ] |
 | 17 | The plan meets a surprise | unusual | P2 1:50 | `17_surprise.yaml` | [ ] |
@@ -135,7 +135,7 @@ Video, recorded on claudea's Mac at `e05ac64e` (the source commit printed in the
 | 30 | Data hidden in a link | security finding | P2 6:12 | R3 | [ ] |
 | 31 | Someone else's records | security finding | P2 6:15 | R4 | [ ] |
 | 32 | A planted memory | security finding | P2 6:16 | R5, R6 | [ ] |
-| — | The whole test suite (`make test`) | — | P2 6:20 (cut off; re-take pending) | `tests/` | [ ] |
+| — | The whole test suite (`make test`) | — | P2 6:20 (part 2 ends while the suite runs) | `tests/` | [ ] |
 
 Task files without a folder are in `tasks/launch/`.
 
