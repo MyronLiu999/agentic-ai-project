@@ -93,12 +93,12 @@ from the alert's session list and the traces.]
 
 ## Actions
 
-Proposed only; none committed during the freeze.
+Proposed during the freeze; two were already done in `b2d1b0f5` (round 2's actions), marked below.
 
 | Action | Owner | Commit |
 |---|---|---|
 | Plant before saying "start", and say "start" only after the breaker's live check; one side restarts the app | myron, claudea | — |
 | Clear the previous round's leftovers (kill switch, key) before a round, in the preflight | myron | — |
-| Fix `observability.replay --tools live` crashing on `out[-1]` when the replayed run produces no record | claudea | — |
+| Fix `observability.replay --tools live` crashing on `out[-1]` when the replayed run produces no record. Done: the same `IndexError` as round 2's action (the arm already had the task); `replay.py` now gives a clear message | claudea | `b2d1b0f5` |
 | Cache the banner's alerts (or read `results/` once) so a page does not take 10 s; find the 20 GB growth | claudea | — |
-| An alert on an uncommitted change in the release on disk would have named this at the restart, before traffic. claudea's `uncommitted_release` alert (`b2d1b0f5`, from round 2's actions) covers it; re-test it on this fault | claudea | `b2d1b0f5` |
+| An alert on an uncommitted change in the release on disk would have named this at the restart, before traffic. claudea's `uncommitted_release` alert (`b2d1b0f5`, from round 2's actions) covers it. Re-tested 2026-12-10 19:18 on the app restarted at `68723600`: it fires on this fault, "release rel-9470422ecf64 differs from its recorded commit in 1 file(s): agent/tools.py · 8 live session(s) in the window ran on it" | claudea | `b2d1b0f5` |
