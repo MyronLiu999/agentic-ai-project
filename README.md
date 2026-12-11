@@ -65,7 +65,7 @@ two game-day rounds' traffic; the comparison runners stay stopped.
 | Rollback | `python -m observability rollback --by NAME` | `ReleaseTest`; [ops/drill.md](ops/drill.md) |
 | Kill switch | `observability/killswitch.py`; first check in `policy/hook.py` | `KillSwitchTest`; [ops/drill.md](ops/drill.md) |
 | Runbook | [ops/runbook.md](ops/runbook.md) | [ops/readiness.md](ops/readiness.md) row 8 |
-| Game day | [ops/gameday/](ops/gameday/README.md), `observability/replay.py`; round 2's alert `uncommitted_release` in `observability/alerts.py` | round 2 done: [fault](ops/gameday/round-2-fault.md), [postmortem](ops/gameday/round-2-postmortem.md), `AlertsTest`; round 1 redo: hash pushed, round to run |
+| Game day | [ops/gameday/](ops/gameday/README.md), `observability/replay.py` | round 2 done: [fault](ops/gameday/round-2-fault.md), [postmortem](ops/gameday/round-2-postmortem.md); the alert it needed is a [proposed patch](ops/gameday/round-2-proposed-fix.patch), not in the frozen build; round 1 done (redo): [fault](ops/gameday/round-1-redo-fault.md), [postmortem](ops/gameday/round-1-postmortem.md), `tool_down` fired |
 
 ### The team
 

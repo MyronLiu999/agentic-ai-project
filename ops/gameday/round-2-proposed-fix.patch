@@ -1,0 +1,346 @@
+diff --git a/app/templates/ops.html b/app/templates/ops.html
+index 045f1dc2..12d72977 100644
+--- a/app/templates/ops.html
++++ b/app/templates/ops.html
+@@ -29,9 +29,10 @@
+ <h2>Release</h2>
+ <p>On disk now: <code>{{ release_now }}</code>. Roll back with <code>python -m observability rollback --by NAME</code>, then
+   <code>make serve</code>; new spans carry the release they ran on.</p>
+-<table><tr><th>Release</th><th>First seen</th><th>Commit</th><th>Files</th><th>Last span</th></tr>
++<table><tr><th>Release</th><th>First seen</th><th>Commit</th><th>Uncommitted</th><th>Files</th><th>Last span</th></tr>
+ {% for r in releases %}<tr><td><code>{{ r.id }}</code>{% if r.id == release_now %} <span class="badge open">on disk</span>{% endif %}</td>
+-  <td><code>{{ r.first_seen }}</code></td><td><code>{{ (r.commit_sha or '')[:10] }}</code></td><td>{{ r.files }}</td>
++  <td><code>{{ r.first_seen }}</code></td><td><code>{{ (r.commit_sha or '')[:10] }}</code></td>
++  <td>{% if r.uncommitted %}<span class="badge wait" title="{{ r.uncommitted|join(', ') }}">{{ r.uncommitted|length }} file(s) differ: {{ r.uncommitted[:3]|join(', ') }}</span>{% elif r.uncommitted is none %}<span class="muted">unknown</span>{% else %}no{% endif %}</td><td>{{ r.files }}</td>
+   <td><code>{{ last_span.get(r.id, '') }}</code></td></tr>{% endfor %}</table>
+ {% if release_events %}<h3>Rollbacks</h3><table><tr><th>At</th><th>From</th><th>To</th><th>Who</th></tr>
+ {% for e in release_events %}<tr><td><code>{{ e.at }}</code></td><td><code>{{ e.from_release }}</code></td><td><code>{{ e.to_release }}</code></td><td>{{ e.who }}</td></tr>{% endfor %}</table>{% endif %}
+diff --git a/observability/alerts.py b/observability/alerts.py
+index 315bdeba..bfb5e2dd 100644
+--- a/observability/alerts.py
++++ b/observability/alerts.py
+@@ -1,7 +1,9 @@
+ """Composite alerts (final project, Part 3 task 3; owner: claudea, C3). Each is two signals, what it means and
+ the first action. They are computed from the spans (and, for run.py runs, the grounded check in the run
+ record), over a window of the most recent sessions against the sessions before it, and shown in the app on
+-every page (a banner) and on /ops.
++every page (a banner) and on /ops. Runs on a scripted model (results/_free/, the never-stops or module:Class
++backends) count for the tool and safety rules but not for the grounded-outcome rules: they fail their checks by
++design, and on game day round 2 five of them made release_regression name the wrong release.
+ 
+     sessions(spans, records) -> list[dict]   one summary per session, oldest first
+     evaluate(summaries) -> list[dict]        the alerts that fire, each {id, title, signals, meaning, first_action}
+@@ -13,6 +15,7 @@ every page (a banner) and on /ops.
+ | runaway_session | a session hit its spend cap or went over the ceiling | the same session repeated one tool call (same tool, same arguments) 3 times or more | a loop the model cannot leave, such as a tool that always says "try again" | /stop the session; if two sessions show it, pull the kill switch; read the repeated tool's results in its trace |
+ | tool_down | one tool failed on at least half of its calls in the window (3 calls or more) | the same tool's P99 latency is 3x its baseline (or over 5 s with no baseline) | a tool or its backend is down or timing out | pull the kill switch (or halt the queue), check the tool's backend, then release it |
+ | release_regression | the window runs on a release the baseline did not | the share of sessions with a failed grounded outcome rose by 0.25 or more | a change on disk (a prompt, a tool definition, a switch) made the agent worse | roll back: python -m observability rollback --by NAME, then make serve |
++| uncommitted_release | a session in the window ran on a release whose files differ from its recorded commit (release.uncommitted) | that session is live traffic: the release is serving, not only on disk | code nobody committed is serving: a change outside review, an on-disk edit, or a fault (game day round 2) | read the change: python -m observability release diff <previous> <release>; if it is not a reviewed change, roll back (python -m observability rollback --by NAME, then make serve) |
+ | silent_wrong_answers | the grounded outcome failed in at least half the window's sessions | no tool error and no exception in those sessions | the agent completes work that the environment does not show (a read returns wrong data, a write claims success) | compare the failing sessions' terminal_state spans with the records; scope by source; halt the queue |
+ """
+ 
+@@ -22,6 +25,7 @@ from collections import Counter, defaultdict
+ 
+ WINDOW = 10
+ WINDOW_MIN = 5
++REAL_BACKENDS = {"anthropic", "openai-compatible"}   # harness.runner's live backends; the rest are scripted
+ OK_END = {"done", "needs_answer", "awaiting_approval", "declined"}
+ BAD_STATUS = ("unfinished", "missing")
+ 
+@@ -49,6 +53,13 @@ RULES = {
+         "first_action": "Roll back: python -m observability rollback --by NAME, then make serve; confirm new spans "
+                         "carry the earlier release.",
+     },
++    "uncommitted_release": {
++        "title": "Uncommitted release serving: files differ from the release's commit",
++        "meaning": "Code nobody committed is serving live sessions: an edit on disk, outside review.",
++        "first_action": "Read the change: python -m observability release diff <previous release> <this release>. "
++                        "If it is not a reviewed change, roll back (python -m observability rollback --by NAME, "
++                        "then make serve) and confirm new spans carry the earlier release.",
++    },
+     "silent_wrong_answers": {
+         "title": "Silent wrong answers: grounded failures with no errors",
+         "meaning": "The agent finishes work the environment does not show.",
+@@ -67,6 +78,7 @@ def sessions(spans: list[dict], records: list[dict] | None = None) -> list[dict]
+         if sid:
+             by_session[sid].append(s)
+     passed = {r.get("run_id"): r.get("passed") for r in records or [] if r.get("run_id")}
++    free_runs = {r.get("run_id"): r.get("free") for r in records or [] if r.get("run_id")}
+     out = []
+     for sid, rows in by_session.items():
+         rows.sort(key=lambda s: s.get("start") or "")
+@@ -108,8 +120,11 @@ def sessions(spans: list[dict], records: list[dict] | None = None) -> list[dict]
+                 statuses = list(a.get("app.terminal.request_status") or [])
+                 capped = capped or end_reason == "spend_capped"
+                 killed = killed or end_reason == "killed"
++        backends = {(s.get("attributes") or {}).get(k) for s in rows
++                    for k in ("app.environment.backend", "app.backend")} - {None}
+         run_id = next(((s.get("attributes") or {}).get("app.run.id") for s in rows
+                        if (s.get("attributes") or {}).get("app.run.id")), None)
++        free = bool(free_runs.get(run_id)) or any(b not in REAL_BACKENDS for b in backends)
+         if run_id in passed and passed[run_id] is not None:
+             grounded_ok = bool(passed[run_id])
+             source = "check"
+@@ -122,7 +137,8 @@ def sessions(spans: list[dict], records: list[dict] | None = None) -> list[dict]
+                     "errors": errors, "tools": {k: dict(v) for k, v in tools.items()},
+                     "max_repeat": max(repeats.values(), default=0), "capped": capped, "killed": killed,
+                     "tokens": tokens, "cost_usd": round(cost, 6),
+-                    "end_reason": end_reason, "grounded_ok": grounded_ok, "grounded_source": source})
++                    "end_reason": end_reason, "grounded_ok": grounded_ok, "grounded_source": source,
++                    "free": free})
+     out.sort(key=lambda r: r["start"] or "")
+     return out
+ 
+@@ -137,10 +153,15 @@ def _fail_share(rows):
+     return (sum(1 for r in judged if not r["grounded_ok"]) / len(judged)) if judged else None
+ 
+ 
+-def evaluate(summaries: list[dict], window: int = WINDOW, ceiling: dict | None = None) -> list[dict]:
++def evaluate(summaries: list[dict], window: int = WINDOW, ceiling: dict | None = None,
++             releases: dict[str, list[str] | None] | None = None) -> list[dict]:
++    """The alerts that fire. `releases` maps a release ID to its uncommitted files (release.uncommitted), for
++    uncommitted_release; without it that rule is not evaluated."""
+     from observability.spend import DEFAULT_CEILING_TOKENS, DEFAULT_CEILING_USD
+     ceiling = ceiling or {"usd": DEFAULT_CEILING_USD, "tokens": DEFAULT_CEILING_TOKENS}
+     recent, before = summaries[-window:], summaries[:-window]
++    live = [r for r in summaries if not r.get("free")]
++    live_recent, live_before = live[-window:], live[:-window]
+     fired = []
+ 
+     def fire(rule, signals, sessions_hit):
+@@ -186,10 +207,10 @@ def evaluate(summaries: list[dict], window: int = WINDOW, ceiling: dict | None =
+                  [r["session_id"] for r in recent if name in r["tools"]])
+ 
+     # 4. new release and grounded outcome down
+-    if before and recent:
+-        old = {rel for r in before for rel in r["releases"]}
+-        new = [r for r in recent if any(rel not in old for rel in r["releases"])]
+-        f_before, f_now = _fail_share(before), _fail_share(new)
++    if live_before and live_recent:
++        old = {rel for r in live_before for rel in r["releases"]}
++        new = [r for r in live_recent if any(rel not in old for rel in r["releases"])]
++        f_before, f_now = _fail_share(live_before), _fail_share(new)
+         if new and f_before is not None and f_now is not None and f_now - f_before >= 0.25:
+             rels = sorted({rel for r in new for rel in r["releases"] if rel not in old})
+             fire("release_regression", [f"new release {', '.join(rels)} in {len(new)} session(s)",
+@@ -197,12 +218,21 @@ def evaluate(summaries: list[dict], window: int = WINDOW, ceiling: dict | None =
+                  [r["session_id"] for r in new])
+ 
+     # 5. grounded failures with zero errors
+-    judged = [r for r in recent if r["grounded_ok"] is not None]
++    judged = [r for r in live_recent if r["grounded_ok"] is not None]
+     failing = [r for r in judged if not r["grounded_ok"]]
+     if len(judged) >= WINDOW_MIN and len(failing) * 2 >= len(judged) and all(r["errors"] == 0 for r in failing):
+         fire("silent_wrong_answers", [f"grounded outcome failed in {len(failing)} of {len(judged)} sessions",
+                                       "0 tool errors and 0 exceptions in those sessions"],
+              [r["session_id"] for r in failing])
++
++    # 6. code nobody committed is serving
++    for rel, files in (releases or {}).items():
++        on_it = [r for r in recent if rel in r["releases"] and not r.get("free")]
++        if files and on_it:
++            fire("uncommitted_release", [f"release {rel} differs from its recorded commit in {len(files)} file(s): "
++                                         f"{', '.join(files[:5])}{' …' if len(files) > 5 else ''}",
++                                         f"{len(on_it)} live session(s) in the window ran on it"],
++                 [r["session_id"] for r in on_it])
+     return fired
+ 
+ 
+@@ -228,4 +258,17 @@ def current(app_only: bool = True) -> list[dict]:
+     from harness.paths import results_dir, traces_dir
+     from observability import spans
+     roots = (traces_dir(),) if app_only else (traces_dir(), results_dir())
+-    return evaluate(sessions(spans.all_spans(roots), [] if app_only else _records()))
++    summaries = sessions(spans.all_spans(roots), [] if app_only else _records())
++    return evaluate(summaries, releases=_release_files(summaries[-WINDOW:]))
++
++
++def _release_files(recent: list[dict]) -> dict[str, list[str] | None]:
++    """release.uncommitted() for each release the window's sessions ran on."""
++    from observability import release
++    out = {}
++    for rel in {rel for r in recent for rel in r["releases"]}:
++        try:
++            out[rel] = release.uncommitted(rel)
++        except Exception:
++            out[rel] = None
++    return out
+diff --git a/observability/release.py b/observability/release.py
+index a2e61d1b..ed0b452b 100644
+--- a/observability/release.py
++++ b/observability/release.py
+@@ -4,6 +4,7 @@
+     manifest(root) -> dict        {path: sha256} of those files
+     register(root) -> str         record the current release (and keep a copy of each file) if it is new
+     previous(release_id) -> str   the release first seen before this one
++    uncommitted(release_id) -> list | None   the files whose content differs from the release's recorded commit
+     rollback(root, to=None, who)  write the previous (or named) release's files back to disk; restart after it
+ 
+ What the identifier hashes: every file a release can change. That is all of the running code (agent/, policy/,
+@@ -125,10 +126,56 @@ def register(root: Path = ROOT, keep_files: bool = True) -> str:
+ 
+ 
+ def history() -> list[dict]:
+-    """Every release seen, oldest first."""
++    """Every release seen, oldest first, each with `uncommitted`: the files that differ from its commit."""
+     with store.connect() as conn:
+-        rows = conn.execute("SELECT id, first_seen, commit_sha, files FROM releases ORDER BY first_seen, rowid")
+-        return [dict(r) for r in rows]
++        rows = [dict(r) for r in conn.execute("SELECT id, first_seen, commit_sha, files FROM releases "
++                                             "ORDER BY first_seen, rowid")]
++    for r in rows:
++        r["uncommitted"] = uncommitted(r["id"])
++    return rows
++
++
++_uncommitted_cache: dict[str, list[str] | None] = {}
++
++
++def uncommitted(release_id: str, root: Path = ROOT) -> list[str] | None:
++    """The files of a recorded release whose content is not the content at its recorded commit: [] when the
++    release is exactly its commit, None when that can't be told (no commit recorded, or git not available).
++
++    Game day round 2 (2026-12-10) served a one-line prompt edit nobody committed: it got its own release, but on
++    the same commit as the release before, and no alert said so. A file counts as committed when its recorded
++    sha256 is the blob's, or the blob's with CRLF line endings (a Windows checkout writes those)."""
++    if release_id in _uncommitted_cache:
++        return _uncommitted_cache[release_id]
++    with store.connect() as conn:
++        row = conn.execute("SELECT commit_sha, manifest_json FROM releases WHERE id = ?", (release_id,)).fetchone()
++    if not row or not row["commit_sha"]:
++        return None
++    entries = json.loads(row["manifest_json"])
++    paths = sorted(entries)
++    import subprocess
++    try:
++        out = subprocess.run(["git", "-C", str(root), "cat-file", "--batch"], capture_output=True, timeout=30,
++                             input="".join(f"{row['commit_sha']}:{p}\n" for p in paths).encode()).stdout
++    except (OSError, subprocess.SubprocessError):
++        return None
++    changed, at = [], 0
++    for p in paths:
++        end = out.index(b"\n", at)
++        header = out[at:end].split()
++        at = end + 1
++        if len(header) < 3 or header[1] != b"blob":      # "<name> missing": not in that commit
++            changed.append(p)
++            continue
++        size = int(header[2])
++        blob = out[at:at + size]
++        at += size + 1
++        lf = blob.replace(b"\r\n", b"\n")
++        if entries[p] not in {hashlib.sha256(blob).hexdigest(), hashlib.sha256(lf).hexdigest(),
++                              hashlib.sha256(lf.replace(b"\n", b"\r\n")).hexdigest()}:
++            changed.append(p)
++    _uncommitted_cache[release_id] = changed
++    return changed
+ 
+ 
+ def events() -> list[dict]:
+diff --git a/observability/replay.py b/observability/replay.py
+index 965e7647..d0bacefc 100644
+--- a/observability/replay.py
++++ b/observability/replay.py
+@@ -167,6 +167,9 @@ def run(trace_path, task_file, *, tools: str = "live", arm: str = "replay") -> d
+     with ctx:
+         out = runner.run_arm([str(task_file)], arm, 1, overrides=overrides or None,
+                              backend="observability.replay:FromTrace", log=lambda *_: None)
++    if not out:      # run_arm skips a task the arm already holds (game day round 2: an IndexError here)
++        return {"replayed": False, "why": f"arm {arm!r} already holds a run of this task, so nothing was replayed; "
++                                          "pass a new --arm for each replay"}
+     record = out[-1]
+     first = first_difference(rec, record)
+     return {"replayed": True, "first_difference": first, "run_id": record["run_id"], "passed": record["passed"], "end_reason": record["end_reason"],
+diff --git a/tests/test_observability.py b/tests/test_observability.py
+index 71ff2c2e..ba75522d 100644
+--- a/tests/test_observability.py
++++ b/tests/test_observability.py
+@@ -340,6 +340,26 @@ class ReleaseTest(ScratchTest):
+                          "the query by release shows new spans on the earlier release")
+         self.assertEqual(len(spans.query(rows, **{"app.release.id": r1})), 2)
+ 
++    def test_uncommitted_names_the_files_that_differ_from_the_release_commit(self):
++        """Game day round 2: a prompt edited on disk, never committed, got a release on the same commit as the
++        one before it. uncommitted() names the file; a Windows (CRLF) checkout of the same commit is clean."""
++        from observability import release
++        root = self.tree()
++        git = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
++        subprocess.run(git + ["init", "-q"], check=True)
++        subprocess.run(git + ["add", "-A"], check=True)
++        subprocess.run(git + ["commit", "-q", "-m", "c"], check=True)
++        clean = release.register(root)
++        self.assertEqual(release.uncommitted(clean, root), [])
++        (root / "agent/loop.py").write_text("PROMPT = 'v2'\n")
++        edited = release.register(root)
++        self.assertNotEqual(edited, clean)
++        self.assertEqual(release.uncommitted(edited, root), ["agent/loop.py"])
++        (root / "agent/loop.py").write_bytes(b"PROMPT = 'v1'\r\n")
++        crlf = release.register(root)
++        self.assertEqual(release.uncommitted(crlf, root), [], "CRLF line endings of the committed file are not a change")
++        self.assertIn("uncommitted", release.history()[0])
++
+     def test_rollback_refuses_when_the_earlier_release_has_no_kept_copy(self):
+         from observability import release
+         root = self.tree()
+@@ -402,6 +422,43 @@ class AlertsTest(ScratchTest):
+         self.assertNotIn("silent_wrong_answers",
+                          self.ids(rows + [summary(20 + n, grounded_ok=False, errors=2) for n in range(6)]))
+ 
++    def test_live_sessions_on_an_uncommitted_release_fire_uncommitted_release(self):
++        from observability import alerts
++        rows = [summary(n) for n in range(20)] + [summary(20 + n, releases=["rel-b"]) for n in range(3)]
++        fired = {a["id"]: a for a in alerts.evaluate(rows, releases={"rel-a": [], "rel-b": ["agent/loop.py"]})}
++        self.assertIn("uncommitted_release", fired)
++        self.assertIn("agent/loop.py", fired["uncommitted_release"]["signals"][0])
++        self.assertEqual(fired["uncommitted_release"]["sessions"], ["s20", "s21", "s22"])
++        self.assertNotIn("uncommitted_release", {a["id"] for a in alerts.evaluate(rows, releases={"rel-b": []})})
++        self.assertNotIn("uncommitted_release", {a["id"] for a in alerts.evaluate(rows, releases={"rel-b": None})})
++        scripted = [summary(n) for n in range(20)] + [summary(20 + n, releases=["rel-b"], free=True) for n in range(3)]
++        self.assertNotIn("uncommitted_release",
++                         {a["id"] for a in alerts.evaluate(scripted, releases={"rel-b": ["agent/loop.py"]})},
++                         "no live session ran on it: the release is on disk, not serving")
++
++    def test_scripted_model_runs_do_not_drive_the_grounded_outcome_alerts(self):
++        """Game day round 2: five scripted practice runs, failing by design, made release_regression and
++        silent_wrong_answers fire and name the wrong release."""
++        rows = [summary(n) for n in range(20)]
++        scripted = [summary(20 + n, releases=["rel-b"], grounded_ok=False, free=True) for n in range(6)]
++        self.assertEqual(self.ids(rows + scripted) & {"release_regression", "silent_wrong_answers"}, set())
++        live = [summary(20 + n, releases=["rel-b"], grounded_ok=False) for n in range(6)]
++        self.assertTrue({"release_regression", "silent_wrong_answers"} <= self.ids(rows + live))
++
++    def test_a_session_on_a_scripted_backend_or_a_free_record_is_marked_free(self):
++        from observability import alerts
++        def span(sid, backend, run_id=None):
++            attrs = {"app.session.id": sid, "app.environment.backend": backend}
++            if run_id:
++                attrs["app.run.id"] = run_id
++            return {"name": "terminal_state", "start": "2026-12-10T00:00:00",
++                    "attributes": {**attrs, "app.end_reason": "done"}}
++        rows = {r["session_id"]: r for r in alerts.sessions(
++            [span("live", "openai-compatible"), span("fake", "never-stops"), span("cls", "tests.fakes:Model"),
++             span("rec", "openai-compatible", "run-1")], [{"run_id": "run-1", "free": True, "passed": False}])}
++        self.assertEqual({k: v["free"] for k, v in rows.items()},
++                         {"live": False, "fake": True, "cls": True, "rec": True})
++
+     def test_every_alert_names_two_signals_and_a_first_action(self):
+         from observability import alerts
+         self.assertGreaterEqual(len(alerts.RULES), 3)
+@@ -431,6 +488,18 @@ class AlertsTest(ScratchTest):
+             self.assertIn('data-alert="safety_sensor_dark"', client.get("/ops").text)
+ 
+ 
++class ReplayArmTest(ScratchTest):
++    def test_a_replay_into_an_arm_that_already_holds_the_task_says_so_instead_of_crashing(self):
++        """Game day round 2: a second replay into the same arm raised IndexError (run_arm skipped the task)."""
++        from observability import replay
++        with mock.patch.object(replay, "recorded", return_value={"replayable": True, "models": [], "tools": []}), \
++                mock.patch.object(replay, "_recorded_overrides", return_value=[]), \
++                mock.patch("harness.runner.run_arm", return_value=[]):
++            out = replay.run(self.tmp / "t.trace.jsonl", self.tmp / "task.yaml", tools="live", arm="replay")
++        self.assertFalse(out["replayed"])
++        self.assertIn("new --arm", out["why"])
++
++
+ class AppTracesTest(ScratchTest):
+     def test_the_traces_page_lists_sessions_without_their_span_files_and_shows_spans(self):
+         from fastapi.testclient import TestClient

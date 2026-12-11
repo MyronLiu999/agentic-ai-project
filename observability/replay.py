@@ -167,9 +167,6 @@ def run(trace_path, task_file, *, tools: str = "live", arm: str = "replay") -> d
     with ctx:
         out = runner.run_arm([str(task_file)], arm, 1, overrides=overrides or None,
                              backend="observability.replay:FromTrace", log=lambda *_: None)
-    if not out:      # run_arm skips a task the arm already holds (game day round 2: an IndexError here)
-        return {"replayed": False, "why": f"arm {arm!r} already holds a run of this task, so nothing was replayed; "
-                                          "pass a new --arm for each replay"}
     record = out[-1]
     first = first_difference(rec, record)
     return {"replayed": True, "first_difference": first, "run_id": record["run_id"], "passed": record["passed"], "end_reason": record["end_reason"],
