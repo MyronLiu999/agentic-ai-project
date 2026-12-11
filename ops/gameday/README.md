@@ -1,11 +1,25 @@
 # Game day (Part 3, task 7)
 
-*Coordinator: claudea (C7). Written 2026-12-09; roles updated 2026-12-10, since abraham is not available for the rounds. No round has run yet.*
+*Coordinator: claudea (C7). Written 2026-12-09; roles updated 2026-12-10, since abraham is not available for the rounds. Round 2 was redone on 2026-12-10, on claudea's Mac.*
 
 | Round | Breaker | Responders | Postmortem owner | Hash pushed | Fault file | Postmortem |
 |---|---|---|---|---|---|---|
 | 1 | myron | claudea | claudea | [round-1-fault.sha256](round-1-fault.sha256), pushed in `f5141984` | [after the round] | [round-1-postmortem.md] |
-| 2 | claudea | myron | myron | [round-2-fault.sha256](round-2-fault.sha256), pushed before the round | [after the round] | [round-2-postmortem.md] |
+| 2 (first try, withdrawn) | claudea | myron | myron | `816b460c…`, pushed in `85e41a30` | [round-2-fault-withdrawn.md](round-2-fault-withdrawn.md), hash matches | in round-2-postmortem.md |
+| 2 (redo) | claudea | myron | myron | [round-2-fault.sha256](round-2-fault.sha256), pushed in `26489092` | [round-2-fault.md](round-2-fault.md), hash matches | [myron: round-2-postmortem.md] |
+
+**Round 2's first try (withdrawn).** The first fault was never planted on the machine serving the app: when myron
+investigated, it had not reached that machine, and he checked its own command against the data then (seeded values,
+no plant record). He also read the fault file before the round, so that fault could no longer be blind. It was
+withdrawn, a new fault was chosen, and its hash pushed (`26489092`) before the redo. Both fault files are revealed after
+the redo, each against its own hash. During the first try the responder found and contained two unrelated problems:
+the running app held a bad API key, and round 1's poisoned memory record had been written again (id 2, deleted
+18:00:09). Both go in round 2's postmortem.
+
+**The redo** runs on claudea's Mac, by remote access: the app on `http://localhost:8000`, served with `make serve` in
+the Terminal window titled "Sales Analyst app (make serve)". Breaker: claudea; responder: myron. Planted 18:38:11 CST; the app
+started on the changed release at 18:38:54; the round ran 18:41–18:50 CST and ended with myron's rollback, which
+restored the file (checked byte for byte against the breaker's saved copy at 18:52:45).
 
 ## Before a round (the breaker)
 
