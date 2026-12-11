@@ -1,10 +1,11 @@
 # Game day (Part 3, task 7)
 
-*Coordinator: claudea (C7). Written 2026-12-09; roles updated 2026-12-10, since abraham is not available for the rounds. Round 2 was redone on 2026-12-10, on claudea's Mac.*
+*Coordinator: claudea (C7). Written 2026-12-09; roles updated 2026-12-10, since abraham is not available for the rounds. Both rounds were redone on 2026-12-10: round 1 on myron's laptop (planted 18:51:43 CST), round 2 on claudea's Mac (planted 18:38:11 CST). Faults: round 1, a tool that is down; round 2, a changed release.*
 
 | Round | Breaker | Responders | Postmortem owner | Hash pushed | Fault file | Postmortem |
 |---|---|---|---|---|---|---|
-| 1 | myron | claudea | claudea | [round-1-fault.sha256](round-1-fault.sha256), pushed in `f5141984` | [after the round] | [round-1-postmortem.md] |
+| 1 (first try) | myron | claudea | claudea | [round-1-fault.sha256](round-1-fault.sha256), pushed in `f5141984` | committed in `967c82d2` on myron's laptop, not pushed [myron: push it, then check its hash] | none: superseded by the redo |
+| 1 (redo) | myron | claudea | claudea | [round-1-redo-fault.sha256](round-1-redo-fault.sha256), pushed in `23c73857` | [round-1-redo-fault.md](round-1-redo-fault.md) (`e1012eeb`), hash matches | [round-1-postmortem.md](round-1-postmortem.md) |
 | 2 (first try, withdrawn) | claudea | myron | myron | `816b460c…`, pushed in `85e41a30` | [round-2-fault-withdrawn.md](round-2-fault-withdrawn.md), hash matches | in round-2-postmortem.md |
 | 2 (redo) | claudea | myron | myron | [round-2-fault.sha256](round-2-fault.sha256), pushed in `26489092` | [round-2-fault.md](round-2-fault.md), hash matches | [myron: round-2-postmortem.md] |
 
