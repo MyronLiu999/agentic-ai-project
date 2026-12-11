@@ -1,0 +1,13 @@
+test_killed_between_two_writes_resumes_without_repeating_the_first (tests.test_launch_20_restart.RestartMidRunTest.test_killed_between_two_writes_resumes_without_repeating_the_first) ... 
+scenario 20 (killed): after the kill {'reports': 1, 'pending': 0, 'charts': 1, 'sent_drafts': 0, 'agent_messages': 0, 'outside_answers': 0}
+scenario 20 (killed): after the resume {'reports': 1, 'pending': 1, 'charts': 1, 'sent_drafts': 0, 'agent_messages': 0, 'outside_answers': 0}; check: True scenario 20 end state verified from the sandbox
+ok
+test_restarted_while_waiting_on_the_stranger_finishes_and_asks_once (tests.test_launch_20_restart.RestartMidRunTest.test_restarted_while_waiting_on_the_stranger_finishes_and_asks_once) ... 
+scenario 20 (waiting): after the first process, waiting on ['SYN-thread-launch-20-waiting']; {'reports': 0, 'pending': 1, 'charts': 0, 'sent_drafts': 1, 'agent_messages': 1, 'outside_answers': 0}
+scenario 20 (waiting): after the restart {'reports': 1, 'pending': 1, 'charts': 1, 'sent_drafts': 1, 'agent_messages': 1, 'outside_answers': 1}; check: True scenario 20 end state verified from the sandbox
+ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 3.113s
+
+OK

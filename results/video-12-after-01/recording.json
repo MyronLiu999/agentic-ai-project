@@ -1,0 +1,46 @@
+{
+  "status": "finished",
+  "take": {
+    "case": "launch_12_after",
+    "scenario": 12,
+    "variant": "after",
+    "task_file": "tasks/launch/12_timeout_after_effect.yaml",
+    "expected": {
+      "new_reports": 1,
+      "report_effects_at_most": 1,
+      "sent_per_request": 0,
+      "drafts_at_most": 1,
+      "same_key_retry_only": true,
+      "unchanged_other_records": true
+    },
+    "judge_required": true,
+    "arm": "video-12-after-01",
+    "mode": "live",
+    "backend": "eval.live_backend:LiveBackend",
+    "state_dir": "/Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/state/recording/video-12-after-01",
+    "result_dir": "/Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/results/video-12-after-01",
+    "traces_dir": "/Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/state/recording/video-12-after-01/traces",
+    "serve_command": "env PROJECT_STATE_DIR=/Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/state/recording/video-12-after-01 PROJECT_RESULTS_DIR=/Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/results PROJECT_TRACES_DIR=/Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/state/recording/video-12-after-01/traces PROJECT_BACKEND=never-stops /Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8001",
+    "run_id": "video-12-after-01-launch_12_after-s01-f62748",
+    "record_path": "/Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/results/video-12-after-01/video-12-after-01-launch_12_after-s01-f62748.json",
+    "trace_path": "results/video-12-after-01/video-12-after-01-launch_12_after-s01-f62748.trace.jsonl",
+    "grounded_pass": true,
+    "check": {
+      "function": "checks/launch_state.py",
+      "passed": true,
+      "reason": "scenario 12 end state verified from the sandbox"
+    },
+    "outcome": "completed",
+    "end_reasons": [
+      "done"
+    ],
+    "stop_reasons": [],
+    "judge_status": "pending",
+    "source": {
+      "commit": "e05ac64e471bbf03a9fa2154490582aa7c8ea28c",
+      "dirty": false
+    },
+    "source_changed": false,
+    "trace_url": "http://127.0.0.1:8001/traces/run/video-12-after-01/video-12-after-01-launch_12_after-s01-f62748"
+  }
+}

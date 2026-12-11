@@ -1,0 +1,9 @@
+/Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/.venv/bin/python -m harness.check
+make check: the project's structure, no tokens
+
+One path ........... ok: the console page and run.py reach the agent only through agent.service
+Switches recorded .. ok: 5719 run records, each with every one of 47 switches
+Tasks valid ........ ok: 49 task files
+Ledger ............. ok: 5 entries
+
+All four checks pass.

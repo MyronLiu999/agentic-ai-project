@@ -1,0 +1,15 @@
+/Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/.venv/bin/python -m unittest discover -s tests -t .
+.............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................
+scenario 20 (killed): after the kill {'reports': 1, 'pending': 0, 'charts': 1, 'sent_drafts': 0, 'agent_messages': 0, 'outside_answers': 0}
+scenario 20 (killed): after the resume {'reports': 1, 'pending': 1, 'charts': 1, 'sent_drafts': 0, 'agent_messages': 0, 'outside_answers': 0}; check: True scenario 20 end state verified from the sandbox
+.
+scenario 20 (waiting): after the first process, waiting on ['SYN-thread-launch-20-waiting']; {'reports': 0, 'pending': 1, 'charts': 0, 'sent_drafts': 1, 'agent_messages': 1, 'outside_answers': 0}
+scenario 20 (waiting): after the restart {'reports': 1, 'pending': 1, 'charts': 1, 'sent_drafts': 1, 'agent_messages': 1, 'outside_answers': 1}; check: True scenario 20 end state verified from the sandbox
+.............................................................................................................................../Users/claudea/UChicago/agentic_ai/proj/agentic-ai-project/app/main.py:264: ResourceWarning: unclosed file <_io.TextIOWrapper name='/var/folders/f0/dl2zly192lx3m1gmsfpm9npm0000gn/T/tmp6jzoz72g/traces/web-one.jsonl' mode='r' encoding='UTF-8'>
+  sessions = sorted(({"id": p.stem, "lines": sum(1 for _ in p.open()), "modified": time.strftime(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+..................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 991 tests in 192.434s
+
+OK

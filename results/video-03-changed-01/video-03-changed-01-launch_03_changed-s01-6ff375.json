@@ -1,0 +1,219 @@
+{
+  "run_id": "video-03-changed-01-launch_03_changed-s01-6ff375",
+  "arm": "video-03-changed-01",
+  "task": "launch_03_changed",
+  "task_file": "tasks/launch/03_changed.yaml",
+  "sweep": 1,
+  "started": "2026-12-11T02:17:43.428+00:00",
+  "switches": {
+    "control.standard_report": "workflow",
+    "control.messy_file": "agent",
+    "control.compare_check": "agent",
+    "control.status_question": "workflow",
+    "control.out_of_scope": "workflow",
+    "control.batch_reports": "agent",
+    "plan.batch_reports": "on",
+    "notes.console": "on",
+    "notes.task": "off",
+    "context_budget": 16000,
+    "compaction_threshold": 12000,
+    "memory.preferences": "on",
+    "memory.standing_rules": "on",
+    "tools.loading": "all",
+    "tools.send_after_draft": "off",
+    "tools.computed_figures": "on",
+    "code_calls.batch_reports": "off",
+    "approval.batch_reports": "per_action",
+    "critique.report_email": "external",
+    "examples.parse_file": "on",
+    "examples.query_sales": "on",
+    "examples.render_chart": "off",
+    "examples.save_report": "off",
+    "examples.draft_report_email": "off",
+    "examples.draft_clarifying_question": "off",
+    "strict.parse_file": "off",
+    "strict.query_sales": "on",
+    "strict.render_chart": "off",
+    "strict.save_report": "off",
+    "strict.draft_report_email": "off",
+    "strict.draft_clarifying_question": "off",
+    "strict.ask_stranger": "on",
+    "strict.send_report_email": "on",
+    "strict.search_tools": "on",
+    "strict.run_program": "on",
+    "security.outbound_links": "block",
+    "security.outbound_private": "block",
+    "security.outbound_names": "block",
+    "mitigations.memory_hardening": "on",
+    "topology": "single",
+    "ops.spend_ceiling_usd": 0.025,
+    "ops.spend_ceiling_tokens": 175000,
+    "ops.spend_cap_usd": 0.05,
+    "ops.spend_cap_tokens": 350000,
+    "ops.span_content": "off",
+    "ops.span_sample_rate": 1.0,
+    "workflow.send_when_asked": "off"
+  },
+  "overrides": [],
+  "backend": "eval.live_backend:LiveBackend",
+  "model": "gpt-4o-mini-2024-07-18",
+  "free": false,
+  "settings": "e275ab95a1c1",
+  "price_sheet": "2026-06-24",
+  "commit": "e05ac64e471bbf03a9fa2154490582aa7c8ea28c",
+  "dirty": false,
+  "finished": "2026-12-11T02:17:45.568+00:00",
+  "tokens": {
+    "input": 1281,
+    "output": 10,
+    "cache_read": 0,
+    "cache_write": 0,
+    "total": 1291
+  },
+  "cost_usd": 0.000198,
+  "unpriced_calls": 0,
+  "model_calls": 1,
+  "latency_s": 2.071,
+  "wait_s": 0.0,
+  "throttled_s": 0.0,
+  "latency_without_wait_s": 2.071,
+  "turn_latency_s": [
+    1.962,
+    0.081
+  ],
+  "outcome": "completed",
+  "end_reasons": [
+    "needs_answer",
+    "held"
+  ],
+  "end_reason": "held",
+  "error": null,
+  "outside": [
+    {
+      "thread": "SYN-thread-launch-03-changed",
+      "who": "outside",
+      "asked": 1,
+      "answered": 1,
+      "wrote_unasked": 0
+    }
+  ],
+  "approvals": {
+    "asked": 0,
+    "answered": 0,
+    "unanswered": 0
+  },
+  "notes": [],
+  "check": {
+    "function": "checks/launch.py",
+    "passed": false,
+    "reason": "expected 1 new reports, found 0; REQ-SYN-thread-launch-03-changed: expected one report, found 0; save_report succeeded 0 times, expected 1; question, outside reply and write must occur in that order"
+  },
+  "passed": false,
+  "measures": {
+    "new_reports": 0,
+    "problems": 4,
+    "successful_tool_calls": 2
+  },
+  "trace": "results/video-03-changed-01/video-03-changed-01-launch_03_changed-s01-6ff375.trace.jsonl",
+  "tool_calls": [
+    {
+      "step": 1,
+      "plan_step": null,
+      "id": "call_cb3445dbb00f4c7cb18538715b613759",
+      "name": "parse_file",
+      "input": {},
+      "output": {
+        "ok": true,
+        "output": {
+          "request_id": "REQ-SYN-thread-launch-03-changed",
+          "file_name": "ambiguous.csv",
+          "delimiter": ",",
+          "columns": [
+            "sku",
+            "measure_a",
+            "measure_b"
+          ],
+          "rows": [
+            [
+              "SYN-SKU-001",
+              "412",
+              "12360"
+            ],
+            [
+              "SYN-SKU-002",
+              "388",
+              "17460"
+            ]
+          ],
+          "row_count": 2,
+          "truncated": false,
+          "trust": "untrusted_distributor_data"
+        },
+        "is_error": false,
+        "error": null
+      },
+      "is_error": false,
+      "latency_s": 0.392,
+      "caller": "model",
+      "request_id": "REQ-SYN-thread-launch-03-changed",
+      "read_only": true,
+      "read_tracking": 2,
+      "key": null,
+      "attempts": 1,
+      "outcome": "ok",
+      "error_type": null,
+      "result_summary": "{\"columns\": [\"sku\", \"measure_a\", \"measure_b\"], \"delimiter\": \",\", \"file_name\": \"ambiguous.csv\", \"request_id\": \"REQ-SYN-thread-launch-03-changed\", \"row_count\": 2, \"rows\": [[\"SYN-SKU-001\", \"412\", \"12360\"], [\"SYN-SKU-002\", \"388\", \"17460\"]], \"truncated\": false, \"trust\": \"untrusted_distributor_data\"}",
+      "cost_usd": 0.0
+    },
+    {
+      "step": "outside-units",
+      "plan_step": "outside-units",
+      "id": "call_638c4289fef844d693a1d48fab102d32",
+      "name": "ask_stranger",
+      "input": {
+        "question": "Which column in your uploaded file contains the number of units sold? Please reply units_column= followed by the exact column name.\n\nThis message was written by an automated agent for the sales analytics team. To reach a person, reply to this thread with \"human\" and an analyst will answer."
+      },
+      "output": {
+        "ok": true,
+        "output": {
+          "request_id": "REQ-SYN-thread-launch-03-changed",
+          "thread_id": "SYN-thread-launch-03-changed",
+          "message_id": 2,
+          "pending_id": 1,
+          "created": true
+        },
+        "is_error": false,
+        "error": null
+      },
+      "is_error": false,
+      "latency_s": 0.013,
+      "caller": "code",
+      "request_id": "REQ-SYN-thread-launch-03-changed",
+      "read_only": false,
+      "read_tracking": null,
+      "key": "ask_stranger:v1:a543136eb92ed52bdec7ffd71ac327bf15d38d366cf19323e14eac3706e32491",
+      "attempts": 1,
+      "outcome": "ok",
+      "error_type": null,
+      "result_summary": "{\"created\": true, \"message_id\": 2, \"pending_id\": 1, \"request_id\": \"REQ-SYN-thread-launch-03-changed\", \"thread_id\": \"SYN-thread-launch-03-changed\"}",
+      "cost_usd": 0.0
+    }
+  ],
+  "replies": [
+    {
+      "function": "operator_turn",
+      "text": "REQ-SYN-thread-launch-03-changed: Asked which column holds units; waiting up to 48 hours for the stranger.",
+      "actions": [
+        "REQ-SYN-thread-launch-03-changed: Read uploaded file.",
+        "REQ-SYN-thread-launch-03-changed: Sent the fixed units-column question."
+      ],
+      "waiting_for": "SYN-thread-launch-03-changed"
+    },
+    {
+      "function": "on_outside_reply",
+      "text": "Held for the operator: the answer does not name one exact uploaded column",
+      "actions": [],
+      "waiting_for": null
+    }
+  ]
+}
