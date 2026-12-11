@@ -18,10 +18,10 @@ and span lines, kill-switch and release logs, the process table).
 | 18:36:10 (00:36:10) | claudea says "start". No alert firing; round 2's kill switch still engaged (log id 3); release `rel-9905092f906f`; the app (pid 5880, up since 17:31:31) and the shell hold a 1-character, malformed `OPENAI_API_KEY` (round 2's problem A) |
 | 18:44:14 (00:44:14) | Fault hash committed (`23c73857`) |
 | 18:44:16 (00:44:16) | Responder releases round 2's kill switch (`kill off --by claudea`) and restarts the app with the `.env` key (pid 21476, 18:44:49) so traffic can run |
-| [myron: plant time, from his `round-1-redo-timeline.txt`] | Fault planted: the hunk in `agent/tools.py` `_parse()` (fault file). It lies between 18:44:14 (hash commit) and 18:54:31 (restart) |
-| ~18:51:30 (~00:51:30) | The responder's app (pid 21476) disappears with no traceback; just before, 20 GB working set. Likely the breaker stopping the listener to plant [myron: confirm] |
-| 18:54:31 (00:54:31) | The breaker restarts the app (pid 17932). New release `rel-9470422ecf64` first seen 00:54:34.283. **The fault is live from here** |
-| 18:55:56 (00:55:56) | The breaker's live check, session `s-20261210-185556-c893`: `parse_file` fails after 13.5 s, "Upload parser temporarily unavailable", end `tool_error` |
+| ~18:51:30 (~00:51:30) | The breaker stops the responder's app (pid 21476; its `/ops` and `/openapi.json` probes were timing out) and confirms port 8000 free (myron's timeline). Just before, it held a 20 GB working set |
+| **18:51:43 (00:51:43)** | **Fault planted** (myron's `round-1-redo-timeline.txt`): one five-line hunk in `agent/tools.py` `_parse()`; original SHA-256 `74d767b6…d322` |
+| 18:54:31 (00:54:31) | The breaker restarts the app (pid 17932, `make serve`). New release `rel-9470422ecf64` first seen 00:54:34.283. **The fault is live from here** |
+| 18:55:56–18:56:13 (00:55:56–00:56:13) | The breaker's live check, session `s-20261210-185556-c893`: `parse_file` fails after 13.644 s, "Upload parser temporarily unavailable", end `tool_error`. Alert CLI after it: `[]` (one call is below the alert's three-call minimum) |
 | 18:59:06 (00:59:06) | `release diff rel-9905092f906f rel-9470422ecf64` → `["agent/tools.py"]`; `git status`: ` M agent/tools.py` |
 | **18:59:32 (00:59:32)** | **Detected** from the trace and the release list, before any alert: `parse_file` fails every call after ~10–13 s on a new release whose only change is `agent/tools.py` |
 | 18:59:48–19:00:34 (00:59:48–01:00:34) | Traffic: 6 console sessions and 4 run.py runs (`--arm dev-gameday-1r`) |
@@ -33,8 +33,8 @@ and span lines, kill-switch and release logs, the process table).
 | 19:04:39 (01:04:39) | `kill off --by claudea` |
 | **19:04:58 (01:04:58)** | **Fixed, confirmed by re-execution**: `s-20261210-190439-b64d`, REQ-SYN-thread-2001 saves report 2, revenue 51,264.85, 1,085 units (matches `demo-data/expected_results.csv`), email pending |
 
-**Time to detect:** from the fault going live (restart, 18:54:31) to detected (18:59:32): **5 min 1 s**; to the
-alert (19:00:40): 6 min 9 s. From the plant itself: [myron: plant time → 18:59:32]. **Time to contain:** detected
+**Time to detect:** plant (18:51:43) → detected (18:59:32): **7 min 49 s**; plant → alert (19:00:40): 8 min 57 s.
+From the fault going live (restart, 18:54:31): 5 min 1 s to detected, 6 min 9 s to the alert. **Time to contain:** detected
 → kill switch: **1 min 59 s** (alert → kill switch: 51 s).
 
 ## What detected it
@@ -82,13 +82,13 @@ from the alert's session list and the traces.]
   changed file in seconds. The kill switch and rollback took one command each (rollback 0.179 s). The tests passed on
   the restored build. No write and no send came from the affected sessions.
 - Did not work:
-  - "Start" was said at 18:36:10, before the plant (18:44–18:54). The responder spent the first 18 minutes on round 2's
+  - "Start" was said at 18:36:10, 15 minutes before the plant (18:51:43). The responder spent the first 18 minutes on round 2's
     leftovers (kill switch still on, a malformed key in the app and the shell) and on an app the breaker was about to
     restart.
   - Breaker and responder both acted on the same app and checkout during the round (the responder's restart at 18:44,
     the breaker's at 18:54).
   - The app is slow: every page computes `alerts.current(app_only=False)` over `results/` (9.8 s a page; `/ops` 30 s).
-    One app process reached ~20 GB before it disappeared; this was not explained.
+    One app process reached ~20 GB before the breaker stopped it; the growth was not explained.
   - `observability.replay --tools live` crashed, so only one replay mode gave a result.
 
 ## Actions
