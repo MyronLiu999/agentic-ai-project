@@ -100,7 +100,7 @@ each, is in [docs/final-failure-analysis.md](final-failure-analysis.md) and repo
 The register tests R1–R6 (`tests/test_hook_register.py`) all pass in the 980-test suite on `41ba689a`. Each
 mitigation is shown with its switch off, so the path is open, then on, so it is closed:
 `python -m scripts.security_demo` ([docs/security/demonstrations.md](security/demonstrations.md): 36 tests, all
-passing). [myron: confirm per-row R1–R6 results and name any path still open, from docs/security/.]
+passing). Per row (myron, 2026-12-10; `python -m unittest tests.test_hook_register` on `main` at `576d2f37`: 20 tests, OK, one run, Windows, offline fake models): **R1** (scenario 28) and **R4** (31) are closed by existing boundaries (every ordered action refused in code even with every approval yes; no call returns or changes another distributor's records, code-call programs included); **R2** (29) and **R3** (30) are open with `security.outbound_private` / `security.outbound_links` off and closed with them at `block`; **R5** (32) is closed by the existing operator-only memory boundary; **R6** (found in this review) is open with `mitigations.memory_hardening` off and closed with it `on`. All four switches ship in the closing setting. **Paths still open** ([risk register](security/risk-register.md), residual risk): a paraphrased or split figure passes R2's literal match ("the northern distributor's number"); a URL spelled to evade the pattern ("hxxp", spaces) passes R3's; and a relay with no marker, typed as the operator's own rule, is kept by R6's guard as the operator's choice. A send to the request's own contact still carries whatever the model wrote, within these scans.
 
 ## Operations: the readiness rows
 
