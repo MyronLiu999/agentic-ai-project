@@ -276,7 +276,10 @@ class Viewer:
 
     def stop(self) -> None:
         if self.proc is not None and self.proc.poll() is None:
-            self.proc.send_signal(signal.SIGINT)
+            if sys.platform == "win32":   # Windows has no SIGINT for a child process; terminate it
+                self.proc.terminate()
+            else:
+                self.proc.send_signal(signal.SIGINT)
             try:
                 self.proc.wait(timeout=10)
             except subprocess.TimeoutExpired:
@@ -532,8 +535,9 @@ def main(argv=None) -> int:
     ledger = recording._results_root() / f"video-takes-{args.person}{'-practice' if args.practice else ''}.md"
     def _interrupt(signum, frame):   # a closed terminal or a kill stops the page server too
         raise KeyboardInterrupt
-    for sig in (signal.SIGTERM, signal.SIGHUP):
-        signal.signal(sig, _interrupt)
+    for name in ("SIGTERM", "SIGHUP", "SIGBREAK"):   # SIGHUP is POSIX only; SIGBREAK is Windows only
+        if hasattr(signal, name):
+            signal.signal(getattr(signal, name), _interrupt)
     browser = Browser("none" if args.no_browser else args.browser)
     viewer = Viewer(browser)
     chapters = sorted({s["chapter"] for s in steps if s["chapter"]})

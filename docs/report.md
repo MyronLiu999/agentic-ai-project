@@ -794,9 +794,9 @@ shipped build (the residual-risk paragraph above), and which control is code rat
 |---|---|---|---|
 | **Before the telemetry**: `traces/s-20261122-171623-8fab.jsonl` (console, 2026-11-22) | Steps; tool names, arguments and results; hook decisions; context size; switches | The release or commit it ran on; the reply's content blocks (only its text was kept, so replay refuses it: "the trace's model_call lines do not carry content"); the terminal state read from the environment; which values were untrusted | **No.** We could see what happened, but not on which build, and we could not replay it |
 | **After the telemetry**: `traces/s-20261209-083006-96ef.jsonl` and its `.spans.jsonl` (console, scripted model, `rel-d25cd3b19aef`, 2026-12-09) | All of the above, plus `app.release.id` on every span; the model's reply content (`content`), which replay needs; `terminal_state` read from the sandbox (`report_drafted`, 1 report, 1 draft, 0 sent); and the untrusted sources on every model call and write | Value-level dataflow: which field of a result fed which argument | **Yes, to the step.** `python -m observability.replay … --tools recorded` replayed 1 of 1 model calls with no divergence and no model call; `release diff` shows what changed since |
-| **A game-day session** | [run: after the rounds] | [run] | [run] |
+| **A game-day session**: `traces/s-20261210-185949-63b7.jsonl` and its `.spans.jsonl` (round 1 redo, console, real model `gpt-4o-mini-2024-07-18`, on the faulty release `rel-9470422ecf64`, 2026-12-10) | The route (`compare_check`, agent path); both hook decisions; `parse_file`'s failure with its error kind (`permanent`, "Upload parser temporarily unavailable") and the model's next move, a pending clarifying question to the contact; the content of both model calls; `app.release.id` on all 44 spans; `terminal_state` read from the sandbox (REQ-SYN-thread-2002 `awaiting_answer`, 0 reports, 0 drafts, 0 sent); end `needs_answer` | The cause: the trace shows the tool failing, not why. The fault was an uncommitted hunk in `agent/tools.py`, so only `release diff` names the file | **Yes, to the step and the build.** `release diff rel-9905092f906f rel-9470422ecf64` → `["agent/tools.py"]`; in the same round a run.py trace of the fault replayed with `--tools recorded` reproduced the failure with no model call, and re-execution reproduced it and then confirmed the fix ([round 1 postmortem](../ops/gameday/round-1-postmortem.md)). This console session itself was not replayed: replay needs a task file, and none binds REQ-SYN-thread-2002. `--tools live` crashed (`IndexError`, `observability/replay.py:170`) |
 
-[run: a real-model session after the telemetry, to stand beside the scripted one.] The game-day row needs the rounds.
+The game-day row is a real-model session after the telemetry (two model calls, both with their content), so it stands beside the scripted one (traces read 2026-12-10, one session each).
 
 ### Row 10: affected parties, extent and contestability
 
@@ -852,7 +852,7 @@ Myron's final-project entries are the three dated 2026-12-07 and 2026-12-09. The
 - **limited:** standing rules from text the operator relays (`mitigations.memory_hardening: on`). A memory
   rule can only add an ask or a deny, never past the prohibited column. A refused email stays unsent, because a
   redraft for the same report returns the refused draft;
-- **reused:** `[myron: confirm none from Assignments 7–9]`.
+- **reused:** none from Assignments 7–9 (myron confirmed, 2026-12-10).
 
 Abraham's final-project entries are the dated 2026-12-07 to 2026-12-09 increments (A1–A8). Compiled from
 `CHANGES.md` and the commits on `main` (`a3408c8`, `aecd172`, `6ed3e1d`); Abraham to confirm. They record:

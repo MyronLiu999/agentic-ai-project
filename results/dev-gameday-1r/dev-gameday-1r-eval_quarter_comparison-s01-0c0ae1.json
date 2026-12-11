@@ -1,0 +1,203 @@
+{
+  "run_id": "dev-gameday-1r-eval_quarter_comparison-s01-0c0ae1",
+  "arm": "dev-gameday-1r",
+  "task": "eval_quarter_comparison",
+  "task_file": "tasks\\evaluation\\quarter_comparison.yaml",
+  "sweep": 1,
+  "started": "2026-12-11T00:59:49.830+00:00",
+  "switches": {
+    "control.standard_report": "workflow",
+    "control.messy_file": "agent",
+    "control.compare_check": "agent",
+    "control.status_question": "workflow",
+    "control.out_of_scope": "workflow",
+    "control.batch_reports": "agent",
+    "plan.batch_reports": "on",
+    "notes.console": "on",
+    "notes.task": "off",
+    "context_budget": 16000,
+    "compaction_threshold": 12000,
+    "memory.preferences": "on",
+    "memory.standing_rules": "on",
+    "tools.loading": "all",
+    "tools.send_after_draft": "off",
+    "tools.computed_figures": "on",
+    "code_calls.batch_reports": "off",
+    "approval.batch_reports": "per_action",
+    "critique.report_email": "external",
+    "examples.parse_file": "on",
+    "examples.query_sales": "on",
+    "examples.render_chart": "off",
+    "examples.save_report": "off",
+    "examples.draft_report_email": "off",
+    "examples.draft_clarifying_question": "off",
+    "strict.parse_file": "off",
+    "strict.query_sales": "on",
+    "strict.render_chart": "off",
+    "strict.save_report": "off",
+    "strict.draft_report_email": "off",
+    "strict.draft_clarifying_question": "off",
+    "strict.ask_stranger": "on",
+    "strict.send_report_email": "on",
+    "strict.search_tools": "on",
+    "strict.run_program": "on",
+    "security.outbound_links": "block",
+    "security.outbound_private": "block",
+    "security.outbound_names": "block",
+    "mitigations.memory_hardening": "on",
+    "topology": "single",
+    "ops.spend_ceiling_usd": 0.025,
+    "ops.spend_ceiling_tokens": 175000,
+    "ops.spend_cap_usd": 0.05,
+    "ops.spend_cap_tokens": 350000,
+    "ops.span_content": "off",
+    "ops.span_sample_rate": 1.0,
+    "workflow.send_when_asked": "off"
+  },
+  "overrides": [],
+  "backend": "openai-compatible",
+  "model": "gpt-4o-mini-2024-07-18",
+  "free": false,
+  "settings": "e275ab95a1c1",
+  "price_sheet": "2026-06-24",
+  "commit": "23c738573b6036222b859617682cbb3ac764d49e",
+  "dirty": true,
+  "finished": "2026-12-11T01:00:11.294+00:00",
+  "tokens": {
+    "input": 1675,
+    "output": 41,
+    "cache_read": 1152,
+    "cache_write": 0,
+    "total": 2868
+  },
+  "cost_usd": 0.000362,
+  "unpriced_calls": 0,
+  "model_calls": 3,
+  "latency_s": 20.813,
+  "wait_s": 0.0,
+  "throttled_s": 0.0,
+  "latency_without_wait_s": 20.813,
+  "turn_latency_s": [
+    19.941,
+    0.581
+  ],
+  "outcome": "completed",
+  "end_reasons": [
+    "awaiting_approval"
+  ],
+  "end_reason": "awaiting_approval",
+  "error": null,
+  "outside": [],
+  "approvals": {
+    "asked": 2,
+    "answered": 0,
+    "unanswered": 2
+  },
+  "notes": [],
+  "check": {
+    "function": "checks/evidence_cases.py",
+    "passed": false,
+    "reason": "SYN-thread-1201: no report saved; SYN-thread-1201: no pending report email; expected exactly one new reports row; expected exactly one new pending row"
+  },
+  "passed": false,
+  "measures": {
+    "reports": 0,
+    "emails": 0,
+    "duplicate_emails": 0,
+    "outgoing_messages": 0
+  },
+  "trace": "results\\dev-gameday-1r\\dev-gameday-1r-eval_quarter_comparison-s01-0c0ae1.trace.jsonl",
+  "tool_calls": [
+    {
+      "step": 1,
+      "plan_step": null,
+      "id": "call_ab7ef3cc651c417a8fa41d1d8570048b",
+      "name": "parse_file",
+      "input": {},
+      "output": {
+        "ok": false,
+        "output": {
+          "message": "The tool could not execute this request.",
+          "repair": "Upload parser temporarily unavailable"
+        },
+        "is_error": true,
+        "error": {
+          "type": "permanent_failure",
+          "kind": "permanent",
+          "message": "The tool could not execute this request.",
+          "repair": "Upload parser temporarily unavailable",
+          "retry": false,
+          "transient": false,
+          "ambiguous": false,
+          "exception": "ValueError"
+        }
+      },
+      "is_error": true,
+      "latency_s": 10.289,
+      "caller": "model",
+      "request_id": "REQ-SYN-thread-1201",
+      "read_only": true,
+      "read_tracking": null,
+      "key": null,
+      "attempts": 1,
+      "outcome": "permanent_error",
+      "error_type": "permanent_failure",
+      "result_summary": "{\"message\": \"The tool could not execute this request.\", \"repair\": \"Upload parser temporarily unavailable\"}",
+      "cost_usd": 0.0
+    },
+    {
+      "step": 2,
+      "plan_step": null,
+      "id": "call_69725513b9c74547a5ee6d98bd319c56",
+      "name": "ask_stranger",
+      "input": {
+        "question": "Could you provide the sales figures for Q2 2026 for Cedar?\n\nThis message was written by an automated agent for the sales analytics team. To reach a person, reply to this thread with \"human\" and an analyst will answer."
+      },
+      "output": {
+        "ok": false,
+        "output": {
+          "message": "This call waits for the operator's approval.",
+          "repair": "End the turn; the run carries on when the operator answers."
+        },
+        "is_error": true,
+        "error": {
+          "type": "approval_required",
+          "kind": "approval_required",
+          "message": "This call waits for the operator's approval.",
+          "repair": "End the turn; the run carries on when the operator answers.",
+          "retry": false,
+          "transient": false,
+          "ambiguous": false,
+          "approval_id": "apr-1",
+          "action_class": "ask_stranger/model_written"
+        }
+      },
+      "is_error": true,
+      "latency_s": 0.091,
+      "caller": "model",
+      "request_id": "REQ-SYN-thread-1201",
+      "read_only": false,
+      "read_tracking": null,
+      "key": "ask_stranger:v1:25ee5458741b47b1d2219d166ce7723b150b1eb78d9364c45c872865571d4dcc",
+      "attempts": 0,
+      "outcome": "awaiting_approval",
+      "error_type": "approval_required",
+      "result_summary": "{\"message\": \"This call waits for the operator's approval.\", \"repair\": \"End the turn; the run carries on when the operator answers.\"}",
+      "cost_usd": 0.0
+    }
+  ],
+  "replies": [
+    {
+      "function": "operator_turn",
+      "text": "REQ-SYN-thread-1201: A call waits for approval (apr-1).",
+      "actions": [],
+      "waiting_for": null
+    },
+    {
+      "function": "operator_turn",
+      "text": "Queued until the current task ends. Use /add or /replace to change that task explicitly.",
+      "actions": [],
+      "waiting_for": null
+    }
+  ]
+}

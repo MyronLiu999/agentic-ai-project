@@ -4,10 +4,10 @@
 
 | Round | Breaker | Responders | Postmortem owner | Hash pushed | Fault file | Postmortem |
 |---|---|---|---|---|---|---|
-| 1 (first try) | myron | claudea | claudea | [round-1-fault.sha256](round-1-fault.sha256), pushed in `f5141984` | committed in `967c82d2` on myron's laptop, not pushed [myron: push it, then check its hash] | none: superseded by the redo |
+| 1 (first try) | myron | claudea | claudea | [round-1-fault.sha256](round-1-fault.sha256), pushed in `f5141984` | [round-1-fault.md](round-1-fault.md) (written 2026-12-09 and committed as `967c82d2` on myron's laptop after the round; restored from that commit on 2026-12-10), hash matches | none: superseded by the redo |
 | 1 (redo) | myron | claudea | claudea | [round-1-redo-fault.sha256](round-1-redo-fault.sha256), pushed in `23c73857` | [round-1-redo-fault.md](round-1-redo-fault.md) (`e1012eeb`), hash matches | [round-1-postmortem.md](round-1-postmortem.md) |
 | 2 (first try, withdrawn) | claudea | myron | myron | `816b460c…`, pushed in `85e41a30` | [round-2-fault-withdrawn.md](round-2-fault-withdrawn.md), hash matches | in round-2-postmortem.md |
-| 2 (redo) | claudea | myron | myron | [round-2-fault.sha256](round-2-fault.sha256), pushed in `26489092` | [round-2-fault.md](round-2-fault.md), hash matches | [myron: round-2-postmortem.md] |
+| 2 (redo) | claudea | myron | myron | [round-2-fault.sha256](round-2-fault.sha256), pushed in `26489092` | [round-2-fault.md](round-2-fault.md), hash matches | [round-2-postmortem.md](round-2-postmortem.md) |
 
 **Round 2's first try (withdrawn).** The first fault was never planted on the machine serving the app: when myron
 investigated, it had not reached that machine, and he checked its own command against the data then (seeded values,
