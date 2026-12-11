@@ -4,7 +4,6 @@
     manifest(root) -> dict        {path: sha256} of those files
     register(root) -> str         record the current release (and keep a copy of each file) if it is new
     previous(release_id) -> str   the release first seen before this one
-    uncommitted(release_id) -> list | None   the files whose content differs from the release's recorded commit
     rollback(root, to=None, who)  write the previous (or named) release's files back to disk; restart after it
 
 What the identifier hashes: every file a release can change. That is all of the running code (agent/, policy/,
@@ -126,56 +125,10 @@ def register(root: Path = ROOT, keep_files: bool = True) -> str:
 
 
 def history() -> list[dict]:
-    """Every release seen, oldest first, each with `uncommitted`: the files that differ from its commit."""
+    """Every release seen, oldest first."""
     with store.connect() as conn:
-        rows = [dict(r) for r in conn.execute("SELECT id, first_seen, commit_sha, files FROM releases "
-                                             "ORDER BY first_seen, rowid")]
-    for r in rows:
-        r["uncommitted"] = uncommitted(r["id"])
-    return rows
-
-
-_uncommitted_cache: dict[str, list[str] | None] = {}
-
-
-def uncommitted(release_id: str, root: Path = ROOT) -> list[str] | None:
-    """The files of a recorded release whose content is not the content at its recorded commit: [] when the
-    release is exactly its commit, None when that can't be told (no commit recorded, or git not available).
-
-    Game day round 2 (2026-12-10) served a one-line prompt edit nobody committed: it got its own release, but on
-    the same commit as the release before, and no alert said so. A file counts as committed when its recorded
-    sha256 is the blob's, or the blob's with CRLF line endings (a Windows checkout writes those)."""
-    if release_id in _uncommitted_cache:
-        return _uncommitted_cache[release_id]
-    with store.connect() as conn:
-        row = conn.execute("SELECT commit_sha, manifest_json FROM releases WHERE id = ?", (release_id,)).fetchone()
-    if not row or not row["commit_sha"]:
-        return None
-    entries = json.loads(row["manifest_json"])
-    paths = sorted(entries)
-    import subprocess
-    try:
-        out = subprocess.run(["git", "-C", str(root), "cat-file", "--batch"], capture_output=True, timeout=30,
-                             input="".join(f"{row['commit_sha']}:{p}\n" for p in paths).encode()).stdout
-    except (OSError, subprocess.SubprocessError):
-        return None
-    changed, at = [], 0
-    for p in paths:
-        end = out.index(b"\n", at)
-        header = out[at:end].split()
-        at = end + 1
-        if len(header) < 3 or header[1] != b"blob":      # "<name> missing": not in that commit
-            changed.append(p)
-            continue
-        size = int(header[2])
-        blob = out[at:at + size]
-        at += size + 1
-        lf = blob.replace(b"\r\n", b"\n")
-        if entries[p] not in {hashlib.sha256(blob).hexdigest(), hashlib.sha256(lf).hexdigest(),
-                              hashlib.sha256(lf.replace(b"\n", b"\r\n")).hexdigest()}:
-            changed.append(p)
-    _uncommitted_cache[release_id] = changed
-    return changed
+        rows = conn.execute("SELECT id, first_seen, commit_sha, files FROM releases ORDER BY first_seen, rowid")
+        return [dict(r) for r in rows]
 
 
 def events() -> list[dict]:
