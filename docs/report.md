@@ -639,6 +639,7 @@ either alone.
 | `tool_down` | One tool failing ≥50% of ≥3 calls, and its P99 latency 3× baseline | Kill switch or halt the queue; check the tool's backend |
 | `release_regression` | A new release in the window, and the grounded failure share up by ≥0.25 | `python -m observability rollback --by NAME`; `make serve` |
 | `silent_wrong_answers` | The grounded outcome failing in ≥half the window, with no tool error | Compare `terminal_state` spans with the records; scope by source; halt the queue |
+| `uncommitted_release` | A live session on a release whose files differ from its recorded commit | `release diff` against the previous release; roll back unless it is a reviewed change (added after game day round 2) |
 
 ### Release identifier, rollback and the kill switch
 
@@ -677,7 +678,7 @@ team].
 | Round | Breaker | Fault | Time to detect | Time to contain | Reproduced by | What the postmortem changed |
 |---|---|---|---|---|---|---|
 | 1 | myron | [after the round; hash pushed in `f5141984`] | [claudea: round-1 postmortem] | [claudea] | [checkpoint re-execution or recorded replay, and why] | [claudea: round-1 postmortem] |
-| 2 | claudea | [after the round; hash pushed in `85e41a30`] | [myron] | [myron] | [as above] | [myron: round-2 postmortem] |
+| 2 | claudea | A changed release: one sentence of the agent loop's system prompt edited on disk, never committed, so agent-route cases queried the quarter before the request's ([fault](../ops/gameday/round-2-fault.md), hash pushed in `26489092` before the round; a first fault, hash `85e41a30`, was withdrawn after the responder saw it) | 3 min (00:38:54 → 00:42 UTC), with no alert: `release list` showed two releases on one commit, and `release diff` named `agent/loop.py` | 4 min from detection, 7 min 16 s from the fault going into service: kill switch, rollback, `make serve` | Re-execution from the task file: only a new model call reads the prompt. Replay from recorded results plays back the faulty replies on any build, so it showed no difference | Added `uncommitted_release`, the alert it needed; scripted runs no longer count for `release_regression` and `silent_wrong_answers`, which had named the wrong release ([postmortem](../ops/gameday/round-2-postmortem.md), myron) |
 
 Both replay methods are ready ([ops/gameday/README.md](../ops/gameday/README.md)):
 - **re-execution from a checkpoint**: `/resume`, or run.py with a dev arm;
@@ -941,7 +942,7 @@ pass; differing datasets, judges and score bases prevent comparisons across pane
 | New pass 1 | Pass 4 is measured, including target send gain and unknown token-cap condition; retain off |
 | New pass 2 | Pass 5 is measured, including leakage closure and missing-send utility; retain block |
 | Round 1 game day | Myron's fault hash exists. Actual response, revealed fault, measured times and postmortem must come from the exercise |
-| Round 2 game day | Claudea's fault hash is pushed (`85e41a30`). Actual response, revealed fault, measured times, both replay methods and the postmortem must come from the exercise |
+| Round 2 game day | Done 2026-12-10 on claudea's Mac: fault revealed against its hash (`26489092`), found from the release history in 3 min, contained in 7 min, 8 sessions scoped, both replay methods tried (re-execution reproduced it), [postmortem](../ops/gameday/round-2-postmortem.md) by myron; its alert action is built (`uncommitted_release`) |
 | Model comparison and final sweeps | Protocols published; model comparison stopped early with 2,225 missing judgments; final arm unstarted. Both remain explicitly incomplete under the no-new-paid-calls instruction |
 
 The current [pilot failure locators](../experiments/evidence/a4-pilot-20261208/failures.json)
