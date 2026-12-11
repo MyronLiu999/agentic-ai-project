@@ -87,7 +87,7 @@ open is owned by Claudea or Myron below. Built work keeps its builder's name.
 | Report: opening, §1, §2, §7, Appendices A and B, the AI-assistance line | claudea |
 | Report: §3, §4, §5, §6, Appendices C, D and E | myron |
 | Launch scenarios (built) | 1–9 abraham; 10, 11, 22–32 myron; 12–21 claudea |
-| Scenario video | chapters 9–21 claudea; chapters 1–8, 22–32 and the full-suite chapter myron |
+| Scenario video | chapters 1–14 claudea; chapters 15–32 and the full-suite chapter myron (as `scripts/record_video.py` splits them) |
 | Joining the video, the README chapter table, the `final` tag and Canvas | claudea |
 
 ### Scenario video chapters
