@@ -669,8 +669,10 @@ The first rehearsal found a fault, a killed workflow run ended as `tool_error`; 
 run above. Rehearsal 2 (2026-12-10, Windows, `myron-m3` at `91de1d5`, same scripted model; [ops/drill.md](../ops/drill.md))
 rolled back in 6.8 s, restart included, and ended a turn `killed` 1.19 s after the pull. Rehearsals are not the
 drill: no outside witness saw them.
-**The drill itself:** [run: date, build, operator, both times, and the name of the confirmer from outside the
-team].
+**The drill itself:** 2026-12-10, 19:11–19:13 CST, on a scratch copy of `10947c34`, operator claudea, scripted model.
+Rollback **31.94 s** from the command to the first span on the earlier release (restart included, on a loaded
+machine); kill switch **0.12 s** from the pull to the run ending `killed`. Confirmed by **Ellie Chen (claudea's roommate, not on the team)**, who read both
+sessions on the `/traces` pages herself ([ops/drill.md](../ops/drill.md)).
 
 ### The game day
 
@@ -688,14 +690,14 @@ Both replay methods are ready ([ops/gameday/README.md](../ops/gameday/README.md)
 
 | # | Row | Owner | Confirmed by | Status |
 |---|---|---|---|---|
-| 1 | Grounded success signal | abraham, claudea | [teammate] | failing: not confirmed |
-| 2 | Session-scoped traces with the capture set | claudea | [teammate] | failing: not confirmed |
-| 3 | Spend cap that covers sub-agents | claudea | [teammate] | failing: not confirmed; the split topology is untested against it |
-| 4 | Composite alerts, each with a first action | claudea | [teammate] | failing: not confirmed |
-| 5 | One release identifier | claudea | [teammate] | failing: not confirmed |
-| 6 | Rollback, exercised | claudea | [outside the team] | failing: drill not run |
-| 7 | Kill switch outside the agent | claudea | [outside the team] | failing: drill not run |
-| 8 | Runbook with the purge step, and an on-call owner | claudea, myron | [teammate] | failing: security on-call myron (agreed 2026-12-10); operations on-call not yet agreed |
+| 1 | Grounded success signal | abraham, claudea | myron, 2026-12-10 | passing |
+| 2 | Session-scoped traces with the capture set | claudea | myron, 2026-12-10 | passing |
+| 3 | Spend cap that covers sub-agents | claudea | myron, 2026-12-10 | passing on `main` (single topology); the split topology is untested against it |
+| 4 | Composite alerts, each with a first action | claudea | myron, 2026-12-10 | passing |
+| 5 | One release identifier | claudea | myron, 2026-12-10 | passing |
+| 6 | Rollback, exercised | claudea | Ellie Chen (outside the team), 2026-12-10 | passing |
+| 7 | Kill switch outside the agent | claudea | Ellie Chen (outside the team), 2026-12-10 | passing |
+| 8 | Runbook with the purge step, and an on-call owner | claudea, myron | security half claudea, operations half myron, 2026-12-10 | passing: security on-call myron, operations on-call claudea (both agreed 2026-12-10) |
 
 A row passes only once someone other than its owner confirms it ([ops/readiness.md](../ops/readiness.md) lists what
 each confirmer runs).

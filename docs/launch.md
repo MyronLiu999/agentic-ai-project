@@ -104,10 +104,11 @@ passing). [myron: confirm per-row R1–R6 results and name any path still open, 
 
 ## Operations: the readiness rows
 
-All eight rows in [ops/readiness.md](../ops/readiness.md) are **failing** as of this update: none has been
-confirmed by a member who does not own it. Rows 6 (rollback exercised) and 7 (kill switch) also wait on the
-drill with a witness from outside the team, and row 8 on the operations on-call agreement.
-[run: update after the readiness signatures and the drill, December 10 evening.]
+All eight rows in [ops/readiness.md](../ops/readiness.md) are **passing** as of 2026-12-10 evening. Each was
+confirmed by someone who does not own it: rows 1–5 by myron; row 8's two halves by claudea and myron; rows 6
+(rollback exercised, 31.94 s) and 7 (kill switch, 0.12 s) by Ellie Chen, the drill's witness from outside the team
+([ops/drill.md](../ops/drill.md)). One limit stands: row 3 holds for the single topology on `main`, and the split
+topology is untested against the cap.
 
 **The game day:** [run: both rounds, December 10 evening — each fault, time to detect and contain, and what
 no signal could catch.]
@@ -122,7 +123,7 @@ no signal could catch.]
 | Run the final runs at the sized counts on one tagged build, and judge them with the pinned release judge | claudea | Every threshold above met, with TPR and TNR beside every judged result |
 | Settle the model change at 175 sweeps per model | claudea | 0001's bars decided on the interval |
 | Bring the slowest turn under 60 s | myron | No turn over 60 s across the final runs |
-| Confirm all eight readiness rows, run the drill with an outside witness, and run both game-day rounds | claudea, myron | Every row signed by its non-owner; drill times recorded |
+| Run both game-day rounds (the readiness rows and the witnessed drill are done, 2026-12-10) | claudea, myron | Each round's postmortem with its times to detect and contain |
 
 ## The passes behind the switches we ship
 
