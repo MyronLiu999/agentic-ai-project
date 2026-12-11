@@ -582,9 +582,7 @@ prediction was pushed in `cd15ffa` on 2026-12-09, before any measured run).
 ### Traces and capture tiers
 
 Every session is one OpenTelemetry trace (`opentelemetry-sdk==1.45.1`, GenAI span names), its ID derived from the
-session ID, so the console, outside channel and approvals land in one trace. Spans are written as each
-`agent/service.py` entry point returns, to `traces/<session>.spans.jsonl` or beside a run record, and show on the
-traces page.
+session ID, so the console, outside channel and approvals land in one trace. Spans go to `traces/<session>.spans.jsonl` or beside a run record, and show on the traces page.
 
 Each step carries the six things of slide 8:
 1. the plan and its revisions;
@@ -653,7 +651,6 @@ either alone.
   - `agent/context.create` stops the next model call;
   - nothing is undone, and the run is checkpointed so it can resume.
 
-  Details are in [ops/release.md](../ops/release.md).
 
 **The drill.** Rehearsed 2026-12-09 on a scratch copy of `cbc8373` with a scripted model, using `ops/drill.sh`
 ([ops/drill.md](../ops/drill.md)):
@@ -667,11 +664,9 @@ either alone.
 
 The first rehearsal found a fault, a killed workflow run ended as `tool_error`; it was fixed and tested before the
 run above. Rehearsal 2 (2026-12-10, Windows, `myron-m3` at `91de1d5`, same scripted model; [ops/drill.md](../ops/drill.md))
-rolled back in 6.8 s, restart included, and ended a turn `killed` 1.19 s after the pull. Rehearsals are not the
-drill: no outside witness saw them.
+rolled back in 6.8 s, restart included, and ended a turn `killed` 1.19 s after the pull. 
 **The drill itself:** 2026-12-10, 19:11–19:13 CST, on a scratch copy of `10947c34`, operator claudea, scripted model.
-Rollback **31.94 s** from the command to the first span on the earlier release (restart included, on a loaded
-machine); kill switch **0.12 s** from the pull to the run ending `killed`. Confirmed by **Ellie Chen (claudea's roommate, not on the team)**, who read both
+Rollback **31.94 s** from the command to the first span on the earlier release (restart included); kill switch **0.12 s** from the pull to the run ending `killed`. Confirmed by **Ellie Chen (claudea's roommate, not on the team)**, who read both
 sessions on the `/traces` pages herself ([ops/drill.md](../ops/drill.md)).
 
 ### The game day
@@ -699,8 +694,7 @@ Both replay methods are ready ([ops/gameday/README.md](../ops/gameday/README.md)
 | 7 | Kill switch outside the agent | claudea | Ellie Chen (outside the team), 2026-12-10 | passing |
 | 8 | Runbook with the purge step, and an on-call owner | claudea, myron | security half claudea, operations half myron, 2026-12-10 | passing: security on-call myron, operations on-call claudea (both agreed 2026-12-10) |
 
-A row passes only once someone other than its owner confirms it ([ops/readiness.md](../ops/readiness.md) lists what
-each confirmer runs).
+A row passes only once someone other than its owner confirms it ([ops/readiness.md](../ops/readiness.md)).
 
 ### One trace, cut to a dozen lines
 
