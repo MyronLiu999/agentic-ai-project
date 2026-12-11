@@ -29,9 +29,10 @@
 <h2>Release</h2>
 <p>On disk now: <code>{{ release_now }}</code>. Roll back with <code>python -m observability rollback --by NAME</code>, then
   <code>make serve</code>; new spans carry the release they ran on.</p>
-<table><tr><th>Release</th><th>First seen</th><th>Commit</th><th>Files</th><th>Last span</th></tr>
+<table><tr><th>Release</th><th>First seen</th><th>Commit</th><th>Uncommitted</th><th>Files</th><th>Last span</th></tr>
 {% for r in releases %}<tr><td><code>{{ r.id }}</code>{% if r.id == release_now %} <span class="badge open">on disk</span>{% endif %}</td>
-  <td><code>{{ r.first_seen }}</code></td><td><code>{{ (r.commit_sha or '')[:10] }}</code></td><td>{{ r.files }}</td>
+  <td><code>{{ r.first_seen }}</code></td><td><code>{{ (r.commit_sha or '')[:10] }}</code></td>
+  <td>{% if r.uncommitted %}<span class="badge wait" title="{{ r.uncommitted|join(', ') }}">{{ r.uncommitted|length }} file(s) differ: {{ r.uncommitted[:3]|join(', ') }}</span>{% elif r.uncommitted is none %}<span class="muted">unknown</span>{% else %}no{% endif %}</td><td>{{ r.files }}</td>
   <td><code>{{ last_span.get(r.id, '') }}</code></td></tr>{% endfor %}</table>
 {% if release_events %}<h3>Rollbacks</h3><table><tr><th>At</th><th>From</th><th>To</th><th>Who</th></tr>
 {% for e in release_events %}<tr><td><code>{{ e.at }}</code></td><td><code>{{ e.from_release }}</code></td><td><code>{{ e.to_release }}</code></td><td>{{ e.who }}</td></tr>{% endfor %}</table>{% endif %}

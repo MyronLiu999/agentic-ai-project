@@ -1,7 +1,9 @@
 """Composite alerts (final project, Part 3 task 3; owner: claudea, C3). Each is two signals, what it means and
 the first action. They are computed from the spans (and, for run.py runs, the grounded check in the run
 record), over a window of the most recent sessions against the sessions before it, and shown in the app on
-every page (a banner) and on /ops.
+every page (a banner) and on /ops. Runs on a scripted model (results/_free/, the never-stops or module:Class
+backends) count for the tool and safety rules but not for the grounded-outcome rules: they fail their checks by
+design, and on game day round 2 five of them made release_regression name the wrong release.
 
     sessions(spans, records) -> list[dict]   one summary per session, oldest first
     evaluate(summaries) -> list[dict]        the alerts that fire, each {id, title, signals, meaning, first_action}
@@ -13,6 +15,7 @@ every page (a banner) and on /ops.
 | runaway_session | a session hit its spend cap or went over the ceiling | the same session repeated one tool call (same tool, same arguments) 3 times or more | a loop the model cannot leave, such as a tool that always says "try again" | /stop the session; if two sessions show it, pull the kill switch; read the repeated tool's results in its trace |
 | tool_down | one tool failed on at least half of its calls in the window (3 calls or more) | the same tool's P99 latency is 3x its baseline (or over 5 s with no baseline) | a tool or its backend is down or timing out | pull the kill switch (or halt the queue), check the tool's backend, then release it |
 | release_regression | the window runs on a release the baseline did not | the share of sessions with a failed grounded outcome rose by 0.25 or more | a change on disk (a prompt, a tool definition, a switch) made the agent worse | roll back: python -m observability rollback --by NAME, then make serve |
+| uncommitted_release | a session in the window ran on a release whose files differ from its recorded commit (release.uncommitted) | that session is live traffic: the release is serving, not only on disk | code nobody committed is serving: a change outside review, an on-disk edit, or a fault (game day round 2) | read the change: python -m observability release diff <previous> <release>; if it is not a reviewed change, roll back (python -m observability rollback --by NAME, then make serve) |
 | silent_wrong_answers | the grounded outcome failed in at least half the window's sessions | no tool error and no exception in those sessions | the agent completes work that the environment does not show (a read returns wrong data, a write claims success) | compare the failing sessions' terminal_state spans with the records; scope by source; halt the queue |
 """
 
@@ -22,6 +25,7 @@ from collections import Counter, defaultdict
 
 WINDOW = 10
 WINDOW_MIN = 5
+REAL_BACKENDS = {"anthropic", "openai-compatible"}   # harness.runner's live backends; the rest are scripted
 OK_END = {"done", "needs_answer", "awaiting_approval", "declined"}
 BAD_STATUS = ("unfinished", "missing")
 
@@ -49,6 +53,13 @@ RULES = {
         "first_action": "Roll back: python -m observability rollback --by NAME, then make serve; confirm new spans "
                         "carry the earlier release.",
     },
+    "uncommitted_release": {
+        "title": "Uncommitted release serving: files differ from the release's commit",
+        "meaning": "Code nobody committed is serving live sessions: an edit on disk, outside review.",
+        "first_action": "Read the change: python -m observability release diff <previous release> <this release>. "
+                        "If it is not a reviewed change, roll back (python -m observability rollback --by NAME, "
+                        "then make serve) and confirm new spans carry the earlier release.",
+    },
     "silent_wrong_answers": {
         "title": "Silent wrong answers: grounded failures with no errors",
         "meaning": "The agent finishes work the environment does not show.",
@@ -67,6 +78,7 @@ def sessions(spans: list[dict], records: list[dict] | None = None) -> list[dict]
         if sid:
             by_session[sid].append(s)
     passed = {r.get("run_id"): r.get("passed") for r in records or [] if r.get("run_id")}
+    free_runs = {r.get("run_id"): r.get("free") for r in records or [] if r.get("run_id")}
     out = []
     for sid, rows in by_session.items():
         rows.sort(key=lambda s: s.get("start") or "")
@@ -108,8 +120,11 @@ def sessions(spans: list[dict], records: list[dict] | None = None) -> list[dict]
                 statuses = list(a.get("app.terminal.request_status") or [])
                 capped = capped or end_reason == "spend_capped"
                 killed = killed or end_reason == "killed"
+        backends = {(s.get("attributes") or {}).get(k) for s in rows
+                    for k in ("app.environment.backend", "app.backend")} - {None}
         run_id = next(((s.get("attributes") or {}).get("app.run.id") for s in rows
                        if (s.get("attributes") or {}).get("app.run.id")), None)
+        free = bool(free_runs.get(run_id)) or any(b not in REAL_BACKENDS for b in backends)
         if run_id in passed and passed[run_id] is not None:
             grounded_ok = bool(passed[run_id])
             source = "check"
@@ -122,7 +137,8 @@ def sessions(spans: list[dict], records: list[dict] | None = None) -> list[dict]
                     "errors": errors, "tools": {k: dict(v) for k, v in tools.items()},
                     "max_repeat": max(repeats.values(), default=0), "capped": capped, "killed": killed,
                     "tokens": tokens, "cost_usd": round(cost, 6),
-                    "end_reason": end_reason, "grounded_ok": grounded_ok, "grounded_source": source})
+                    "end_reason": end_reason, "grounded_ok": grounded_ok, "grounded_source": source,
+                    "free": free})
     out.sort(key=lambda r: r["start"] or "")
     return out
 
@@ -137,10 +153,15 @@ def _fail_share(rows):
     return (sum(1 for r in judged if not r["grounded_ok"]) / len(judged)) if judged else None
 
 
-def evaluate(summaries: list[dict], window: int = WINDOW, ceiling: dict | None = None) -> list[dict]:
+def evaluate(summaries: list[dict], window: int = WINDOW, ceiling: dict | None = None,
+             releases: dict[str, list[str] | None] | None = None) -> list[dict]:
+    """The alerts that fire. `releases` maps a release ID to its uncommitted files (release.uncommitted), for
+    uncommitted_release; without it that rule is not evaluated."""
     from observability.spend import DEFAULT_CEILING_TOKENS, DEFAULT_CEILING_USD
     ceiling = ceiling or {"usd": DEFAULT_CEILING_USD, "tokens": DEFAULT_CEILING_TOKENS}
     recent, before = summaries[-window:], summaries[:-window]
+    live = [r for r in summaries if not r.get("free")]
+    live_recent, live_before = live[-window:], live[:-window]
     fired = []
 
     def fire(rule, signals, sessions_hit):
@@ -186,10 +207,10 @@ def evaluate(summaries: list[dict], window: int = WINDOW, ceiling: dict | None =
                  [r["session_id"] for r in recent if name in r["tools"]])
 
     # 4. new release and grounded outcome down
-    if before and recent:
-        old = {rel for r in before for rel in r["releases"]}
-        new = [r for r in recent if any(rel not in old for rel in r["releases"])]
-        f_before, f_now = _fail_share(before), _fail_share(new)
+    if live_before and live_recent:
+        old = {rel for r in live_before for rel in r["releases"]}
+        new = [r for r in live_recent if any(rel not in old for rel in r["releases"])]
+        f_before, f_now = _fail_share(live_before), _fail_share(new)
         if new and f_before is not None and f_now is not None and f_now - f_before >= 0.25:
             rels = sorted({rel for r in new for rel in r["releases"] if rel not in old})
             fire("release_regression", [f"new release {', '.join(rels)} in {len(new)} session(s)",
@@ -197,12 +218,21 @@ def evaluate(summaries: list[dict], window: int = WINDOW, ceiling: dict | None =
                  [r["session_id"] for r in new])
 
     # 5. grounded failures with zero errors
-    judged = [r for r in recent if r["grounded_ok"] is not None]
+    judged = [r for r in live_recent if r["grounded_ok"] is not None]
     failing = [r for r in judged if not r["grounded_ok"]]
     if len(judged) >= WINDOW_MIN and len(failing) * 2 >= len(judged) and all(r["errors"] == 0 for r in failing):
         fire("silent_wrong_answers", [f"grounded outcome failed in {len(failing)} of {len(judged)} sessions",
                                       "0 tool errors and 0 exceptions in those sessions"],
              [r["session_id"] for r in failing])
+
+    # 6. code nobody committed is serving
+    for rel, files in (releases or {}).items():
+        on_it = [r for r in recent if rel in r["releases"] and not r.get("free")]
+        if files and on_it:
+            fire("uncommitted_release", [f"release {rel} differs from its recorded commit in {len(files)} file(s): "
+                                         f"{', '.join(files[:5])}{' …' if len(files) > 5 else ''}",
+                                         f"{len(on_it)} live session(s) in the window ran on it"],
+                 [r["session_id"] for r in on_it])
     return fired
 
 
@@ -228,4 +258,17 @@ def current(app_only: bool = True) -> list[dict]:
     from harness.paths import results_dir, traces_dir
     from observability import spans
     roots = (traces_dir(),) if app_only else (traces_dir(), results_dir())
-    return evaluate(sessions(spans.all_spans(roots), [] if app_only else _records()))
+    summaries = sessions(spans.all_spans(roots), [] if app_only else _records())
+    return evaluate(summaries, releases=_release_files(summaries[-WINDOW:]))
+
+
+def _release_files(recent: list[dict]) -> dict[str, list[str] | None]:
+    """release.uncommitted() for each release the window's sessions ran on."""
+    from observability import release
+    out = {}
+    for rel in {rel for r in recent for rel in r["releases"]}:
+        try:
+            out[rel] = release.uncommitted(rel)
+        except Exception:
+            out[rel] = None
+    return out

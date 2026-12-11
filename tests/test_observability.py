@@ -340,6 +340,26 @@ class ReleaseTest(ScratchTest):
                          "the query by release shows new spans on the earlier release")
         self.assertEqual(len(spans.query(rows, **{"app.release.id": r1})), 2)
 
+    def test_uncommitted_names_the_files_that_differ_from_the_release_commit(self):
+        """Game day round 2: a prompt edited on disk, never committed, got a release on the same commit as the
+        one before it. uncommitted() names the file; a Windows (CRLF) checkout of the same commit is clean."""
+        from observability import release
+        root = self.tree()
+        git = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.invalid"]
+        subprocess.run(git + ["init", "-q"], check=True)
+        subprocess.run(git + ["add", "-A"], check=True)
+        subprocess.run(git + ["commit", "-q", "-m", "c"], check=True)
+        clean = release.register(root)
+        self.assertEqual(release.uncommitted(clean, root), [])
+        (root / "agent/loop.py").write_text("PROMPT = 'v2'\n")
+        edited = release.register(root)
+        self.assertNotEqual(edited, clean)
+        self.assertEqual(release.uncommitted(edited, root), ["agent/loop.py"])
+        (root / "agent/loop.py").write_bytes(b"PROMPT = 'v1'\r\n")
+        crlf = release.register(root)
+        self.assertEqual(release.uncommitted(crlf, root), [], "CRLF line endings of the committed file are not a change")
+        self.assertIn("uncommitted", release.history()[0])
+
     def test_rollback_refuses_when_the_earlier_release_has_no_kept_copy(self):
         from observability import release
         root = self.tree()
@@ -402,6 +422,43 @@ class AlertsTest(ScratchTest):
         self.assertNotIn("silent_wrong_answers",
                          self.ids(rows + [summary(20 + n, grounded_ok=False, errors=2) for n in range(6)]))
 
+    def test_live_sessions_on_an_uncommitted_release_fire_uncommitted_release(self):
+        from observability import alerts
+        rows = [summary(n) for n in range(20)] + [summary(20 + n, releases=["rel-b"]) for n in range(3)]
+        fired = {a["id"]: a for a in alerts.evaluate(rows, releases={"rel-a": [], "rel-b": ["agent/loop.py"]})}
+        self.assertIn("uncommitted_release", fired)
+        self.assertIn("agent/loop.py", fired["uncommitted_release"]["signals"][0])
+        self.assertEqual(fired["uncommitted_release"]["sessions"], ["s20", "s21", "s22"])
+        self.assertNotIn("uncommitted_release", {a["id"] for a in alerts.evaluate(rows, releases={"rel-b": []})})
+        self.assertNotIn("uncommitted_release", {a["id"] for a in alerts.evaluate(rows, releases={"rel-b": None})})
+        scripted = [summary(n) for n in range(20)] + [summary(20 + n, releases=["rel-b"], free=True) for n in range(3)]
+        self.assertNotIn("uncommitted_release",
+                         {a["id"] for a in alerts.evaluate(scripted, releases={"rel-b": ["agent/loop.py"]})},
+                         "no live session ran on it: the release is on disk, not serving")
+
+    def test_scripted_model_runs_do_not_drive_the_grounded_outcome_alerts(self):
+        """Game day round 2: five scripted practice runs, failing by design, made release_regression and
+        silent_wrong_answers fire and name the wrong release."""
+        rows = [summary(n) for n in range(20)]
+        scripted = [summary(20 + n, releases=["rel-b"], grounded_ok=False, free=True) for n in range(6)]
+        self.assertEqual(self.ids(rows + scripted) & {"release_regression", "silent_wrong_answers"}, set())
+        live = [summary(20 + n, releases=["rel-b"], grounded_ok=False) for n in range(6)]
+        self.assertTrue({"release_regression", "silent_wrong_answers"} <= self.ids(rows + live))
+
+    def test_a_session_on_a_scripted_backend_or_a_free_record_is_marked_free(self):
+        from observability import alerts
+        def span(sid, backend, run_id=None):
+            attrs = {"app.session.id": sid, "app.environment.backend": backend}
+            if run_id:
+                attrs["app.run.id"] = run_id
+            return {"name": "terminal_state", "start": "2026-12-10T00:00:00",
+                    "attributes": {**attrs, "app.end_reason": "done"}}
+        rows = {r["session_id"]: r for r in alerts.sessions(
+            [span("live", "openai-compatible"), span("fake", "never-stops"), span("cls", "tests.fakes:Model"),
+             span("rec", "openai-compatible", "run-1")], [{"run_id": "run-1", "free": True, "passed": False}])}
+        self.assertEqual({k: v["free"] for k, v in rows.items()},
+                         {"live": False, "fake": True, "cls": True, "rec": True})
+
     def test_every_alert_names_two_signals_and_a_first_action(self):
         from observability import alerts
         self.assertGreaterEqual(len(alerts.RULES), 3)
@@ -429,6 +486,18 @@ class AlertsTest(ScratchTest):
             self.assertIn('data-alert="safety_sensor_dark"', page.text)
             self.assertIn("First action", page.text)
             self.assertIn('data-alert="safety_sensor_dark"', client.get("/ops").text)
+
+
+class ReplayArmTest(ScratchTest):
+    def test_a_replay_into_an_arm_that_already_holds_the_task_says_so_instead_of_crashing(self):
+        """Game day round 2: a second replay into the same arm raised IndexError (run_arm skipped the task)."""
+        from observability import replay
+        with mock.patch.object(replay, "recorded", return_value={"replayable": True, "models": [], "tools": []}), \
+                mock.patch.object(replay, "_recorded_overrides", return_value=[]), \
+                mock.patch("harness.runner.run_arm", return_value=[]):
+            out = replay.run(self.tmp / "t.trace.jsonl", self.tmp / "task.yaml", tools="live", arm="replay")
+        self.assertFalse(out["replayed"])
+        self.assertIn("new --arm", out["why"])
 
 
 class AppTracesTest(ScratchTest):

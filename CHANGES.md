@@ -21,6 +21,13 @@ member's detail.
 - **Part 3, operations (claudea):** spans with the release identifier (`observability/`), the spend cap,
   composite alerts, rollback and the kill switch, the runbook, the readiness rows and the game-day kit
   (`ops/`).
+- **Game day round 2's actions (claudea, December 10):** round 2's fault, a prompt edited on disk and never
+  committed, was caught by no alert ([postmortem](ops/gameday/round-2-postmortem.md)). Added the alert it needed,
+  `uncommitted_release` (a live session on a release whose files differ from its recorded commit, read through
+  `release.uncommitted()`); the uncommitted files per release in `release list` and on `/ops`; scripted-model runs
+  left out of `release_regression` and `silent_wrong_answers`, which they had pointed at the wrong release; and a
+  clear message instead of an `IndexError` when `observability.replay` reuses an arm. Tests in
+  `tests/test_observability.py`.
 - **Part 4, the passes:** pass 4 (`workflow.send_when_asked`, claudea) and pass 5 (`security.outbound_names`,
   myron) at 396 runs per arm; **pass 6**, the re-run of pass 3 at the sized counts
   ([0002](experiments/releases/0002-computed-figures-rerun.md), claudea), with the
